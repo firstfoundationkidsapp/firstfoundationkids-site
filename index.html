@@ -3434,6 +3434,35 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s72-pc.s78-pc svg{width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.s78-in.s78-lit svg{animation:none}}
 /* v78 css end */
+
+
+/* v79 css start */
+/* ---------- v79: Paint Puddles (paint the picture, mixing bowl, shade lab) ---------- */
+.field.s79-easel{display:flex;justify-content:center;min-height:0;padding:8px}
+.s79-canvas{position:relative;width:clamp(150px,46vw,220px);height:clamp(150px,46vw,220px);border:0;padding:16px;border-radius:22px;background:#fff;box-shadow:0 0 0 8px #E0A458,0 10px 0 6px rgba(23,59,64,.12);overflow:hidden;cursor:pointer}
+.s79-pic{display:block;width:100%;height:100%}
+.s79-pic svg{width:100%;height:100%;filter:grayscale(1) brightness(1.45) contrast(.7);transition:filter .5s}
+.s79-canvas.s79-done .s79-pic svg{filter:none;animation:s72pop .5s both}
+.s79-canvas.s72-over{box-shadow:0 0 0 8px #FFC83A,0 10px 0 6px rgba(23,59,64,.12)}
+.s79-splash{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px;border-radius:50%;opacity:.85;animation:s79sp .7s ease-out both;pointer-events:none}
+@keyframes s79sp{0%{transform:scale(.2)}60%{transform:scale(5);opacity:.6}100%{transform:scale(6);opacity:0}}
+.s72-pc.s79-pot{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.s72-pc.s79-pot svg{width:100%;flex:1 1 auto;min-height:0}
+.s72-pc.s79-pot b{font:800 12px/1 var(--body,system-ui);color:#173B40}
+.s79-sw{display:inline-block;width:1.2em;height:1.2em;border-radius:50%;vertical-align:middle;border:3px solid #fff;box-shadow:0 0 0 2px #CFE3E0}
+.field.s79-mix{display:flex;align-items:center;justify-content:center;gap:clamp(12px,5vw,36px);min-height:0;padding:8px}
+.s79-target{display:flex;flex-direction:column;align-items:center;gap:6px}
+.s79-target span{display:block;width:clamp(64px,18vw,90px);height:clamp(64px,18vw,90px);border-radius:58% 42% 55% 45%/52% 60% 40% 48%;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12),0 0 0 4px #fff,0 0 0 6px #CFE3E0}
+.s79-target b{font:800 14px/1.1 var(--body,system-ui);color:#173B40;text-align:center}
+.s79-bowl{position:relative;width:clamp(150px,44vw,220px);border:0;padding:0;background:none;cursor:pointer}
+.s79-bowl svg{width:100%;height:auto;display:block}
+.s79-bowl .s79-paint{transition:fill .5s}
+.s79-bowl.s79-swirl svg{animation:s79sw .5s}
+@keyframes s79sw{30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
+.s79-bowl.s72-over svg{filter:drop-shadow(0 0 6px #FFC83A)}
+.s79-drops{display:block;min-height:18px;font:700 13px/1.3 var(--body,system-ui);color:#4b6b70;text-align:center}
+@media (prefers-reduced-motion:reduce){.s79-splash,.s79-bowl.s79-swirl svg,.s79-canvas.s79-done .s79-pic svg{animation:none}}
+/* v79 css end */
 </style>
 </head>
 <body>
@@ -20472,6 +20501,111 @@ ENGINES.shadow = function(area, c){
 window.__v78 = {board:board};
 })();
 /* v78 end */
+/* v79 start */
+/* v79: Paint Puddles rebuilt (owner 2026-11-29, game upgrade P1).
+   Ages 2-3: Paint the picture: drag (or tap) the right paint pot onto a gray picture; the right color brings it to life.
+   Ages 4-5: Mixing bowl: drop two paints into the bowl and watch them really mix. Make the color Pip asks for.
+             Other rounds: paint the picture with orange, green, purple, pink and brown.
+   Ages 6-7: Shade lab: add drops (up to 4) to match a color swatch, like 2 red + 1 yellow, or blue + white. The bowl shows
+             the real mixed color as you go; press Mix! to check. Other rounds keep the mixing questions.
+   Mixing uses paint-style (red-yellow-blue) color math, so blue + yellow really looks green. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.colors || !window.__v70 || !window.__v72 || !window.__v74) return;
+var OLD = ENGINES.colors.__orig || ENGINES.colors, H = window.__v70, P = window.__v72, pic = window.__v74.pic;
+var PAINT = {red:"#E7466B", yellow:"#FFC83A", blue:"#3E9BDB", white:"#FFFFFF", orange:"#FF7F3F", green:"#4DB35A", purple:"#8C5BD6", pink:"#FF8FC1", brown:"#9A6A44"};
+var THINGS_BY = {red:["apple","strawberry","cherry"], yellow:["banana","lemon"], green:["broccoli","frog","cucumber","lettuce"], orange:["carrot","pumpkin"], purple:["grapes","eggplant"], blue:["blueberry","whale"], pink:["pig","peach"], brown:["bear","horse","potato"]};
+
+/* paint (RYB) mixing: counts of r, y, b, w -> rgb */
+var CUBE = [[1,1,1],[1,0,0],[1,1,0],[.163,.373,.6],[1,.5,0],[.5,0,.5],[0,.66,.2],[.2,.094,0]];
+function ryb(r, y, b){ function L(a, c, t){ return a + (c-a)*t; }
+  var out = [0,0,0]; for(var i=0;i<3;i++){
+    var c000 = CUBE[0][i], c100 = CUBE[1][i], c010 = CUBE[2][i], c001 = CUBE[3][i], c110 = CUBE[4][i], c101 = CUBE[5][i], c011 = CUBE[6][i], c111 = CUBE[7][i];
+    var x0 = L(c000, c100, r), x1 = L(c010, c110, r), x2 = L(c001, c101, r), x3 = L(c011, c111, r);
+    out[i] = L(L(x0, x1, y), L(x2, x3, y), b); }
+  return out; }
+function mix(m){ var r = m.red||0, y = m.yellow||0, b = m.blue||0, w = m.white||0, n = r+y+b+w; if(!n) return "#F4FAF9";
+  var mx = Math.max(r, y, b), rgb = mx ? ryb(r/mx, y/mx, b/mx) : [1,1,1], wt = w/n;
+  rgb = rgb.map(function(v){ return v + (1-v)*wt; });
+  /* soften toward the site's paint colors for the pure cases */
+  var keys = Object.keys(m).filter(function(k){ return m[k]; });
+  if(keys.length===1) return PAINT[keys[0]];
+  return "#"+rgb.map(function(v){ var h = Math.round(Math.max(0, Math.min(1, v))*255).toString(16); return h.length<2 ? "0"+h : h; }).join(""); }
+function same(a, b){ var ks = ["red","yellow","blue","white"], ga = 0, gb = 0, i;
+  function g(x, y){ return y ? g(y, x%y) : x; }
+  ks.forEach(function(k){ ga = g(ga, a[k]||0); gb = g(gb, b[k]||0); });
+  if(!ga || !gb) return false;
+  for(i=0;i<ks.length;i++){ if(((a[ks[i]]||0)/ga)!==((b[ks[i]]||0)/gb)) return false; } return true; }
+function name(m){ var ks = ["red","yellow","blue","white"].filter(function(k){ return m[k]; }); return ks.map(function(k){ return (m[k]>1 ? m[k]+" " : "")+k; }).join(" + "); }
+var POT = function(col){ return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M12 24h40l-4 32H16z" fill="#E9F1F0" stroke="#9FB9BC" stroke-width="3"/><path d="M14 24h36l-1.5 10H15.5z" fill="'+col+'"/><path d="M14 24q4 10 8 0q4 10 8 0q4 10 8 0q4 10 8 0" fill="'+col+'"/><rect x="9" y="18" width="46" height="8" rx="4" fill="#9FB9BC"/></svg>'; };
+function pot(col, i){ var p = el("button", "s72-pc s79-pot", POT(PAINT[col])+'<b>'+col+'</b>'); p.type = "button"; p.__k = col; p.dataset.k = col; p.setAttribute("aria-label", col+" paint"); p.dataset.say = col; p.style.animationDelay = (i*0.06)+"s"; return p; }
+
+/* ---------- paint the picture ---------- */
+function paintPic(area, c){
+  var base = c.a===1 ? ["red","yellow","green","blue","orange"] : ["orange","green","purple","pink","brown","red","yellow","blue"];
+  var opts = base.filter(function(k){ return (THINGS_BY[k]||[]).some(function(w){ return pic(w); }); });
+  var col = pick(opts.filter(function(k){ return k!==G.__s79c; })); G.__s79c = col;
+  var w = pick(THINGS_BY[col].filter(function(x){ return pic(x); }));
+  var n = c.a===1 ? (c.t>.5 ? 3 : 2) : 4, pots = [col].concat(shuffle(opts.filter(function(k){ return k!==col; })).slice(0, n-1));
+  G.tag = "art.colors";
+  var q = "What color is the "+w+"? Paint it!"; setPrompt(q, "Drag a paint pot onto the "+w+", or tap the paint.");
+  H.sayFirst([q, "Tap the "+col+" puddle!", w]);
+  var st = el("div", "field s79-easel"), canvas = el("button", "s79-canvas", '<span class="s79-pic">'+pic(w).replace("<svg", '<svg aria-hidden="true"')+'</span>'); canvas.type = "button"; canvas.setAttribute("aria-label", "gray "+w+" to paint");
+  st.appendChild(canvas); area.appendChild(st);
+  var tray = el("div", "s72-tray"), pcs = shuffle(pots).map(function(k, i){ var p = pot(k, i); tray.appendChild(p); return p; }); area.appendChild(tray);
+  function paint(p){ if(G.locked || p.disabled) return;
+    var sp = el("span", "s79-splash"); sp.style.background = PAINT[p.__k]; canvas.appendChild(sp); setTimeout(function(){ sp.remove(); }, 700);
+    try{ sfx.tap(2); }catch(e){}
+    if(p.__k!==col){ P.back(p); answer(false, null); setPrompt("Hmm, a "+p.__k+" "+w+"? Silly!", "What color is a real "+w+"?"); return; }
+    p.disabled = true; P.back(p); canvas.classList.add("s79-done"); H.sayFirst([col]);
+    pcs.forEach(function(x){ x.disabled = true; if(x!==p) x.classList.add("s72-rest"); }); answer(true, canvas); }
+  pcs.forEach(function(p){ P.piece(p, function(){ return [canvas]; }, function(){ paint(p); }, function(){ paint(p); }); });
+}
+
+/* ---------- mixing bowl / shade lab ---------- */
+var EASYMIX = [{t:"orange", m:{red:1, yellow:1}}, {t:"green", m:{yellow:1, blue:1}}, {t:"purple", m:{red:1, blue:1}}];
+var MIX2 = EASYMIX.concat([{t:"pink", m:{red:1, white:1}}, {t:"light blue", m:{blue:1, white:1}}]);
+var SHADES = MIX2.concat([{t:"red-orange", m:{red:2, yellow:1}}, {t:"yellow-orange", m:{red:1, yellow:2}}, {t:"yellow-green", m:{yellow:2, blue:1}}, {t:"blue-green", m:{yellow:1, blue:2}},
+  {t:"light pink", m:{red:1, white:2}}, {t:"light green", m:{yellow:1, blue:1, white:1}}, {t:"violet", m:{red:1, blue:2}}, {t:"brown", m:{red:1, yellow:1, blue:1}}]);
+function mixer(area, c){
+  var lab = c.a===3, list = lab ? SHADES.filter(function(r){ return c.t>.4 || Object.keys(r.m).reduce(function(s, k){ return s + r.m[k]; }, 0)<=3; }) : (c.t>.5 ? MIX2 : EASYMIX);
+  var R = pick(list.filter(function(r){ return r.t!==G.__s79m; })); G.__s79m = R.t;
+  var max = lab ? 4 : 2, need = Object.keys(R.m).reduce(function(s, k){ return s + R.m[k]; }, 0), cols = lab || c.t>.5 ? ["red","yellow","blue","white"] : ["red","yellow","blue"];
+  G.tag = "art.colors";
+  var q = lab ? "Match this color!" : "Make "+R.t+"!";
+  setPrompt(q+' <span class="s79-sw" style="background:'+mix(R.m)+'"></span>', lab ? "Add drops, then press Mix! You can use up to "+max+" drops." : "Drop two paints in the bowl. Which two make "+R.t+"?");
+  H.sayFirst([lab ? "Match this color!" : "Make "+R.t+"!", "Which two colors make "+R.t+"?"]);
+  var st = el("div", "field s79-mix"), target = el("div", "s79-target", '<span style="background:'+mix(R.m)+'"></span><b>'+(lab ? R.t : R.t)+'</b>');
+  var bowl = el("button", "s79-bowl", '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M6 20 H114 Q110 74 60 76 Q10 74 6 20Z" fill="#fff" stroke="#9FB9BC" stroke-width="4"/><ellipse class="s79-paint" cx="60" cy="24" rx="50" ry="10" fill="#F4FAF9"/></svg><span class="s79-drops"></span>'); bowl.type = "button"; bowl.setAttribute("aria-label", "Mixing bowl");
+  st.appendChild(target); st.appendChild(bowl); area.appendChild(st);
+  var tray = el("div", "s72-tray"), pcs = cols.map(function(k, i){ var p = pot(k, i); tray.appendChild(p); return p; }); area.appendChild(tray);
+  var m = {}, n = 0, paintEl = $(".s79-paint", bowl), drops = $(".s79-drops", bowl);
+  function show(){ paintEl.setAttribute("fill", mix(m)); drops.textContent = n ? name(m) : ""; bowl.classList.remove("s79-swirl"); void bowl.offsetWidth; bowl.classList.add("s79-swirl"); }
+  function reset(){ m = {}; n = 0; show(); }
+  function check(){ if(G.locked) return;
+    if(same(m, R.m)){ pcs.forEach(function(x){ x.disabled = true; }); if(mixBtn) mixBtn.disabled = true; answer(true, bowl); return; }
+    var made = mix(m); answer(false, null);
+    setPrompt("That made this color: <span class=\"s79-sw\" style=\"background:"+made+"\"></span>", lab ? "Compare with the swatch. More of which paint?" : "Try two different paints.");
+    setTimeout(function(){ if(!G.locked) reset(); }, lab ? 1400 : 1100); }
+  function add(p){ if(G.locked || n>=max) return; m[p.__k] = (m[p.__k]||0) + 1; n++; P.back(p);
+    try{ tone(380 + n*60, 0, .1, "sine", .08); }catch(e){} H.sayFirst([p.__k]); show();
+    if(!lab && n===2) setTimeout(check, 650); if(lab && n>=max) setPrompt("The bowl is full!", "Press Mix! to check, or Empty to start again."); }
+  pcs.forEach(function(p){ P.piece(p, function(){ return [bowl]; }, function(){ add(p); }, function(){ add(p); }); });
+  var mixBtn = null;
+  if(lab){ var row = el("div", "c70-row"); mixBtn = el("button", "btn btn-go", "Mix!"); mixBtn.type = "button"; var em = el("button", "btn btn-soft", "Empty"); em.type = "button";
+    mixBtn.addEventListener("click", function(){ if(n) check(); }); em.addEventListener("click", function(){ if(!G.locked) reset(); });
+    row.appendChild(em); row.appendChild(mixBtn); area.appendChild(row); }
+  window.__s79R = R; /* for tests */
+}
+
+ENGINES.colors = function(area, c){
+  if(c.a===1){ if(c.round%2===0) return paintPic(area, c); }
+  else if(c.a===2){ return c.round%2===0 ? mixer(area, c) : paintPic(area, c); }
+  else if(c.round%2===0) return mixer(area, c);
+  G.tag = "art.colors"; return OLD.apply(this, arguments);
+};
+window.__v79 = {mix:mix, same:same, paintPic:paintPic, mixer:mixer};
+})();
+/* v79 end */
 
 })();
 </script>
