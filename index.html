@@ -3623,6 +3623,38 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s85-small>svg{filter:hue-rotate(160deg)}
 .s85-ruler,.c70-row .btn{-webkit-user-select:none;user-select:none}
 /* v85 css end */
+
+
+/* v86 css start */
+/* ---------- v86: Berry Baskets (fill the basket, hungry alligator) ---------- */
+.field.s86-pic{display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,3vw,20px);min-height:0;padding:10px 6px;margin:0 auto;width:min(100%,520px);border-radius:24px;background:linear-gradient(#EAF6F2 0 72%,#CDEFD9 72%)}
+.s86-side{display:flex;flex-direction:column;align-items:center;gap:4px;flex:0 1 160px;min-width:0}
+.s86-who{display:block;width:clamp(54px,16vw,80px);height:clamp(54px,16vw,80px)}
+.s86-who svg{width:100%;height:100%}
+.s86-bas{position:relative;display:block;width:100%;max-width:150px;border:0;padding:0;background:none}
+.s86-mine{cursor:pointer}
+.s86-mine.s72-over .s86-bk{filter:drop-shadow(0 0 6px #FFC83A)}
+.s86-bk{width:100%;height:auto;display:block}
+.s86-in{position:absolute;left:12%;right:12%;bottom:30%;display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:1px}
+.s86-b{display:block;width:clamp(18px,5.4vw,24px);height:clamp(18px,5.4vw,24px);font-style:normal}
+.s86-b svg{width:100%;height:100%}
+.s86-mine .s86-b{cursor:pointer}
+.s86-new{animation:s72pop .25s both}
+.s86-n{font:900 24px/1 var(--display,system-ui);color:#173B40}
+.s86-vs{font:900 18px/1 var(--display,system-ui);color:#9FB9BC;align-self:center}
+.s72-pc.s86-pick{width:clamp(46px,13vw,60px);height:clamp(46px,13vw,60px);border-radius:50%}
+.s86-bush{background:radial-gradient(ellipse at 50% 60%,#7BD08A,#3E9F52);border-radius:40px;padding:10px 14px;max-width:420px}
+.field.s86-eq{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,18px);min-height:0;padding:14px}
+.s86-num{font:900 clamp(40px,12vw,64px)/1 var(--display,system-ui);color:#173B40}
+.s86-gap{width:clamp(76px,22vw,100px);height:clamp(62px,18vw,84px);border:3px dashed #9FB9BC;border-radius:16px;background:#fff;font:900 34px/1 var(--display,system-ui);color:#CFE3E0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:2px;cursor:pointer}
+.s86-gap svg{width:80%;height:auto}
+.s86-gap b{font:900 18px/1 var(--display,system-ui);color:#173B40}
+.s86-gap.s72-in{border:3px solid #FFC83A;background:#FFF6C9}
+.s86-gap.s72-no{animation:s72no .4s}
+.s72-pc.s86-sign{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.s72-pc.s86-sign svg{width:100%;height:auto}
+.s72-pc.s86-sign b{font:900 22px/1 var(--display,system-ui);color:#173B40}
+/* v86 css end */
 </style>
 </head>
 <body>
@@ -21195,6 +21227,67 @@ ENGINES.size = function(area, c){
 window.__v85 = {beds:beds, lineUp:lineUp, measure:measure};
 })();
 /* v85 end */
+/* v86 start */
+/* v86: Berry Baskets rebuilt (owner 2026-11-29, game upgrade P2).
+   Fill the basket yourself: drag (or tap) berries from the bush into your friend's basket; tap a berry in the basket to
+   take it out; then tap Done. It really checks the comparison.
+   Ages 2-3: give the bear MORE berries than the bunny. Ages 4-5: more, fewer, or the same as the bunny.
+   Ages 6-7: Hungry alligator: put the right sign (<, > or =) between two numbers; the alligator mouth eats the bigger one.
+   Other rounds keep the old questions. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.berries || !window.__v70 || !window.__v72) return;
+var OLD = ENGINES.berries.__orig || ENGINES.berries, H = window.__v70, P = window.__v72;
+var BERRY = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="22" r="14" fill="#8C5BD6"/><circle cx="15" cy="17" r="4" fill="#fff" opacity=".45"/><path d="M20 8 l-5 -5 M20 8 l5 -5 M20 8 v-4" stroke="#4DB35A" stroke-width="3" stroke-linecap="round"/></svg>';
+function friend(w){ try{ return ANIMALS[w].svg.replace("<svg", '<svg aria-hidden="true"'); }catch(e){ return ""; } }
+function basketHTML(){ return '<svg class="s86-bk" viewBox="0 0 100 60" aria-hidden="true"><path d="M6 14 H94 L84 58 H16 Z" fill="#E0A458"/><path d="M6 14 H94" stroke="#B5793A" stroke-width="7" stroke-linecap="round"/><path d="M20 28 H80 M24 42 H76" stroke="#B5793A" stroke-width="4" opacity=".6"/></svg>'; }
+function fill(area, c, mode){
+  var R = mode==="more" ? rand(1, c.a===1 ? 2 : 5) : mode==="fewer" ? rand(3, 7) : rand(2, c.t>.5 ? 8 : 6);
+  var who = "bear", ref = "rabbit";
+  var q = mode==="more" ? "Give the bear MORE berries than the bunny!" : mode==="fewer" ? "Give the bear FEWER berries than the bunny!" : "Give the bear the SAME number as the bunny!";
+  G.tag = "math.compare";
+  setPrompt(q, mode==="fewer" ? "Fewer means not as many, but give at least one. Then tap Done." : "Drag berries into the bear's basket, then tap Done."); H.sayFirst([q, mode==="more" ? "Which basket has more berries?" : "Which basket has fewer berries?"]);
+  var f = el("div", "field s86-pic"), A = el("div", "s86-side"), B = el("div", "s86-side");
+  A.innerHTML = '<span class="s86-who">'+friend(ref)+'</span><div class="s86-bas">'+basketHTML()+'<span class="s86-in"></span></div><b class="s86-n">'+R+'</b>';
+  B.innerHTML = '<span class="s86-who">'+friend(who)+'</span><button type="button" class="s86-bas s86-mine" aria-label="Bear\'s basket">'+basketHTML()+'<span class="s86-in"></span></button><b class="s86-n s86-mn">0</b>';
+  var ai = $(".s86-in", A); for(var i=0;i<R;i++) ai.appendChild(el("i", "s86-b", BERRY));
+  f.appendChild(A); f.appendChild(el("span", "s86-vs", "vs")); f.appendChild(B); area.appendChild(f);
+  var mine = $(".s86-mine", B), mi = $(".s86-in", B), mn = $(".s86-mn", B), n = 0;
+  var bush = el("div", "s72-tray s86-bush");
+  function update(){ mn.textContent = n; }
+  function add(p){ if(G.locked || n>=10) return; P.back(p); n++; var b = el("i", "s86-b s86-new", BERRY); b.addEventListener("click", function(e){ e.stopPropagation(); if(G.locked) return; b.remove(); n--; update(); }); mi.appendChild(b); update(); try{ sfx.tap(n); }catch(e){} H.sayFirst([String(n)]); }
+  for(var j=0;j<6;j++){ (function(){ var p = el("button", "s72-pc s86-pick", BERRY); p.type = "button"; p.setAttribute("aria-label", "Berry"); P.piece(p, function(){ return [mine]; }, function(){ add(p); }, function(){ add(p); }); bush.appendChild(p); })(); }
+  area.appendChild(bush);
+  var row = el("div", "c70-row"), done = el("button", "btn btn-go c70-done", "Done!"); done.type = "button"; row.appendChild(done); area.appendChild(row);
+  done.addEventListener("click", function(){ if(G.locked) return;
+    var ok = mode==="more" ? n>R : mode==="fewer" ? (n<R && n>0) : n===R;
+    if(ok){ answer(true, done); return; } answer(false, null);
+    if(mode==="more") setPrompt(n===R ? n+" and "+R+" are the same. Add more!" : "The bear has "+n+". The bunny has "+R+".", "The bear needs more than "+R+".");
+    else if(mode==="fewer") setPrompt(n===0 ? "Give the bear at least one berry!" : "The bear has "+n+". That's not fewer than "+R+".", "Tap berries in the bear's basket to take some out.");
+    else setPrompt("The bear has "+n+", the bunny has "+R+".", n<R ? "Add "+(R-n)+" more." : "Take "+(n-R)+" out."); });
+  window.__s86 = {R:R, mode:mode};
+}
+var GATOR = function(dir){ return '<svg viewBox="0 0 80 60" aria-hidden="true"><g transform="'+(dir==="<" ? "translate(80 0) scale(-1 1)" : "")+'"><path d="M8 30 L60 6 L66 12 L22 30 L66 48 L60 54Z" fill="#4DB35A"/><circle cx="58" cy="14" r="3" fill="#173B40"/><path d="M26 28 l4 -4 l4 4 M36 24 l4 -4 l4 4 M30 34 l4 4 l4 -4" stroke="#fff" stroke-width="2" fill="none"/></g></svg>'; };
+function gator(area, c){
+  var big = c.t>.5, a = rand(big ? 10 : 1, big ? 99 : 20), b = Math.random()<.2 ? a : rand(big ? 10 : 1, big ? 99 : 20);
+  var sym = a>b ? ">" : a<b ? "<" : "=";
+  G.tag = "math.compare";
+  setPrompt(a+" ? "+b, "The hungry alligator always eats the bigger number. Drag the right sign into the box."); H.sayFirst(["Which sign goes between "+a+" and "+b+"?"]);
+  var f = el("div", "field s86-eq"), slot = el("button", "s86-gap", "?"); slot.type = "button"; slot.__k = sym; slot.dataset.k = sym; slot.setAttribute("aria-label", "Sign box");
+  f.appendChild(el("b", "s86-num", String(a))); f.appendChild(slot); f.appendChild(el("b", "s86-num", String(b))); area.appendChild(f);
+  var tray = el("div", "s72-tray"), pcs = [">","<","="].map(function(s, i){ var p = el("button", "s72-pc s86-sign", s==="=" ? '<b>=</b>' : GATOR(s)+'<b>'+s+'</b>'); p.type = "button"; p.__k = s; p.dataset.k = s; p.setAttribute("aria-label", s===">" ? "greater than" : s==="<" ? "less than" : "equal"); p.dataset.say = s===">" ? "greater|bigger|more" : s==="<" ? "less|smaller|fewer" : "equal|same"; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  P.playSlots(area, [slot], pcs, {box:f, hint:"The open mouth faces the bigger number.", wrong:function(s){ return s==="=" ? a+" and "+b+" are not the same." : "The mouth must open toward the bigger number."; },
+    fill:function(s, p){ s.innerHTML = p.innerHTML; }, say:function(){ return []; }, pick:function(){ return []; }, done:function(){ f.classList.add("s72-yay"); }});
+}
+ENGINES.berries = function(area, c){
+  if(c.a===1){ if(c.round%2===0) return fill(area, c, "more"); }
+  else if(c.a===2){ if(c.round===0) return fill(area, c, "more"); if(c.round===2) return fill(area, c, c.t>.4 ? "same" : "more"); if(c.round===4) return fill(area, c, "fewer"); }
+  else { if(c.round%2===0) return gator(area, c); return fill(area, c, c.round===1 ? "same" : "fewer"); }
+  G.tag = "math.compare"; return OLD.apply(this, arguments);
+};
+window.__v86 = {fill:fill, gator:gator};
+})();
+/* v86 end */
 
 })();
 </script>
