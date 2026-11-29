@@ -3788,6 +3788,49 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s90-end.s72-no{animation:s72no .4s}
 .s72-pc.s90-suf{width:auto;min-width:64px;height:clamp(50px,13vw,60px);padding:4px 14px;font:900 clamp(24px,6.4vw,30px)/1 var(--display,system-ui);color:#E8662E;background:#FFF9E6}
 /* v90 css end */
+
+
+
+/* v91 css start */
+/* ---------- v91: Story Time (act out the story, feelings, story strip) ---------- */
+.field.s91-scene{position:relative;display:block;min-height:0;height:clamp(150px,40vw,210px);padding:0;margin:0 auto;width:min(100%,460px);border-radius:24px;overflow:hidden}
+.s91-bg{position:absolute;inset:0;display:block}
+.s91-bg svg{width:100%;height:100%;display:block}
+.s91-spot{position:absolute;bottom:8%;width:clamp(70px,21vw,104px);height:clamp(70px,21vw,104px);border:3px dashed rgba(23,59,64,.55);border-radius:22px;background:rgba(255,255,255,.55);cursor:pointer;display:grid;place-items:center;padding:4px}
+.s91-spot i{font:900 16px/1 var(--display,system-ui);font-style:normal;color:#173B40;opacity:.65}
+.s91-spot svg{width:100%;height:100%}
+.s91-who{left:12%}
+.s91-has{right:12%;width:clamp(60px,17vw,88px);height:clamp(60px,17vw,88px)}
+.s91-spot.s72-in{border:0;background:transparent;animation:s72pop .3s both}
+.s91-spot.s72-over{background:rgba(255,246,201,.9);border-color:#FFC83A}
+.s91-spot.s72-no{animation:s72no .4s}
+.s72-pc.s91-pc{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.s72-pc.s91-pc svg{width:100%;flex:1 1 auto;min-height:0}
+.s72-pc.s91-pc b{font:800 12px/1 var(--body,system-ui);color:#173B40;margin-top:2px;white-space:nowrap}
+.field.s91-feel{display:flex;justify-content:center;min-height:0;padding:10px}
+.s91-me{position:relative;border:0;background:#fff;border-radius:24px;padding:10px 16px 8px;box-shadow:0 4px 0 rgba(23,59,64,.12);display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer}
+.s91-ch{display:block;width:clamp(90px,26vw,120px);height:clamp(90px,26vw,120px)}
+.s91-ch svg{width:100%;height:100%}
+.s91-face{position:absolute;right:-14px;top:-10px;width:clamp(56px,15vw,70px);height:clamp(56px,15vw,70px);border:3px dashed #9FB9BC;border-radius:50%;background:#fff;display:grid;place-items:center}
+.s91-face i{font:900 24px/1 var(--display,system-ui);font-style:normal;color:#CFE3E0}
+.s91-face svg{width:100%;height:100%}
+.s91-me.s72-in .s91-face{border:3px solid #FFC83A;animation:s72pop .3s both}
+.s91-me.s72-over{box-shadow:0 0 0 4px #FFC83A}
+.s91-me.s72-no{animation:s72no .4s}
+.s91-me b{font:900 16px/1 var(--display,system-ui);color:#173B40}
+.s91-new{background:#FFF6C9;border-radius:6px}
+.field.s91-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;min-height:0;padding:10px}
+.s91-step{border:3px dashed #9FB9BC;border-radius:16px;background:#fff;min-height:84px;padding:6px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left}
+.s91-step b{font:900 14px/1 var(--display,system-ui);color:#E8662E}
+.s91-txt{font:700 14px/1.3 var(--body,system-ui);color:#173B40}
+.s91-step.s72-in{border:3px solid #FFC83A;background:#FFF6C9;animation:s72pop .25s both}
+.s91-step.s72-over{background:#FFF6C9}
+.s91-step.s72-no{animation:s72no .4s}
+.s91-cards{flex-direction:column;align-items:stretch}
+.s72-pc.s91-card{width:100%;max-width:520px;height:auto;min-height:52px;padding:8px 12px;font:700 clamp(14px,3.8vw,16px)/1.3 var(--body,system-ui);color:#173B40;text-align:left;background:#FFF9E6;align-self:center}
+.storycard.s91-line{padding:8px 14px;margin-bottom:6px}
+.storycard.s91-line .storytxt{font-size:clamp(17px,4.6vw,22px);line-height:1.3}
+/* v91 css end */
 </style>
 </head>
 <body>
@@ -21815,6 +21858,100 @@ ENGINES.grammar = function(area, c){
 window.__v90 = {oneMany:oneMany, rhymeHouses:rhymeHouses, nounVerb:nounVerb, plurals:plurals};
 })();
 /* v90 end */
+/* v91 start */
+/* v91: Story Time rebuilt (owner 2026-11-29, game upgrade P2).
+   Ages 2-3: Act out the story: Pip reads one line, the child drags the right friend and the right thing into the story picture.
+   Ages 4-5: How did they feel? Pip reads a short story, the child drags the feeling face onto the friend.
+   Ages 6-7: Story strip: drag the story cards into First, Next, Then, Last. Pip reads any card you pick up.
+   Odd rounds keep the old rounds. Grades 1-3 keep their own rounds. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.storytime || !window.__v70 || !window.__v72 || typeof ST_TPL==="undefined" || typeof ST_SEQ==="undefined" || typeof stCast!=="function" || typeof faceSVG!=="function") return;
+var OLD = ENGINES.storytime.__orig || ENGINES.storytime, H = window.__v70, P = window.__v72;
+function noA(s){ return String(s||"").replace("<svg", '<svg aria-hidden="true"'); }
+function fresh(key, list){ var u = G["__s91"+key] = G["__s91"+key] || []; var l = list.filter(function(x){ return u.indexOf(x)<0; }); if(!l.length){ u.length = 0; l = list.slice(); } var x = pick(l); u.push(x); return x; }
+function tell(card, q){ try{ readAlong($$(".sn", card), function(){ if(q) say(q); }); }catch(e){ H.sayFirst([q]); } }
+
+/* ---------- ages 2-3: act out the story ---------- */
+function actOut(area, c){
+  var cast = stCast(), ch = cast.c, other = cast.c2, pl = pick(Object.keys(PLACES)), ob = stObjFor(pl);
+  var wrongOb = pick(Object.keys(ST_OBJ).filter(function(k){ return k!==ob; }));
+  var line = ch.n+" the "+ch.a+" has "+aAn(ob)+" at "+(pl==="school" ? "school" : "the "+pl)+".";
+  G.tag = "read.comprehension";
+  var card = storyCard([line]); card.classList.add("b1", "s91-line"); area.appendChild(card);
+  var q = "Put "+ch.n+" and the "+ob+" in the picture!";
+  setPrompt(q, "Listen to the story. Who is it? What does "+PRON[ch.g].s+" have?"); lastSpoken = line+" "+q; tell(card, q);
+  var scene = el("div", "field s91-scene"); scene.innerHTML = '<span class="s91-bg">'+noA(PLACES[pl]).replace('<svg', '<svg preserveAspectRatio="xMidYMid slice"')+'</span>';
+  var who = el("button", "s91-spot s91-who", '<i>who?</i>'), has = el("button", "s91-spot s91-has", '<i>what?</i>');
+  [who, has].forEach(function(s){ s.type = "button"; scene.appendChild(s); }); who.__k = "who"; has.__k = "has"; who.dataset.k = "who"; has.dataset.k = "has";
+  who.setAttribute("aria-label", "Spot for the friend"); has.setAttribute("aria-label", "Spot for the thing");
+  area.appendChild(scene);
+  var tray = el("div", "s72-tray"), list = [
+    {k:"who", html:chSVG(ch), label:ch.n+" the "+ch.a, say:ch.n, nm:ch.n},
+    {k:"x1", html:chSVG(other), label:other.n+" the "+other.a, say:other.n, nm:other.n},
+    {k:"has", html:ST_OBJ[ob].svg, label:ob, say:ob, nm:ob}];
+  if(c.t>.4) list.push({k:"x2", html:ST_OBJ[wrongOb].svg, label:wrongOb, say:wrongOb, nm:wrongOb});
+  var pcs = shuffle(list).map(function(o, i){ var p = el("button", "s72-pc s91-pc", noA(o.html)+'<b>'+o.nm+'</b>'); p.type = "button"; p.__k = o.k; p.dataset.k = o.k; p.__html = o.html; p.__nm = o.nm; p.setAttribute("aria-label", o.label); p.dataset.say = o.say; p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  P.playSlots(area, [who, has], pcs, {box:scene, hint:"Listen again: tap Pip's speaker button.",
+    wrong:function(pk, sk){ return pk==="x1" ? "That's not who is in the story. Listen again!" : pk==="x2" ? "That's not what "+ch.n+" has." : sk==="who" ? "That spot is for a friend." : "That spot is for a thing."; },
+    next:function(){ return "Now the other one!"; }, fill:function(s, p){ s.innerHTML = noA(p.__html); },
+    say:function(){ return []; }, pick:function(){ return []; },
+    done:function(){ scene.classList.add("s72-yay"); setTimeout(function(){ H.sayFirst([line]); }, 300); }});
+}
+
+/* ---------- ages 4-5: how did they feel ---------- */
+function feelings(area, c){
+  var cast = stCast(), ch = cast.c, c2 = cast.c2, tp = fresh("tpl", ST_TPL), ob = pick(tp.toy ? ["ball","kite","balloon"] : Object.keys(ST_OBJ)), pl = pick(ST_OBJ[ob].pl);
+  var x = {PL:pl, TPL:pl==="school" ? "school" : "the "+pl, OB:ob, OBa:aAn(ob)};
+  var lines = [0,1,2,3].map(function(i){ return fillT(tp.lines[i], ch, c2, x); });
+  /* the last line names the feeling; hide it so the child works it out */
+  var shown = lines.filter(function(l){ return !/felt/.test(l); }); if(!shown.length) shown = lines.slice(0, 2);
+  G.tag = "read.comprehension";
+  var card = storyCard(shown, null); area.appendChild(card);
+  var q = "How did "+ch.n+" feel? Drag the face to "+ch.n+"!";
+  setPrompt("How did "+ch.n+" feel?", "Listen to the story. Then drag a face onto "+ch.n+"."); lastSpoken = shown.join(" ")+" How did "+ch.n+" feel?"; tell(card, "How did "+ch.n+" feel?");
+  var stage = el("div", "field s91-feel"), spot = el("button", "s91-me", '<span class="s91-ch">'+noA(chSVG(ch))+'</span><span class="s91-face"><i>?</i></span><b>'+ch.n+'</b>');
+  spot.type = "button"; spot.__k = tp.feel; spot.dataset.k = tp.feel; spot.setAttribute("aria-label", ch.n);
+  stage.appendChild(spot); area.appendChild(stage);
+  var feels = [tp.feel].concat(shuffle(Object.keys(FEEL_W).filter(function(f){ return f!==tp.feel; })).slice(0, c.t>.5 ? 3 : 2));
+  var tray = el("div", "s72-tray"), pcs = shuffle(feels).map(function(f, i){ var p = el("button", "s72-pc s91-pc", noA(faceSVG(f))+'<b>'+f+'</b>'); p.type = "button"; p.__k = f; p.dataset.k = f; p.setAttribute("aria-label", f); p.dataset.say = f; p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  P.playSlots(area, [spot], pcs, {box:stage, hint:"Think: what happened to "+ch.n+"? How would you feel?",
+    wrong:function(pk){ return "Hmm, would "+ch.n+" feel "+pk+"? Listen again."; },
+    fill:function(s, p){ $(".s91-face", s).innerHTML = noA(faceSVG(p.__k)); },
+    say:function(k){ return [k]; }, pick:function(k){ return [k]; },
+    done:function(){ stage.classList.add("s72-yay"); var last = lines.filter(function(l){ return /felt/.test(l); })[0]; if(last){ card.querySelector(".storytxt").appendChild(document.createTextNode(" ")); card.querySelector(".storytxt").appendChild(el("span", "sn s91-new", esc(last))); setTimeout(function(){ H.sayFirst([last]); }, 300); } }});
+  window.__s91 = {feel:tp.feel};
+}
+
+/* ---------- ages 6-7: story strip ---------- */
+var STEP = ["First", "Next", "Then", "Last"];
+function strip(area, c){
+  var sq = fresh("seq", ST_SEQ), cast = stCast(), ch = cast.c, idx = c.t<.4 ? sq.t : [0,1,2,3];
+  var lines = idx.map(function(i){ return fillT(sq.l[i], ch, cast.c2); }), names = idx.length===3 ? ["First", "Next", "Last"] : STEP;
+  G.tag = "read.comprehension";
+  var q = "Put the story in order!"; setPrompt(q, "Drag each card to First, Next"+(idx.length===4 ? ", Then" : "")+" and Last. Pick up a card to hear it."); H.sayFirst([q]);
+  var line = el("div", "field s91-strip"), slots = lines.map(function(t, i){ var s = el("button", "s91-step", '<b>'+names[i]+'</b><span class="s91-txt"></span>'); s.type = "button"; s.__k = String(i); s.dataset.k = String(i); s.setAttribute("aria-label", names[i]); line.appendChild(s); return s; });
+  var tray = el("div", "s72-tray s91-cards"), order = shuffle(lines.map(function(t, i){ return i; })), g = 0;
+  while(order.every(function(v, i){ return v===i; }) && g++<10) order = shuffle(order);
+  var pcs = order.map(function(i, j){ var p = el("button", "s72-pc s91-card", esc(lines[i])); p.type = "button"; p.__k = String(i); p.dataset.k = String(i); p.__t = lines[i]; p.setAttribute("aria-label", lines[i]); p.style.animationDelay = (j*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(line); area.appendChild(tray);
+  var hr = el("div", "c70-row"), hb = el("button", "btn btn-soft", "🔊 Read the cards"); hb.type = "button"; hb.addEventListener("click", function(){ if(!G.locked) say(pcs.filter(function(p){ return p.isConnected; }).map(function(p){ return p.__t; }).join(" ")); }); hr.appendChild(hb); area.appendChild(hr);
+  P.playSlots(area, slots, pcs, {box:line, hint:"What happens at the very start? What happens at the end?",
+    wrong:function(pk, sk){ return "That's not the "+names[+sk].toLowerCase()+" part. Read it again!"; },
+    next:function(l){ return l===1 ? "Last card!" : l+" cards to go!"; },
+    fill:function(s, p){ $(".s91-txt", s).textContent = p.__t; },
+    say:function(k){ return [lines[+k]]; }, pick:function(k){ return [lines[+k]]; },
+    done:function(){ line.classList.add("s72-yay"); setTimeout(function(){ say(lines.join(" ")); }, 400); }});
+}
+ENGINES.storytime = function(area, c){
+  if(c.a<=3 && c.round%2===0){ if(c.a===1) return actOut(area, c); if(c.a===2) return feelings(area, c); return strip(area, c); }
+  if(c.a===3 && c.round===1 && typeof stWhy==="function"){ G.tag = "read.comprehension"; return stWhy(area, c); } /* old round 1 was story order, now the strip */
+  return OLD.apply(this, arguments);
+};
+window.__v91 = {actOut:actOut, feelings:feelings, strip:strip};
+})();
+/* v91 end */
 
 })();
 </script>
