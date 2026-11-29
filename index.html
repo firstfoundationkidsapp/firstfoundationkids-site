@@ -3258,6 +3258,40 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 @media (max-width:420px){.s71-op{display:none}}
 @media (prefers-reduced-motion:reduce){.s71-frog{transition:none}.s71-frog.s71-jump,.s71-mv,.s71-new{animation:none}}
 /* v71 css end */
+
+
+/* v72 css start */
+/* ---------- v72: Shape Hunt (sorter, build a picture, shape detective) ---------- */
+.field.s72-box{display:block;min-height:0;padding:16px 12px 26px;margin:0 auto;width:min(100%,440px);border-radius:22px 22px 30px 30px;background:linear-gradient(#FF9E3E,#F07A1E);box-shadow:inset 0 -10px 0 rgba(0,0,0,.12),0 8px 0 rgba(23,59,64,.12)}
+.s72-lid{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,3vw,18px);padding:12px;border-radius:16px;background:#FFE1BF}
+.s72-hole,.s72-slot{border:0;padding:6px;background:rgba(255,255,255,.55);border-radius:16px;cursor:pointer;transition:background .2s,box-shadow .2s}
+.s72-hole{width:clamp(66px,20vw,96px);height:clamp(66px,20vw,96px)}
+.s72-hole svg,.s72-slot svg,.s72-pc svg,.s72-hs svg{width:100%;height:100%;pointer-events:none;display:block}
+.s72-over{background:#FFF6C9;box-shadow:0 0 0 4px #FFC83A}
+.s72-in{background:rgba(255,255,255,.2);cursor:default}
+.s72-in svg{animation:s72pop .35s both}
+.s72-no svg{animation:s72no .4s}
+@keyframes s72pop{0%{transform:scale(.4)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes s72no{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.s72-yay{animation:s72yay .6s}
+@keyframes s72yay{40%{transform:scale(1.04) rotate(-1.5deg)}}
+.s72-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,2.5vw,16px);margin:14px auto 4px;min-height:70px}
+.s72-pc{width:clamp(62px,18vw,86px);height:clamp(62px,18vw,86px);border:0;padding:6px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.15);cursor:grab;animation:c70in .35s both}
+.s72-pc.c70-hold{position:relative;z-index:6;box-shadow:0 12px 20px rgba(0,0,0,.2)}
+.s72-pc.s72-sel{box-shadow:0 0 0 4px #1FB5A8,0 4px 0 rgba(23,59,64,.15);transform:translateY(-4px)}
+.s72-pc.s72-rest{opacity:.35}
+.field.s72-board{position:relative;display:block;width:min(78vw,330px);height:min(78vw,330px);min-height:0;margin:0 auto;padding:0;border-radius:24px;background:radial-gradient(circle at 50% 30%,#FFFFFF,#DDF1F7);box-shadow:inset 0 0 0 4px #CFE3E0}
+.s72-slot{position:absolute;padding:0;background:none;border-radius:8px}
+.s72-slot.s72-over{background:rgba(255,200,58,.25)}
+.field.s72-hunt{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(6px,2vw,14px);width:min(100%,480px);margin:0 auto;padding:12px;min-height:0;border-radius:22px;background:#EAF6F2}
+.s72-hs{aspect-ratio:1;border:0;padding:8px;border-radius:16px;background:transparent;cursor:pointer;animation:s72fade .3s both}
+@keyframes s72fade{from{opacity:0}}
+.s72-hs.s72-got{background:#FFF1B8;box-shadow:0 0 0 4px #FFC83A}
+.s72-hs.wrong svg{animation:s72no .4s}
+.s72-flab{font:700 18px/1 var(--body,system-ui);color:#4b6b70}
+.s72-found{font:900 24px/1 var(--display,system-ui);color:#173B40;margin-left:6px}
+@media (prefers-reduced-motion:reduce){.s72-in svg,.s72-no svg,.s72-yay,.s72-pc,.s72-hs,.s72-hs.wrong svg{animation:none}}
+/* v72 css end */
 </style>
 </head>
 <body>
@@ -19644,6 +19678,137 @@ ENGINES.sums = function(area, c){
 window.__v71 = {together:together, hops:hops};
 })();
 /* v71 end */
+/* v72 start */
+/* v72: Shape Hunt rebuilt (owner 2026-11-29, game upgrade P1).
+   Ages 2-3: Shape sorter: drag (or tap, then tap the hole) each shape into its dotted hole. Last round: build a picture.
+   Ages 4-5: bigger sorter (hearts, ovals, diamonds, hexagons) and "build a picture" (house, rocket, fish...) from shape
+             pieces, with extra pieces that do not fit.
+   Ages 6-7: Shape detective: find every shape with N sides in a busy picture (turned shapes too; a diamond has 4 sides).
+             Other rounds keep the count-the-sides questions.
+   A wrong hole is a gentle miss through answer(false), so first-try stars and the learning record stay honest. */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.shapes || !window.__v70) return;
+var OLD = ENGINES.shapes.__orig || ENGINES.shapes, H = window.__v70;
+var PAL = ["#FF9E3E","#3E9BDB","#4DB35A","#E7466B","#8C5BD6","#FFC83A","#1FB5A8","#FF6FA0"];
+var SIDES = {circle:0, oval:0, heart:0, star:10, triangle:3, square:4, diamond:4, pentagon:5, hexagon:6, octagon:8};
+function art(k, col){ return shapeSVG(k, col); }
+function hole(k){ return shapeSVG(k, null, {outline:true}); }
+function hit(x, y, n, pad){ var r = n.getBoundingClientRect(); pad = pad||14; return x>r.left-pad && x<r.right+pad && y>r.top-pad && y<r.bottom+pad; }
+
+/* drag a piece onto one of several targets; a plain tap selects it instead */
+function piece(node, targets, onDrop, onTap){
+  var sx = 0, sy = 0, on = false, moved = false, id = null;
+  node.style.touchAction = "none";
+  node.addEventListener("pointerdown", function(e){ if(node.disabled || G.locked) return; on = true; moved = false; id = e.pointerId; sx = e.clientX; sy = e.clientY; try{ node.setPointerCapture(id); }catch(x){} node.classList.add("c70-hold"); });
+  node.addEventListener("pointermove", function(e){ if(!on || e.pointerId!==id) return; var dx = e.clientX - sx, dy = e.clientY - sy; if(Math.abs(dx)+Math.abs(dy) > 8) moved = true;
+    node.style.transform = "translate("+dx+"px,"+dy+"px) scale(1.1)"; targets().forEach(function(t){ t.classList.toggle("s72-over", hit(e.clientX, e.clientY, t, 0)); }); });
+  var end = function(e){ if(!on || e.pointerId!==id) return; on = false; node.classList.remove("c70-hold");
+    var ts = targets(); ts.forEach(function(t){ t.classList.remove("s72-over"); });
+    if(!moved){ node.style.transform = ""; onTap(); return; }
+    var best = null, bd = 1e9; ts.forEach(function(t){ if(!hit(e.clientX, e.clientY, t)) return; var r = t.getBoundingClientRect(), d = Math.abs(e.clientX-(r.left+r.width/2)) + Math.abs(e.clientY-(r.top+r.height/2)); if(d<bd){ bd = d; best = t; } });
+    if(best) onDrop(best); else back(node); };
+  node.addEventListener("pointerup", end); node.addEventListener("pointercancel", end);
+  node.addEventListener("click", function(e){ if(e.detail===0) onTap(); }); /* keyboard Enter/Space */
+}
+function back(node){ node.style.transition = "transform .25s"; node.style.transform = ""; setTimeout(function(){ node.style.transition = ""; }, 260); }
+
+/* shared: pieces in a tray, slots that accept a kind; all slots filled => right answer */
+function playSlots(area, slots, pieces, msgs){
+  var sel = null, left = slots.length;
+  function open(){ return slots.filter(function(s){ return !s.__full; }); }
+  function choose(p){ if(G.locked || p.disabled) return; if(sel) sel.classList.remove("s72-sel"); sel = sel===p ? null : p; if(sel){ sel.classList.add("s72-sel"); H.sayFirst(["Find the "+p.__k+"!", p.__k]); } }
+  function drop(p, s){
+    if(G.locked || p.disabled) return;
+    if(s.__k!==p.__k){ s.classList.remove("s72-no"); void s.offsetWidth; s.classList.add("s72-no"); back(p); answer(false, null); setPrompt(msgs.wrong(p.__k, s.__k), msgs.hint); return; }
+    p.disabled = true; p.classList.remove("s72-sel"); if(sel===p) sel = null; s.__full = true;
+    H.flyTo(p, s, function(){ p.remove(); s.innerHTML = art(s.__k, p.__c); s.classList.add("s72-in"); try{ sfx.tap(slots.length-left+1); }catch(e){} H.sayFirst([s.__k]);
+      left--; if(left===0){ msgs.done && msgs.done(); answer(true, msgs.box); } else if(msgs.next) setPrompt(msgs.next(left), msgs.hint); });
+  }
+  slots.forEach(function(s){ s.addEventListener("click", function(){ if(sel) drop(sel, s); }); });
+  pieces.forEach(function(p){ piece(p, open, function(s){ drop(p, s); }, function(){ choose(p); }); });
+}
+
+function mkSlot(cls, k, label){ var s = el("button", cls, hole(k)); s.type = "button"; s.__k = k; s.setAttribute("aria-label", label || (k+" hole")); return s; }
+function mkPiece(k, col, i){ var p = el("button", "s72-pc", art(k, col)); p.type = "button"; p.__k = k; p.__c = col; p.setAttribute("aria-label", k); p.dataset.k = k; p.style.animationDelay = (i*0.07)+"s"; return p; }
+
+/* ---------- shape sorter ---------- */
+function sorter(area, c){
+  var pool = c.a===1 ? ["circle","square","triangle","star"] : ["circle","square","triangle","star","heart","hexagon","oval","diamond"];
+  var n = c.a===1 ? (c.t>.5 ? 3 : 2) : (c.t>.4 ? 4 : 3), ks = shuffle(pool).slice(0, n), cols = shuffle(PAL);
+  setPrompt("Put each shape in its hole!", "Drag a shape to the hole with the same outline. Or tap the shape, then the hole.");
+  H.sayFirst(["Put each shape in its hole!", "Find the "+ks[0]+"!"]);
+  G.tag = "math.shapes";
+  var box = el("div", "field s72-box"), lid = el("div", "s72-lid"), tray = el("div", "s72-tray");
+  var slots = shuffle(ks).map(function(k){ var s = mkSlot("s72-hole", k); s.dataset.k = k; lid.appendChild(s); return s; });
+  box.appendChild(lid); box.setAttribute("aria-label", "Shape sorter");
+  var pcs = shuffle(ks).map(function(k, i){ var p = mkPiece(k, cols[i], i); tray.appendChild(p); return p; });
+  area.appendChild(box); area.appendChild(tray);
+  playSlots(area, slots, pcs, {box:box, hint:"Look at the outline. Does it match?",
+    wrong:function(a, b){ return "Oops, that's the "+b+" hole."; }, next:function(l){ return l===1 ? "One more shape!" : l+" more shapes!"; },
+    done:function(){ box.classList.add("s72-yay"); }});
+}
+
+/* ---------- build a picture ---------- */
+var PICS = [
+  {n:"house", w:"a house", p:[["square",25,46,50,50,0],["triangle",18,6,64,42,0]]},
+  {n:"snowman", w:"a snowman", p:[["circle",28,48,44,44,0],["circle",35,14,30,30,0]]},
+  {n:"tree", w:"a tree", p:[["triangle",18,4,64,62,0],["square",40,66,20,20,0]]},
+  {n:"rocket", w:"a rocket", p:[["triangle",34,4,32,30,0],["square",34,34,32,32,0],["star",36,68,28,28,0]], big:1},
+  {n:"fish", w:"a fish", p:[["oval",8,28,58,42,0],["triangle",62,32,34,34,-90]], big:1},
+  {n:"robot", w:"a robot", p:[["square",33,6,34,30,0],["square",26,38,48,44,0],["circle",14,46,16,16,0],["circle",70,46,16,16,0]], big:1},
+  {n:"flower", w:"a flower", p:[["circle",36,10,28,28,0],["heart",14,42,28,28,-30],["heart",58,42,28,28,30],["square",44,40,12,52,0]], big:1}
+];
+function buildPic(area, c){
+  var list = PICS.filter(function(p){ return c.a===1 ? !p.big : true; });
+  var pic = list[(G.level + c.round) % list.length], cols = shuffle(PAL);
+  setPrompt("Build "+pic.w+"!", "Drag each shape to its dotted outline. Some shapes are extra!");
+  H.sayFirst(["Build "+pic.w+"!", "Let's build "+pic.w+"!", "Find the "+pic.p[0][0]+"!"]);
+  G.tag = "math.shapes";
+  var board = el("div", "field s72-board"), tray = el("div", "s72-tray");
+  board.setAttribute("aria-label", "Picture of "+pic.w+" to build");
+  var slots = pic.p.map(function(q, i){ var s = mkSlot("s72-slot", q[0], q[0]+" part of "+pic.n); s.dataset.k = q[0];
+    s.style.cssText = "left:"+q[1]+"%;top:"+q[2]+"%;width:"+q[3]+"%;height:"+q[4]+"%;"+(q[5] ? "transform:rotate("+q[5]+"deg)" : "");
+    board.appendChild(s); return s; });
+  var need = pic.p.map(function(q){ return q[0]; });
+  var extra = c.a===1 ? (c.t>.5 ? 1 : 0) : (c.t>.5 ? 2 : 1);
+  var others = shuffle(["circle","square","triangle","star","heart","hexagon","oval","diamond"].filter(function(k){ return need.indexOf(k)<0; })).slice(0, extra);
+  var pcs = shuffle(need.concat(others)).map(function(k, i){ var p = mkPiece(k, cols[i % cols.length], i); tray.appendChild(p); return p; });
+  area.appendChild(board); area.appendChild(tray);
+  playSlots(area, slots, pcs, {box:board, hint:"Match the shape to the outline.",
+    wrong:function(a, b){ return "That "+a+" doesn't fit there."; }, next:function(l){ return l===1 ? "One more piece!" : l+" more pieces!"; },
+    done:function(){ board.classList.add("s72-yay"); pcs.forEach(function(p){ if(!p.disabled){ p.disabled = true; p.classList.add("s72-rest"); } }); }});
+}
+
+/* ---------- shape detective (ages 6-7) ---------- */
+function detective(area, c){
+  var opts = c.t>.5 ? [3,4,5,6,8] : [3,4,6], n = opts[(G.level + c.round) % opts.length];
+  var byN = {3:["triangle"], 4:["square","diamond"], 5:["pentagon"], 6:["hexagon"], 8:["octagon"]};
+  var yes = byN[n], no = ["circle","oval","triangle","square","diamond","pentagon","hexagon","octagon"].filter(function(k){ return yes.indexOf(k)<0; });
+  var want = rand(2, c.t>.5 ? 4 : 3), total = c.t>.5 ? 12 : 9, cols = PAL;
+  var ks = []; for(var i=0;i<want;i++) ks.push(pick(yes)); while(ks.length<total) ks.push(pick(no)); ks = shuffle(ks);
+  var q = "Find every shape with "+n+" sides!"; setPrompt(q, "Count the straight sides. Shapes can be turned!"); H.sayFirst([q, "Find the shape with "+n+" sides."]);
+  G.tag = "math.shapes";
+  var f = el("div", "field s72-hunt"), found = 0, cnt = el("b", "s72-found", "0 / "+want);
+  ks.forEach(function(k, i){ var b = el("button", "s72-hs", art(k, cols[i % cols.length])); b.type = "button"; b.setAttribute("aria-label", k); b.dataset.k = k; b.__ok = yes.indexOf(k)>=0;
+    var rot = (k==="circle") ? 0 : rand(-40, 40); b.style.transform = "rotate("+rot+"deg) translate("+rand(-6,6)+"px,"+rand(-6,6)+"px)";
+    b.style.animationDelay = (i*0.04)+"s";
+    b.addEventListener("click", function(){ if(G.locked || b.disabled) return;
+      if(!b.__ok){ b.classList.remove("wrong"); void b.offsetWidth; b.classList.add("wrong"); answer(false, null); setPrompt("A "+k+" has "+(SIDES[k] ? SIDES[k]+" sides" : "no straight sides")+".", "Look for "+n+" sides."); return; }
+      b.disabled = true; b.classList.add("s72-got"); found++; cnt.textContent = found+" / "+want; try{ sfx.tap(found); }catch(e){} H.sayFirst([String(found)]);
+      if(found===want) answer(true, f); });
+    f.appendChild(b); });
+  area.appendChild(f); var r = el("div", "c70-row"); r.appendChild(el("span", "s72-flab", "Found: ")); r.appendChild(cnt); area.appendChild(r);
+}
+
+ENGINES.shapes = function(area, c){
+  if(c.a===1){ if(c.round===4) return buildPic(area, c); if(c.round%2===0) return sorter(area, c); }
+  else if(c.a===2){ if(c.round===0 || c.round===2) return sorter(area, c); if(c.round===1 || c.round===3) return buildPic(area, c); }
+  else if(c.round%2===1) return detective(area, c);
+  G.tag = "math.shapes"; return OLD.apply(this, arguments);
+};
+window.__v72 = {sorter:sorter, buildPic:buildPic, detective:detective};
+})();
+/* v72 end */
 
 })();
 </script>
