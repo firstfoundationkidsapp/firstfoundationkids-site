@@ -4532,6 +4532,22 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s108-badge b{font:900 17px/1 var(--display,system-ui);color:#173B40}
 .mcard .s108-ct{font-family:var(--display,system-ui);font-weight:900;color:#173B40;line-height:1}
 /* v108 css end */
+
+/* v109 css start */
+/* ---------- v109: Trace & Write arrows + clean-stroke stars ---------- */
+.s109-ar .twarrow{transition:fill .2s}
+.s109-ar.on .twarrow{fill:#FF8A3D;animation:s109ar 1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.s109-ar.s109-only{display:none}
+.s109-ar.s109-only.on{display:inline}
+@keyframes s109ar{50%{transform:scale(1.35)}}
+.s109-star{pointer-events:none;transform-box:fill-box;transform-origin:center;animation:s109pop .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes s109pop{from{transform:scale(0) rotate(-40deg);opacity:0}}
+.twbox.s109-has{flex-wrap:wrap}
+.s109-row{flex:0 0 100%;display:flex;justify-content:center;gap:6px;margin:6px 0 0;min-height:28px}
+.s109-row i{width:28px;height:28px;display:block}
+.s109-row i svg{width:100%;height:100%;display:block}
+.s109-row i.got svg{animation:s109pop .6s cubic-bezier(.3,1.6,.5,1)}
+/* v109 css end */
 </style>
 </head>
 <body>
@@ -10213,21 +10229,21 @@ function tracer(area, strokes, o){
     h += '<polyline class="twguide" points="'+pts+'" stroke-width="'+gw+'"'+(o.faint ? ' opacity=".6"' : '')+'/>'+(o.arrows ? '<polyline class="twmid" points="'+pts+'"/>' : '');
   });
   h += '<g class="twink"></g>';
-  if(o.arrows) S2.forEach(function(st){ if(!st.dot) h += twArrow(st.pts, gw); });
+  /* v109 */ S2.forEach(function(st, si){ if(!st.dot) h += '<g class="s109-ar'+(o.arrows ? '' : ' s109-only')+'" data-i="'+si+'">'+twArrow(st.pts, gw)+(st.pts.length>24 ? twArrow(st.pts.slice(Math.round(st.pts.length*.45)), gw) : '')+'</g>'; });
   h += '<polyline class="twdemo" points="" stroke-width="'+(gw*0.55).toFixed(1)+'"/><circle class="twdemodot" r="'+(gw*0.38).toFixed(1)+'" cx="-20" cy="-20"/>';
   h += '<g class="twstart"><circle r="'+(gw*0.62).toFixed(1)+'"/><text y="'+(gw*0.24).toFixed(1)+'" font-size="'+(gw*0.7).toFixed(1)+'">1</text></g></svg>';
   var box = el("div","twbox"+(W>H*1.3 ? " wide" : "")), btns = el("div","center twbtns"), showBtn = el("button","btn btn-soft btn-sm", "Show me how");
-  box.innerHTML = h; showBtn.type = "button"; btns.appendChild(showBtn); area.appendChild(box); area.appendChild(btns);
+  box.innerHTML = h; try{ if(window.__v109) window.__v109.init(box, S2.length); }catch(e9){} showBtn.type = "button"; btns.appendChild(showBtn); area.appendChild(box); area.appendChild(btns);
   var svg = box.firstChild, ink = svg.querySelector(".twink"), start = svg.querySelector(".twstart"), demoL = svg.querySelector(".twdemo"), demoD = svg.querySelector(".twdemodot");
   var NS = "http://www.w3.org/2000/svg", inks = S2.map(function(st){ var p = document.createElementNS(NS, st.dot ? "circle" : "polyline"); p.setAttribute("class","twline"); if(st.dot){ p.setAttribute("cx", st.pts[0][0]); p.setAttribute("cy", st.pts[0][1]); p.setAttribute("r", "0"); } else p.setAttribute("stroke-width", (gw*0.62).toFixed(1)); ink.appendChild(p); return p; });
   var cur = 0, k = 0, drawing = false, pid = null, lastP = null, warned = false, demoT = null, Rx = R, OFFx = OFF;
   function dist(a, b){ return Math.hypot(a[0]-b[0], a[1]-b[1]); }
-  function placeStart(){ if(cur>=S2.length){ start.style.display = "none"; return; } var st = S2[cur], p = st.pts[k>0 ? k-1 : 0]; start.setAttribute("transform", "translate("+p[0].toFixed(1)+" "+p[1].toFixed(1)+")"); start.querySelector("text").textContent = String(cur+1); start.classList.remove("pulse"); }
+  function placeStart(){ /* v109 */ Array.prototype.forEach.call(svg.querySelectorAll(".s109-ar"), function(g){ g.classList.toggle("on", +g.dataset.i===cur); }); if(cur>=S2.length){ start.style.display = "none"; return; } var st = S2[cur], p = st.pts[k>0 ? k-1 : 0]; start.setAttribute("transform", "translate("+p[0].toFixed(1)+" "+p[1].toFixed(1)+")"); start.querySelector("text").textContent = String(cur+1); start.classList.remove("pulse"); }
   function drawInk(){ var st = S2[cur]; if(st.dot) return; inks[cur].setAttribute("points", st.pts.slice(0, Math.max(1,k)).map(function(p){ return p[0].toFixed(1)+","+p[1].toFixed(1); }).join(" ")); }
   function toSVG(e){ var m = svg.getScreenCTM(); if(!m) return null; var pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; var q = pt.matrixTransform(m.inverse()); return [q.x, q.y]; }
   function finishStroke(){
     var st = S2[cur]; if(st.dot) inks[cur].setAttribute("r", (gw*0.5).toFixed(1)); else { k = st.pts.length; drawInk(); }
-    drawing = false; cur++; k = 0; warned = false; sfx.tap(cur);
+    var clean109 = !warned; drawing = false; cur++; k = 0; warned = false; sfx.tap(cur); try{ if(window.__v109) window.__v109.stroke(box, svg, st.pts[st.pts.length-1], gw, clean109, cur, S2.length); }catch(e9){}
     if(cur>=S2.length){ start.style.display = "none"; answer(true, null, function(){ box.classList.add("done"); if(o.done) o.done(); return 500; }); return; }
     placeStart(); setPrompt(o.title, "Great! Now line "+(cur+1)+" of "+S2.length+". Start at the green dot.");
   }
@@ -24827,6 +24843,30 @@ if(mo) mo.observe(document.body, {childList:true, subtree:true});
 window.__v108 = {isBoss:isBoss};
 })();
 /* v108 end */
+/* v109 start */
+/* v109: Trace & Write polish (P3) — a gold star pops at the end of each stroke drawn without leaving the path,
+   and a star row under the letter fills in (gold = clean, pale = finished with a slip). Arrows: tracer() now marks
+   the current stroke's arrows in orange (and shows just that one on harder no-arrow levels). Hooks live in tracer() (trace109.py). */
+(function(){
+var NS = "http://www.w3.org/2000/svg", PT = "M12 1.5l3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.6 5.6 21.1 7 14l-5.3-5 7.2-.9z";
+function starSVG(on){ return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+PT+'" fill="'+(on ? "#FFC23D" : "#E9EEF0")+'" stroke="'+(on ? "#C9901E" : "#B9C7CA")+'" stroke-width="1.6" stroke-linejoin="round"/></svg>'; }
+function init(box, total){ if(total<2 || box.querySelector(".s109-row")) return; var row = document.createElement("div"); row.className = "s109-row"; row.setAttribute("aria-hidden", "true"); for(var i=0;i<total;i++){ var it = document.createElement("i"); it.innerHTML = starSVG(false); row.appendChild(it); } box.appendChild(row); box.classList.add("s109-has"); }
+function stroke(box, svg, p, gw, clean, n, total){
+  if(total>1){
+    var row = box.querySelector(".s109-row");
+    if(!row){ init(box, Math.max(2, total)); row = box.querySelector(".s109-row"); }
+    var slot = row.children[n-1]; if(slot){ slot.innerHTML = starSVG(clean); if(clean) slot.className = "got"; }
+  }
+  if(!clean) return;
+  var s = Math.max(9, gw*0.9), g = document.createElementNS(NS, "path");
+  g.setAttribute("d", PT); g.setAttribute("class", "s109-star"); g.setAttribute("fill", "#FFC23D"); g.setAttribute("stroke", "#C9901E"); g.setAttribute("stroke-width", "1.6"); g.setAttribute("stroke-linejoin", "round");
+  var wrap = document.createElementNS(NS, "g"); wrap.setAttribute("transform", "translate("+(p[0]-s/2).toFixed(1)+" "+(p[1]-s/2).toFixed(1)+") scale("+(s/24).toFixed(3)+")"); wrap.appendChild(g); svg.appendChild(wrap);
+  try{ tone(880+n*90, 0, .09, "triangle", .08); tone(1320+n*90, .08, .12, "triangle", .07); }catch(e){}
+  window.__s109 = (window.__s109||0) + 1;
+}
+window.__v109 = {stroke:stroke, init:init};
+})();
+/* v109 end */
 
 })();
 </script>
