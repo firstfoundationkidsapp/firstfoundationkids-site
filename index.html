@@ -3701,6 +3701,26 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s72-pc.s87-ck{border-radius:50%;padding:3px;width:clamp(76px,22vw,96px);height:clamp(76px,22vw,96px)}
 .s72-pc.s87-ck svg{width:100%;height:100%}
 /* v87 css end */
+
+
+
+
+/* v88 css start */
+/* ---------- v88: Garage Park (drive every car into its garage) ---------- */
+.field.s88-lot{display:flex;align-items:flex-end;justify-content:center;gap:clamp(4px,2vw,14px);min-height:0;padding:12px 6px 6px;margin:0 auto;width:min(100%,560px);border-radius:24px;background:linear-gradient(#EAF6F2 0 78%,#C9D3D6 78%);flex-wrap:nowrap}
+.s88-gar{position:relative;flex:0 1 128px;min-width:0;border:0;padding:0;background:none;cursor:pointer;display:block}
+.s88-gar>svg{width:100%;height:auto;display:block}
+.s88-gar .cz-door{transform-box:fill-box;transform-origin:50% 0;transition:transform .35s}
+.s88-gar.s88-shut .cz-door{transform:scaleY(.18)}
+.s88-in{position:absolute;left:22%;right:22%;bottom:6%;display:block;pointer-events:none}
+.s88-in svg{width:100%;height:auto;display:block;animation:s72pop .3s both}
+.s88-gar.s72-over>svg{filter:drop-shadow(0 0 7px #FFC83A)}
+.s88-gar.s72-no{animation:s72no .4s}
+.s72-tray.s88-road{background:repeating-linear-gradient(90deg,transparent 0 22px,rgba(255,255,255,.7) 22px 40px) 0 50%/100% 4px no-repeat,#5E6E72;border-radius:22px;padding:10px 8px}
+.s72-pc.s88-car{width:clamp(88px,26vw,128px);height:auto;padding:4px 6px;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.92)}
+.s72-pc.s88-car svg{width:100%;height:auto;display:block}
+.s88-tag{font:900 clamp(16px,4.6vw,20px)/1 var(--display,system-ui);color:#173B40;white-space:nowrap}
+/* v88 css end */
 </style>
 </head>
 <body>
@@ -11671,6 +11691,7 @@ AGE_TXT.carwash = ["Tap and count the mud spots","Wash just enough, more or fewe
 AGE_TXT.race = ["Roll and drive 1 to 3 spaces","Count on and back on a number track","Skip count by 5s and 10s up to 100"];
 MUSIC_OF.garage = "numbers"; MUSIC_OF.traffic = "nature"; MUSIC_OF.carwash = "art"; MUSIC_OF.race = "pond";
 window.__v35 = {carSVG:carSVG, garageSVG:garageSVG, lightSVG:lightSVG, signSVG:signSVG};
+window.__cz = {COLS:CZ_COLS, garageSVG:garageSVG, carSVG:carSVG, doorShape:doorShape, doorText:doorText, doorDots:doorDots, signText:signText, signShape:signShape, raceStrip:raceStrip, vroom:vroom, beep:beep}; /* v88: car helpers for Garage Park rebuild */
 })();
 
 /* ---------- v36: variety (a new friend, a new place and a new way to play on every level) ---------- */
@@ -21470,6 +21491,78 @@ ENGINES.clock = function(area, c){
 window.__v87 = {dayNight:dayNight, myDay:myDay, setHour:setHour, windClock:windClock, orderTimes:orderTimes};
 })();
 /* v87 end */
+/* v88 start */
+/* v88: Garage Park rebuilt (owner 2026-11-29, game upgrade P2).
+   Drive every car into its own garage: drag (or tap a car, then a garage). Each garage door closes when the right car parks.
+   Ages 2-3: color doors, then shape signs. Ages 4-5: count the dots on each car to find its number garage; big and little letters.
+   Ages 6-7: every car carries a sum or a take-away; park it in the garage with the answer.
+   Odd rounds keep the old one-car rounds. Needs window.__cz (car helpers exported from the v35 car block). Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.garage || !window.__v70 || !window.__v72 || !window.__cz) return;
+var Z = window.__cz, OLD = ENGINES.garage.__orig || ENGINES.garage, H = window.__v70, P = window.__v72;
+function build(c){
+  var n, cars = [];
+  if(c.a===1){
+    n = c.t>.5 ? 3 : 2;
+    var shapeRound = c.t>.35 && c.round===2;
+    if(shapeRound){
+      var sh = shuffle(["circle","square","triangle","star","heart"]).slice(0, n), fc = COLORS[pick(["red","blue","purple","orange"])];
+      sh.forEach(function(s){ cars.push({k:s, col:pick(Z.COLS), door:Z.doorShape(s, fc), g:{roof:"#3E9BDB", sign:Z.signShape(s, fc)}, say:s, label:s+" car"}); });
+      return {cars:cars, q:"Park each car at the garage with its shape!", hint:"Look at the shape on the car door.", tag:"math.shapes"};
+    }
+    shuffle(Z.COLS.filter(function(x){ return x!=="pink"; })).slice(0, n).forEach(function(cl){ cars.push({k:cl, col:cl, g:{roof:COLORS[cl], door:COLORS[cl]}, say:cl, label:cl+" car"}); });
+    return {cars:cars, q:"Park each car in its color garage!", hint:"Red car, red garage!", tag:"art.colors"};
+  }
+  if(c.a===2){
+    n = c.t>.5 ? 4 : 3;
+    if(c.round===2 && c.t>.4){
+      var low = c.t>.6, pool = typeof EASY_LETTERS!=="undefined" && !low ? EASY_LETTERS : LETTERS;
+      shuffle(pool.filter(function(L){ return "IL".indexOf(L)<0; })).slice(0, n).forEach(function(L){ cars.push({k:L, col:pick(Z.COLS), door:Z.doorText(L, 20), g:{roof:"#8C5BD6", sign:Z.signText(low ? L.toLowerCase() : L, 24)}, say:L.toLowerCase(), gl:low ? L.toLowerCase() : L, label:"letter "+L+" car"}); });
+      return {cars:cars, q:low ? "Park each big letter at its little letter!" : "Park each car at its letter garage!", hint:low ? "Big A goes with little a." : "Match the letters.", tag:"read.letters"};
+    }
+    var hi = c.t>.5 ? 9 : 6, ns = shuffle(Array.apply(null, {length:hi}).map(function(_, i){ return i+1; })).slice(0, n);
+    ns.forEach(function(x){ cars.push({k:String(x), col:pick(Z.COLS), door:Z.doorDots(x), g:{roof:"#FF7F3F", sign:Z.signText(x)}, say:numSay(x), label:"car with "+x+" dots"}); });
+    return {cars:cars, q:"Count the dots on each car. Park it at that number!", hint:"Touch each dot as you count.", tag:"math.count"};
+  }
+  n = c.t>.5 ? 4 : 3;
+  var top = c.t>.6 ? 20 : 10, used = {}, tries = 0;
+  while(cars.length<n && tries++<200){
+    var sub = c.t>.3 && Math.random()<.45, a, b, ans, txt;
+    if(sub){ a = rand(3, top); b = rand(1, a-1); ans = a-b; txt = a+" − "+b; } else { a = rand(1, top-1); b = rand(1, Math.max(1, top-a)); ans = a+b; txt = a+" + "+b; }
+    if(used[ans]) continue; used[ans] = 1;
+    cars.push({k:String(ans), col:pick(Z.COLS), door:Z.doorText("?", 20), g:{roof:"#2EB5A5", sign:Z.signText(ans)}, tag:txt, say:txt.replace("−", "minus").replace("+", "plus"), label:txt});
+  }
+  return {cars:cars, q:"Work out each car's sum. Park it at the answer!", hint:"Solve the sum on the car, then find that number.", tag:"math.add"};
+}
+function play(area, c){
+  var T = build(c); G.tag = T.tag;
+  setPrompt(T.q, "Drag each car to a garage, or tap a car and then a garage."); H.sayFirst([T.q]);
+  Z.raceStrip(area);
+  var lot = el("div", "field s88-lot"), slots = shuffle(T.cars.slice()).map(function(o){
+    var s = el("button", "s88-gar", Z.garageSVG(o.g)+'<span class="s88-in"></span>'); s.type = "button"; s.__k = o.k; s.dataset.k = o.k;
+    s.setAttribute("aria-label", "Garage "+(o.gl || o.k)); lot.appendChild(s); return s; });
+  var tray = el("div", "s72-tray s88-road"), pcs = shuffle(T.cars.slice()).map(function(o, i){
+    var p = el("button", "s72-pc s88-car", (o.tag ? '<b class="s88-tag">'+esc(o.tag)+'</b>' : '')+Z.carSVG(o.col, {door:o.door}));
+    p.type = "button"; p.__k = o.k; p.dataset.k = o.k; p.__o = o; p.setAttribute("aria-label", o.label); p.dataset.say = o.say; p.style.animationDelay = (i*0.08)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(lot); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:lot, hint:T.hint,
+    wrong:function(){ return "Oops, that's not this car's garage. Try again!"; },
+    next:function(l){ return l===1 ? "One more car!" : l+" more cars!"; },
+    fill:function(s, p){ $(".s88-in", s).innerHTML = Z.carSVG(p.__o.col, {door:p.__o.door}); s.classList.add("s88-shut"); try{ Z.vroom(.5); }catch(e){} },
+    say:function(){ return []; }, pick:function(k){ return []; },
+    done:function(){ lot.classList.add("s72-yay"); setTimeout(function(){ try{ Z.beep(); }catch(e){} }, 400); }});
+  window.__s88 = T.cars.map(function(o){ return o.k; });
+}
+ENGINES.garage = function(area, c){
+  if(c.a>=1 && c.a<=3 && c.round%2===0) return play(area, c);
+  G.tag = c.a===1 ? "art.colors" : c.a===2 ? "math.numbers" : "math.add";
+  var r = OLD.apply(this, arguments);
+  try{ var t = $("#prompt").textContent; if(/letter/i.test(t)) G.tag = "read.letters"; else if(/shape|circle|square|triangle|star|heart/i.test(t) && c.a===1) G.tag = "math.shapes"; else if(/count the dots/i.test(t)) G.tag = "math.count"; }catch(e){}
+  return r;
+};
+window.__v88 = {play:play, build:build};
+})();
+/* v88 end */
 
 })();
 </script>
