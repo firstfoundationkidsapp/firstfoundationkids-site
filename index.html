@@ -3831,6 +3831,35 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .storycard.s91-line{padding:8px 14px;margin-bottom:6px}
 .storycard.s91-line .storytxt{font-size:clamp(17px,4.6vw,22px);line-height:1.3}
 /* v91 css end */
+
+
+
+/* v92 css start */
+/* ---------- v92: Fruit Stand and Veggie Patch market (shopping list, sort crates, count it out) ---------- */
+.field.s92-mk{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-end;justify-content:center;gap:clamp(10px,4vw,28px);min-height:0;padding:10px 6px;margin:0 auto;width:min(100%,520px);border-radius:24px;background:linear-gradient(#FFF6E6 0 70%,#F1D9B5 70%)}
+.s92-note{flex:0 1 140px;min-width:0;background:#fff;border-radius:6px 18px 18px 18px;box-shadow:0 4px 0 rgba(23,59,64,.12);padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;transform:rotate(-2deg)}
+.s92-note>b{flex:1 0 100%;font:900 14px/1 var(--display,system-ui);color:#E8662E;text-align:center}
+.s92-li{display:block;width:clamp(42px,12vw,56px);height:clamp(42px,12vw,56px);position:relative}
+.s92-li svg{width:100%;height:100%}
+.s92-li.s92-got::after{content:"✓";position:absolute;right:-4px;bottom:-4px;width:22px;height:22px;border-radius:50%;background:#4DB35A;color:#fff;font:900 14px/22px system-ui;text-align:center}
+.s92-words{flex-direction:column;align-items:flex-start}
+.s92-wl{font:900 clamp(18px,5vw,22px)/1.15 var(--display,system-ui);color:#173B40}
+.s92-bk{position:relative;flex:0 1 190px;min-width:0;border:0;padding:0;background:none;cursor:pointer}
+.s92-bk>svg{width:100%;height:auto;display:block}
+.s92-bk.s72-over>svg{filter:drop-shadow(0 0 8px #FFC83A)}
+.s92-in{position:absolute;left:10%;right:10%;bottom:40%;display:flex;flex-wrap:wrap-reverse;justify-content:center;gap:1px}
+.s92-mini{display:block;width:clamp(24px,7vw,32px);height:clamp(24px,7vw,32px);font-style:normal;animation:s72pop .25s both}
+.s92-mini svg{width:100%;height:100%}
+.s92-out{cursor:pointer}
+.s92-stand{background:linear-gradient(#FFE1BF,#FFD199);border-radius:22px;padding:10px 8px}
+.s72-pc.s92-food{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.s72-pc.s92-food svg{width:100%;flex:1 1 auto;min-height:0}
+.s72-pc.s92-food b{font:800 11px/1 var(--body,system-ui);color:#173B40;margin-top:2px;white-space:nowrap}
+.s74-bin.s92-crate{flex:0 1 160px;min-height:140px;background:#FFF9EF;justify-content:space-between}
+.s92-crate>svg{width:100%;height:auto;display:block;margin-top:4px}
+.s92-cl{font:900 clamp(16px,4.6vw,20px)/1.1 var(--display,system-ui);color:#173B40}
+.s92-crates .s74-bin.s72-over{box-shadow:inset 0 0 0 4px #FFC83A}
+/* v92 css end */
 </style>
 </head>
 <body>
@@ -21952,6 +21981,118 @@ ENGINES.storytime = function(area, c){
 window.__v91 = {actOut:actOut, feelings:feelings, strip:strip};
 })();
 /* v91 end */
+/* v92 start */
+/* v92: Fruit Stand and Veggie Patch rebuilt as a market (owner 2026-11-29, game upgrade P2).
+   Ages 2-3: Pip's shopping list shows pictures; drag those foods from the stand into the basket (other foods are a gentle miss).
+   Ages 4-5: Sort crates: fruit or vegetable (Fruit Stand) and color crates (Veggie Patch).
+   Ages 6-7: Read the shopping list ("2 apples, 3 pears") and fill the basket with the right number of each, then tap Done.
+             Tap a food in the basket to put it back. Checked exactly.
+   Odd rounds keep the old rounds. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.fruits || !ENGINES.veggies || !window.__v70 || !window.__v72 || !window.__v74 || !window.__v74.sortInto || typeof FRUITS==="undefined" || typeof VEG_NAMES==="undefined") return;
+var OLDF = ENGINES.fruits.__orig || ENGINES.fruits, OLDV = ENGINES.veggies.__orig || ENGINES.veggies, H = window.__v70, P = window.__v72, V = window.__v74;
+function noA(s){ return String(s||"").replace("<svg", '<svg aria-hidden="true"'); }
+var MASS = ["corn","broccoli","lettuce","peas","grapes","spinach","celery","cauliflower","garlic","asparagus","kale","cabbage"];
+function plural(w){ return /[^aeiou]y$/.test(w) ? w.slice(0, -1)+"ies" : /(ch|sh|s|x)$/.test(w) ? w+"es" : /(mango|tomato|potato)$/.test(w) ? w+"es" : w+"s"; }
+function nm(f, n){ return n===1 ? f.w : plural(f.w); }
+function countable(f){ return MASS.indexOf(f.w)<0 && !/s$/.test(f.w) && f.w.indexOf(" ")<0; }
+var BASKET = '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M30 26 Q60 -6 90 26" fill="none" stroke="#9A6A44" stroke-width="6" stroke-linecap="round"/><path d="M8 28 H112 L100 76 H20 Z" fill="#E0A458"/><path d="M8 28 H112" stroke="#B5793A" stroke-width="8" stroke-linecap="round"/><path d="M24 44 H96 M28 60 H92" stroke="#B5793A" stroke-width="4" opacity=".6"/></svg>';
+function stall(pool){ return pool.filter(function(f){ return f && f.svg; }); }
+function foodPc(f, i){ var p = el("button", "s72-pc s92-food", noA(f.svg)+'<b>'+f.w+'</b>'); p.type = "button"; p.__f = f; p.__w = f.w; p.dataset.w = f.w; p.setAttribute("aria-label", f.w); p.dataset.say = f.w; p.style.animationDelay = (i*0.06)+"s"; return p; }
+
+/* ---------- ages 2-3: picture shopping list ---------- */
+function shop(area, c, pool, kind){
+  var foods = shuffle(stall(pool)), n = c.t>.5 ? 2 : 1, want = foods.slice(0, n), extra = foods.slice(n, n + (c.t>.5 ? 3 : 2)), left = n, busy = false;
+  G.tag = "science.food";
+  var q = n===1 ? "Put the "+want[0].w+" in Pip's basket!" : "Put the "+want[0].w+" and the "+want[1].w+" in Pip's basket!";
+  setPrompt(q, "Look at Pip's list. Drag those foods into the basket.");
+  H.sayFirst([q]);
+  var mk = el("div", "field s92-mk"), bk = el("button", "s92-bk", BASKET+'<span class="s92-in"></span>'); bk.type = "button"; bk.setAttribute("aria-label", "Pip's basket");
+  var list = el("div", "s92-note", '<b>Pip\'s list</b>'+want.map(function(f){ return '<span class="s92-li" data-w="'+f.w+'">'+noA(f.svg)+'</span>'; }).join(""));
+  mk.appendChild(list); mk.appendChild(bk); area.appendChild(mk);
+  var tray = el("div", "s72-tray s92-stand"), pcs = shuffle(want.concat(extra)).map(function(f, i){ var p = foodPc(f, i); tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  var sel = null;
+  function drop(p){ if(G.locked || p.disabled || busy) return;
+    if(want.indexOf(p.__f)<0){ P.back(p); p.classList.remove("wrong"); void p.offsetWidth; p.classList.add("wrong"); answer(false, null); setPrompt("That's a "+p.__w+". It's not on Pip's list!", "Look at the pictures on the list."); H.sayFirst([p.__w]); return; }
+    busy = true; p.disabled = true; p.classList.remove("s72-sel"); sel = null;
+    H.flyTo(p, bk, function(){ busy = false; p.remove(); $(".s92-in", bk).appendChild(el("i", "s92-mini", noA(p.__f.svg))); var li = $('.s92-li[data-w="'+p.__w+'"]', list); if(li) li.classList.add("s92-got");
+      bk.classList.remove("s73-plop"); void bk.offsetWidth; bk.classList.add("s73-plop"); try{ sfx.tap(n-left+1); }catch(e){} H.sayFirst([p.__w]);
+      left--; if(left===0){ mk.classList.add("s72-yay"); answer(true, bk); } else setPrompt("One more thing on the list!", "Look at Pip's list."); });
+  }
+  bk.addEventListener("click", function(){ if(sel) drop(sel); });
+  pcs.forEach(function(p){ P.piece(p, function(){ return [bk]; }, function(){ drop(p); }, function(){ if(G.locked || p.disabled) return; if(sel) sel.classList.remove("s72-sel"); sel = sel===p ? null : p; if(sel){ sel.classList.add("s72-sel"); H.sayFirst([p.__w]); } }); });
+  window.__s92 = {want:want.map(function(f){ return f.w; })};
+}
+
+/* ---------- ages 4-5: sort crates ---------- */
+var CRATE = function(col){ return '<svg viewBox="0 0 100 40" aria-hidden="true"><rect x="4" y="4" width="92" height="32" rx="4" fill="'+col+'"/><path d="M4 16 H96 M4 26 H96" stroke="rgba(0,0,0,.15)" stroke-width="3"/></svg>'; };
+function crate(k, label, col, extra){ var b = el("button", "s74-bin s92-crate", '<b class="s92-cl">'+label+'</b>'+(extra||"")+'<span class="s74-in"></span>'+CRATE(col)); b.type = "button"; b.__k = k; b.dataset.k = k; b.setAttribute("aria-label", label+" crate"); return b; }
+function sortRun(area, q, hint, bins, items, wrong){
+  G.tag = "science.food"; setPrompt(q, hint); H.sayFirst([q]);
+  var row = el("div", "field s74-bins s92-crates"); bins.forEach(function(b){ row.appendChild(b); });
+  var tray = el("div", "s72-tray s92-stand"); shuffle(items).forEach(function(p, i){ p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); });
+  area.appendChild(row); area.appendChild(tray);
+  V.sortInto(bins, items, {box:row, hint:hint, wrong:wrong, mini:function(p){ return noA(p.__f.svg); }, say:function(p){ return [p.__w]; },
+    next:function(l){ return l===1 ? "One more!" : l+" more!"; }, done:function(){ row.classList.add("s72-yay"); }});
+}
+function fruitOrVeg(area, c){
+  var n = c.t>.5 ? 3 : 2, fr = shuffle(stall(FRUITS)).slice(0, n), vg = shuffle(stall(VEG_NAMES.filter(function(v){ return v.t==="veg" && v.sort; }))).slice(0, n), items = [];
+  fr.forEach(function(f, i){ var p = foodPc(f, i); p.__k = "fruit"; p.dataset.k = "fruit"; items.push(p); });
+  vg.forEach(function(f, i){ var p = foodPc(f, i); p.__k = "veg"; p.dataset.k = "veg"; items.push(p); });
+  sortRun(area, "Fruit or vegetable?", "Fruits are usually sweet and have seeds. Vegetables are roots, leaves and stems.", [crate("fruit", "Fruits", "#FF8FC1"), crate("veg", "Veggies", "#4DB35A")], items,
+    function(p){ return p.__k==="fruit" ? "A "+p.__w+" is a fruit!" : "A "+p.__w+" is a vegetable!"; });
+}
+var CHEX = {red:"#E7466B", green:"#4DB35A", orange:"#FF8A2B", yellow:"#FFD23F", purple:"#8C5BD6", brown:"#9A6A44", white:"#EDE6D8"};
+function colorCrates(area, c){
+  var pool = stall(VEG_NAMES.filter(function(v){ return v.col && CHEX[v.col]; })), by = {};
+  pool.forEach(function(v){ (by[v.col] = by[v.col] || []).push(v); });
+  var cols = shuffle(Object.keys(by).filter(function(k){ return by[k].length>=2; })).slice(0, c.t>.6 ? 3 : 2);
+  if(cols.length<2) return OLDV.apply(this, arguments);
+  var items = [];
+  cols.forEach(function(k){ shuffle(by[k]).slice(0, c.t>.4 ? 2 : 1).forEach(function(f, i){ var p = foodPc(f, i); p.__k = k; p.dataset.k = k; items.push(p); }); });
+  sortRun(area, "Sort the veggies by color!", "Look at each vegetable. What color is it?", cols.map(function(k){ return crate(k, k.charAt(0).toUpperCase()+k.slice(1), CHEX[k]); }), items,
+    function(p){ return "The "+p.__w+" is "+p.__k+"!"; });
+}
+
+/* ---------- ages 6-7: read the list, count it out ---------- */
+function count(area, c, pool){
+  var foods = shuffle(stall(pool).filter(countable)), kinds = c.t>.5 ? 3 : 2;
+  var want = foods.slice(0, kinds), extra = foods.slice(kinds, kinds+1), need = want.map(function(){ return rand(1, c.t>.5 ? 4 : 3); });
+  if(need.every(function(x){ return x===1; })) need[0] = 2;
+  G.tag = "science.food";
+  var txt = want.map(function(f, i){ return need[i]+" "+nm(f, need[i]); });
+  var q = "Fill the basket: "+txt.join(", ")+"."; setPrompt("Read Pip's list. Fill the basket!", "Drag each food into the basket. Tap a food in the basket to put it back. Then tap Done.");
+  H.sayFirst(c.t<.5 ? [q] : ["Read Pip's list, then fill the basket!"]);
+  var mk = el("div", "field s92-mk"), bk = el("button", "s92-bk", BASKET+'<span class="s92-in"></span>'); bk.type = "button"; bk.setAttribute("aria-label", "Basket");
+  var list = el("div", "s92-note s92-words", '<b>Pip\'s list</b>'+txt.map(function(t){ return '<span class="s92-wl">'+esc(t)+'</span>'; }).join(""));
+  mk.appendChild(list); mk.appendChild(bk); area.appendChild(mk);
+  var got = {}, tray = el("div", "s72-tray s92-stand"), inB = $(".s92-in", bk);
+  function add(f){ if(G.locked) return; var tot = 0; for(var k in got) tot += got[k]; if(tot>=14) return;
+    got[f.w] = (got[f.w]||0) + 1; var m = el("i", "s92-mini s92-out", noA(f.svg)); m.setAttribute("role", "button"); m.setAttribute("aria-label", "Take out a "+f.w);
+    m.addEventListener("click", function(e){ e.stopPropagation(); if(G.locked) return; m.remove(); got[f.w]--; });
+    inB.appendChild(m); try{ sfx.tap(got[f.w]); }catch(e){} H.sayFirst([String(got[f.w])]); }
+  shuffle(want.concat(extra)).forEach(function(f, i){ var p = foodPc(f, i); tray.appendChild(p); P.piece(p, function(){ return [bk]; }, function(){ P.back(p); add(f); }, function(){ add(f); }); });
+  area.appendChild(tray);
+  var row = el("div", "c70-row"), done = el("button", "btn btn-go c70-done", "Done!"); done.type = "button"; row.appendChild(done); area.appendChild(row);
+  done.addEventListener("click", function(){ if(G.locked) return;
+    var bad = []; want.forEach(function(f, i){ var g = got[f.w]||0; if(g!==need[i]) bad.push(g<need[i] ? "You need "+(need[i]-g)+" more "+nm(f, need[i]-g)+"." : "Take out "+(g-need[i])+" "+nm(f, g-need[i])+"."); });
+    extra.forEach(function(f){ if(got[f.w]) bad.push("The "+nm(f, 2)+" are not on the list."); });
+    if(!bad.length){ mk.classList.add("s72-yay"); answer(true, done); return; }
+    answer(false, null); setPrompt(bad[0], "Read the list again and count what's in the basket."); });
+  window.__s92 = {want:want.map(function(f, i){ return [f.w, need[i]]; })};
+}
+ENGINES.fruits = function(area, c){
+  if(c.round%2===0){ if(c.a===1) return shop(area, c, typeof FRUIT_EASY!=="undefined" ? FRUIT_EASY : FRUITS, "fruit"); if(c.a===2) return fruitOrVeg(area, c); if(c.a===3) return count(area, c, FRUITS); }
+  return OLDF.apply(this, arguments);
+};
+ENGINES.veggies = function(area, c){
+  if(c.round%2===0){ if(c.a===1) return shop(area, c, typeof VEG_EASY!=="undefined" ? VEG_EASY : VEG_NAMES, "veg"); if(c.a===2) return colorCrates.apply(this, arguments); if(c.a===3) return count(area, c, VEG_NAMES); }
+  return OLDV.apply(this, arguments);
+};
+window.__v92 = {shop:shop, fruitOrVeg:fruitOrVeg, colorCrates:colorCrates, count:count};
+})();
+/* v92 end */
 
 })();
 </script>
