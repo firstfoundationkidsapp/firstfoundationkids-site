@@ -4443,6 +4443,51 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s105-add{min-width:76px;height:60px;border:0;border-radius:18px;background:#4DB35A;box-shadow:0 5px 0 #2E8A3B;font:900 26px/1 var(--display,system-ui);color:#fff;cursor:pointer;touch-action:manipulation}
 .s105-out{height:60px;border:0;border-radius:18px;background:#fff;box-shadow:0 0 0 3px #D7DBF7,0 5px 0 #C3C8EE;font:800 15px/1 var(--body,system-ui);color:#173B40;padding:0 14px;cursor:pointer}
 /* v105 css end */
+
+/* v106 css start */
+/* ---------- v106: Build Pip's World (new game) ---------- */
+.field.s106-yard{min-height:0;padding:12px;display:flex;justify-content:center;background:linear-gradient(#E6F7FF 0 80%,#BFE6A8 80%)}
+.s106-bp{position:relative;width:clamp(210px,60vw,270px);aspect-ratio:1;background-image:linear-gradient(rgba(61,143,224,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(61,143,224,.12) 1px,transparent 1px);background-size:10% 10%;border-radius:14px}
+.s106-hs,.s106-hs svg{width:100%;height:100%;display:block}
+.s106-ghost *{fill:#fff;stroke:#3D8FE0;stroke-dasharray:5 4}
+.s106-slot{position:absolute;border:0;background:none;padding:0;cursor:pointer;border-radius:8px}
+.s106-slot.s72-over{background:rgba(255,200,58,.35)}
+.s106-slot.s72-no{animation:s72no .4s}
+.s106-slot.s106-full{pointer-events:none}
+.s72-pc.s106-pc{width:clamp(72px,20vw,88px);height:auto;min-height:clamp(72px,20vw,88px);padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.s72-pc.s106-pc svg{width:clamp(46px,13vw,56px);height:clamp(46px,13vw,56px)}
+.s72-pc.s106-pc b{font:800 12.5px/1.1 var(--body,system-ui);color:#173B40}
+.s106-tray{gap:8px;margin-top:10px}
+.field.s106-tw{min-height:0;padding:12px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,4vw,26px);background:linear-gradient(#E6F7FF 0 88%,#BFE6A8 88%)}
+.s106-col{display:flex;flex-direction:column-reverse;gap:3px;padding:6px;border-radius:12px}
+.s106-model{background:rgba(255,255,255,.6)}
+.s106-blk{display:block;width:clamp(54px,15vw,70px);height:clamp(26px,7vw,32px);border-radius:6px;border:3px solid #173B40;font-style:normal}
+.s106-blk.s106-empty{border-style:dashed;border-color:#9AA7AD;background:rgba(255,255,255,.5)}
+.s106-blk.s106-now{box-shadow:0 0 0 3px #FFC23D}
+.s106-drop{animation:s106drop .3s ease-in}
+@keyframes s106drop{from{transform:translateY(-40px)}}
+.s106-lab{align-self:center;writing-mode:vertical-rl;transform:rotate(180deg);font:900 14px/1 var(--display,system-ui);color:#4A6A70}
+.s106-pal{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.s106-pick{width:clamp(56px,15vw,68px);height:clamp(40px,11vw,48px);border-radius:10px;border:3px solid #173B40;box-shadow:0 4px 0 rgba(23,59,64,.3);cursor:pointer;touch-action:manipulation}
+.s106-pick.wrong{animation:s72no .4s}
+.s106-plan{margin:0 auto 10px;max-width:520px;border-radius:16px;background:#FFF6E3;border:3px solid #E0C48C;padding:8px 12px}
+.s106-plan>b{font:900 15px/1 var(--display,system-ui);color:#7A4A12}
+.s106-plan ol{margin:4px 0 0;padding-left:22px;font:700 clamp(14px,4vw,16px)/1.4 var(--body,system-ui);color:#173B40}
+.s106-plan li.s106-done{color:#2E8A3B;text-decoration:line-through;text-decoration-color:rgba(46,138,59,.5)}
+.field.s106-grid{min-height:0;padding:10px;display:grid;grid-template-columns:repeat(3,clamp(78px,24vw,110px));gap:6px;justify-content:center;background:linear-gradient(#E6F7FF,#D7F0FF)}
+.s106-cell{aspect-ratio:1;border:3px dashed #9CC2DD;border-radius:14px;background:rgba(255,255,255,.6);padding:6px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.s106-cell svg{width:100%;height:100%}
+.s106-home{border-style:solid;border-color:#E7466B;background:#FFF}
+.s106-cell.s72-over{border-color:#FFC83A;background:rgba(255,200,58,.3)}
+.s106-cell.s72-no{animation:s72no .4s}
+.s106-cell.s106-full{border-style:solid;border-color:#4DB35A;background:#fff;animation:s72pop .25s both}
+.field.s106-mir{min-height:0;padding:12px;display:flex;justify-content:center;background:#FFFDF6}
+.s106-mgrid{position:relative;display:grid;gap:5px;width:clamp(220px,64vw,300px)}
+.s106-mgrid::after{content:"";position:absolute;left:50%;top:-8px;bottom:-8px;border-left:4px dashed #E7466B;transform:translateX(-50%)}
+.s106-m{aspect-ratio:1;border-radius:8px;border:2px solid #C9D3D6;background:#fff;padding:0;cursor:pointer;display:block;font-style:normal}
+.s106-m.s106-fixed{cursor:default;background:#F3F6F7}
+.s106-m.on{border-color:#173B40}
+/* v106 css end */
 </style>
 </head>
 <body>
@@ -20248,6 +20293,153 @@ if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
 window.__v105 = {memory:memory, jar:jar};
 })();
 /* v105 end */
+/* v106 start */
+/* v106: Build Pip's World — a NEW premium creative building game (owner brief 2026-11-29: creative building games).
+   Ages 2-3: Build Pip's house from shapes on a blueprint (even rounds). Copy the block tower: stack blocks in the same colours as the model (odd rounds).
+   Ages 4-5: Follow the plan: put things above, left of and right of Pip's house (even rounds). Copy a taller patterned tower (odd rounds).
+   Ages 6-7: Bigger plan with above, below, left, right and between (even rounds). Mirror build: make the other half match so the picture is symmetrical (odd rounds).
+   Misses go through answer(false). Installed with patchnew.py, helpers read lazily. */
+(function(){
+if(typeof GAMES==="undefined" || typeof ENGINES==="undefined") return;
+var ID = "pipworld";
+function H(){ return window.__v70 || {sayFirst:function(a){ try{ say(a.join(" ")); }catch(e){} }, flyTo:function(a, b, f){ f(); }}; }
+function P(){ return window.__v72; }
+function talk(a){ try{ H().sayFirst(a); }catch(e){} }
+function V(b, s){ return '<svg viewBox="'+b+'" aria-hidden="true">'+s+'</svg>'; }
+function strip(svg){ return svg.replace(/^<svg[^>]*>|<\/svg>$/g, ""); }
+var INK = "#173B40", SW = ' stroke="'+INK+'" stroke-width="2.5"';
+var BC = {red:"#E7466B", blue:"#3D8FE0", yellow:"#FFC23D", green:"#4DB35A", purple:"#9B6BD6", orange:"#FF8A3D"};
+function pcBtn(k, html, label, i, cls){ var p = el("button", "s72-pc s106-pc"+(cls ? " "+cls : ""), html+(label ? '<b>'+label+'</b>' : '')); p.type = "button"; p.__k = k; p.dataset.k = k; p.setAttribute("aria-label", label || k); p.dataset.say = label || k; p.style.animationDelay = (i*0.07)+"s"; return p; }
+
+/* ---------- house blueprint (viewBox 0 0 120 120) ---------- */
+var HP = {
+  roof:{n:"triangle roof", box:[14,6,92,40], s:function(c){ return '<path d="M60 8 L104 44 H16Z" fill="'+c+'"'+SW+' stroke-linejoin="round"/>'; }, crop:"14 6 92 40"},
+  wall:{n:"square wall", box:[24,44,72,70], s:function(c){ return '<rect x="24" y="44" width="72" height="70" fill="'+c+'"'+SW+'/>'; }, crop:"22 42 76 74"},
+  door:{n:"rectangle door", box:[50,78,22,36], s:function(c){ return '<rect x="51" y="80" width="20" height="34" rx="2" fill="'+c+'"'+SW+'/><circle cx="66" cy="98" r="2" fill="'+INK+'"/>'; }, crop:"48 78 26 38"},
+  window:{n:"circle window", box:[28,54,24,24], s:function(c){ return '<circle cx="40" cy="64" r="10" fill="'+c+'"'+SW+'/><path d="M30 64 H50 M40 54 V74" stroke="'+INK+'" stroke-width="2"/>'; }, crop:"28 52 24 24"}
+};
+var HCOL = {roof:"#E7466B", wall:"#FFE29A", door:"#9A6A44", window:"#8FD0F8"};
+function house(area, c){
+  var ks = c.t<.45 ? ["roof","wall","door"] : ["roof","wall","door","window"], placed = {};
+  G.tag = "math.shapes";
+  var q = "Build Pip's house!"; setPrompt(q, "Drag each shape onto the plan where it fits."); talk([q]);
+  var field = el("div", "field s106-yard"), bp = el("div", "s106-bp"), svg = el("div", "s106-hs");
+  function draw(){ var s = '<rect x="0" y="114" width="120" height="6" fill="#8FCB7A"/>'; ["wall","roof","door","window"].forEach(function(k){ if(ks.indexOf(k)<0 && k!=="window") return; if(ks.indexOf(k)<0) return; s += placed[k] ? HP[k].s(HCOL[k]) : '<g class="s106-ghost">'+HP[k].s("#fff")+'</g>'; }); svg.innerHTML = V("0 0 120 120", s); }
+  draw(); bp.appendChild(svg); field.appendChild(bp); area.appendChild(field);
+  var slots = ks.map(function(k){ var s = el("button", "s106-slot"); s.type = "button"; s.__k = k; s.dataset.k = k; var b = HP[k].box; s.style.left = (b[0]/120*100)+"%"; s.style.top = (b[1]/120*100)+"%"; s.style.width = (b[2]/120*100)+"%"; s.style.height = (b[3]/120*100)+"%"; s.style.zIndex = k==="wall" ? 1 : 2; s.setAttribute("aria-label", "Spot for the "+HP[k].n); bp.appendChild(s); return s; });
+  var tray = el("div", "s72-tray s106-tray"), pcs = shuffle(ks.slice()).map(function(k, i){ var p = pcBtn(k, V(HP[k].crop, HP[k].s(HCOL[k])), HP[k].n.split(" ")[0], i); tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  P().playSlots(area, slots, pcs, {box:field, hint:"Match the outline: the roof is a triangle, the wall is a square, the door is a rectangle.",
+    wrong:function(pk){ return "Not there. Find the outline of the "+HP[pk].n+"."; },
+    next:function(l){ return l===1 ? "Last piece!" : l+" pieces to go!"; },
+    fill:function(s){ placed[s.__k] = true; draw(); s.classList.add("s106-full"); },
+    say:function(k){ return ["The "+HP[k].n+"!"]; }, pick:function(k){ return [HP[k].n]; },
+    done:function(){ field.classList.add("s72-yay"); talk(["Pip's house is ready!"]); }});
+  window.__s106 = {mode:"house"};
+}
+
+/* ---------- copy the tower ---------- */
+function tower(area, c){
+  var big = c.a>=2, n = big ? (c.t<.5 ? 5 : 6) : (c.t<.5 ? 3 : 4), ks = shuffle(Object.keys(BC)).slice(0, big ? 3 : Math.min(n, 4)), model = [];
+  if(big){ var unit = pick([[0,1],[0,1,2],[0,0,1],[0,1,1]]); for(var i=0;i<n;i++) model.push(ks[unit[i%unit.length]]); }
+  else { for(var j=0;j<n;j++) model.push(ks[j%ks.length]); model = shuffle(model); }
+  var built = 0;
+  G.tag = big ? "math.patterns" : "art.colors";
+  var q = "Build a tower just like this one!"; setPrompt(q, "Tap the blocks from the bottom up. Match each colour."); talk([q]);
+  var field = el("div", "field s106-tw"), mod = el("div", "s106-col s106-model"), mine = el("div", "s106-col s106-mine");
+  model.forEach(function(k){ mod.appendChild(el("i", "s106-blk", "")).style.background = BC[k]; });
+  for(var m=0;m<n;m++) mine.appendChild(el("i", "s106-blk s106-empty"));
+  field.appendChild(el("div", "s106-lab", "<b>Model</b>")); field.appendChild(mod); field.appendChild(mine); field.appendChild(el("div", "s106-lab", "<b>Yours</b>"));
+  area.appendChild(field);
+  function mark(){ $$(".s106-blk", mod).forEach(function(b, i){ b.classList.toggle("s106-now", i===built); }); }
+  var row = el("div", "s106-pal"), opts = shuffle(Object.keys(BC).filter(function(k){ return ks.indexOf(k)>=0; }).concat(shuffle(Object.keys(BC).filter(function(k){ return ks.indexOf(k)<0; })).slice(0, 1)));
+  opts.forEach(function(k){ var b = el("button", "s106-pick"); b.type = "button"; b.dataset.k = k; b.style.background = BC[k]; b.setAttribute("aria-label", k+" block");
+    b.addEventListener("click", function(){ if(G.locked) return;
+      if(k!==model[built]){ answer(false, b); setPrompt("Look at block "+(built+1)+" on the model. What colour is it?", "Count up from the bottom."); return; }
+      var slot = mine.children[built]; slot.classList.remove("s106-empty"); slot.style.background = BC[k]; slot.classList.add("s106-drop"); try{ sfx.tap(built+1); }catch(e){} talk([k]); built++; mark();
+      if(built===n){ field.classList.add("s72-yay"); talk(["Your tower matches!"]); answer(true, field, function(){ return 500; }); }
+      else setPrompt(n-built+" more block"+(n-built===1 ? "" : "s")+"!", "Match block "+(built+1)+" on the model."); });
+    row.appendChild(b); });
+  area.appendChild(row); mark();
+  window.__s106 = {mode:"tower", model:model};
+}
+
+/* ---------- follow the plan (positions) ---------- */
+var IT = {
+  house:'<path d="M10 40 L40 12 L70 40Z" fill="#E7466B"'+SW+' stroke-linejoin="round"/><rect x="18" y="40" width="44" height="32" fill="#FFE29A"'+SW+'/><rect x="34" y="52" width="12" height="20" fill="#9A6A44"'+SW+'/>',
+  tree:'<rect x="35" y="48" width="10" height="26" fill="#9A6A44"'+SW+'/><circle cx="40" cy="32" r="22" fill="#4DB35A"'+SW+'/>',
+  sun:'<circle cx="40" cy="40" r="16" fill="#FFC23D"'+SW+'/>'+[0,45,90,135,180,225,270,315].map(function(a){ var r = a*Math.PI/180; return '<path d="M'+(40+Math.cos(r)*22).toFixed(1)+' '+(40+Math.sin(r)*22).toFixed(1)+' L'+(40+Math.cos(r)*30).toFixed(1)+' '+(40+Math.sin(r)*30).toFixed(1)+'" stroke="#E09A12" stroke-width="4" stroke-linecap="round"/>'; }).join(""),
+  flower:'<path d="M40 44 V74" stroke="#3E9A4A" stroke-width="4"/>'+[0,72,144,216,288].map(function(a){ return '<ellipse cx="40" cy="20" rx="8" ry="11" fill="#E7466B"'+SW+' transform="rotate('+a+' 40 32)"/>'; }).join("")+'<circle cx="40" cy="32" r="7" fill="#FFC23D"'+SW+'/>',
+  rock:'<path d="M12 70 Q14 44 34 40 Q52 34 64 48 Q72 60 68 70Z" fill="#9AA7AD"'+SW+'/>',
+  cloud:'<path d="M18 54 Q8 54 10 44 Q12 34 24 36 Q28 22 42 24 Q56 22 58 36 Q72 34 72 46 Q72 56 60 56Z" fill="#fff"'+SW+'/>',
+  bird:'<ellipse cx="38" cy="44" rx="18" ry="13" fill="#3D8FE0"'+SW+'/><circle cx="54" cy="34" r="9" fill="#3D8FE0"'+SW+'/><path d="M62 32 L72 35 L62 38Z" fill="#FFC23D"'+SW+'/><circle cx="56" cy="32" r="2" fill="'+INK+'"/><path d="M26 42 Q34 32 42 44" fill="#8FD0F8"'+SW+'/>',
+  duck:'<ellipse cx="38" cy="50" rx="22" ry="14" fill="#FFE14D"'+SW+'/><circle cx="56" cy="34" r="11" fill="#FFE14D"'+SW+'/><path d="M64 34 L76 36 L64 40Z" fill="#FF8A3D"'+SW+'/><circle cx="58" cy="31" r="2" fill="'+INK+'"/>'
+};
+function item(k){ return V("0 0 80 80", IT[k]); }
+/* rules: [item, cell r,c, words, needs] ; the house sits in the middle of the bottom (2 rows) or centre (3 rows) */
+function plan(area, c){
+  var rows = c.a===3 ? 3 : 2, hc = rows===2 ? [1,1] : [1,1], rules;
+  if(rows===2) rules = [["sun",[0,1],"above the house"], ["tree",[1,0],"to the left of the house"], ["flower",[1,2],"to the right of the house"], ["cloud",[0,0],"above the tree",["tree"]], ["bird",[0,2],"above the flower",["flower"]]].slice(0, c.t<.4 ? 3 : c.t<.75 ? 4 : 5);
+  else rules = shuffle([["tree",[1,0],"to the left of the house"], ["rock",[1,2],"to the right of the house"], ["duck",[2,1],"below the house"]]).concat([["sun",[0,0],"above the tree"], ["cloud",[0,2],"above the rock"], ["bird",[0,1],"between the sun and the cloud"], ["flower",[2,0],"below the tree"]].slice(0, c.t<.5 ? 2 : 4));
+  G.tag = "math.position";
+  var q = "Follow the plan to build Pip's world!"; setPrompt(q, "Read each line of the plan. Drag each thing to the right square."); talk([q, rules[0][0]+" goes "+rules[0][2]+"."]);
+  var card = el("div", "s106-plan", '<b>Plan</b><ol>'+rules.map(function(r){ return '<li data-k="'+r[0]+'">Put the <b>'+r[0]+'</b> '+r[2]+'.</li>'; }).join("")+'</ol>');
+  area.appendChild(card);
+  var field = el("div", "field s106-grid s106-r"+rows), slots = [], by = {};
+  rules.forEach(function(r){ by[r[1].join(",")] = r[0]; });
+  for(var y=0;y<rows;y++) for(var x=0;x<3;x++){ var key = y+","+x;
+    if(y===hc[0] && x===hc[1]){ field.appendChild(el("div", "s106-cell s106-home", item("house"))); continue; }
+    var s = el("button", "s106-cell"); s.type = "button"; s.__k = by[key] || ("none"+key); s.dataset.k = s.__k; s.setAttribute("aria-label", (y===0 ? "top" : y===rows-1 ? "bottom" : "middle")+" "+(x===0 ? "left" : x===1 ? "middle" : "right")+" square"); field.appendChild(s); if(by[key]) slots.push(s); else s.__k = "none"; }
+  area.appendChild(field);
+  var tray = el("div", "s72-tray s106-tray"), pcs = shuffle(rules.map(function(r){ return r[0]; })).map(function(k, i){ var p = pcBtn(k, item(k), k, i); tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  var rule = {}; rules.forEach(function(r){ rule[r[0]] = r; });
+  P().playSlots(area, slots, pcs, {box:field, hint:"Find the house first. Above is up, below is down.",
+    wrong:function(pk){ return "Not there. The plan says: put the "+pk+" "+rule[pk][2]+"."; },
+    next:function(l){ return l===1 ? "Last one!" : l+" to go!"; },
+    fill:function(s, p){ s.innerHTML = item(p.__k); s.classList.add("s106-full"); var li = card.querySelector('li[data-k="'+p.__k+'"]'); if(li) li.classList.add("s106-done"); },
+    say:function(k){ return ["The "+k+" is "+rule[k][2]+"!"]; }, pick:function(k){ return [rule[k] ? "Put the "+k+" "+rule[k][2]+"." : k]; },
+    done:function(){ field.classList.add("s72-yay"); talk(["You built Pip's world just like the plan!"]); }});
+  window.__s106 = {mode:"plan", rules:rules.map(function(r){ return [r[0], r[1].join(",")]; })};
+}
+
+/* ---------- mirror build (symmetry) ---------- */
+function mirror(area, c){
+  var R = c.t<.5 ? 3 : 4, C = 4, half = C/2, col = pick(Object.keys(BC)), want = {}, on = {}, cnt = 0, g = 0;
+  while((cnt<(R===3 ? 3 : 4) || cnt>(R===3 ? 5 : 6)) && g++<50){ want = {}; cnt = 0; for(var y=0;y<R;y++) for(var x=0;x<half;x++) if(Math.random()<.45){ want[y+","+x] = true; cnt++; } }
+  G.tag = "math.symmetry";
+  var q = "Mirror build! Make the right side match the left side."; setPrompt(q, "The dashed line is a mirror. Tap squares on the right to fill them. Then tap Done."); talk([q]);
+  var field = el("div", "field s106-mir"), grid = el("div", "s106-mgrid"); grid.style.gridTemplateColumns = "repeat("+C+",1fr)";
+  for(var yy=0;yy<R;yy++) for(var xx=0;xx<C;xx++){ (function(y, x){ var k = y+","+x;
+    if(x<half){ var f = el("i", "s106-m s106-fixed"+(want[k] ? " on" : "")); if(want[k]) f.style.background = BC[col]; grid.appendChild(f); return; }
+    var b = el("button", "s106-m"); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", "Row "+(y+1)+", square "+(x+1));
+    b.addEventListener("click", function(){ if(G.locked) return; on[k] = !on[k]; b.classList.toggle("on", on[k]); b.style.background = on[k] ? BC[col] : ""; try{ sfx.tap(2); }catch(e){} });
+    grid.appendChild(b); })(yy, xx); }
+  field.appendChild(grid); area.appendChild(field);
+  var r = el("div", "c70-row"), done = el("button", "btn btn-go c70-done", "Done!"); done.type = "button"; r.appendChild(done); area.appendChild(r);
+  done.addEventListener("click", function(){ if(G.locked) return;
+    var bad = 0; for(var y=0;y<R;y++) for(var x=half;x<C;x++){ var m = y+","+(C-1-x); if(!!want[m]!==!!on[y+","+x]) bad++; }
+    if(!bad){ field.classList.add("s72-yay"); talk(["Both sides match! That is symmetry!"]); answer(true, done, function(){ return 500; }); return; }
+    answer(false, null); setPrompt(bad+" square"+(bad===1 ? " is" : "s are")+" not a mirror yet.", "A square next to the line on the left matches the square next to the line on the right."); });
+  var mir = []; for(var y2=0;y2<R;y2++) for(var x2=half;x2<C;x2++) if(want[y2+","+(C-1-x2)]) mir.push(y2+","+x2);
+  window.__s106 = {mode:"mirror", cells:mir};
+}
+
+ENGINES[ID] = function(area, c){
+  var odd = c.round%2===1;
+  if(c.a===1) return odd ? tower(area, c) : house(area, c);
+  if(c.a===2) return odd ? tower(area, c) : plan(area, c);
+  return odd ? mirror(area, c) : plan(area, c);
+};
+var ART = '<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#E6F7FF"/><rect y="92" width="150" height="28" fill="#8FCB7A"/><g transform="translate(36 26) scale(.8)">'+IT.house+'</g><g transform="translate(-2 40) scale(.7)">'+IT.tree+'</g><g transform="translate(96 4) scale(.5)">'+IT.sun+'</g>'+
+  ['#E7466B','#3D8FE0','#FFC23D','#4DB35A'].map(function(c2, i){ return '<rect x="112" y="'+(80-i*16)+'" width="24" height="16" rx="3" fill="'+c2+'" stroke="#173B40" stroke-width="2"/>'; }).join("")+'</svg>';
+GAMES.push({id:ID, name:"Build Pip's World", skill:"Shapes, positions, copying and symmetry", area:"Logic", age:"2–7", bg:"#E6F7FF", color:"#2E8A3B", tag:"math.position",
+  about:"Builds Pip's house from shapes, copies block towers, follows a building plan with above, below, left, right and between, and makes mirror pictures.", art:ART});
+if(typeof AGE_TXT!=="undefined") AGE_TXT[ID] = ["Build a house from shapes, and copy a block tower", "Follow a plan with above, left and right, and copy pattern towers", "Bigger plans with below and between, and mirror builds"];
+if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
+window.__v106 = {house:house, tower:tower, plan:plan, mirror:mirror};
+})();
+/* v106 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
