@@ -3326,37 +3326,6 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 
 
 
-/* v74 css start */
-/* ---------- v74: Sound Snap (picnic basket, sound baskets, rhyme pairs) ---------- */
-.s74-ask{display:inline-block;width:1.7em;height:1.7em;vertical-align:middle;margin-right:4px}
-.s74-ask svg{width:100%;height:100%}
-.field.s74-picnic{display:flex;justify-content:center;min-height:0;padding:8px}
-.field.s74-bins{display:flex;justify-content:center;gap:clamp(8px,3vw,22px);flex-wrap:nowrap;min-height:0;padding:8px 4px}
-.s74-bin{position:relative;flex:0 1 150px;min-width:0;border:0;padding:4px 4px 8px;border-radius:20px;background:#FFF3DC;box-shadow:0 4px 0 rgba(23,59,64,.12);cursor:pointer;display:flex;flex-direction:column;align-items:center}
-.s74-bin>svg{width:100%;max-width:130px;height:auto;pointer-events:none}
-.s74-basket{width:clamp(150px,44vw,210px);flex:none;background:#FFF3DC}
-.s74-L{position:absolute;top:22%;left:50%;transform:translateX(-50%);font:900 clamp(30px,9vw,44px)/1 var(--display,system-ui);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
-.s74-bin small{font:700 13px/1.2 var(--body,system-ui);color:#4b6b70;margin-top:2px}
-.s74-in{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:30px;max-width:100%}
-.s74-mini{display:inline-block;width:30px;height:30px;animation:s72pop .3s both}
-.s74-mini svg{width:100%;height:100%}
-.s74-bin.s72-over{box-shadow:0 0 0 4px #FFC83A,0 4px 0 rgba(23,59,64,.12)}
-.s74-bin.s72-no{animation:s72no .4s}
-.s72-pc.s74-pc{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
-.s72-pc.s74-pc svg{width:100%;height:auto;flex:1 1 auto;min-height:0}
-.s72-pc.s74-pc b{font:800 13px/1 var(--body,system-ui);color:#173B40;margin-top:2px}
-.s72-pc.s74-pc.wrong{animation:s72no .4s}
-.field.s74-pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,2.5vw,14px);width:min(100%,480px);margin:0 auto;padding:6px;min-height:0}
-.s74-card{display:flex;align-items:center;gap:6px;border:0;padding:8px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.12);cursor:pointer}
-.s74-cp,.s74-slot{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}
-.s74-cp svg,.s74-slot svg{width:clamp(40px,12vw,60px);height:clamp(40px,12vw,60px)}
-.s74-cp b,.s74-slot b{font:800 15px/1.1 var(--body,system-ui);color:#173B40}
-.s74-slot{align-self:stretch;justify-content:center;border:3px dashed #9FB9BC;border-radius:14px;min-height:56px}
-.s74-card.s72-in .s74-slot{border:3px solid #FFC83A;background:#FFF6C9}
-.s74-card.s72-over{box-shadow:0 0 0 4px #FFC83A}
-.s74-card.s72-no{animation:s72no .4s}
-@media (prefers-reduced-motion:reduce){.s74-mini,.s74-bin.s72-no,.s74-card.s72-no{animation:none}}
-/* v74 css end */
 
 
 /* v75 css start */
@@ -3397,6 +3366,59 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s76-train.s76-go{transform:translateX(120vw)}
 @media (prefers-reduced-motion:reduce){.s76-train{transition:none}.s76-train.s76-go{transform:none}}
 /* v76 css end */
+
+/* v74 css start */
+/* ---------- v74: Sound Snap (picnic basket, sound baskets, rhyme pairs) ---------- */
+.s74-ask{display:inline-block;width:1.7em;height:1.7em;vertical-align:middle;margin-right:4px}
+.s74-ask svg{width:100%;height:100%}
+.field.s74-picnic{display:flex;justify-content:center;min-height:0;padding:8px}
+.field.s74-bins{display:flex;justify-content:center;gap:clamp(8px,3vw,22px);flex-wrap:nowrap;min-height:0;padding:8px 4px}
+.s74-bin{position:relative;flex:0 1 150px;min-width:0;border:0;padding:4px 4px 8px;border-radius:20px;background:#FFF3DC;box-shadow:0 4px 0 rgba(23,59,64,.12);cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.s74-bin>svg{width:100%;max-width:130px;height:auto;pointer-events:none}
+.s74-basket{width:clamp(150px,44vw,210px);flex:none;background:#FFF3DC}
+.s74-L{position:absolute;top:22%;left:50%;transform:translateX(-50%);font:900 clamp(30px,9vw,44px)/1 var(--display,system-ui);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.s74-bin small{font:700 13px/1.2 var(--body,system-ui);color:#4b6b70;margin-top:2px}
+.s74-in{display:flex;flex-wrap:wrap;justify-content:center;gap:2px;min-height:30px;max-width:100%}
+.s74-mini{display:inline-block;width:30px;height:30px;animation:s72pop .3s both}
+.s74-mini svg{width:100%;height:100%}
+.s74-bin.s72-over{box-shadow:0 0 0 4px #FFC83A,0 4px 0 rgba(23,59,64,.12)}
+.s74-bin.s72-no{animation:s72no .4s}
+.s72-pc.s74-pc{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.s72-pc.s74-pc svg{width:100%;height:auto;flex:1 1 auto;min-height:0}
+.s72-pc.s74-pc b{font:800 13px/1 var(--body,system-ui);color:#173B40;margin-top:2px}
+.s72-pc.s74-pc.wrong{animation:s72no .4s}
+.field.s74-pairs{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(8px,2.5vw,14px);width:min(100%,480px);margin:0 auto;padding:6px;min-height:0}
+.s74-card{display:flex;align-items:center;gap:6px;border:0;padding:8px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.12);cursor:pointer}
+.s74-cp,.s74-slot{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center}
+.s74-cp svg,.s74-slot svg{width:clamp(40px,12vw,60px);height:clamp(40px,12vw,60px)}
+.s74-cp b,.s74-slot b{font:800 15px/1.1 var(--body,system-ui);color:#173B40}
+.s74-slot{align-self:stretch;justify-content:center;border:3px dashed #9FB9BC;border-radius:14px;min-height:56px}
+.s74-card.s72-in .s74-slot{border:3px solid #FFC83A;background:#FFF6C9}
+.s74-card.s72-over{box-shadow:0 0 0 4px #FFC83A}
+.s74-card.s72-no{animation:s72no .4s}
+@media (prefers-reduced-motion:reduce){.s74-mini,.s74-bin.s72-no,.s74-card.s72-no{animation:none}}
+/* v74 css end */
+
+
+/* v77 css start */
+/* ---------- v77: Odd Bug Out (bug jars) ---------- */
+.s74-bin.s77-jar{background:transparent;box-shadow:none;padding:0 2px 4px;flex:0 1 130px}
+.s77-jar .s77-glass{width:100%;max-width:120px;height:auto;pointer-events:none}
+.s77-lab{position:absolute;top:30%;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;width:80%;pointer-events:none}
+.s77-lab svg{width:46px;height:46px;opacity:.55}
+.s77-lab b{font:900 clamp(15px,4.4vw,20px)/1.05 var(--display,system-ui);color:#173B40;text-align:center}
+.s77-lab small{font:700 12px/1.2 var(--body,system-ui);color:#4b6b70}
+.s77-dot{display:block;width:34px;height:34px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 0 rgba(0,0,0,.15)}
+.s77-jar .s74-in{position:absolute;left:12%;right:12%;bottom:12%;max-height:44%;overflow:hidden;align-content:flex-end}
+.s77-jar .s74-mini{width:24px;height:24px}
+.s77-mnum{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff;font:900 13px/1 var(--display,system-ui);color:#173B40}
+.s77-jar.s72-over .s77-glass{filter:drop-shadow(0 0 6px #FFC83A)}
+.s77-jar.s72-no{animation:s72no .4s}
+.s72-pc.s77-item{display:grid;place-items:center}
+.s72-pc.s77-item svg{width:100%;height:100%}
+.s77-sz{display:grid;place-items:center;width:100%;height:100%}
+.s77-num{font:900 clamp(28px,8vw,40px)/1 var(--display,system-ui);color:#173B40}
+/* v77 css end */
 </style>
 </head>
 <body>
@@ -20051,7 +20073,7 @@ function sortInto(bins, pieces, msgs){
   function drop(p, b){ if(G.locked || p.disabled) return;
     if(b.__k!==p.__k){ b.classList.remove("s72-no"); void b.offsetWidth; b.classList.add("s72-no"); P.back(p); answer(false, null); setPrompt(msgs.wrong(p, b), msgs.hint); return; }
     p.disabled = true; p.classList.remove("s72-sel"); if(sel===p) sel = null;
-    H.flyTo(p, b, function(){ p.remove(); var m = el("span", "s74-mini", img(p.__w)); $(".s74-in", b).appendChild(m); try{ sfx.tap(n0-left+1); }catch(e){} H.sayFirst(msgs.say(p));
+    H.flyTo(p, b, function(){ p.remove(); var m = el("span", "s74-mini", msgs.mini ? msgs.mini(p) : img(p.__w)); $(".s74-in", b).appendChild(m); try{ sfx.tap(n0-left+1); }catch(e){} H.sayFirst(msgs.say(p));
       left--; if(left===0){ if(msgs.done) msgs.done(); answer(true, msgs.box); } else if(msgs.next) setPrompt(msgs.next(left), msgs.hint); });
   }
   bins.forEach(function(b){ b.addEventListener("click", function(){ if(sel) drop(sel, b); else if(msgs.tapDrop) msgs.tapDrop(b); }); });
@@ -20121,7 +20143,7 @@ ENGINES.sounds = function(area, c){
   if(c.round%2===0){ if(c.a===1) return picnic(area, c); if(c.a===2) return soundBaskets(area, c); return rhymePairs(area, c); }
   G.tag = "read.phonics"; return OLD.apply(this, arguments);
 };
-window.__v74 = {picnic:picnic, soundBaskets:soundBaskets, rhymePairs:rhymePairs, pic:pic};
+window.__v74 = {picnic:picnic, soundBaskets:soundBaskets, rhymePairs:rhymePairs, pic:pic, sortInto:sortInto};
 })();
 /* v74 end */
 /* v75 start */
@@ -20312,6 +20334,87 @@ ENGINES.patterns = function(area, c){
 window.__v76 = {loadTrain:loadTrain, shapeTrain:shapeTrain, numberTrain:numberTrain};
 })();
 /* v76 end */
+/* v77 start */
+/* v77: Odd Bug Out rebuilt (owner 2026-11-29, game upgrade P1).
+   Bug jars: sort the bugs into the right jar (drag, or tap a bug then a jar).
+   Ages 2-3: by color (red bugs in the red jar). Ages 4-5: by kind (ladybugs, bees, butterflies) while colors try to trick
+   you, and big or small. Ages 6-7: odd and even numbers, animals / food / things, and numbers under 10 or 10 and up.
+   Other rounds keep "which one is different". Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.odd || !window.__v70 || !window.__v72 || !window.__v74 || !window.__v74.sortInto) return;
+var OLD = ENGINES.odd.__orig || ENGINES.odd, H = window.__v70, P = window.__v72, V = window.__v74;
+var COL = {red:"#E7466B", blue:"#3E9BDB", yellow:"#FFC83A", green:"#4DB35A", purple:"#8C5BD6", orange:"#FF9E3E"};
+function bug(kind, col, sc){
+  var s = sc ? ' style="transform:scale('+sc+')"' : '', b;
+  if(kind==="bee") b = '<ellipse cx="22" cy="20" rx="10" ry="8" fill="#DFF3FF" opacity=".9"/><ellipse cx="38" cy="18" rx="10" ry="8" fill="#DFF3FF" opacity=".9"/><ellipse cx="32" cy="38" rx="20" ry="15" fill="'+col+'"/><path d="M24 25v26M32 23v30M40 25v26" stroke="#173B40" stroke-width="5"/><circle cx="14" cy="36" r="7" fill="#173B40"/><circle cx="12" cy="34" r="2" fill="#fff"/><path d="M52 38l8 2-8 3z" fill="#173B40"/>';
+  else if(kind==="butterfly") b = '<ellipse cx="18" cy="22" rx="14" ry="12" fill="'+col+'"/><ellipse cx="46" cy="22" rx="14" ry="12" fill="'+col+'"/><ellipse cx="20" cy="44" rx="11" ry="10" fill="'+col+'" opacity=".85"/><ellipse cx="44" cy="44" rx="11" ry="10" fill="'+col+'" opacity=".85"/><circle cx="18" cy="22" r="4" fill="#fff" opacity=".7"/><circle cx="46" cy="22" r="4" fill="#fff" opacity=".7"/><rect x="29" y="14" width="6" height="40" rx="3" fill="#173B40"/><path d="M30 14q-4-8-8-10M34 14q4-8 8-10" stroke="#173B40" stroke-width="2" fill="none"/>';
+  else if(kind==="caterpillar") b = '<circle cx="12" cy="40" r="9" fill="'+col+'"/><circle cx="24" cy="36" r="9" fill="'+col+'"/><circle cx="36" cy="40" r="9" fill="'+col+'"/><circle cx="50" cy="32" r="11" fill="'+col+'"/><circle cx="54" cy="29" r="2.5" fill="#173B40"/><path d="M48 21l-3-7M54 21l3-7" stroke="#173B40" stroke-width="2"/><path d="M10 49v4M24 45v4M36 49v4" stroke="#173B40" stroke-width="2"/>';
+  else b = '<circle cx="32" cy="16" r="9" fill="#173B40"/><ellipse cx="32" cy="38" rx="22" ry="20" fill="'+col+'"/><path d="M32 18v40" stroke="#173B40" stroke-width="3"/><circle cx="22" cy="32" r="4" fill="#173B40"/><circle cx="42" cy="32" r="4" fill="#173B40"/><circle cx="23" cy="46" r="3.5" fill="#173B40"/><circle cx="41" cy="46" r="3.5" fill="#173B40"/><circle cx="29" cy="13" r="2" fill="#fff"/><circle cx="35" cy="13" r="2" fill="#fff"/>';
+  return '<svg viewBox="0 0 64 64" aria-hidden="true"'+s+'>'+b+'</svg>';
+}
+var KNAME = {ladybug:"ladybugs", bee:"bees", butterfly:"butterflies", caterpillar:"caterpillars"};
+function jarSVG(lid){ return '<svg class="s77-glass" viewBox="0 0 100 110" aria-hidden="true"><rect x="22" y="2" width="56" height="16" rx="5" fill="'+lid+'"/><path d="M18 22 H82 Q92 26 92 40 V94 Q92 106 78 106 H22 Q8 106 8 94 V40 Q8 26 18 22Z" fill="rgba(200,235,255,.45)" stroke="#9CC8EC" stroke-width="4"/><path d="M20 38 V90" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></svg>'; }
+function mkJar(k, label, lid, aria){ var b = el("button", "s74-bin s77-jar", jarSVG(lid)+'<span class="s77-lab">'+label+'</span><span class="s74-in"></span>'); b.type = "button"; b.__k = k; b.dataset.k = k; b.setAttribute("aria-label", aria); return b; }
+function mkItem(html, k, label, i, mini){ var p = el("button", "s72-pc s77-item", html); p.type = "button"; p.__k = k; p.__w = label; p.__mini = mini || html; p.dataset.k = k; p.setAttribute("aria-label", label); p.dataset.say = label; p.style.animationDelay = (i*0.06)+"s"; return p; }
+
+function sortRound(area, q, hint, jars, items, wrong){
+  setPrompt(q, hint); H.sayFirst([q]);
+  G.tag = "logic.sorting";
+  var row = el("div", "field s74-bins s77-row"), tray = el("div", "s72-tray");
+  jars.forEach(function(j){ row.appendChild(j); });
+  var pcs = shuffle(items); pcs.forEach(function(p, i){ p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); });
+  area.appendChild(row); area.appendChild(tray);
+  V.sortInto(jars, pcs, {box:row, hint:hint, wrong:wrong, mini:function(p){ return p.__mini; },
+    next:function(l){ return l===1 ? "One more!" : l+" more to sort!"; }, say:function(p){ return [p.__w]; },
+    done:function(){ jars.forEach(function(j){ j.classList.add("s77-full"); }); row.classList.add("s72-yay"); }});
+}
+
+function byColor(area, c){
+  var cs = shuffle(["red","blue","yellow","green"]).slice(0, 2), n = c.t>.5 ? 6 : 4, kind = c.t>.7 ? "butterfly" : "ladybug", items = [];
+  for(var i=0;i<n;i++){ var cc = cs[i % 2]; items.push(mkItem(bug(kind, COL[cc]), cc, cc+" "+kind, i)); }
+  var jars = cs.map(function(cc){ return mkJar(cc, '<i class="s77-dot" style="background:'+COL[cc]+'"></i>', COL[cc], cc+" jar"); });
+  sortRound(area, "Put each bug in its color jar!", cs[0].charAt(0).toUpperCase()+cs[0].slice(1)+" bugs go in the "+cs[0]+" jar.", jars, items, function(p, b){ return "That bug is "+p.__k+"!"; });
+}
+function byKind(area, c){
+  var ks = shuffle(["ladybug","bee","butterfly","caterpillar"]).slice(0, c.t>.5 ? 3 : 2), cols = Object.keys(COL), items = [], per = 2;
+  ks.forEach(function(k){ for(var i=0;i<per;i++){ var cc = pick(cols); items.push(mkItem(bug(k, COL[cc]), k, cc+" "+k, items.length)); } });
+  var jars = ks.map(function(k){ return mkJar(k, bug(k, "#9FB9BC"), "#9FB9BC", "jar for "+KNAME[k]); });
+  sortRound(area, "Sort the bugs into jars!", "Look at the kind of bug, not the color.", jars, items, function(p){ return "That's a "+p.__k+". Find its jar!"; });
+}
+function bySize(area, c){
+  var kind = pick(["ladybug","bee","butterfly"]), items = [], n = c.t>.5 ? 6 : 4;
+  for(var i=0;i<n;i++){ var big = i%2===0, cc = pick(Object.keys(COL)); items.push(mkItem('<span class="s77-sz">'+bug(kind, COL[cc], big ? 1 : .5)+'</span>', big ? "big" : "small", (big ? "big " : "small ")+kind, i, bug(kind, COL[cc], big ? 1 : .6))); }
+  var jars = [mkJar("big", "<b>Big</b>", "#FF9E3E", "jar for big bugs"), mkJar("small", "<b>Small</b>", "#1FB5A8", "jar for small bugs")];
+  sortRound(area, "Big bugs and small bugs!", "Look at how big each bug is.", jars, items, function(p){ return "That bug is "+p.__k+"."; });
+}
+function numItem(v, k, i){ return mkItem('<span class="s77-num">'+v+'</span>', k, String(v), i, '<span class="s77-mnum">'+v+'</span>'); }
+function oddEven(area, c){
+  var items = [], used = [], max = c.t>.5 ? 30 : 12; while(items.length<(c.t>.5 ? 6 : 4)){ var v = rand(1, max); if(used.indexOf(v)>=0) continue; if(items.filter(function(x){ return x.__k===(v%2 ? "odd" : "even"); }).length>=3) continue; used.push(v); items.push(numItem(v, v%2 ? "odd" : "even", items.length)); }
+  var jars = [mkJar("even", "<b>Even</b><small>2, 4, 6</small>", "#3E9BDB", "jar for even numbers"), mkJar("odd", "<b>Odd</b><small>1, 3, 5</small>", "#E7466B", "jar for odd numbers")];
+  sortRound(area, "Sort the numbers: odd or even?", "Even numbers can be split into two equal groups.", jars, items, function(p){ return p.__w+" is "+p.__k+"."; });
+}
+function tens(area, c){
+  var items = [], used = []; while(items.length<6){ var v = rand(1, 19); if(used.indexOf(v)>=0) continue; if(items.filter(function(x){ return x.__k===(v<10 ? "lo" : "hi"); }).length>=3) continue; used.push(v); items.push(numItem(v, v<10 ? "lo" : "hi", items.length)); }
+  var jars = [mkJar("lo", "<b>Under 10</b>", "#4DB35A", "jar for numbers under 10"), mkJar("hi", "<b>10 and up</b>", "#8C5BD6", "jar for numbers 10 and up")];
+  sortRound(area, "Under 10, or 10 and up?", "10 has a 1 and a 0. Numbers from 10 to 19 start with 1.", jars, items, function(p){ return p.__w+(p.__k==="lo" ? " is under 10." : " is 10 or more."); });
+}
+function groups(area, c){
+  var A = ["cow","pig","duck","dog","cat","lion","sheep","horse","frog","monkey"], F = ["apple","banana","pear","carrot","grapes","lemon","corn","peach"], T = ["ball","kite","boat","key","spoon","book","umbrella","coin"];
+  var pic = V.pic, set = [["animal", A, "Animals", "#4DB35A"], ["food", F, "Food", "#FF9E3E"], ["thing", T, "Things", "#3E9BDB"]], items = [];
+  set.forEach(function(g){ shuffle(g[1].filter(function(w){ return pic(w); })).slice(0, 2).forEach(function(w){ var h = pic(w).replace("<svg", '<svg aria-hidden="true"'); items.push(mkItem(h, g[0], w, items.length)); }); });
+  var jars = set.map(function(g){ return mkJar(g[0], "<b>"+g[2]+"</b>", g[3], "jar for "+g[2].toLowerCase()); });
+  sortRound(area, "Animals, food or things?", "Is it alive? Can you eat it?", jars, items, function(p){ return "A "+p.__w+" is "+(p.__k==="thing" ? "a thing" : p.__k==="food" ? "food" : "an animal")+"."; });
+}
+
+ENGINES.odd = function(area, c){
+  if(c.a===1){ if(c.round%2===0) return byColor(area, c); }
+  else if(c.a===2){ if(c.round===0 || c.round===2) return byKind(area, c); if(c.round===4) return bySize(area, c); }
+  else { if(c.round===0) return oddEven(area, c); if(c.round===2) return groups(area, c); if(c.round===4) return (c.t>.4 ? oddEven : tens)(area, c); }
+  G.tag = "logic.sorting"; return OLD.apply(this, arguments);
+};
+window.__v77 = {bug:bug, byColor:byColor, byKind:byKind, bySize:bySize, oddEven:oddEven, groups:groups, tens:tens};
+})();
+/* v77 end */
 
 })();
 </script>
