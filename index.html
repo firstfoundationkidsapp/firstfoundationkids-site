@@ -3260,6 +3260,7 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 /* v71 css end */
 
 
+
 /* v72 css start */
 /* ---------- v72: Shape Hunt (sorter, build a picture, shape detective) ---------- */
 .field.s72-box{display:block;min-height:0;padding:16px 12px 26px;margin:0 auto;width:min(100%,440px);border-radius:22px 22px 30px 30px;background:linear-gradient(#FF9E3E,#F07A1E);box-shadow:inset 0 -10px 0 rgba(0,0,0,.12),0 8px 0 rgba(23,59,64,.12)}
@@ -3292,6 +3293,36 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s72-found{font:900 24px/1 var(--display,system-ui);color:#173B40;margin-left:6px}
 @media (prefers-reduced-motion:reduce){.s72-in svg,.s72-no svg,.s72-yay,.s72-pc,.s72-hs,.s72-hs.wrong svg{animation:none}}
 /* v72 css end */
+
+
+
+/* v73 css start */
+/* ---------- v73: Letter Pond (letter fishing, big and little, ABC order) ---------- */
+.field.s73-pond{position:relative;display:block;width:min(100%,520px);height:clamp(230px,52vw,330px);min-height:0;margin:0 auto;padding:0;overflow:hidden;border-radius:30px;background:radial-gradient(ellipse at 50% 20%,#BFE8F7,#6FC3E6 70%,#4DA8D6);box-shadow:inset 0 -10px 0 rgba(0,0,0,.08)}
+.s73-fish{position:absolute;width:42%;max-width:190px;height:auto;aspect-ratio:3/2;border:0;padding:0;background:none;cursor:pointer;animation:s73swim 6s ease-in-out infinite alternate}
+.s73-fish.s73-flip{animation-direction:alternate-reverse}
+.s73-fish svg{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.s73-fish.s73-caught{animation:none}
+.s73-fish.s73-no svg{animation:s72no .4s}
+@keyframes s73swim{0%{margin-left:-4%;margin-top:0}50%{margin-top:6px}100%{margin-left:6%;margin-top:0}}
+.s73-bucket{position:relative;width:76px;height:76px}
+.s73-bucket svg{width:100%;height:100%}
+.s73-got{position:absolute;right:-24px;top:-6px;min-width:46px;height:34px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:#FFC83A;color:#173B40;font:900 20px/1 var(--display,system-ui);box-shadow:0 3px 0 #E5A70F}
+.s73-plop{animation:s72yay .4s}
+.field.s73-pads{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,3vw,20px);min-height:0;padding:14px;margin:0 auto;width:min(100%,520px);border-radius:28px;background:#BFE8F7}
+.s73-pad{position:relative;width:clamp(84px,24vw,112px);height:clamp(70px,19vw,92px);border:0;border-radius:50%;background:radial-gradient(ellipse at 40% 35%,#7BD08A,#3E9F52);box-shadow:0 5px 0 rgba(23,59,64,.18);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:4px;font:900 clamp(30px,8vw,42px)/1 var(--display,system-ui);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.s73-pad i{font-style:normal;color:#FFF3B0}
+.s73-pad.s72-in{background:radial-gradient(ellipse at 40% 35%,#A3E3A8,#4DB35A)}
+.s73-pad.s72-no{animation:s72no .4s}
+.s72-pc.s73-tile{display:grid;place-items:center;font:900 clamp(30px,9vw,44px)/1 var(--display,system-ui);color:#173B40}
+.field.s73-abc{display:flex;flex-wrap:nowrap;justify-content:center;gap:clamp(4px,1.6vw,10px);min-height:0;padding:14px 8px;margin:0 auto;width:min(100%,560px)}
+.s73-cell{flex:0 1 64px;min-width:0;height:clamp(52px,14vw,70px);border-radius:14px;display:grid;place-items:center;font:900 clamp(26px,7vw,38px)/1 var(--display,system-ui);color:#173B40}
+.s73-fixed{background:#DFF3DA;box-shadow:0 3px 0 rgba(23,59,64,.12)}
+.s73-slot{border:3px dashed #4C6B6F;background:#fff;cursor:pointer;padding:0}
+.s73-slot.s72-in{border-style:solid;border-color:#FFC83A;background:#FFF6C9}
+.s73-slot.s72-no{animation:s72no .4s}
+@media (prefers-reduced-motion:reduce){.s73-fish{animation:none}.s73-plop{animation:none}}
+/* v73 css end */
 </style>
 </head>
 <body>
@@ -19716,12 +19747,12 @@ function back(node){ node.style.transition = "transform .25s"; node.style.transf
 function playSlots(area, slots, pieces, msgs){
   var sel = null, left = slots.length;
   function open(){ return slots.filter(function(s){ return !s.__full; }); }
-  function choose(p){ if(G.locked || p.disabled) return; if(sel) sel.classList.remove("s72-sel"); sel = sel===p ? null : p; if(sel){ sel.classList.add("s72-sel"); H.sayFirst(["Find the "+p.__k+"!", p.__k]); } }
+  function choose(p){ if(G.locked || p.disabled) return; if(sel) sel.classList.remove("s72-sel"); sel = sel===p ? null : p; if(sel){ sel.classList.add("s72-sel"); H.sayFirst(msgs.pick ? msgs.pick(p.__k) : ["Find the "+p.__k+"!", p.__k]); } }
   function drop(p, s){
     if(G.locked || p.disabled) return;
     if(s.__k!==p.__k){ s.classList.remove("s72-no"); void s.offsetWidth; s.classList.add("s72-no"); back(p); answer(false, null); setPrompt(msgs.wrong(p.__k, s.__k), msgs.hint); return; }
     p.disabled = true; p.classList.remove("s72-sel"); if(sel===p) sel = null; s.__full = true;
-    H.flyTo(p, s, function(){ p.remove(); s.innerHTML = art(s.__k, p.__c); s.classList.add("s72-in"); try{ sfx.tap(slots.length-left+1); }catch(e){} H.sayFirst([s.__k]);
+    H.flyTo(p, s, function(){ p.remove(); if(msgs.fill) msgs.fill(s, p); else s.innerHTML = art(s.__k, p.__c); s.classList.add("s72-in"); try{ sfx.tap(slots.length-left+1); }catch(e){} H.sayFirst(msgs.say ? msgs.say(s.__k) : [s.__k]);
       left--; if(left===0){ msgs.done && msgs.done(); answer(true, msgs.box); } else if(msgs.next) setPrompt(msgs.next(left), msgs.hint); });
   }
   slots.forEach(function(s){ s.addEventListener("click", function(){ if(sel) drop(sel, s); }); });
@@ -19806,9 +19837,109 @@ ENGINES.shapes = function(area, c){
   else if(c.round%2===1) return detective(area, c);
   G.tag = "math.shapes"; return OLD.apply(this, arguments);
 };
-window.__v72 = {sorter:sorter, buildPic:buildPic, detective:detective};
+window.__v72 = {sorter:sorter, buildPic:buildPic, detective:detective, piece:piece, playSlots:playSlots, back:back};
 })();
 /* v72 end */
+/* v73 start */
+/* v73: Letter Pond rebuilt (owner 2026-11-29, game upgrade P1).
+   Ages 2-3: Letter fishing: fish swim in the pond with letters; catch the fish with the letter Pip asks for (sometimes two).
+   Ages 4-5: Letter fishing with big AND little letters ("catch both A's"), and Big and little: drag each little letter onto
+             its big letter lily pad.
+   Ages 6-7: ABC order: put letter tiles in order, or fill the missing letters in an alphabet run (extra tiles do not fit).
+             Other rounds keep the missing letter in a word.
+   Misses go through answer(false), so first-try stars and the learning record stay honest. */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.letters || !window.__v70 || !window.__v72) return;
+var OLD = ENGINES.letters.__orig || ENGINES.letters, H = window.__v70, P = window.__v72;
+var AZ = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split(""), EASY = "ABCMOPST".split("");
+var FISHC = ["#FF9E3E","#3E9BDB","#E7466B","#8C5BD6","#1FB5A8","#FFC83A","#4DB35A"];
+function sayL(L){ return (typeof LETTER_SAY!=="undefined" && LETTER_SAY[L]) || L.toLowerCase(); }
+function fishSVG(col, txt){ return '<svg viewBox="0 0 120 80" aria-hidden="true"><path d="M92 40 L118 18 L114 40 L118 62 Z" fill="'+col+'"/><ellipse cx="54" cy="40" rx="46" ry="32" fill="'+col+'"/><ellipse cx="54" cy="40" rx="46" ry="32" fill="url(#s73sh)" opacity=".25"/><circle cx="24" cy="32" r="6" fill="#fff"/><circle cx="23" cy="32" r="3" fill="#173B40"/><path d="M14 48 q6 5 12 0" stroke="#173B40" stroke-width="3" fill="none" stroke-linecap="round"/><text x="60" y="54" text-anchor="middle" font-family="var(--display,system-ui)" font-weight="900" font-size="40" fill="#fff" stroke="rgba(0,0,0,.25)" stroke-width="1.5">'+txt+'</text></svg>'; }
+var BUCKET = '<svg viewBox="0 0 80 80" aria-hidden="true"><path d="M10 22 H70 L62 74 H18 Z" fill="#3E9BDB"/><path d="M10 22 H70" stroke="#2A78B5" stroke-width="6" stroke-linecap="round"/><path d="M14 22 Q40 -8 66 22" stroke="#4C6B6F" stroke-width="4" fill="none"/></svg>';
+
+/* ---------- letter fishing ---------- */
+function fishing(area, c){
+  var set = c.a===1 ? EASY : AZ.filter(function(x){ return "QXZIL".indexOf(x)<0; }); /* little l and big I look alike */
+  var t = pick(set.filter(function(x){ return x!==G.__s73t; })), both = c.a===2, n = c.a===1 ? (c.t>.5 ? 5 : 4) : (c.t>.5 ? 7 : 6);
+  var two = c.a===1 && c.t>.5;
+  var targets = both ? [t, t.toLowerCase()] : (two ? [t, t] : [t]);
+  var others = shuffle(set.filter(function(x){ return x!==t; })).slice(0, n - targets.length).map(function(x){ return both && Math.random()<.5 ? x.toLowerCase() : x; });
+  var fish = shuffle(targets.concat(others)), want = targets.length, got = 0;
+  G.__s73t = t;
+  var q = both ? "Catch both "+t+"'s: big "+t+" and little "+t.toLowerCase()+"!" : (two ? "Catch the two "+t+" fish!" : "Catch the "+t+" fish!");
+  setPrompt(q, both ? "Big "+t+" and little "+t.toLowerCase()+" are the same letter." : "Tap the fish with the letter "+t+".");
+  H.sayFirst([q, "Hop to the letter "+t+"!", sayL(t).split("|")[0]]);
+  G.tag = "read.letters";
+  var pond = el("div", "field s73-pond"), bucket = el("div", "s73-bucket", BUCKET+'<b class="s73-got">0/'+want+'</b>');
+  bucket.setAttribute("aria-label", "Pip's bucket"); var cnt = $(".s73-got", bucket);
+  pond.insertAdjacentHTML("beforeend", '<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="s73sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient></defs></svg>');
+  var cols = fish.length>5 ? 3 : 2, lanes = Math.ceil(fish.length / cols);
+  fish.forEach(function(L, i){
+    var lane = Math.floor(i/cols), col = i%cols, b = el("button", "s73-fish", fishSVG(FISHC[i % FISHC.length], L)); b.type = "button";
+    b.setAttribute("aria-label", (L===L.toLowerCase() ? "little " : "")+L.toUpperCase()); b.dataset.say = sayL(L.toUpperCase()); b.dataset.l = L;
+    b.__ok = L.toUpperCase()===t && (!both || targets.indexOf(L)>=0);
+    b.style.top = (5 + lane * (88/lanes))+"%"; b.style.left = (5 + col * (92/cols))+"%"; b.style.width = (cols===3 ? 28 : 40)+"%";
+    b.style.animationDuration = (5 + (i*1.3)%3)+"s"; b.style.animationDelay = (-(i*0.9))+"s";
+    if(i%2) b.classList.add("s73-flip");
+    b.addEventListener("click", function(){ if(G.locked || b.disabled) return;
+      if(!b.__ok){ b.classList.remove("s73-no"); void b.offsetWidth; b.classList.add("s73-no"); answer(false, null); setPrompt("That fish has "+(L===L.toLowerCase() ? "little " : "")+L+".", "Look for "+t+(both ? " and "+t.toLowerCase() : "")+"."); return; }
+      b.disabled = true; b.classList.add("s73-caught"); H.flyTo(b, bucket, function(){ b.style.visibility = "hidden"; got++; cnt.textContent = got+"/"+want; bucket.classList.remove("s73-plop"); void bucket.offsetWidth; bucket.classList.add("s73-plop"); try{ sfx.boing(); }catch(e){}
+        if(got===want) answer(true, bucket); });
+    });
+    pond.appendChild(b); });
+  area.appendChild(pond); var row = el("div", "c70-row"); row.appendChild(bucket); area.appendChild(row);
+}
+
+/* ---------- big and little match (ages 4-5) ---------- */
+function bigLittle(area, c){
+  var k = c.t>.5 ? 4 : 3, set = AZ.filter(function(x){ return "QXZIL".indexOf(x)<0; });
+  if(c.t<.3) set = set.filter(function(x){ return "CKOPSUVWXZ".indexOf(x)>=0 || EASY.indexOf(x)>=0; }); /* look-alike pairs first */
+  var ls = shuffle(set).slice(0, k);
+  setPrompt("Big and little: make pairs!", "Drag each little letter to its big letter. Or tap the little letter, then the big one.");
+  H.sayFirst(["Big and little: make pairs!", "Find little "+ls[0].toLowerCase()+"."]);
+  G.tag = "read.letters";
+  var board = el("div", "field s73-pads"), tray = el("div", "s72-tray s73-tray");
+  var slots = shuffle(ls).map(function(L){ var s = el("button", "s73-pad", '<b>'+L+'</b><i></i>'); s.type = "button"; s.__k = L; s.dataset.k = L; s.setAttribute("aria-label", "Big "+L); s.dataset.say = sayL(L); board.appendChild(s); return s; });
+  var pcs = shuffle(ls).map(function(L, i){ var p = el("button", "s72-pc s73-tile", L.toLowerCase()); p.type = "button"; p.__k = L; p.dataset.k = L; p.setAttribute("aria-label", "Little "+L.toLowerCase()); p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(board); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:board, hint:"Big and little letters make the same sound.",
+    wrong:function(a, b){ return "Little "+a.toLowerCase()+" goes with big "+a+"."; }, next:function(l){ return l===1 ? "One more pair!" : l+" more pairs!"; },
+    fill:function(s, p){ $("i", s).textContent = s.__k.toLowerCase(); }, say:function(L){ return [sayL(L).split("|")[0]]; },
+    pick:function(L){ return ["Find little "+L.toLowerCase()+".", "Find big "+L+"."]; }, done:function(){ board.classList.add("s72-yay"); }});
+}
+
+/* ---------- ABC order (ages 6-7) ---------- */
+function abcOrder(area, c){
+  var run = c.t>.5 ? 6 : 4, st = rand(0, AZ.length - run), seq = AZ.slice(st, st + run);
+  var fill = c.t>.5;
+  var blanks = fill ? shuffle(seq.map(function(x, i){ return i; }).slice(1)).slice(0, c.t>.8 ? 3 : 2).sort(function(a, b){ return a-b; }) : seq.map(function(x, i){ return i; });
+  var q = fill ? "Fill in the missing letters!" : "Put the letters in ABC order!";
+  setPrompt(q, fill ? "Sing the ABC song in your head. Some tiles are extra!" : "Which letter comes first? Drag or tap the tiles into the boxes.");
+  H.sayFirst([q, "Put the letters in order!"]);
+  G.tag = "read.letters";
+  var line = el("div", "field s73-abc"), tray = el("div", "s72-tray s73-tray"), slots = [];
+  seq.forEach(function(L, i){
+    if(blanks.indexOf(i)<0){ line.appendChild(el("span", "s73-cell s73-fixed", L)); return; }
+    var s = el("button", "s73-cell s73-slot", ""); s.type = "button"; s.__k = L; s.dataset.k = L; s.setAttribute("aria-label", "Box "+(i+1)); line.appendChild(s); slots.push(s); });
+  var tiles = blanks.map(function(i){ return seq[i]; });
+  if(fill){ var near = AZ.filter(function(x){ return seq.indexOf(x)<0 && Math.abs(AZ.indexOf(x) - st) < run + 4; }); tiles = tiles.concat(shuffle(near).slice(0, 1)); }
+  var pcs = shuffle(tiles).map(function(L, i){ var p = el("button", "s72-pc s73-tile", L); p.type = "button"; p.__k = L; p.dataset.k = L; p.setAttribute("aria-label", L); p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(line); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:line, hint:"Say the alphabet from "+seq[0]+".",
+    wrong:function(a, b){ return a+" doesn't go there."; }, next:function(l){ return l===1 ? "One more letter!" : l+" more letters!"; },
+    fill:function(s, p){ s.textContent = s.__k; }, say:function(L){ return [sayL(L).split("|")[0]]; }, pick:function(L){ return [sayL(L).split("|")[0]]; },
+    done:function(){ line.classList.add("s72-yay"); pcs.forEach(function(p){ if(!p.disabled){ p.disabled = true; p.classList.add("s72-rest"); } }); }});
+}
+
+ENGINES.letters = function(area, c){
+  if(c.a===1){ if(c.round%2===0) return fishing(area, c); }
+  else if(c.a===2){ if(c.round===0 || c.round===3) return fishing(area, c); if(c.round===1 || c.round===4) return bigLittle(area, c); }
+  else if(c.round%2===0) return abcOrder(area, c);
+  G.tag = "read.letters"; return OLD.apply(this, arguments);
+};
+window.__v73 = {fishing:fishing, bigLittle:bigLittle, abcOrder:abcOrder};
+})();
+/* v73 end */
 
 })();
 </script>
