@@ -3357,6 +3357,20 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s74-card.s72-no{animation:s72no .4s}
 @media (prefers-reduced-motion:reduce){.s74-mini,.s74-bin.s72-no,.s74-card.s72-no{animation:none}}
 /* v74 css end */
+
+
+/* v75 css start */
+/* ---------- v75: Word Builder (letter twins, spell the picture, word families) ---------- */
+.field.s75-stage{display:flex;flex-direction:column;align-items:center;gap:10px;min-height:0;padding:8px}
+.s75-pic{display:block;width:clamp(90px,26vw,130px);height:clamp(90px,26vw,130px);animation:c70in .4s both}
+.s75-pic svg{width:100%;height:100%}
+.s75-line{display:flex;justify-content:center;gap:clamp(5px,1.8vw,10px);flex-wrap:nowrap;max-width:100%}
+.s73-cell.s75-cell{flex:0 1 66px;width:clamp(48px,14vw,66px);height:clamp(56px,16vw,74px);font-size:clamp(30px,8.5vw,44px);text-transform:none}
+.s75-cell i{font-style:normal;color:rgba(23,59,64,.18)}
+.s72-pc.s75-tile{text-transform:none}
+.s75-twin b{color:#fff}
+.s75-twin i{color:#FFF3B0}
+/* v75 css end */
 </style>
 </head>
 <body>
@@ -20084,6 +20098,110 @@ ENGINES.sounds = function(area, c){
 window.__v74 = {picnic:picnic, soundBaskets:soundBaskets, rhymePairs:rhymePairs, pic:pic};
 })();
 /* v74 end */
+/* v75 start */
+/* v75: Word Builder rebuilt for ages 2-7 (owner 2026-11-29, game upgrade P1). Grades keep their rounds.
+   Ages 2-3: Letter twins: drag each letter tile onto the same letter (or tap). Other rounds keep "find the same letter" and
+             "what letter does it start with".
+   Ages 4-5: Spell the picture with lowercase letter tiles: drag tiles into the boxes, or tap them in order. Easy levels show
+             faint helper letters in the boxes. Word families: change cat into hat by swapping the first letter.
+   Ages 6-7: Spell 4- and 5-letter picture words with extra tiles, word families, and drag in the missing letter.
+   A wrong letter is a gentle miss through answer(false), so first-try stars and the learning record stay honest. */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.words || !window.__v70 || !window.__v72 || !window.__v74) return;
+var OLD = ENGINES.words.__orig || ENGINES.words, H = window.__v70, P = window.__v72, pic = window.__v74.pic;
+var W3 = ["cat","dog","pig","cow","sun","bed","hen","hat","cup","box","bus","fox","bug","pen","net"];
+var W4 = ["fish","duck","frog","star","cake","kite","ball","boat","tree","leaf","book","lion","pear","corn","sock","drum","moon","ship","nest","goat","bear"];
+var W5 = ["apple","lemon","mango","onion","peach","sheep","tiger","zebra","horse","snake","mouse","spoon"];
+var FAM = [["cat","hat"],["hat","cat"],["hen","pen"],["pen","hen"],["fox","box"],["box","fox"],["rock","sock"],["sock","rock"],["bear","pear"],["pear","bear"],["goat","boat"],["boat","goat"],["bug","mug"],["dog","log"]];
+var ABC = "abcdefghiklmnoprstuw".split("");
+function img(w){ return pic(w).replace("<svg", '<svg aria-hidden="true"'); }
+function has(w){ return !!pic(w); }
+function last(key, list){ var u = G.__s75u = G.__s75u || [], name = function(x){ return typeof x==="string" ? x : x.join(""); };
+  var ok = list.filter(function(x){ var n = typeof x==="string" ? [x] : x; return !n.some(function(w){ return u.indexOf(w)>=0; }); });
+  var v = pick(ok.length ? ok : list); (typeof v==="string" ? [v] : v).forEach(function(w){ u.push(w); }); return v; }
+function sayL(L){ return (typeof LETTER_SAY!=="undefined" && LETTER_SAY[L.toUpperCase()]) || L; }
+
+/* spell a word: slots in order; tiles go by drag to any box, or by tap to the next empty box */
+function spell(area, word, opt){
+  opt = opt || {}; var need = word.split(""), fixed = opt.fixed || [];
+  var stage = el("div", "field s75-stage"); stage.innerHTML = '<span class="s75-pic">'+img(opt.picW || word)+'</span>';
+  var line = el("div", "s75-line"), slots = [];
+  need.forEach(function(L, i){
+    if(fixed.indexOf(i)>=0){ line.appendChild(el("span", "s73-cell s73-fixed s75-cell", L)); return; }
+    var s = el("button", "s73-cell s73-slot s75-cell", opt.ghost ? '<i>'+L+'</i>' : ""); s.type = "button"; s.__k = L; s.__i = i; s.dataset.k = L; s.setAttribute("aria-label", "Letter box "+(i+1)); line.appendChild(s); slots.push(s); });
+  stage.appendChild(line); area.appendChild(stage);
+  var tiles = slots.map(function(s){ return s.__k; });
+  var extra = opt.extra||0, pool = ABC.filter(function(x){ return need.indexOf(x)<0; });
+  if(opt.distract) tiles = tiles.concat(opt.distract); else tiles = tiles.concat(shuffle(pool).slice(0, extra));
+  var tray = el("div", "s72-tray s75-tray"), pcs = shuffle(tiles).map(function(L, i){ var p = el("button", "s72-pc s73-tile s75-tile", L); p.type = "button"; p.__k = L; p.dataset.k = L; p.setAttribute("aria-label", "letter "+L); p.dataset.say = sayL(L); p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  var left = slots.length, busy = 0;
+  function open(){ return slots.filter(function(s){ return !s.__full; }); }
+  function miss(p, s){ if(s){ s.classList.remove("s72-no"); void s.offsetWidth; s.classList.add("s72-no"); } P.back(p); answer(false, null);
+    setPrompt(opt.wrongMsg ? opt.wrongMsg(p.__k) : "Not "+p.__k+" there. Say "+word+" slowly.", opt.hint || "Listen for each sound: "+need.join(" - ")); }
+  function drop(p, s){ if(G.locked || p.disabled) return; if(!s) return;
+    if(s.__k!==p.__k) return miss(p, s);
+    p.disabled = true; s.__full = true; busy++;
+    H.flyTo(p, s, function(){ busy--; p.remove(); s.innerHTML = s.__k; s.classList.add("s72-in"); try{ tone(500 + (slots.length-left)*70, 0, .08, "triangle", .09); }catch(e){} H.sayFirst([sayL(s.__k).split("|")[0]]);
+      left--; if(left===0){ line.classList.add("s72-yay"); pcs.forEach(function(x){ if(!x.disabled){ x.disabled = true; x.classList.add("s72-rest"); } }); if(opt.done) opt.done(); H.sayFirst([word]); answer(true, line); } });
+  }
+  pcs.forEach(function(p){ P.piece(p, open, function(s){ drop(p, s); }, function(){ if(G.locked || p.disabled) return; var o = open(); if(o.length) drop(p, o[0]); }); });
+  slots.forEach(function(s){ s.addEventListener("click", function(){ var sel = $(".s72-pc.s72-sel", tray); if(sel) drop(sel, s); }); });
+}
+
+/* ages 2-3: letter twins */
+function twins(area, c){
+  var set = "ABCDEMOPST".split(""), k = c.t>.5 ? 3 : 2, ls = shuffle(set).slice(0, k);
+  G.tag = "read.letters";
+  setPrompt("Find the letter twins!", "Drag each letter onto the same letter. Or tap a letter, then its twin.");
+  H.sayFirst(["Find the letter twins!", "Find the same letter!"]);
+  var board = el("div", "field s73-pads"), tray = el("div", "s72-tray");
+  var slots = shuffle(ls).map(function(L){ var s = el("button", "s73-pad s75-twin", '<b>'+L+'</b><i></i>'); s.type = "button"; s.__k = L; s.dataset.k = L; s.setAttribute("aria-label", L); board.appendChild(s); return s; });
+  var pcs = shuffle(ls).map(function(L, i){ var p = el("button", "s72-pc s73-tile", L); p.type = "button"; p.__k = L; p.dataset.k = L; p.setAttribute("aria-label", L); p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(board); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:board, hint:"Look at the shape of the letter.",
+    wrong:function(a, b){ return "That's "+a+". Find the other "+a+"!"; }, next:function(l){ return l===1 ? "One more!" : l+" more!"; },
+    fill:function(s){ $("i", s).textContent = s.__k; }, say:function(L){ return [sayL(L).split("|")[0]]; }, pick:function(L){ return [sayL(L).split("|")[0]]; },
+    done:function(){ board.classList.add("s72-yay"); }});
+}
+
+function build(area, c, list){
+  var w = last("b", list.filter(has));
+  G.tag = "read.spelling";
+  var ghost = c.a===2 && c.t<.35, extra = c.a===2 ? (c.t<.35 ? 0 : c.t<.7 ? 1 : 2) : (c.t<.5 ? 1 : 2);
+  setPrompt("Spell "+w+"!", ghost ? "Drag the letters onto the matching faint letters." : "Drag the letters into the boxes, or tap them in order.");
+  H.sayFirst(["Let's build "+w+"! Tap the letters in order.", "Build the word "+w+"!", "Let's spell "+w+"! Tap the letters in order.", w]);
+  spell(area, w, {ghost:ghost, extra:extra});
+}
+
+function family(area, c){
+  var f = last("f", FAM.filter(function(x){ return has(x[0]) && has(x[1]) && (c.a===3 || x[1].length===3); })), from = f[0], to = f[1];
+  G.tag = "read.phonics";
+  var keep = [], i; for(i=1;i<to.length;i++) keep.push(i);
+  var others = shuffle(ABC.filter(function(x){ return x!==to[0] && x!==from[0]; })).slice(0, c.t>.5 ? 2 : 1);
+  setPrompt('Change <b>'+from+'</b> into <b>'+to+'</b>!', "Swap the first letter. Listen: "+from+" ... "+to+".");
+  H.sayFirst(["Change "+from+" into "+to+"!", "Which one rhymes with "+from+"?", to]);
+  spell(area, to, {fixed:keep, distract:[from[0]].concat(others), wrongMsg:function(L){ return L===from[0] ? "That makes "+from+" again!" : "That makes "+L+to.slice(1)+"."; }, hint:"Say "+to+". What sound comes first?"});
+}
+
+function missing(area, c){
+  var w = last("m", W4.filter(has)), i = rand(0, w.length-1), keep = [];
+  for(var j=0;j<w.length;j++) if(j!==i) keep.push(j);
+  G.tag = "read.spelling";
+  setPrompt("Which letter is missing?", "Say "+w+" slowly and listen for each sound.");
+  H.sayFirst(["Which letter is missing from "+w+"?", "Which letter is missing?"]);
+  spell(area, w, {fixed:keep, distract:shuffle(ABC.filter(function(x){ return w.indexOf(x)<0; })).slice(0, 3), hint:"Say "+w+" slowly."});
+}
+
+ENGINES.words = function(area, c){
+  if(c.a===1){ G.tag = "read.letters"; if(c.round===0 || c.round===3) return twins(area, c); return OLD.apply(this, arguments); }
+  if(c.a===2){ if(c.round===1 || c.round===3) return family(area, c); return build(area, c, W3); }
+  if(c.a===3){ if(c.round===1) return family(area, c); if(c.round===3) return missing(area, c); return build(area, c, c.t>.6 && c.round===4 ? W5 : W4); }
+  return OLD.apply(this, arguments);
+};
+window.__v75 = {spell:spell, twins:twins, family:family, missing:missing};
+})();
+/* v75 end */
 
 })();
 </script>
