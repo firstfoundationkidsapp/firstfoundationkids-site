@@ -3551,6 +3551,27 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s72-pc.s82-tile{display:grid;place-items:center;font:900 clamp(24px,7vw,34px)/1 var(--display,system-ui);color:#173B40}
 @media (prefers-reduced-motion:reduce){.s82-pip{transition:none}.s82-pip.s82-jump{animation:none}}
 /* v82 css end */
+
+
+
+/* v83 css start */
+/* ---------- v83: Dot Dice (roll, quick look, dice target) ---------- */
+.field.s83-table{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:150px;margin:0 auto;padding:16px 10px;width:min(100%,520px);border-radius:26px;background:radial-gradient(ellipse at 50% 30%,#4DB35A,#2E8A45);box-shadow:inset 0 0 0 8px #9A6A44}
+.s83-row{display:flex;flex-wrap:nowrap;max-width:100%;justify-content:center;gap:clamp(10px,3vw,18px);min-height:clamp(70px,20vw,100px)}
+.s83-die{display:block;flex:0 1 auto;min-width:0;aspect-ratio:1;width:clamp(58px,17vw,96px);height:clamp(58px,17vw,96px);transition:transform .07s;border-radius:18px}
+.s83-die svg{width:100%;height:100%;filter:drop-shadow(0 5px 0 rgba(0,0,0,.18))}
+.s83-die.s83-land{animation:s72pop .3s both}
+.s83-die[role=button]{cursor:pointer}
+.s83-die.s83-pick{box-shadow:0 0 0 5px #FFC83A;transform:translateY(-6px)}
+.s83-cloud{position:absolute;inset:8%;display:none;align-items:center;justify-content:center;pointer-events:none}
+.s83-cloud svg{width:min(90%,320px);height:auto}
+.s83-hide .s83-cloud{display:flex;animation:s72pop .35s both}
+.s83-hide .s83-row{visibility:hidden}
+.s83-goal{display:flex;flex-direction:column;align-items:center;justify-content:center;width:84px;height:84px;border-radius:50%;background:#FFC83A;box-shadow:0 4px 0 #E5A70F}
+.s83-goal b{font:900 38px/1 var(--display,system-ui);color:#173B40}
+.s83-goal small{font:700 12px/1 var(--body,system-ui);color:#173B40}
+.s83-roll{font-size:22px;min-width:150px}
+/* v83 css end */
 </style>
 </head>
 <body>
@@ -20926,6 +20947,72 @@ ENGINES.numpond = function(area, c){
 window.__v82 = {path:path};
 })();
 /* v82 end */
+/* v83 start */
+/* v83: Dot Dice rebuilt (owner 2026-11-29, game upgrade P2).
+   Roll the dice yourself: tap Roll! and the dice tumble. Then say how many dots.
+   Quick look: at higher levels the dice hide under a cloud after a short look, so children learn to see amounts at a glance.
+   Ages 2-3: one die (1 to 3, then up to 4). Ages 4-5: one or two dice, quick look at higher levels.
+   Ages 6-7: Dice target: roll three or four dice, then pick two dice that add up to the target number.
+   Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.dice || !window.__v70) return;
+var OLD = ENGINES.dice.__orig || ENGINES.dice, H = window.__v70;
+function tumble(row, vals, done){
+  var dice = vals.map(function(){ var d = el("span", "s83-die", dieSVG(rand(1, 6))); row.appendChild(d); return d; });
+  if(reduce){ dice.forEach(function(d, i){ d.innerHTML = dieSVG(vals[i]); }); return done(dice); }
+  var t = 0, id = setInterval(function(){ t++; dice.forEach(function(d){ d.innerHTML = dieSVG(rand(1, 6)); d.style.transform = "rotate("+rand(-30, 30)+"deg)"; });
+    try{ tone(300 + t*20, 0, .03, "square", .03); }catch(e){}
+    if(t>=8){ clearInterval(id); dice.forEach(function(d, i){ d.innerHTML = dieSVG(vals[i]); d.style.transform = ""; d.classList.add("s83-land"); }); done(dice); } }, 70);
+  onCleanup(function(){ clearInterval(id); });
+}
+function stage(area, label){
+  var f = el("div", "field s83-table"), row = el("div", "s83-row"), cloud = el("div", "s83-cloud", '<svg viewBox="0 0 120 70" aria-hidden="true"><path d="M30 62 Q6 62 8 44 Q10 28 28 30 Q32 10 54 12 Q72 4 84 22 Q108 20 110 42 Q112 62 90 62Z" fill="#fff" stroke="#CFE3E0" stroke-width="4"/></svg>');
+  f.appendChild(row); f.appendChild(cloud); area.appendChild(f);
+  var r = el("div", "c70-row"), btn = el("button", "btn btn-go s83-roll", label || "Roll!"); btn.type = "button"; r.appendChild(btn); area.appendChild(r);
+  return {f:f, row:row, cloud:cloud, btn:btn, r:r};
+}
+function howMany(area, c){
+  var n = c.a===1 ? 1 : (c.t>.45 || c.round>=3 ? 2 : 1), max = c.a===1 ? (c.t>.5 ? 4 : 3) : 6;
+  var vals = []; for(var i=0;i<n;i++) vals.push(rand(1, max));
+  var sum = vals.reduce(function(s, v){ return s+v; }, 0), flash = (c.a===1 && c.t>.7) || (c.a===2 && c.t>.35 && c.round%2===1);
+  G.tag = "math.count";
+  setPrompt("Roll the dice!", "Tap Roll! Then count the dots."); H.sayFirst(["Roll the dice!", n>1 ? "How many dots on all the dice?" : "How many dots?"]);
+  var s = stage(area);
+  s.btn.addEventListener("click", function(){ if(s.btn.disabled || G.locked) return; s.btn.disabled = true;
+    tumble(s.row, vals, function(){ s.r.remove();
+      var q = n>1 ? "How many dots on all the dice?" : "How many dots?";
+      if(flash){ setPrompt("Quick look!", "Remember how many dots you see..."); setTimeout(function(){ if(G.locked) return; s.f.classList.add("s83-hide"); setPrompt(q, "The dice are hiding! How many dots did you see?"); H.sayFirst([q]); numChoices(area, sum, near(sum, c.a===1 ? 2 : 3, 1, 12)); }, c.a===1 ? 1800 : 1300); }
+      else { setPrompt(q, n>1 ? "Start with the bigger die, then count on." : "Try to see it without counting."); H.sayFirst([q]); numChoices(area, sum, near(sum, c.a===1 ? 2 : 3, 1, 12)); }
+    }); });
+}
+function target(area, c){
+  var n = c.t>.5 ? 4 : 3, vals = [], i, j;
+  var a, b, T, g = 0, lo = c.t>.5 ? 7 : 5;
+  do{ vals = []; for(i=0;i<n;i++) vals.push(rand(1, 6)); a = rand(0, n-1); do{ b = rand(0, n-1); }while(b===a); T = vals[a] + vals[b]; }while(T<lo && g++<60);
+  G.tag = "math.add";
+  setPrompt("Dice target: "+T+"!", "Roll, then tap two dice that add up to "+T+"."); H.sayFirst(["Which two make "+T+"?", "Make "+T+"!"]);
+  var s = stage(area), picked = [];
+  s.f.insertBefore(el("div", "s83-goal", '<b>'+T+'</b><small>target</small>'), s.row);
+  s.btn.addEventListener("click", function(){ if(s.btn.disabled || G.locked) return; s.btn.disabled = true;
+    tumble(s.row, vals, function(dice){ s.r.remove(); setPrompt("Which two dice make "+T+"?", "Tap two dice.");
+      dice.forEach(function(d, k){ d.setAttribute("role", "button"); d.tabIndex = 0; d.setAttribute("aria-label", vals[k]+" dots"); d.dataset.v = vals[k];
+        var go = function(){ if(G.locked) return; var at = picked.indexOf(k); if(at>=0){ picked.splice(at, 1); d.classList.remove("s83-pick"); return; }
+          picked.push(k); d.classList.add("s83-pick"); try{ sfx.tap(picked.length); }catch(e){}
+          if(picked.length===2){ var sm = vals[picked[0]] + vals[picked[1]];
+            if(sm===T){ answer(true, s.f); return; }
+            answer(false, null); setPrompt(vals[picked[0]]+" + "+vals[picked[1]]+" = "+sm+", not "+T+".", "Try two other dice.");
+            setTimeout(function(){ if(G.locked) return; picked.forEach(function(x){ dice[x].classList.remove("s83-pick"); }); picked = []; }, 700); } };
+        d.addEventListener("click", go); d.addEventListener("keydown", function(e){ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); go(); } }); });
+    }); });
+}
+ENGINES.dice = function(area, c){
+  if(c.a===3 && c.round%2===0) return target(area, c);
+  if(c.a<3) return howMany(area, c);
+  G.tag = "math.add"; return OLD.apply(this, arguments);
+};
+window.__v83 = {howMany:howMany, target:target};
+})();
+/* v83 end */
 
 })();
 </script>
