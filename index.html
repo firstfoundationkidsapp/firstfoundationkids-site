@@ -3755,6 +3755,39 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s89-spot.s72-over{background:#FFF6C9}
 .s89-spot.s72-no{animation:s72no .4s}
 /* v89 css end */
+
+
+/* v90 css start */
+/* ---------- v90: Word Workshop (one or many, rhyme houses, nouns and verbs, plural maker) ---------- */
+.s90-bl{font:900 clamp(16px,4.6vw,20px)/1.1 var(--display,system-ui);color:#173B40}
+.s90-nv small{font:700 11px/1.1 var(--body,system-ui);color:#4b6b70;text-align:center}
+.s74-bin.s90-one,.s74-bin.s90-many,.s74-bin.s90-noun,.s74-bin.s90-verb,.s74-bin.s90-house{flex:0 1 170px;min-height:150px}
+.s74-bin.s90-one{background:linear-gradient(#FFF1DC,#FFE1BF)}
+.s74-bin.s90-many{background:linear-gradient(#E6F6E8,#C6EBCB)}
+.s74-bin.s90-noun{background:linear-gradient(#E6F0FF,#C8DCFA)}
+.s74-bin.s90-verb{background:linear-gradient(#FFE6EF,#FFC8D8)}
+.s74-bin.s90-house{background:#F3FAF8}
+.s74-bin.s90-house>svg{width:80%;height:auto}
+.s90-hw{font:900 clamp(20px,5.6vw,26px)/1 var(--display,system-ui);color:#173B40;margin-top:4px}
+.s90-dot{display:flex;gap:4px;margin:4px 0}
+.s90-dot i{width:14px;height:14px;border-radius:50%;background:#FF8A3D}
+.s90-mats .s74-bin.s72-over,.s90-houses .s74-bin.s72-over,.s90-nv .s74-bin.s72-over{box-shadow:inset 0 0 0 4px #FFC83A}
+.s72-pc.s90-grp{width:clamp(84px,24vw,112px);height:clamp(70px,20vw,92px);padding:4px;display:grid;place-items:center}
+.s90-grp .g46grp{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px;width:100%;height:100%}
+.s90-grp .g46grp span{display:block;width:30%;max-width:34px}
+.s90-grp .g46grp.n1 span{width:62%;max-width:56px}
+.s90-grp .g46grp svg{width:100%;height:auto;display:block}
+.s72-pc.s90-word{width:auto;min-width:clamp(70px,20vw,96px);height:clamp(50px,13vw,60px);padding:4px 14px;font:900 clamp(20px,5.6vw,26px)/1 var(--display,system-ui);color:#173B40;background:#FFF9E6;white-space:nowrap}
+.s90-mw{display:inline-block;font:900 13px/1 var(--display,system-ui);color:#173B40;background:#fff;border-radius:8px;padding:3px 6px}
+.field.s90-pl{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:0;padding:12px 6px}
+.s90-plrow{display:flex;align-items:center;gap:2px}
+.s90-base{font:900 clamp(28px,8vw,38px)/1 var(--display,system-ui);color:#173B40;min-width:3.2em;text-align:right}
+.s90-end{min-width:clamp(56px,15vw,72px);height:clamp(44px,12vw,54px);border:3px dashed #9FB9BC;border-radius:12px;background:#fff;font:900 clamp(26px,7vw,34px)/1 var(--display,system-ui);color:#CFE3E0;cursor:pointer;display:grid;place-items:center;padding:0 6px}
+.s90-end.s72-in{border:3px solid #FFC83A;background:#FFF6C9;color:#E8662E;animation:s72pop .25s both}
+.s90-end.s72-over{background:#FFF6C9}
+.s90-end.s72-no{animation:s72no .4s}
+.s72-pc.s90-suf{width:auto;min-width:64px;height:clamp(50px,13vw,60px);padding:4px 14px;font:900 clamp(24px,6.4vw,30px)/1 var(--display,system-ui);color:#E8662E;background:#FFF9E6}
+/* v90 css end */
 </style>
 </head>
 <body>
@@ -21685,6 +21718,103 @@ ENGINES.sightwords = function(area, c){
 window.__v89 = {labels:labels, wordNet:wordNet, build:build, sentences:sentences};
 })();
 /* v89 end */
+/* v90 start */
+/* v90: Word Workshop rebuilt (owner 2026-11-29, game upgrade P2).
+   Ages 2-3: One or many? Drag each picture to the "one" mat or the "many" mat.
+   Ages 4-5: Rhyme houses: drag each word to the house it rhymes with (Pip says every word).
+   Ages 6-7: Naming words and action words: sort words into the noun box and the verb box.
+             Plural maker: drag -s or -es onto the end of each word.
+   Odd rounds keep the old rounds. Grades 1-3 keep their own rounds. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.grammar || !window.__v70 || !window.__v72 || !window.__v74 || !window.__v74.sortInto || typeof MF_PICS==="undefined" || typeof g46Grp!=="function") return;
+var OLD = ENGINES.grammar.__orig || ENGINES.grammar, H = window.__v70, P = window.__v72, V = window.__v74;
+function fresh(key, list){ var u = G["__s90"+key] = G["__s90"+key] || []; var l = list.filter(function(x){ return u.indexOf(x)<0; }); if(l.length<2){ u.length = 0; l = list.slice(); } return l; }
+function mark(key, xs){ var u = G["__s90"+key] = G["__s90"+key] || []; xs.forEach(function(x){ u.push(x); }); }
+function bin(k, cls, html, label){ var b = el("button", "s74-bin "+cls, html+'<span class="s74-in"></span>'); b.type = "button"; b.__k = k; b.dataset.k = k; b.setAttribute("aria-label", label); return b; }
+function run(area, q, hint, row, bins, items, wrong, tag, sayP){
+  setPrompt(q, hint); H.sayFirst([q]); G.tag = tag;
+  var tray = el("div", "s72-tray"); items = shuffle(items); items.forEach(function(p, i){ p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); });
+  area.appendChild(row); area.appendChild(tray);
+  V.sortInto(bins, items, {box:row, hint:hint, wrong:wrong, mini:function(p){ return p.__mini; }, say:sayP || function(p){ return [p.__w]; },
+    next:function(l){ return l===1 ? "One more!" : l+" more!"; }, done:function(){ row.classList.add("s72-yay"); }});
+}
+
+/* ---------- ages 2-3: one or many ---------- */
+function oneMany(area, c){
+  var pics = shuffle(fresh("om", MF_PICS.filter(function(x){ return x.svg; }))).slice(0, 2), items = [];
+  mark("om", pics);
+  var plan = c.t>.5 ? [[0, false], [0, true], [1, false], [1, true]] : [[0, false], [1, true]];
+  plan.forEach(function(pl){ var it = pics[pl[0]], many = pl[1], cnt = many ? rand(3, 5) : 1, k = many ? "many" : "one";
+    var p = el("button", "s72-pc s90-grp", g46Grp(it.svg, cnt)); p.type = "button"; p.__k = k; p.__w = many ? cnt+" "+it.pl : "one "+it.w; p.__mini = it.svg.replace("<svg", '<svg aria-hidden="true"');
+    p.dataset.k = k; p.setAttribute("aria-label", p.__w); p.dataset.say = p.__w; items.push(p); });
+  var row = el("div", "field s74-bins s90-mats");
+  var one = '<span class="s90-dot"><i></i></span>', many = '<span class="s90-dot"><i></i><i></i><i></i></span>';
+  var bins = [bin("one", "s90-one", '<b class="s90-bl">One</b>'+one, "One mat"), bin("many", "s90-many", '<b class="s90-bl">Many</b>'+many, "Many mat")];
+  bins.forEach(function(b){ row.appendChild(b); });
+  run(area, "One or many?", "Just one goes on the One mat. Lots go on the Many mat.", row, bins, items, function(p){ return p.__k==="one" ? "That's just one!" : "That's more than one. That's many!"; }, "read.grammar");
+}
+
+/* ---------- ages 4-5: rhyme houses ---------- */
+var HOUSE = function(col){ return '<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M8 34 L50 4 L92 34Z" fill="'+col+'"/><rect x="16" y="32" width="68" height="36" rx="4" fill="#FFF7EC"/><rect x="42" y="44" width="16" height="24" rx="3" fill="#9A6A44"/></svg>'; };
+function rhymeHouses(area, c){
+  if(typeof WW_RHY==="undefined") return OLD.apply(this, arguments);
+  var fams = shuffle(fresh("rh", WW_RHY.filter(function(r){ return r[1].length>=2; }))).slice(0, 2); mark("rh", fams);
+  var n = c.t>.5 ? 3 : 2, items = [], cols = ["#FF8FC1", "#3E9BDB"];
+  fams.forEach(function(r){ shuffle(r[1].slice()).slice(0, Math.min(n, r[1].length)).forEach(function(w){
+    var p = el("button", "s72-pc s90-word", w); p.type = "button"; p.__k = r[0]; p.__w = w; p.__mini = '<b class="s90-mw">'+w+'</b>'; p.dataset.k = r[0]; p.setAttribute("aria-label", w); p.dataset.say = w; items.push(p); }); });
+  var row = el("div", "field s74-bins s90-houses"), bins = fams.map(function(r, i){ return bin(r[0], "s90-house", HOUSE(cols[i])+'<b class="s90-hw">'+r[0]+'</b>', r[0]+" house"); });
+  bins.forEach(function(b){ row.appendChild(b); });
+  bins.forEach(function(b){ $(".s90-hw", b).addEventListener("click", function(){ H.sayFirst([b.__k]); }); });
+  run(area, "Which house does each word rhyme with?", "Say the word and the house word. Do they sound the same at the end?", row, bins, items,
+    function(p, b){ return p.__w+" and "+b.__k+" don't rhyme. Try the other house!"; }, "read.phonics", function(p){ return [p.__w]; });
+  H.sayFirst(["Rhyme houses! "+fams[0][0]+", and "+fams[1][0]+"."]);
+}
+
+/* ---------- ages 6-7: nouns and verbs ---------- */
+var NOUNS = ["dog","school","teacher","apple","park","pencil","baby","kitchen","sister","beach","truck","frog","tree","pool","giraffe","pillow"];
+var VERBS = ["jump","swim","climb","eat","throw","sing","build","run","write","laugh","ride","crawl","shine","bounce","cook","float"];
+function nounVerb(area, c){
+  var n = c.t>.5 ? 3 : 2, ns = shuffle(fresh("nn", NOUNS)).slice(0, n), vs = shuffle(fresh("vv", VERBS)).slice(0, n), items = [];
+  mark("nn", ns); mark("vv", vs);
+  ns.forEach(function(w){ items.push(word(w, "noun")); }); vs.forEach(function(w){ items.push(word(w, "verb")); });
+  function word(w, k){ var p = el("button", "s72-pc s90-word", w); p.type = "button"; p.__k = k; p.__w = w; p.__mini = '<b class="s90-mw">'+w+'</b>'; p.dataset.k = k; p.setAttribute("aria-label", w); p.dataset.say = w; return p; }
+  var row = el("div", "field s74-bins s90-nv");
+  var bins = [bin("noun", "s90-noun", '<b class="s90-bl">Nouns</b><small>person, place or thing</small>', "Noun box"), bin("verb", "s90-verb", '<b class="s90-bl">Verbs</b><small>action words</small>', "Verb box")];
+  bins.forEach(function(b){ row.appendChild(b); });
+  run(area, "Sort the nouns and the verbs!", "Can you do it? Then it's a verb. Can you see or touch it? Then it's a noun.", row, bins, items,
+    function(p){ return p.__k==="noun" ? "“"+p.__w+"” names a thing. It's a noun!" : "“"+p.__w+"” is something you can do. It's a verb!"; }, "read.grammar");
+}
+/* ---------- ages 6-7: plural maker ---------- */
+var PL = [["cat","s"],["box","es"],["bus","es"],["dog","s"],["dish","es"],["fox","es"],["hat","s"],["lunch","es"],["bird","s"],["peach","es"],["cup","s"],["brush","es"],["frog","s"],["glass","es"],["bed","s"],["watch","es"]];
+function plurals(area, c){
+  var n = c.t>.5 ? 4 : 3, ws = shuffle(fresh("pl", PL)).slice(0, n); mark("pl", ws);
+  if(!ws.some(function(w){ return w[1]==="es"; })) ws[0] = pick(PL.filter(function(x){ return x[1]==="es"; }));
+  if(!ws.some(function(w){ return w[1]==="s"; })) ws[ws.length-1] = pick(PL.filter(function(x){ return x[1]==="s"; }));
+  G.tag = "read.grammar";
+  var q = "Make each word mean more than one!"; setPrompt(q, "Drag -s or -es to the end. After s, x, ch or sh, add -es."); H.sayFirst([q]);
+  var list = el("div", "field s90-pl"), slots = ws.map(function(w){ var r = el("div", "s90-plrow"), s = el("button", "s90-end", "?"); s.type = "button"; s.__k = w[1]; s.dataset.k = w[1]; s.__w = w[0]; s.setAttribute("aria-label", "End of "+w[0]);
+    r.appendChild(el("b", "s90-base", w[0])); r.appendChild(s); list.appendChild(r); return s; });
+  var tray = el("div", "s72-tray"), pcs = [];
+  ws.concat([[null, "s"], [null, "es"]]).forEach(function(w, i){ var p = el("button", "s72-pc s90-suf", "-"+w[1]); p.type = "button"; p.__k = w[1]; p.dataset.k = w[1]; p.setAttribute("aria-label", "ending "+w[1]); p.dataset.say = w[1]==="s" ? "s" : "e s"; pcs.push(p); });
+  shuffle(pcs).forEach(function(p, i){ p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); });
+  area.appendChild(list); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:list, hint:"Box, bus, dish and lunch need -es. Most words just need -s.",
+    wrong:function(k, s){ return "Hmm, that ending doesn't fit. Say it out loud!"; },
+    next:function(l){ return l===1 ? "One more word!" : l+" more words!"; },
+    fill:function(s, p){ s.textContent = s.__k; s.parentNode.classList.add("s90-done"); H.sayFirst([s.__w+s.__k]); },
+    say:function(){ return []; }, pick:function(){ return []; }, done:function(){ list.classList.add("s72-yay"); }});
+}
+ENGINES.grammar = function(area, c){
+  if(c.a<=3 && c.round%2===0){
+    if(c.a===1) return oneMany(area, c);
+    if(c.a===2) return rhymeHouses.apply(this, arguments);
+    return c.round===2 ? plurals(area, c) : nounVerb(area, c);
+  }
+  return OLD.apply(this, arguments);
+};
+window.__v90 = {oneMany:oneMany, rhymeHouses:rhymeHouses, nounVerb:nounVerb, plurals:plurals};
+})();
+/* v90 end */
 
 })();
 </script>
