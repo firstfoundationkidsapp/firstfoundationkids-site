@@ -4242,6 +4242,52 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s101-ft{font:800 clamp(15px,4.2vw,18px)/1.25 var(--body,system-ui);color:#fff}
 .s101-fact.s101-full{border-style:solid;border-color:#7BD08A}
 /* v101 css end */
+
+/* v102 css start */
+/* ---------- v102: Body Puzzle (new game) ---------- */
+.field.s102-stage{min-height:0;padding:10px;display:flex;justify-content:center;background:linear-gradient(#FFF3F6,#FFE6EC)}
+.s102-face{position:relative;width:clamp(210px,60vw,270px);aspect-ratio:1}
+.s102-kid{position:relative;width:min(100%,clamp(260px,86vw,360px));aspect-ratio:1}
+.s102-face>svg,.s102-kid>svg,.s102-org>svg{width:100%;height:100%;display:block}
+.s102-g{transition:opacity .3s}
+.s102-ghost{opacity:.55}
+.s102-ghost *{fill:#fff!important;stroke:#C98AA0!important;stroke-dasharray:4 3}
+.s102-hide{opacity:0}
+.s102-pop{animation:s102pop .45s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 50%}
+@keyframes s102pop{from{transform:scale(.6)}to{transform:none}}
+.s102-slot{position:absolute;border:3px dashed rgba(217,70,107,.55);border-radius:14px;background:rgba(255,255,255,.12);padding:0;cursor:pointer}
+.s102-slot.s72-over,.s102-tag.s72-over{border-color:#FFC83A;background:rgba(255,200,58,.3)}
+.s102-slot.s72-no,.s102-tag.s72-no{animation:s72no .4s}
+.s102-slot.s102-full{border-color:transparent;background:none}
+.s72-pc.s102-pc{width:clamp(72px,20vw,88px);height:auto;min-height:clamp(72px,20vw,88px);padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.s72-pc.s102-pc svg{width:clamp(44px,12.5vw,54px);height:clamp(44px,12.5vw,54px)}
+.s72-pc.s102-pc b{font:800 12.5px/1.1 var(--body,system-ui);color:#173B40}
+.s102-tray{gap:8px;margin-top:10px}
+.field.s102-thing{min-height:0;padding:14px;display:flex;justify-content:center;background:linear-gradient(#FFF3F6,#FFE6EC)}
+.s102-big{display:block;width:clamp(120px,34vw,160px)}
+.s102-big svg{width:100%;height:auto;display:block}
+.s102-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:14px}
+.s102-cho{min-width:clamp(74px,20vw,96px);min-height:clamp(84px,22vw,104px);border-radius:22px;border:4px solid var(--line,#E2E8EA);background:var(--card,#fff);box-shadow:0 5px 0 rgba(23,59,64,.15);padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;touch-action:manipulation;color:#173B40}
+.s102-cho svg{width:clamp(48px,13vw,60px);height:clamp(48px,13vw,60px)}
+.s102-cho b{font:800 14px/1 var(--body,system-ui)}
+.s102-cho.wrong{animation:s72no .4s}
+.s102-cho.right{border-color:#4DB35A;background:#EAF8EC}
+.field.s102-bins{min-height:0;padding:10px;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:8px;background:none}
+.s74-bin.s102-bin{flex:1 1 0;max-width:170px;min-height:140px;background:#FFF3F6;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px}
+.s102-bp svg{width:clamp(48px,13vw,60px);height:clamp(36px,10vw,44px)}
+.s102-bl{font:900 clamp(13px,3.8vw,17px)/1.1 var(--display,system-ui);text-align:center;color:#173B40}
+.s102-bins .s74-mini svg{width:36px;height:36px}
+.s102-four .s74-bin.s102-bin{min-height:130px}
+.s102-tag{position:absolute;transform:translate(-50%,-50%);min-width:clamp(62px,18vw,80px);height:34px;border:3px dashed #173B40;border-radius:12px;background:rgba(255,255,255,.92);font:900 clamp(13px,3.7vw,15px)/1 var(--display,system-ui);color:#173B40;cursor:pointer;padding:0 4px}
+.s102-tag i{font-style:normal;color:#9AA7AD}
+.s102-tag.s102-full{border-style:solid;border-color:#4DB35A;background:#fff;animation:s72pop .25s both}
+.s72-pc.s102-word{width:auto;min-width:76px;min-height:0;height:46px;padding:0 12px;display:flex;align-items:center;justify-content:center;font:900 16px/1 var(--display,system-ui);color:#173B40}
+.field.s102-xr{min-height:0;padding:10px;display:flex;justify-content:center;background:#0F2A44}
+.s102-org{position:relative;width:clamp(210px,58vw,270px);aspect-ratio:120/172}
+.s102-xr .s102-slot{border-color:rgba(255,233,138,.7)}
+.s72-pc.s102-clue{width:clamp(104px,29vw,130px)}
+.s102-cl{font:800 11.5px/1.2 var(--body,system-ui);color:#173B40;text-align:center}
+/* v102 css end */
 </style>
 </head>
 <body>
@@ -19402,6 +19448,250 @@ if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
 window.__v101 = {dayNight:dayNight, countdown:countdown, fromSun:fromSun, bySize:bySize, facts:facts, PL:PL};
 })();
 /* v101 end */
+/* v102 start */
+/* v102: Body Puzzle — a NEW premium game (owner 2026-11-29, game upgrade: new games).
+   Ages 2-3: Build a face: drag the eyes, nose, mouth and ears onto the face (even rounds). My senses: what do we use to hear the drum? Tap the body part (odd rounds).
+   Ages 4-5: Build a body puzzle: head, tummy, arms and legs (even rounds). Sort by sense: things we see, hear, smell or taste (odd rounds).
+   Ages 6-7: Label the body: head, shoulder, elbow, hand, knee, foot (even rounds). Inside my body: put the brain, lungs, heart and stomach in the right place (odd rounds).
+   Real facts only. Misses go through answer(false). Installed with patchnew.py, helpers read lazily. */
+(function(){
+if(typeof GAMES==="undefined" || typeof ENGINES==="undefined") return;
+var ID = "bodypuzzle";
+function H(){ return window.__v70 || {sayFirst:function(a){ try{ say(a.join(" ")); }catch(e){} }, flyTo:function(a, b, f){ f(); }}; }
+function P(){ return window.__v72; }
+function talk(a){ try{ H().sayFirst(a); }catch(e){} }
+function V(b, s){ return '<svg viewBox="'+b+'" aria-hidden="true">'+s+'</svg>'; }
+function strip(svg){ return svg.replace(/^<svg[^>]*>|<\/svg>$/g, ""); }
+var INK = "#173B40", SW = ' stroke="'+INK+'" stroke-width="2.5"';
+var SKIN = [["#F2C29B","#6B3E1E"],["#C68C5D","#2B1A10"],["#8D5A3B","#1E120A"],["#E8B48A","#C9772E"],["#F5D0B0","#E0B040"]];
+var SHIRT = ["#4DB35A","#E7466B","#3D8FE0","#FFC23D","#9B6BD6"];
+function look(){ var s = pick(SKIN); return {skin:s[0], hair:s[1], shirt:pick(SHIRT), pants:"#2F5FA8"}; }
+
+/* ---------- a whole kid (viewBox 0 0 120 220), drawn in parts ---------- */
+function kidParts(o){
+  return {
+    legL:'<rect x="44" y="126" width="15" height="76" rx="6" fill="'+o.pants+'"'+SW+'/><ellipse cx="48" cy="205" rx="12" ry="7" fill="#E7466B"'+SW+'/>',
+    legR:'<rect x="61" y="126" width="15" height="76" rx="6" fill="'+o.pants+'"'+SW+'/><ellipse cx="72" cy="205" rx="12" ry="7" fill="#E7466B"'+SW+'/>',
+    armL:'<path d="M40 74 L20 122" stroke="'+INK+'" stroke-width="15" stroke-linecap="round"/><path d="M40 74 L20 122" stroke="'+o.skin+'" stroke-width="10" stroke-linecap="round"/><path d="M40 74 L33 91" stroke="'+INK+'" stroke-width="18" stroke-linecap="round"/><path d="M40 74 L33 91" stroke="'+o.shirt+'" stroke-width="13" stroke-linecap="round"/><circle cx="19" cy="126" r="8" fill="'+o.skin+'"'+SW+'/>',
+    armR:'<path d="M80 74 L100 122" stroke="'+INK+'" stroke-width="15" stroke-linecap="round"/><path d="M80 74 L100 122" stroke="'+o.skin+'" stroke-width="10" stroke-linecap="round"/><path d="M80 74 L87 91" stroke="'+INK+'" stroke-width="18" stroke-linecap="round"/><path d="M80 74 L87 91" stroke="'+o.shirt+'" stroke-width="13" stroke-linecap="round"/><circle cx="101" cy="126" r="8" fill="'+o.skin+'"'+SW+'/>',
+    torso:'<rect x="38" y="116" width="44" height="18" rx="6" fill="'+o.pants+'"'+SW+'/><rect x="36" y="64" width="48" height="60" rx="14" fill="'+o.shirt+'"'+SW+'/><circle cx="60" cy="84" r="5" fill="#fff" opacity=".7"/>',
+    head:'<rect x="54" y="54" width="12" height="14" fill="'+o.skin+'"'+SW+'/><circle cx="34" cy="38" r="6" fill="'+o.skin+'"'+SW+'/><circle cx="86" cy="38" r="6" fill="'+o.skin+'"'+SW+'/><circle cx="60" cy="36" r="26" fill="'+o.skin+'"'+SW+'/><path d="M34 32 Q36 8 60 9 Q84 8 86 32 Q78 20 60 22 Q42 20 34 32Z" fill="'+o.hair+'"'+SW+'/><circle cx="51" cy="38" r="3.2" fill="'+INK+'"/><circle cx="69" cy="38" r="3.2" fill="'+INK+'"/><path d="M51 48 Q60 55 69 48" stroke="'+INK+'" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="45" cy="46" r="3.5" fill="#F28B9A" opacity=".55"/><circle cx="75" cy="46" r="3.5" fill="#F28B9A" opacity=".55"/>'
+  };
+}
+var KORDER = ["legL","legR","armL","armR","torso","head"];
+/* slot boxes for the build puzzle, in kid coords */
+var KBOX = {head:[30,6,60,58], torso:[36,64,48,70], armL:[4,66,32,70], armR:[84,66,32,70], legL:[36,134,24,80], legR:[60,134,24,80]};
+var KKEY = {head:"head", torso:"tummy", armL:"arm", armR:"arm", legL:"leg", legR:"leg"};
+var KCROP = {head:"28 4 64 66", tummy:"32 60 56 76", arm:"2 66 44 72", leg:"34 122 34 94"};
+var KSRC = {head:"head", tummy:"torso", arm:"armL", leg:"legL"};
+/* board svg = 220 wide, kid shifted 50 right */
+function kidBoard(o, ghost, extra){
+  var p = kidParts(o), s = '<g transform="translate(50 0)">';
+  KORDER.forEach(function(g){ s += '<g class="s102-g'+(ghost && ghost[g] ? ' s102-ghost' : '')+'" data-g="'+g+'">'+p[g]+'</g>'; });
+  return V("0 0 220 220", (extra || "")+s+'</g>');
+}
+function boxStyle(el2, b, W, Hh, dx){ el2.style.left = ((b[0]+(dx||0))/W*100)+"%"; el2.style.top = (b[1]/Hh*100)+"%"; el2.style.width = (b[2]/W*100)+"%"; el2.style.height = (b[3]/Hh*100)+"%"; }
+
+/* ---------- a big face (viewBox 0 0 120 120) ---------- */
+function faceParts(o){
+  return {
+    earL:'<ellipse cx="16" cy="64" rx="10" ry="13" fill="'+o.skin+'"'+SW+'/><path d="M14 58 Q10 64 15 70" stroke="'+INK+'" stroke-width="2" fill="none"/>',
+    earR:'<ellipse cx="104" cy="64" rx="10" ry="13" fill="'+o.skin+'"'+SW+'/><path d="M106 58 Q110 64 105 70" stroke="'+INK+'" stroke-width="2" fill="none"/>',
+    eyes:'<ellipse cx="44" cy="54" rx="10" ry="8" fill="#fff"'+SW+'/><ellipse cx="76" cy="54" rx="10" ry="8" fill="#fff"'+SW+'/><circle cx="45" cy="55" r="4.5" fill="#5A3A1E"/><circle cx="77" cy="55" r="4.5" fill="#5A3A1E"/><circle cx="46.5" cy="53.5" r="1.5" fill="#fff"/><circle cx="78.5" cy="53.5" r="1.5" fill="#fff"/>',
+    nose:'<path d="M60 61 Q56 70 51 75 Q53 80 60 79 Q67 80 69 75 Q64 70 60 61Z" fill="'+o.skin+'"'+SW+' stroke-linejoin="round"/><path d="M60 61 Q56 70 51 75 Q53 80 60 79 Q67 80 69 75 Q64 70 60 61Z" fill="#000" opacity=".1"/><circle cx="56.5" cy="76" r="1.8" fill="'+INK+'"/><circle cx="63.5" cy="76" r="1.8" fill="'+INK+'"/>',
+    mouth:'<path d="M43 86 Q60 101 77 86 Q60 92 43 86Z" fill="#C2334F"'+SW+' stroke-linejoin="round"/><path d="M52 92 Q60 97 68 92" stroke="#F28B9A" stroke-width="3" fill="none"/>'
+  };
+}
+var FBOX = {eyes:[28,42,64,24], nose:[46,59,28,23], mouth:[36,82,48,18], earL:[0,46,24,36], earR:[96,46,24,36]};
+var FKEY = {eyes:"eyes", nose:"nose", mouth:"mouth", earL:"ear", earR:"ear"};
+var FCROP = {eyes:"30 42 60 24", nose:"48 58 24 24", mouth:"38 80 44 24", ear:"2 48 30 32"};
+var FSRC = {eyes:"eyes", nose:"nose", mouth:"mouth", ear:"earL"};
+function faceBoard(o, ghost){
+  var p = faceParts(o), s = "";
+  ["earL","earR"].forEach(function(g){ s += '<g class="s102-g'+(ghost[g] ? ' s102-ghost' : '')+'" data-g="'+g+'">'+p[g]+'</g>'; });
+  s += '<circle cx="60" cy="64" r="44" fill="'+o.skin+'"'+SW+'/><path d="M17 56 Q18 18 60 18 Q102 18 103 56 Q92 34 60 36 Q28 34 17 56Z" fill="'+o.hair+'"'+SW+'/><circle cx="34" cy="78" r="6" fill="#F28B9A" opacity=".5"/><circle cx="86" cy="78" r="6" fill="#F28B9A" opacity=".5"/>';
+  ["eyes","nose","mouth"].forEach(function(g){ s += '<g class="s102-g'+(ghost[g] ? ' s102-ghost' : '')+'" data-g="'+g+'">'+p[g]+'</g>'; });
+  return V("0 0 120 120", s);
+}
+function faceIcon(k, o){ return V(FCROP[k], faceParts(o)[FSRC[k]]); }
+var HAND = V("0 0 80 80", '<path d="M26 72 Q16 60 16 46 L16 30 Q16 25 21 25 Q26 25 26 30 L26 42 L26 18 Q26 13 31 13 Q36 13 36 18 L36 40 L36 12 Q36 7 41 7 Q46 7 46 12 L46 40 L46 16 Q46 11 51 11 Q56 11 56 16 L56 46 L62 38 Q66 33 70 37 Q73 41 69 46 L58 64 Q52 74 42 74Z" fill="#F2C29B"'+SW+' stroke-linejoin="round"/>');
+
+/* ---------- things for the senses ---------- */
+var TH = {
+  drum:{n:"drum", s:"hear", s2:V("0 0 80 80", '<ellipse cx="40" cy="58" rx="26" ry="8" fill="#C2334F"'+SW+'/><rect x="14" y="30" width="52" height="28" fill="#E7466B"'+SW+'/><path d="M14 30 L26 58 L40 30 L54 58 L66 30" stroke="#FFE98A" stroke-width="3" fill="none"/><ellipse cx="40" cy="30" rx="26" ry="8" fill="#FFF6E3"'+SW+'/><path d="M30 24 L14 6 M50 24 L66 6" stroke="#9A6A44" stroke-width="4" stroke-linecap="round"/><circle cx="14" cy="6" r="4" fill="#FFC23D"/><circle cx="66" cy="6" r="4" fill="#FFC23D"/>')},
+  bell:{n:"bell", s:"hear", s2:V("0 0 80 80", '<path d="M40 10 Q60 12 60 40 L66 58 H14 L20 40 Q20 12 40 10Z" fill="#FFC23D"'+SW+' stroke-linejoin="round"/><circle cx="40" cy="64" r="6" fill="#C9A52C"'+SW+'/><circle cx="40" cy="8" r="4" fill="#C9A52C"'+SW+'/><path d="M8 30 Q4 40 8 50 M72 30 Q76 40 72 50" stroke="'+INK+'" stroke-width="2.5" fill="none" stroke-linecap="round"/>')},
+  flower:{n:"flower", s:"smell", s2:V("0 0 80 80", '<path d="M40 44 V76" stroke="#3E9A4A" stroke-width="5"/><path d="M40 62 Q52 52 60 58 Q52 68 40 64Z" fill="#4DB35A"'+SW+'/>'+[0,72,144,216,288].map(function(a){ return '<ellipse cx="40" cy="18" rx="9" ry="13" fill="#E7466B"'+SW+' transform="rotate('+a+' 40 32)"/>'; }).join("")+'<circle cx="40" cy="32" r="8" fill="#FFC23D"'+SW+'/>')},
+  cake:{n:"cake", s:"taste", s2:V("0 0 80 80", '<rect x="14" y="40" width="52" height="30" rx="6" fill="#F6C28B"'+SW+'/><path d="M14 46 Q22 54 30 46 Q38 54 46 46 Q54 54 62 46 L66 46 V42 Q66 34 58 34 H22 Q14 34 14 42Z" fill="#FFF6E3"'+SW+'/><rect x="37" y="18" width="6" height="16" fill="#3D8FE0"'+SW+'/><path d="M40 6 Q46 12 40 16 Q34 12 40 6Z" fill="#FF8A3D"/><circle cx="26" cy="58" r="3" fill="#E7466B"/><circle cx="54" cy="60" r="3" fill="#4DB35A"/>')},
+  lemon:{n:"lemon", s:"taste", s2:V("0 0 80 80", '<path d="M10 42 Q14 22 40 20 Q66 22 70 42 Q66 62 40 64 Q14 62 10 42Z" fill="#FFE14D"'+SW+'/><path d="M8 42 L12 40 M72 42 L68 40" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/><path d="M42 20 Q48 8 58 10 Q52 18 42 20Z" fill="#4DB35A"'+SW+'/>')},
+  rainbow:{n:"rainbow", s:"see", s2:V("0 0 80 64", '<path d="M8 58 A32 32 0 0 1 72 58" fill="none" stroke="#E7466B" stroke-width="7"/><path d="M15 58 A25 25 0 0 1 65 58" fill="none" stroke="#FFC23D" stroke-width="7"/><path d="M22 58 A18 18 0 0 1 58 58" fill="none" stroke="#4DB35A" stroke-width="7"/><path d="M29 58 A11 11 0 0 1 51 58" fill="none" stroke="#3D8FE0" stroke-width="7"/>')},
+  book:{n:"picture book", s:"see", s2:V("0 0 80 80", '<path d="M40 22 Q26 14 8 18 V64 Q26 60 40 68 Q54 60 72 64 V18 Q54 14 40 22Z" fill="#fff"'+SW+' stroke-linejoin="round"/><path d="M40 22 V68" stroke="'+INK+'" stroke-width="2"/><circle cx="24" cy="36" r="6" fill="#FFC23D"/><path d="M14 54 L22 44 L30 52 L34 48" stroke="#4DB35A" stroke-width="3" fill="none"/><path d="M48 32 H64 M48 40 H64 M48 48 H60" stroke="#9AA7AD" stroke-width="3"/>')},
+  teddy:{n:"teddy bear", s:"touch", s2:V("0 0 80 80", '<circle cx="22" cy="16" r="9" fill="#C68C5D"'+SW+'/><circle cx="58" cy="16" r="9" fill="#C68C5D"'+SW+'/><ellipse cx="40" cy="60" rx="20" ry="16" fill="#C68C5D"'+SW+'/><circle cx="40" cy="30" r="19" fill="#C68C5D"'+SW+'/><ellipse cx="40" cy="36" rx="8" ry="6" fill="#F2D2B0"/><circle cx="33" cy="27" r="2.6" fill="'+INK+'"/><circle cx="47" cy="27" r="2.6" fill="'+INK+'"/><circle cx="40" cy="34" r="2.6" fill="'+INK+'"/><ellipse cx="40" cy="62" rx="9" ry="7" fill="#F2D2B0"/>')}
+};
+/* sense -> body part */
+var SENSE = {
+  see:{part:"eyes", verb:"see", bin:"We see"},
+  hear:{part:"ears", verb:"hear", bin:"We hear"},
+  smell:{part:"nose", verb:"smell", bin:"We smell"},
+  taste:{part:"mouth", verb:"taste", bin:"We taste"},
+  touch:{part:"hands", verb:"feel", bin:"We feel"}
+};
+function partIcon(part, o){ return part==="hands" ? HAND : faceIcon(part==="ears" ? "ear" : part, o); }
+function pcBtn(k, html, label, i, cls){ var p = el("button", "s72-pc s102-pc"+(cls ? " "+cls : ""), html+(label ? '<b>'+label+'</b>' : '')); p.type = "button"; p.__k = k; p.dataset.k = k; p.setAttribute("aria-label", label || k); p.dataset.say = label || k; p.style.animationDelay = (i*0.07)+"s"; return p; }
+function slotBtn(k, g, label){ var s = el("button", "s102-slot"); s.type = "button"; s.__k = k; s.dataset.k = k; s.dataset.g = g; s.setAttribute("aria-label", label); return s; }
+function reveal(board, g){ var n = board.querySelector('[data-g="'+g+'"]'); if(n){ n.classList.remove("s102-ghost"); n.classList.add("s102-pop"); } }
+
+/* ---------- ages 2-3 ---------- */
+var FWHY = {eyes:"We see with our eyes.", nose:"We smell with our nose.", mouth:"We eat and talk with our mouth.", ear:"We hear with our ears."};
+function face(area, c){
+  var o = look(), gs = c.t<.45 ? ["eyes","nose","mouth"] : ["eyes","nose","mouth","earL","earR"], ghost = {};
+  gs.forEach(function(g){ ghost[g] = true; });
+  G.tag = "science.body";
+  var q = "Build a face!"; setPrompt(q, "Drag the eyes, nose and mouth"+(gs.length>3 ? " and ears" : "")+" onto the face."); talk([q]);
+  var field = el("div", "field s102-stage"), board = el("div", "s102-face", faceBoard(o, ghost)); field.appendChild(board); area.appendChild(field);
+  var slots = gs.map(function(g){ var s = slotBtn(FKEY[g], g, "Spot for the "+FKEY[g]); boxStyle(s, FBOX[g], 120, 120); board.appendChild(s); return s; });
+  var tray = el("div", "s72-tray s102-tray"), pcs = shuffle(gs.map(function(g){ return FKEY[g]; })).map(function(k, i){ var p = pcBtn(k, faceIcon(k, o), k, i); tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  P().playSlots(area, slots, pcs, {box:field, hint:"The eyes go on top. The nose is in the middle. The mouth is at the bottom.",
+    wrong:function(pk){ return pk==="eyes" ? "Not there. Where do the eyes go?" : "Not there. Where does the "+pk+" go?"; },
+    next:function(l){ return l===1 ? "Last one!" : l+" to go!"; },
+    fill:function(s){ reveal(board, s.dataset.g); s.classList.add("s102-full"); },
+    say:function(k){ return [k==="ear" ? "Ear!" : k[0].toUpperCase()+k.slice(1)+"!", FWHY[k]]; }, pick:function(k){ return [k]; },
+    done:function(){ field.classList.add("s72-yay"); }});
+  window.__s102 = {mode:"face"};
+}
+var ASK = {drum:"hear the drum", bell:"hear the bell", flower:"smell the flower", cake:"taste the cake", lemon:"taste the lemon", rainbow:"see the rainbow", book:"see the pictures in a book", teddy:"feel the soft teddy bear"};
+function senses(area, c){
+  var o = look(), k = pick(Object.keys(TH)), t = TH[k], right = SENSE[t.s].part, n = c.t<.3 ? 2 : c.t<.7 ? 3 : 4;
+  var others = shuffle(["eyes","ears","nose","mouth","hands"].filter(function(p){ return p!==right; })).slice(0, n-1), opts = shuffle([right].concat(others));
+  G.tag = "science.body";
+  var q = "What do we use to "+ASK[k]+"?"; setPrompt(q, "Tap the body part."); talk([q]);
+  var field = el("div", "field s102-thing", '<span class="s102-big">'+t.s2+'</span>'); area.appendChild(field);
+  var ch = el("div", "s102-ch");
+  opts.forEach(function(p){ var b = el("button", "s102-cho", partIcon(p, o)+'<b>'+p+'</b>'); b.type = "button"; b.setAttribute("aria-label", p); b.dataset.say = p;
+    b.addEventListener("click", function(){ if(G.locked) return;
+      if(p===right){ talk(["Yes! We "+SENSE[t.s].verb+" with our "+p+"!"]); answer(true, b, function(){ return 700; }); }
+      else { answer(false, b); setPrompt("Hmm. We "+SENSE[t.s].verb+" with our...?", "Which part helps us "+SENSE[t.s].verb+"?"); } });
+    ch.appendChild(b); });
+  area.appendChild(ch);
+  window.__s102 = {mode:"senses", right:right};
+}
+
+/* ---------- ages 4-5 ---------- */
+var KWHY = {head:"Your head is on top.", tummy:"Your tummy is in the middle.", arm:"Arms help you hug and wave.", leg:"Legs help you walk and jump."};
+function build(area, c){
+  var o = look(), gs = c.t<.4 ? shuffle(["head","armL","legR","torso"]).slice(0, 3) : KORDER.slice(), ghost = {};
+  gs.forEach(function(g){ ghost[g] = true; });
+  G.tag = "science.body";
+  var q = "Build the body puzzle!"; setPrompt(q, "Drag each part to where it goes on the body."); talk([q]);
+  var field = el("div", "field s102-stage"), board = el("div", "s102-kid", kidBoard(o, ghost)); field.appendChild(board); area.appendChild(field);
+  var slots = gs.map(function(g){ var s = slotBtn(KKEY[g], g, "Spot for the "+KKEY[g]); boxStyle(s, KBOX[g], 220, 220, 50); board.appendChild(s); return s; });
+  var tray = el("div", "s72-tray s102-tray"), pcs = shuffle(gs.map(function(g){ return KKEY[g]; })).map(function(k, i){ var p = pcBtn(k, V(KCROP[k], kidParts(o)[KSRC[k]]), k, i); tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  P().playSlots(area, slots, pcs, {box:field, hint:"The head is on top. Arms are at the sides. Legs are at the bottom.",
+    wrong:function(pk){ return "Not there. "+KWHY[pk]; },
+    next:function(l){ return l===1 ? "Last piece!" : l+" pieces to go!"; },
+    fill:function(s){ reveal(board, s.dataset.g); s.classList.add("s102-full"); },
+    say:function(k){ return [k[0].toUpperCase()+k.slice(1)+"!", KWHY[k]]; }, pick:function(k){ return [k]; },
+    done:function(){ field.classList.add("s72-yay"); talk(["You built the whole body!"]); }});
+  window.__s102 = {mode:"build"};
+}
+function sortSenses(area, c){
+  var o = look(), V74 = window.__v74, ss = c.t<.6 ? ["see","hear","smell"] : ["see","hear","smell","taste"];
+  var pool = Object.keys(TH).filter(function(k){ return ss.indexOf(TH[k].s)>=0; }), items = [];
+  ss.forEach(function(s){ items.push(pick(pool.filter(function(k){ return TH[k].s===s; }))); });
+  shuffle(pool.filter(function(k){ return items.indexOf(k)<0; })).slice(0, c.t<.6 ? 1 : 2).forEach(function(k){ items.push(k); });
+  items = shuffle(items);
+  G.tag = "science.body";
+  var q = "Which sense do we use?"; setPrompt(q, "Drag each thing to the body part we use for it."); talk([q]);
+  var wrap = el("div", "field s102-bins"+(ss.length>3 ? " s102-four" : ""));
+  var bins = ss.map(function(s){ var x = el("div", "s74-bin s102-bin", '<span class="s102-bp">'+partIcon(SENSE[s].part, o)+'</span><b class="s102-bl">'+SENSE[s].bin+'</b><span class="s74-in"></span>'); x.__k = s; x.dataset.k = s; x.setAttribute("aria-label", SENSE[s].bin+" with our "+SENSE[s].part); wrap.appendChild(x); return x; });
+  area.appendChild(wrap);
+  var tray = el("div", "s72-tray s102-tray"), pcs = items.map(function(k, i){ var p = pcBtn(TH[k].s, TH[k].s2, TH[k].n, i); p.__n = TH[k].n; p.__s2 = TH[k].s2; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  V74.sortInto(bins, pcs, {box:wrap, hint:"Eyes see. Ears hear. Nose smells."+(ss.length>3 ? " Mouth tastes." : ""),
+    wrong:function(p){ var s = SENSE[p.__k]; return "We "+s.verb+" the "+p.__n+" with our "+s.part+"!"; },
+    mini:function(p){ return p.__s2; }, say:function(p){ var s = SENSE[p.__k]; return [p.__n+". We "+s.verb+" it with our "+s.part+"."]; },
+    next:function(l){ return l===1 ? "Last one!" : l+" to go!"; }, done:function(){ wrap.classList.add("s72-yay"); }});
+  window.__s102 = {mode:"sort"};
+}
+
+/* ---------- ages 6-7 ---------- */
+/* label spots: point on the board (220 wide) and tag centre */
+var LBL = {
+  head:{p:[86,30], t:[34,24], why:"is on top. Your brain is inside it."},
+  tummy:{p:[90,100], t:[34,100], why:"is in the middle of your body."},
+  knee:{p:[101,164], t:[34,164], why:"bends in the middle of your leg."},
+  shoulder:{p:[132,72], t:[186,56], why:"is where your arm joins your body."},
+  elbow:{p:[141,99], t:[186,100], why:"bends in the middle of your arm."},
+  hand:{p:[151,126], t:[186,144], why:"has five fingers."},
+  foot:{p:[124,205], t:[186,200], why:"is at the bottom of your leg. You stand on it."}
+};
+function labels(area, c){
+  var o = look(), ks = c.t<.35 ? ["head","tummy","hand","foot"] : c.t<.7 ? ["head","elbow","hand","knee","foot"] : ["head","shoulder","elbow","hand","knee","foot"];
+  G.tag = "science.body";
+  var q = "Label the body!"; setPrompt(q, "Drag each word to its label box."); talk([q]);
+  var lines = ks.map(function(k){ var L = LBL[k]; return '<path d="M'+(L.t[0]+(L.t[0]<110 ? 24 : -24))+' '+L.t[1]+' L'+L.p[0]+' '+L.p[1]+'" stroke="#9AA7AD" stroke-width="1.6" stroke-dasharray="3 2"/>'; }).join("");
+  var dots = ks.map(function(k){ var L = LBL[k]; return '<circle cx="'+L.p[0]+'" cy="'+L.p[1]+'" r="3.2" fill="#FFC23D" stroke="'+INK+'" stroke-width="1.4"/>'; }).join("");
+  var field = el("div", "field s102-stage s102-lab"), board = el("div", "s102-kid", kidBoard(o, null, lines).replace("</svg>", dots+"</svg>")); field.appendChild(board); area.appendChild(field);
+  var slots = ks.map(function(k){ var s = el("button", "s102-tag", "<i>?</i>"); s.type = "button"; s.__k = k; s.dataset.k = k; s.style.left = (LBL[k].t[0]/220*100)+"%"; s.style.top = (LBL[k].t[1]/220*100)+"%"; s.setAttribute("aria-label", "Label box"); board.appendChild(s); return s; });
+  var tray = el("div", "s72-tray s102-tray"), pcs = shuffle(ks.slice()).map(function(k, i){ var p = pcBtn(k, "", "", i, "s102-word"); p.textContent = k; p.setAttribute("aria-label", k); tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  P().playSlots(area, slots, pcs, {box:field, hint:"Follow the line from the box to the yellow dot.",
+    wrong:function(pk){ return "Not there. Your "+pk+" "+LBL[pk].why; },
+    next:function(l){ return l===1 ? "Last label!" : l+" labels to go!"; },
+    fill:function(s, p){ s.textContent = p.__k; s.classList.add("s102-full"); },
+    say:function(k){ return ["Your "+k+" "+LBL[k].why]; }, pick:function(k){ return [k]; },
+    done:function(){ field.classList.add("s72-yay"); }});
+  window.__s102 = {mode:"labels"};
+}
+/* organs: real places (chest = heart and lungs, belly = stomach, head = brain) */
+var ORG = {
+  brain:{n:"brain", box:[34,8,52,40], crop:"34 8 52 40", why:"Your brain is in your head. It thinks and tells your body what to do.", clue:"I think and tell your body what to do.",
+    s:'<path d="M38 30 Q36 14 52 12 Q60 6 70 12 Q86 14 84 30 Q84 42 70 42 L50 42 Q38 42 38 30Z" fill="#F7A8C4"'+SW+'/><path d="M50 18 Q56 24 50 30 M62 14 Q58 22 64 28 Q70 32 66 38 M74 20 Q70 26 76 32 M46 34 Q52 36 56 32" stroke="#C2577E" stroke-width="2" fill="none" stroke-linecap="round"/>'},
+  lungs:{n:"lungs", box:[30,70,60,34], crop:"30 62 60 46", why:"Your lungs are in your chest. They breathe air in and out.", clue:"We breathe air in and out.",
+    s:'<path d="M60 64 V80 M60 79 L52 84 M60 79 L68 84" stroke="'+INK+'" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M46 76 Q34 80 34 98 Q36 106 46 104 L53 98 L53 82 Q50 75 46 76Z" fill="#F59AA8"'+SW+'/><path d="M74 76 Q86 80 86 98 Q84 106 74 104 L67 98 L67 82 Q70 75 74 76Z" fill="#F59AA8"'+SW+'/>'},
+  heart:{n:"heart", box:[50,104,32,24], crop:"52 104 28 24", why:"Your heart is in your chest. It pumps blood all around your body.", clue:"I pump blood all around your body.",
+    s:'<path d="M66 125 C55 117 54 109 60 107 C63 106 66 108 66 111 C66 108 69 106 72 107 C78 109 77 117 66 125Z" fill="#E7466B"'+SW+' stroke-linejoin="round"/>'},
+  stomach:{n:"stomach", box:[44,130,44,30], crop:"48 128 36 30", why:"Your stomach is in your belly. It mashes up the food you eat.", clue:"I mash up the food you eat.",
+    s:'<path d="M58 133 Q74 129 79 140 Q81 153 66 155 Q53 157 51 148 Q60 148 62 142 Q61 137 58 133Z" fill="#F6B26B"'+SW+' stroke-linejoin="round"/>'}
+};
+function orgBoard(ghost){
+  var s = '<rect width="120" height="172" rx="12" fill="#163A5C"/><path d="M24 76 L10 132 M96 76 L110 132" stroke="#CFE8FF" stroke-width="13" stroke-linecap="round" opacity=".55"/><rect x="24" y="62" width="72" height="106" rx="20" fill="#CFE8FF" opacity=".55" stroke="#fff" stroke-width="2"/><rect x="53" y="52" width="14" height="14" fill="#CFE8FF" opacity=".55"/><circle cx="60" cy="30" r="27" fill="#CFE8FF" opacity=".55" stroke="#fff" stroke-width="2"/>';
+  Object.keys(ORG).forEach(function(k){ s += '<g class="s102-g'+(ghost ? ' s102-ghost' : ' s102-hide')+'" data-g="'+k+'">'+ORG[k].s+'</g>'; });
+  return V("0 0 120 172", s);
+}
+function organs(area, c){
+  var ks = c.t<.35 ? ["brain","heart","stomach"] : ["brain","lungs","heart","stomach"], clue = c.t>=.7, ghost = c.t<.35;
+  G.tag = "science.body";
+  var q = clue ? "Who am I? Put each part inside the body!" : "What is inside your body?"; setPrompt(q, clue ? "Read the clue on each part. Drag it to the right place." : "Drag each part to where it lives in the body."); talk([q]);
+  var field = el("div", "field s102-xr"), board = el("div", "s102-org", orgBoard(ghost)); field.appendChild(board); area.appendChild(field);
+  var slots = ks.map(function(k){ var s = slotBtn(k, k, "Spot inside the body"); boxStyle(s, ORG[k].box, 120, 172); board.appendChild(s); return s; });
+  var tray = el("div", "s72-tray s102-tray"), pcs = shuffle(ks.slice()).map(function(k, i){ var p = pcBtn(k, V(ORG[k].crop, ORG[k].s), clue ? "" : ORG[k].n, i, clue ? "s102-clue" : ""); if(clue){ p.appendChild(el("small", "s102-cl", ORG[k].clue)); p.setAttribute("aria-label", ORG[k].clue); p.dataset.say = ORG[k].clue; } tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  P().playSlots(area, slots, pcs, {box:field, hint:"The brain is in the head. The heart and lungs are in the chest. The stomach is in the belly.",
+    wrong:function(pk){ return "Not there. "+ORG[pk].why; },
+    next:function(l){ return l===1 ? "Last one!" : l+" to go!"; },
+    fill:function(s){ var n = board.querySelector('[data-g="'+s.dataset.g+'"]'); if(n){ n.classList.remove("s102-ghost","s102-hide"); n.classList.add("s102-pop"); } s.classList.add("s102-full"); },
+    say:function(k){ return [ORG[k].why]; }, pick:function(k){ return clue ? [ORG[k].clue] : [ORG[k].n]; },
+    done:function(){ field.classList.add("s72-yay"); }});
+  window.__s102 = {mode:"organs"};
+}
+
+ENGINES[ID] = function(area, c){
+  var odd = c.round%2===1;
+  if(c.a===1) return odd ? senses(area, c) : face(area, c);
+  if(c.a===2) return odd ? sortSenses(area, c) : build(area, c);
+  return odd ? organs(area, c) : labels(area, c);
+};
+var ART = '<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#FFE6EC"/><path d="M98 20 h18 a6 6 0 1 1 12 0 h14 v20 a6 6 0 1 0 0 12 v20 h-44Z" fill="#FFC23D" stroke="#173B40" stroke-width="2.5"/>'+
+  '<g transform="translate(-6 6) scale(.5)">'+strip(kidBoard({skin:"#C68C5D", hair:"#2B1A10", shirt:"#4DB35A", pants:"#2F5FA8"}))+'</g><g transform="translate(46 -10) scale(.9)">'+ORG.heart.s+'</g></svg>';
+GAMES.push({id:ID, name:"Body Puzzle", skill:"Body parts, senses and inside the body", area:"Science", age:"2–7", bg:"#FFE6EC", color:"#D9466B", tag:"science.body",
+  about:"Builds a face and a whole body, matches the five senses, labels body parts and puts the brain, heart, lungs and stomach in the right place.", art:ART});
+if(typeof AGE_TXT!=="undefined") AGE_TXT[ID] = ["Build a face, and which part do we hear or smell with?", "Body puzzle, and sort things by sense", "Label the body, and what is inside it"];
+if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
+window.__v102 = {face:face, senses:senses, build:build, sortSenses:sortSenses, labels:labels, organs:organs};
+})();
+/* v102 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
