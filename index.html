@@ -4563,6 +4563,48 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s110-drums .drum:disabled{filter:saturate(.75)}
 .s110-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
 /* v110 css end */
+
+/* v111 css start */
+/* ---------- v111: save creations ---------- */
+.s111-fin{display:flex;flex-direction:column;align-items:center;gap:8px;margin:10px auto}
+.s111-fin img{width:150px;border-radius:16px;border:4px solid #fff;box-shadow:0 4px 0 #E8D6B0}
+.s111-ov{position:fixed;inset:0;z-index:9000;background:rgba(23,59,64,.45);display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.s111-pn{position:relative;width:min(560px,100%);max-height:calc(100vh - 24px);overflow:auto;background:#FFF8EE;border-radius:24px;padding:16px 16px 14px;box-shadow:0 10px 0 rgba(0,0,0,.12);text-align:center;animation:s111in .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes s111in{from{transform:scale(.85);opacity:0}}
+.s111-pn h3{font:900 clamp(20px,5vw,26px)/1.15 var(--display,system-ui);color:#173B40;margin:2px 30px 2px}
+.s111-sub{margin:0 0 8px;color:#4C6B6F;font-size:15px}
+.s111-x{position:absolute;top:8px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:#fff;box-shadow:0 3px 0 #E8D6B0;font:900 24px/1 system-ui;color:#173B40;cursor:pointer}
+.s111-pv{display:flex;justify-content:center;align-items:center;min-height:150px;background:#fff;border-radius:18px;padding:8px;margin:0 auto 8px;max-width:340px}
+.s111-pv svg{width:100%;max-width:260px;height:auto;display:block}
+.s111-pv img{width:min(220px,100%);height:auto;display:block}
+.s111-ctl{display:flex;flex-direction:column;gap:8px;align-items:center}
+.s111-sw{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.s111-c{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #D8C8A8;cursor:pointer}
+.s111-c.on{box-shadow:0 0 0 4px #173B40;transform:scale(1.08)}
+.s111-parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px;width:100%}
+.s111-pt{display:flex;align-items:center;gap:6px;background:#fff;border-radius:14px;padding:4px 8px;box-shadow:0 3px 0 #EBDDBF}
+.s111-pt b{flex:1;text-align:left;font:800 14px/1 var(--display,system-ui);color:#173B40}
+.s111-ic{width:28px;height:28px;flex:none}
+.s111-ic svg{width:100%;height:100%;display:block}
+.s111-pm{width:36px;height:36px;border-radius:50%;border:0;background:#4DB35A;color:#fff;font:900 22px/1 system-ui;box-shadow:0 3px 0 #2F7F3A;cursor:pointer}
+.s111-n{min-width:20px;font:900 20px/1 var(--display,system-ui);color:#173B40}
+.s111-shp,.s111-toys{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+.s111-sb{width:46px;height:46px;border-radius:14px;border:3px solid #E8D6B0;background:#fff;padding:4px;cursor:pointer}
+.s111-sb svg{width:100%;height:100%;display:block}
+.s111-sb.on,.s111-tb.on{border-color:#173B40;background:#FFF3B8}
+.s111-tb{min-height:40px;padding:4px 12px;border-radius:999px;border:3px solid #E8D6B0;background:#fff;font:800 14px/1 var(--display,system-ui);color:#173B40;cursor:pointer;text-transform:capitalize}
+.s111-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:8px}
+.s111-msg{min-height:20px;margin:8px 0 0;font-weight:700;color:#2F7F3A}
+.s111-gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin-top:12px}
+.s111-it{position:relative;margin:0;background:#fff;border-radius:18px;padding:8px;box-shadow:0 4px 0 #E8D6B0;text-align:center}
+.s111-art{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#FFF8EE;border-radius:12px;overflow:hidden}
+.s111-art svg,.s111-art img{width:100%;height:100%;object-fit:contain;display:block}
+.s111-it figcaption{display:flex;flex-direction:column;margin-top:6px}
+.s111-it figcaption b{font:900 15px/1.2 var(--display,system-ui);color:#173B40}
+.s111-it figcaption span{font-size:12px;color:#4C6B6F}
+.s111-del{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 2px 0 #E8D6B0;font:900 18px/1 system-ui;color:#8A5A12;cursor:pointer}
+.s111-empty{color:#4C6B6F;margin-top:8px}
+/* v111 css end */
 </style>
 </head>
 <body>
@@ -24938,6 +24980,167 @@ ENGINES.music = function(area, c){
 window.__v110 = {round:round};
 })();
 /* v110 end */
+/* v111 start */
+/* v111: Save creations to the profile (P3) — Monster Maker, Face Paint Fair, Rainbow Toy Box and Princess Dress-Up Closet.
+   When one of these worlds is finished, the finish screen offers a free-build studio:
+     Monster Maker: pick a colour and add or take away eyes, horns, arms, legs and spots (Pip counts them).
+     Face Paint Fair: pick a skin tone, a shape and a colour, then tap the face to paint it.
+     Rainbow Toy Box: pick a 3D toy and paint it a colour.
+     Princess Dress-Up Closet: save the princess exactly as the kid dressed her (a picture of the 3D stage).
+   "Save to my creations" keeps it in the child's profile (S.made, 8 slots, oldest replaced), which syncs with the account.
+   The prizes page gets a "My creations" shelf. Monsters and faces are stored as small settings and redrawn; 3D ones as a small picture. */
+(function(){
+if(typeof ENGINES==="undefined") return;
+var SLOTS = 8, INK = "#173B40";
+function talk(a){ try{ (window.__v70 ? window.__v70.sayFirst : function(x){ say(x.join(" ")); })(a); }catch(e){} }
+function prof(){ try{ return S; }catch(e){ return null; } }
+function store(g, title, data){
+  var s = prof(); if(!s) return false;
+  if(!s.made || typeof s.made!=="object" || Array.isArray(s.made)) s.made = {};
+  var n = (+s.madeN||0), k = "s"+(n % SLOTS);
+  s.made[k] = {g:g, t:title, at:Date.now(), d:JSON.stringify(data)}; s.madeN = n+1;
+  try{ save(); }catch(e){}
+  return true;
+}
+function list(){ var s = prof(), m = s && s.made, out = [];
+  if(m && typeof m==="object") Object.keys(m).forEach(function(k){ var x = m[k]; if(x && x.g && x.d){ try{ out.push({k:k, g:x.g, t:x.t||"", at:+x.at||0, d:JSON.parse(x.d)}); }catch(e){} } });
+  return out.sort(function(a, b){ return b.at-a.at; }); }
+function remove(k){ var s = prof(); if(s && s.made && s.made[k]){ s.made[k] = {g:"", at:Date.now(), d:""}; try{ save(); }catch(e){} } }
+
+/* ---------- drawing ---------- */
+var FP_SHAPES = ["star","heart","circle","moon","flower","triangle"], FP_COLS = ["#FF6FAE","#E8443A","#3E8EF0","#9B5BD6","#FFC83A","#43B649","#FF8A2A"], SKINS = ["#F6D2B4","#E8B48A","#C68A5E","#8D5A3B"];
+function shp(k, c, x, y, r){
+  if(k==="star"){ var p = []; for(var i=0;i<10;i++){ var a = -Math.PI/2 + i*Math.PI/5, rr = i%2 ? r*.45 : r; p.push((x+Math.cos(a)*rr).toFixed(1)+","+(y+Math.sin(a)*rr).toFixed(1)); } return '<polygon points="'+p.join(" ")+'" fill="'+c+'"/>'; }
+  if(k==="heart") return '<path d="M'+x+' '+(y+r*.9)+'C'+(x-r*1.6)+' '+(y-r*.2)+' '+(x-r*.7)+' '+(y-r*1.3)+' '+x+' '+(y-r*.4)+'C'+(x+r*.7)+' '+(y-r*1.3)+' '+(x+r*1.6)+' '+(y-r*.2)+' '+x+' '+(y+r*.9)+'z" fill="'+c+'"/>';
+  if(k==="circle") return '<circle cx="'+x+'" cy="'+y+'" r="'+(r*.8)+'" fill="'+c+'"/>';
+  if(k==="moon") return '<path d="M'+(x+r*.3)+' '+(y-r)+'A'+r+' '+r+' 0 1 0 '+(x+r*.3)+' '+(y+r)+'A'+(r*.75)+' '+(r*.75)+' 0 1 1 '+(x+r*.3)+' '+(y-r)+'z" fill="'+c+'"/>';
+  if(k==="flower"){ var f = ""; for(var j=0;j<5;j++){ var b = j*Math.PI*2/5; f += '<circle cx="'+(x+Math.cos(b)*r*.5).toFixed(1)+'" cy="'+(y+Math.sin(b)*r*.5).toFixed(1)+'" r="'+(r*.42)+'" fill="'+c+'"/>'; } return f+'<circle cx="'+x+'" cy="'+y+'" r="'+(r*.3)+'" fill="#FFC83A"/>'; }
+  if(k==="triangle") return '<polygon points="'+x+','+(y-r)+' '+(x+r)+','+(y+r*.8)+' '+(x-r)+','+(y+r*.8)+'" fill="'+c+'"/>';
+  return ""; }
+function faceSVG(d){ var skin = SKINS.indexOf(d.skin)>=0 ? d.skin : SKINS[0], marks = (d.m||[]).slice(0, 14).map(function(m){ return FP_SHAPES.indexOf(m[0])>=0 && FP_COLS.indexOf(m[1])>=0 ? shp(m[0], m[1], +m[2]||80, +m[3]||80, 9) : ""; }).join("");
+  return '<svg viewBox="0 0 160 150" aria-hidden="true"><path d="M30 70C24 20 136 20 130 70" fill="#4A2E1E"/><ellipse cx="80" cy="80" rx="50" ry="56" fill="'+skin+'" stroke="#8C5A3C" stroke-width="3"/><path d="M32 66C40 30 120 30 128 66C110 50 60 44 32 66z" fill="#4A2E1E"/><circle cx="62" cy="76" r="6" fill="'+INK+'"/><circle cx="98" cy="76" r="6" fill="'+INK+'"/><circle cx="64" cy="74" r="2" fill="#fff"/><circle cx="100" cy="74" r="2" fill="#fff"/><path d="M66 106q14 12 28 0" stroke="#B5404F" stroke-width="4" fill="none" stroke-linecap="round"/>'+marks+'</svg>'; }
+var MON = {eye:{w:"eye", pl:"eyes", max:8}, horn:{w:"horn", pl:"horns", max:6}, arm:{w:"arm", pl:"arms", max:6}, leg:{w:"leg", pl:"legs", max:6}, spot:{w:"spot", pl:"spots", max:8}};
+var MON_COL = ["#8C5BD6","#4DB35A","#3E9BDB","#FF7F3F","#E7466B","#2EB5A5","#E5A70F"];
+function monSVG(c, h){ return window.__v25.monSVG(c, h); }
+function shade(hex, k){ var n = parseInt(hex.slice(1), 16), r = n>>16, g = (n>>8)&255, b = n&255; function f(v){ return Math.max(0, Math.min(255, Math.round(k>0 ? v+(255-v)*k : v*(1+k)))); } return "#"+((1<<24)+(f(r)<<16)+(f(g)<<8)+f(b)).toString(16).slice(1); }
+function partIcon(k, col){ var dk = shade(col, -.28);
+  return '<svg viewBox="0 0 60 60" aria-hidden="true">'+({
+    eye:'<circle cx="30" cy="30" r="20" fill="#fff" stroke="'+dk+'" stroke-width="4"/><circle cx="32" cy="32" r="9" fill="#173B40"/><circle cx="35" cy="28" r="3" fill="#fff"/>',
+    horn:'<path d="M16 50 L30 8 L44 50Z" fill="#FFF0B8" stroke="#E0B84A" stroke-width="4" stroke-linejoin="round"/>',
+    arm:'<path d="M8 46 Q30 46 46 22" stroke="'+dk+'" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="46" cy="18" r="9" fill="'+dk+'"/>',
+    leg:'<rect x="22" y="6" width="16" height="38" rx="8" fill="'+dk+'"/><ellipse cx="30" cy="48" rx="16" ry="8" fill="'+dk+'"/>',
+    spot:'<circle cx="30" cy="30" r="16" fill="'+dk+'"/><circle cx="24" cy="24" r="4" fill="#fff" opacity=".5"/>'
+  })[k]+'</svg>'; }
+function monOK(){ return !!(window.__v25 && typeof window.__v25.monSVG==="function"); }
+function monDraw(d){ if(!monOK()) return ""; var h = {}; Object.keys(MON).forEach(function(k){ h[k] = Math.max(0, Math.min(MON[k].max, +((d.h||{})[k])||0)); }); return monSVG(MON_COL.indexOf(d.col)>=0 ? d.col : MON_COL[0], h); }
+function okImg(u){ return typeof u==="string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u) && u.length<40000; }
+function art(x){ if(x.g==="monster") return monDraw(x.d); if(x.g==="bface") return faceSVG(x.d); if(okImg(x.d.img)) return '<img src="'+x.d.img+'" alt="">'; return ""; }
+/* a small JPEG of a canvas (white background), kept under ~30 KB */
+function shrink(src, w){ try{ var sw = src.width||src.naturalWidth, sh = src.height||src.naturalHeight; if(!sw || !sh) return null; var h = Math.round(w*sh/sw), cv = document.createElement("canvas"); cv.width = w; cv.height = h; var x = cv.getContext("2d"); x.fillStyle = "#FFF8EE"; x.fillRect(0, 0, w, h); x.drawImage(src, 0, 0, w, h);
+  var q = .72, u = cv.toDataURL("image/jpeg", q); while(u.length>30000 && q>.35){ q -= .12; u = cv.toDataURL("image/jpeg", q); } return okImg(u) ? u : null; }catch(e){ return null; } }
+function T3x(){ return window.__v53 && window.__v53.T3; }
+
+/* ---------- the studio overlay ---------- */
+function studio(title, sub, build){
+  try{ var stay = document.querySelector(".finish .v60stay"); if(stay) stay.click(); }catch(e){} /* stop the auto "next game" countdown while building */
+  var ov = el("div", "s111-ov"), pn = el("div", "s111-pn"); ov.setAttribute("role", "dialog"); ov.setAttribute("aria-label", title);
+  pn.innerHTML = '<button type="button" class="s111-x" aria-label="Close">×</button><h3>'+esc(title)+'</h3><p class="s111-sub">'+esc(sub)+'</p><div class="s111-pv"></div><div class="s111-ctl"></div><div class="s111-row"><button type="button" class="btn btn-go s111-save">Save to my creations</button></div><p class="s111-msg" aria-live="polite"></p>';
+  ov.appendChild(pn); document.body.appendChild(ov);
+  var api = {pv:pn.querySelector(".s111-pv"), ctl:pn.querySelector(".s111-ctl"), msg:pn.querySelector(".s111-msg"), saveBtn:pn.querySelector(".s111-save"), close:function(){ ov.remove(); }};
+  pn.querySelector(".s111-x").addEventListener("click", api.close);
+  ov.addEventListener("click", function(e){ if(e.target===ov) api.close(); });
+  var get = build(api);
+  api.saveBtn.addEventListener("click", function(){ var r = get(); if(!r){ api.msg.textContent = "Make something first!"; return; }
+    if(store(r.g, r.t, r.d)){ api.msg.innerHTML = 'Saved! See it in <a href="#prizes">My prizes</a>.'; api.saveBtn.disabled = true; try{ sfx.tap(5); }catch(e){} talk(["Saved! Great job!"]); window.__s111 = {saved:r.g}; }
+    else api.msg.textContent = "Could not save here."; });
+  window.__s111 = {open:title};
+  return api;
+}
+function swatches(cols, cur, on){ var w = el("div", "s111-sw"); cols.forEach(function(c){ var b = el("button", "s111-c"+(c===cur ? " on" : "")); b.type = "button"; b.style.background = c; b.setAttribute("aria-label", "colour"); b.addEventListener("click", function(){ $$(".s111-c", w).forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); on(c); }); w.appendChild(b); }); return w; }
+
+function monsterStudio(){
+  var d = {col:MON_COL[rand(0, MON_COL.length-1)], h:{eye:2, horn:2, arm:2, leg:2, spot:3}};
+  studio("Build your own monster!", "Pick a colour, then add or take away parts.", function(api){
+    function draw(){ api.pv.innerHTML = monDraw(d); }
+    api.ctl.appendChild(swatches(MON_COL, d.col, function(c){ d.col = c; draw(); bars(); }));
+    var g = el("div", "s111-parts"); api.ctl.appendChild(g);
+    function bars(){ g.innerHTML = ""; Object.keys(MON).forEach(function(k){ var r = el("div", "s111-pt", '<span class="s111-ic">'+partIcon(k, d.col)+'</span><b>'+MON[k].pl+'</b>');
+      var mi = el("button", "s111-pm", "−"), n = el("span", "s111-n", String(d.h[k])), pl = el("button", "s111-pm", "+"); mi.type = pl.type = "button"; mi.setAttribute("aria-label", "fewer "+MON[k].pl); pl.setAttribute("aria-label", "more "+MON[k].pl);
+      function set(v){ v = Math.max(0, Math.min(MON[k].max, v)); if(v===d.h[k]) return; d.h[k] = v; n.textContent = String(v); draw(); api.saveBtn.disabled = false; try{ sfx.boing(); }catch(e){} talk([v===1 ? "1 "+MON[k].w+"!" : v+" "+MON[k].pl+"!"]); }
+      mi.addEventListener("click", function(){ set(d.h[k]-1); }); pl.addEventListener("click", function(){ set(d.h[k]+1); });
+      r.appendChild(mi); r.appendChild(n); r.appendChild(pl); g.appendChild(r); }); }
+    bars(); draw(); talk(["Build your own monster!"]);
+    return function(){ return {g:"monster", t:"My monster", d:{col:d.col, h:d.h}}; };
+  });
+}
+function faceStudio(){
+  var d = {skin:SKINS[0], m:[]}, cur = {k:"star", c:FP_COLS[0]};
+  studio("Paint your own face!", "Pick a shape and a colour, then tap the face.", function(api){
+    function draw(){ api.pv.innerHTML = faceSVG(d); var sv = api.pv.firstChild; sv.style.cursor = "crosshair";
+      sv.addEventListener("click", function(e){ if(d.m.length>=14){ api.msg.textContent = "That's lots of paint! Tap Undo to change one."; return; } var m = sv.getScreenCTM(); if(!m) return; var p = sv.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; var q = p.matrixTransform(m.inverse());
+        if(((q.x-80)*(q.x-80))/(50*50) + ((q.y-80)*(q.y-80))/(56*56) > 1) return; d.m.push([cur.k, cur.c, Math.round(q.x), Math.round(q.y)]); api.saveBtn.disabled = false; api.msg.textContent = ""; try{ sfx.tap(d.m.length%8+1); }catch(e2){} draw(); }); }
+    api.ctl.appendChild(swatches(SKINS, d.skin, function(c){ d.skin = c; draw(); }));
+    var sh = el("div", "s111-shp"); FP_SHAPES.forEach(function(k){ var b = el("button", "s111-sb"+(k===cur.k ? " on" : ""), '<svg viewBox="0 0 40 40" aria-hidden="true">'+shp(k, INK, 20, 20, 14)+'</svg>'); b.type = "button"; b.setAttribute("aria-label", k);
+      b.addEventListener("click", function(){ cur.k = k; $$(".s111-sb", sh).forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); talk([k]); }); sh.appendChild(b); }); api.ctl.appendChild(sh);
+    api.ctl.appendChild(swatches(FP_COLS, cur.c, function(c){ cur.c = c; }));
+    var un = el("button", "btn btn-soft btn-sm", "Undo"); un.type = "button"; un.addEventListener("click", function(){ d.m.pop(); draw(); }); var ur = el("div", "s111-row"); ur.appendChild(un); api.ctl.appendChild(ur);
+    draw(); talk(["Paint your own face! Tap the face to paint."]);
+    return function(){ return d.m.length ? {g:"bface", t:"My face paint", d:{skin:d.skin, m:d.m}} : null; };
+  });
+}
+var TOY_LIST = ["ball","car","duck","block","teddy","boat","drum","robot","train","rocket"], TOY_COLS = ["red","blue","yellow","green","orange","purple","pink"];
+function toyStudio(){
+  var T3 = T3x(); if(!T3 || !T3.ready() || !T3.TOYS) return;
+  var toys = TOY_LIST.filter(function(k){ return typeof T3.TOYS[k]==="function"; }), d = {toy:toys[0], col:"red"}, HEX = {red:"#E8434F", blue:"#3E8EE8", yellow:"#FFCF3A", green:"#4DB35A", orange:"#FF8A2A", purple:"#9B5BD6", pink:"#FF8FC1"};
+  function pic(){ return T3.pic("s111-"+d.toy+"-"+d.col, function(){ var g = T3.grp(); g.add(T3.TOYS[d.toy](T3.COL[d.col])); return g; }); }
+  studio("Paint your own toy!", "Pick a toy, then pick its colour.", function(api){
+    function draw(){ var u = pic(); api.pv.innerHTML = u ? '<img src="'+u+'" alt="'+d.col+' '+d.toy+'">' : ""; }
+    var tl = el("div", "s111-toys"); toys.forEach(function(k){ var b = el("button", "s111-tb"+(k===d.toy ? " on" : ""), '<span>'+((window.__v53.SH.TOY_NAME||{})[k]||k)+'</span>'); b.type = "button";
+      b.addEventListener("click", function(){ d.toy = k; $$(".s111-tb", tl).forEach(function(x){ x.classList.remove("on"); }); b.classList.add("on"); draw(); api.saveBtn.disabled = false; talk([d.col+" "+((window.__v53.SH.TOY_NAME||{})[k]||k)]); }); tl.appendChild(b); });
+    api.ctl.appendChild(tl);
+    api.ctl.appendChild(swatches(TOY_COLS.map(function(c){ return HEX[c]; }), HEX[d.col], function(h){ d.col = Object.keys(HEX).filter(function(c){ return HEX[c]===h; })[0] || "red"; draw(); api.saveBtn.disabled = false; talk([d.col]); }));
+    draw(); talk(["Paint your own toy!"]);
+    return function(){ var im = api.pv.querySelector("img"); var u = im ? shrink(im, 200) : null; return u ? {g:"t3toys", t:"My "+d.col+" toy", d:{img:u}} : null; };
+  });
+}
+/* Dress-Up: a picture of the 3D stage after each finished round; the last one is offered on the finish screen */
+var lastDress = null;
+function grabStage(){ var T3 = T3x(), LV = T3 && T3.LV; if(!LV || !LV.r || !LV.sc || !LV.cam || !LV.cv || !LV.cv.isConnected) return null;
+  try{ LV.r.render(LV.sc, LV.cam); return shrink(LV.cv, 220); }catch(e){ return null; } }
+if(ENGINES.t3dress){ var baseD = ENGINES.t3dress; ENGINES.t3dress = function(area, c){ var me = G, rd = c.round; if(rd===0) lastDress = null; var r = baseD(area, c);
+  var t = setInterval(function(){ if(G!==me || G.round!==rd){ clearInterval(t); return; } if(G.locked && G.results[rd]!==undefined){ clearInterval(t); setTimeout(function(){ var u = grabStage(); if(u) lastDress = u; window.__s111d = !!u; }, 1100); } }, 250);
+  return r; }; }
+function dressSave(btn, shot){ if(!shot){ btn.disabled = true; return; } if(store("t3dress", "My princess", {img:shot})){ btn.textContent = "Saved to my creations!"; btn.disabled = true; talk(["Saved! What a beautiful princess!"]); window.__s111 = {saved:"t3dress"}; } }
+
+/* ---------- finish screen button ---------- */
+var LABEL = {monster:"Build your own monster!", bface:"Paint your own face!", t3toys:"Paint your own toy!", t3dress:"Save my princess"};
+var mo = typeof MutationObserver!=="undefined" ? new MutationObserver(function(){
+  var f = document.querySelector(".finish"); if(!f || !G || !LABEL[G.id] || f.querySelector(".s111-fin")) return;
+  if(G.id==="monster" && !monOK()) return; if(G.id==="t3toys" && !(T3x() && T3x().ready())) return; if(G.id==="t3dress" && !lastDress) return;
+  var box = el("div", "s111-fin"), b = el("button", "btn btn-go", LABEL[G.id]), shot = lastDress; b.type = "button";
+  box.innerHTML = G.id==="t3dress" && shot ? '<img src="'+shot+'" alt="Your princess">' : ""; box.appendChild(b);
+  b.addEventListener("click", function(){ if(G && G.id==="monster") monsterStudio(); else if(G && G.id==="bface") faceStudio(); else if(G && G.id==="t3toys") toyStudio(); else dressSave(b, shot); });
+  var at = f.querySelector(".s108-badge") || f.querySelector("h2, h3, .fin-title") || f.firstChild; if(at && at.parentNode) at.parentNode.insertBefore(box, at.nextSibling); else f.appendChild(box);
+}) : null;
+if(mo) mo.observe(document.body, {childList:true, subtree:true});
+
+/* ---------- My creations shelf on the prizes page ---------- */
+var NAME = {monster:"Monster Maker", bface:"Face Paint Fair", t3toys:"Rainbow Toy Box", t3dress:"Princess Dress-Up"};
+function shelf(){
+  var v = document.getElementById("v-prizes"); if(!v) return; var at = document.getElementById("stkGrid"); if(!at) return;
+  var sec = document.getElementById("s111-sec");
+  if(!sec){ sec = el("div", "s111-sec"); sec.id = "s111-sec"; var h = at.previousElementSibling; (h && h.tagName==="H2" ? h : at).parentNode.insertBefore(sec, h && h.tagName==="H2" ? h : at); }
+  var L = list();
+  sec.innerHTML = '<h2 style="font-size:30px;margin-top:36px">My creations</h2>' + (L.length ? '<div class="s111-gal">'+L.map(function(x){ return '<figure class="s111-it"><div class="s111-art">'+art(x)+'</div><figcaption><b>'+esc(x.t)+'</b><span>'+esc(NAME[x.g]||"")+'</span></figcaption><button type="button" class="s111-del" data-k="'+esc(x.k)+'" aria-label="Remove this creation">×</button></figure>'; }).join("")+'</div>'
+    : '<p class="s111-empty">Finish Monster Maker, Face Paint Fair, Rainbow Toy Box or Princess Dress-Up to make your own and save it here.</p>');
+  $$(".s111-del", sec).forEach(function(b){ b.addEventListener("click", function(){ remove(b.dataset.k); shelf(); }); });
+}
+try{ if(typeof renderPrizes==="function"){ var baseRP = renderPrizes; renderPrizes = function(){ var r = baseRP.apply(this, arguments); try{ shelf(); }catch(e){} return r; }; } }catch(e){}
+window.addEventListener("hashchange", function(){ if(location.hash==="#prizes") setTimeout(shelf, 60); });
+if(location.hash==="#prizes") setTimeout(shelf, 300);
+window.__v111 = {ok:function(){ return {mon:monOK(), rp:typeof renderPrizes, id:G && G.id}; }, store:store, list:list, shelf:shelf, monster:monsterStudio, face:faceStudio, toy:toyStudio, grab:grabStage, get dress(){ return lastDress; }};
+})();
+/* v111 end */
 
 })();
 </script>
