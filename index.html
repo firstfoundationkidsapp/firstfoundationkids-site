@@ -4029,6 +4029,50 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s97-bar.s97-full{animation:s72pop .25s both}
 .s97-lbl{margin:0;text-align:center;font:800 15px/1.2 var(--body,system-ui);color:#4C6B6F}
 /* v97 css end */
+
+/* v98 css start */
+/* ---------- v98: Bubble Bath Ducks (fill the bath) + Shape Buddies (shadows, roll or slide, toy to shape) ---------- */
+.field.s98-room{min-height:0;padding:12px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:linear-gradient(180deg,#DDF3FB 0%,#EEF9FD 70%,#CFE8F1 70%,#BFDDE9 100%)}
+.s98-goal{display:flex;flex-direction:column;align-items:center;justify-content:center;width:clamp(62px,17vw,80px);height:clamp(62px,17vw,80px);border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.15)}
+.s98-goal b{font:900 clamp(28px,8vw,38px)/1 var(--display,system-ui);color:#E7466B}
+.s98-goal span{font:800 13px/1 var(--body,system-ui);color:#4C6B6F}
+.s98-tub{position:relative;width:clamp(230px,66vw,340px);min-height:clamp(130px,36vw,170px);border:0;padding:30px 14px 18px;border-radius:24px 24px 90px 90px;background:linear-gradient(#FFFFFF,#E3EEF0);box-shadow:inset 0 -8px 0 #C9D9DB,0 6px 0 rgba(23,59,64,.15);cursor:pointer;overflow:hidden}
+.s98-water{position:absolute;left:10px;right:10px;top:26px;bottom:14px;border-radius:14px 14px 80px 80px;background:linear-gradient(#9FDDF5,#6CC3EA)}
+.s98-foam{position:absolute;left:4px;right:4px;top:10px;width:calc(100% - 8px);height:34px;pointer-events:none}
+.s98-in{position:relative;display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:2px;min-height:80px;z-index:1}
+.s98-duck{display:block;width:clamp(38px,10vw,48px);height:clamp(38px,10vw,48px);cursor:pointer;animation:s98bob 2s ease-in-out infinite}
+.s98-duck:nth-child(2n){animation-delay:-.7s}
+.s98-duck.s98-out{animation:s98out .26s forwards}
+.s98-img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+.s98-n{position:absolute;right:12px;bottom:10px;z-index:2;min-width:38px;height:38px;border-radius:19px;background:#fff;color:#173B40;font:900 22px/38px var(--display,system-ui);box-shadow:0 3px 0 rgba(23,59,64,.18)}
+.s98-tub.s72-over{box-shadow:inset 0 -8px 0 #C9D9DB,0 0 0 5px #FFC83A}
+.s98-tub.s98-splash .s98-water{animation:s98splash .4s}
+.s98-eq{width:100%;margin:2px 0 0}
+@keyframes s98bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes s98out{to{transform:translate(30px,-30px) scale(.2);opacity:0}}
+@keyframes s98splash{40%{transform:scaleY(1.06)}}
+.s72-pc.s98-pc{width:clamp(70px,19vw,88px);height:clamp(70px,19vw,88px);padding:6px}
+.s72-pc.s98-pc.s98-sh{height:auto;min-height:clamp(70px,19vw,88px);display:flex;flex-direction:column;align-items:center;gap:2px}
+.s72-pc.s98-sh .s98-img{width:clamp(52px,14vw,66px);height:clamp(52px,14vw,66px)}
+.s72-pc.s98-sh b{font:800 13px/1 var(--body,system-ui);color:#173B40}
+.field.s98-board{min-height:0;padding:12px;display:flex;justify-content:center;gap:clamp(8px,3vw,16px);flex-wrap:wrap;background:linear-gradient(#EAF7E3,#D4EEC8)}
+.s98-shadow{position:relative;width:clamp(84px,24vw,110px);height:clamp(84px,24vw,110px);border:3px dashed rgba(23,59,64,.25);border-radius:22px;background:rgba(255,255,255,.55);padding:8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.s98-shadow.s98-named{height:auto;min-height:clamp(100px,28vw,128px)}
+.s98-shadow.s98-named .s98-img{height:clamp(60px,17vw,78px)}
+.s98-shadow b{font:800 14px/1.1 var(--body,system-ui);color:#173B40;margin-top:4px}
+.s98-dark{filter:brightness(0) opacity(.35)}
+.s98-shadow.s72-over{border-color:#FFC83A;background:rgba(255,200,58,.3)}
+.s98-shadow.s72-no{animation:s72no .4s}
+.s98-shadow.s98-lit{border-style:solid;border-color:#4DB35A;background:#fff;animation:s72pop .25s both}
+.s98-on{position:absolute;right:-8px;top:-8px;width:44px;height:44px;border-radius:50%;background:#fff;box-shadow:0 3px 0 rgba(23,59,64,.15);padding:4px}
+.field.s98-bins{min-height:0;padding:10px;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:12px}
+.s74-bin.s98-bin{flex:1 1 0;max-width:190px;min-height:140px}
+.s74-bin.s98-roll{background:linear-gradient(#EAF6FD,#CFEAF8)}
+.s74-bin.s98-slide{background:linear-gradient(#FFF0F3,#FFD9E1)}
+.s98-bl{display:flex;align-items:center;justify-content:center;gap:6px;font:900 clamp(16px,4.6vw,20px)/1.1 var(--display,system-ui)}
+.s98-bl svg{width:36px;height:20px}
+.s98-bins .s74-mini .s98-img{width:44px;height:44px}
+/* v98 css end */
 </style>
 </head>
 <body>
@@ -16305,7 +16349,7 @@ if(typeof MUSIC_OF!=="undefined"){ MUSIC_OF.t3shape = "numbers"; MUSIC_OF.t3toys
 /* start loading the 3D engine as soon as one of these worlds is opened */
 function warm(){ if(/^#(world|play)-t3/.test(location.hash)) T3.load().then(function(){ upgrade(document); }, function(){}); }
 window.addEventListener("hashchange", warm); setTimeout(warm, 0);
-window.__v53 = {T3:T3, make:make, fbSVG:fbSVG, norm:norm};
+window.__v53 = {T3:T3, make:make, fbSVG:fbSVG, norm:norm, keyOf:keyOf, SH:{SH_B1:SH_B1, SH_3D:SH_3D, FACES:FACES, ROLL:ROLL, NOROLL:NOROLL, LIKE:LIKE, SHAPE_KID:SHAPE_KID, TOY_NAME:TOY_NAME, C1:C1, C2:C2}};
 })();
 
 /* ---------- v55: Copy Party Friends — Ruby, Pip and Leo (Meshy 3D characters) wave, jump, dance and cheer ---------- */
@@ -22754,6 +22798,126 @@ ENGINES.storysums = function(area, c){
 window.__v97 = {actIt:actIt, sentence:sentence, bars:bars};
 })();
 /* v97 end */
+/* v98 start */
+/* v98: Bubble Bath Ducks + Shape Buddies hands-on rounds (owner 2026-11-29, game upgrade P2).
+   Needs window.__v53 to export keyOf and SH (exp98.py adds it to the v53 block).
+   Bubble Bath Ducks, every even round: fill the bath.
+     Ages 2-3: put N ducks in the bath (Pip counts each one; tap a duck in the bath to take it out; then Done).
+     Ages 4-5: some ducks are already in; make it N (count on).
+     Ages 6-7: make ten (or twelve), or take some out to leave N.
+   Shape Buddies, every even round:
+     Ages 2-3: put each shape on its shadow.
+     Ages 4-5: sort the shapes: does it roll or does it stack?
+     Ages 6-7: match each toy to its 3D shape, then count faces on one.
+   Misses go through answer(false). Odd rounds keep the old 3D rounds. Grades keep their own rounds. */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.t3bath || !ENGINES.t3shape || !window.__v70 || !window.__v72 || !window.__v74 || !window.__v53 || !window.__v53.SH) return;
+var OLDB = ENGINES.t3bath.__orig || ENGINES.t3bath, OLDS = ENGINES.t3shape.__orig || ENGINES.t3shape, H = window.__v70, P = window.__v72, V = window.__v53, T3 = V.T3, SH = V.SH;
+var ON = {}; /* key -> thing, so pictures drawn before the 3D engine arrives can be upgraded */
+function img(o, cls){ var k = V.keyOf(o); ON[k] = o; var src = T3.ready() ? T3.pic(k, function(){ return V.norm(V.make(o)); }) : null;
+  return '<img class="'+(cls||"s98-img")+'" alt="" draggable="false" data-k98="'+esc(k)+'" src="'+(src || V.fbSVG(o.kind, o.col, ""))+'">'; }
+function up(root){ if(!T3.ready()) return; $$("img[data-k98]", root).forEach(function(im){ var o = ON[im.dataset.k98]; if(!o) return; var s = T3.pic(im.dataset.k98, function(){ return V.norm(V.make(o)); }); if(s) im.src = s; }); }
+function warm(area){ if(T3.ready()) return; try{ T3.load().then(function(){ if(area.isConnected) up(area); }, function(){}); }catch(e){} }
+var BUBBLES = '<svg class="s98-foam" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff">'+[10,40,70,100,130,160,190,220,250,280].map(function(x, i){ return '<circle cx="'+x+'" cy="'+(i%2 ? 22 : 16)+'" r="'+(14+i%3*4)+'"/>'; }).join("")+'</g></svg>';
+
+/* ======================= Bubble Bath Ducks ======================= */
+function bath(area, c){
+  var mode, start = 0, goal, cols = ["yellow"];
+  if(c.a===1){ mode = "fill"; goal = rand(1, c.t<.4 ? 3 : 5); }
+  else if(c.a===2){ mode = "on"; goal = rand(c.t<.5 ? 4 : 6, c.t<.5 ? 7 : 10); start = rand(1, goal-2); cols = c.t>.5 ? ["yellow","pink","blue"] : ["yellow"]; }
+  else { mode = c.t>.35 && Math.random()<.5 ? "take" : "ten"; cols = ["yellow","pink","blue","orange"];
+    if(mode==="ten"){ goal = c.t>.6 && Math.random()<.5 ? 12 : 10; start = rand(goal-8, goal-2); }
+    else { start = rand(7, c.t>.6 ? 12 : 10); goal = rand(2, start-2); } }
+  G.tag = "math.count";
+  var q = mode==="fill" ? "Put "+goal+" duck"+(goal===1 ? "" : "s")+" in the bath!" : mode==="on" ? "Make it "+goal+" ducks in the bath!" : mode==="ten" ? "Make "+goal+"! Put in more ducks." : "Take ducks out. Leave "+goal+" in the bath!";
+  var hint = mode==="take" ? "Tap a duck in the bath to take it out. Then tap Done." : (mode==="fill" ? "Drag a duck into the bath. Pip counts with you." : "Count the ducks in the bath, then count on as you add more.")+" Tap a duck in the bath to take it out. Then tap Done.";
+  setPrompt(q, hint); H.sayFirst([q]);
+  var room = el("div", "field s98-room"), tub = el("button", "s98-tub", '<span class="s98-water"></span>'+BUBBLES+'<span class="s98-in"></span><b class="s98-n">0</b>'); tub.type = "button"; tub.setAttribute("aria-label", "The bath");
+  var goalTag = el("div", "s98-goal", '<b>'+goal+'</b><span>duck'+(goal===1 ? "" : "s")+'</span>'); if(mode==="take" || c.a>1) room.appendChild(goalTag);
+  room.appendChild(tub); area.appendChild(room); var inT = $(".s98-in", tub), num = $(".s98-n", tub);
+  var count = 0, lastAdd = null;
+  function show(){ num.textContent = String(count); num.style.visibility = c.a===1 && count>0 ? "visible" : "hidden"; } /* ages 4-7 count for themselves */
+  function cnt(n){ return c.a===1 ? [String(n)] : []; }
+  function put(col, quiet){ if(count>=16) return; count++; var d = el("i", "s98-duck", img({kind:"duck", col:col}, "s98-img")); d.setAttribute("role", "button"); d.setAttribute("aria-label", "Take out a "+col+" duck");
+    d.addEventListener("click", function(e){ e.stopPropagation(); if(G.locked) return; d.classList.add("s98-out"); count--; show(); try{ sfx.tap(count+1); }catch(e2){} H.sayFirst(cnt(count)); setTimeout(function(){ d.remove(); }, 260); });
+    inT.appendChild(d); show(); if(!quiet){ try{ sfx.tap(count); }catch(e){} H.sayFirst(cnt(count)); tub.classList.remove("s98-splash"); void tub.offsetWidth; tub.classList.add("s98-splash"); } }
+  for(var i=0;i<start;i++) put(pick(cols), true); show();
+  if(mode!=="take"){
+    var tray = el("div", "s72-tray s98-tray");
+    cols.forEach(function(col, j){ var p = el("button", "s72-pc s98-pc", img({kind:"duck", col:col}, "s98-img")); p.type = "button"; p.setAttribute("aria-label", col+" duck"); p.dataset.say = col+" duck"; p.style.animationDelay = (j*0.07)+"s";
+      P.piece(p, function(){ return [tub]; }, function(){ P.back(p); if(!G.locked) put(col); }, function(){ if(!G.locked) put(col); }); tray.appendChild(p); });
+    area.appendChild(tray);
+  }
+  var row = el("div", "c70-row"), done = el("button", "btn btn-go c70-done", "Done!"); done.type = "button"; row.appendChild(done); area.appendChild(row);
+  done.addEventListener("click", function(){ if(G.locked) return;
+    if(count===goal){ room.classList.add("s72-yay"); var eq = mode==="on" || mode==="ten" ? start+" + "+(goal-start)+" = "+goal : mode==="take" ? start+" − "+(start-goal)+" = "+goal : ""; if(eq) room.appendChild(el("p", "eqline s98-eq", eq));
+      setPrompt(goal+" duck"+(goal===1 ? "" : "s")+" in the bath!", eq); answer(true, tub); return; }
+    answer(false, null); setPrompt(count<goal ? "Count again. You need "+(goal-count)+" more." : "Count again. Take "+(count-goal)+" out.", hint); });
+  warm(area);
+  window.__s98 = {game:"bath", mode:mode, start:start, goal:goal, count:function(){ return count; }};
+}
+
+/* ======================= Shape Buddies ======================= */
+function shadows(area, c){
+  var pool = c.t<.4 ? ["sphere","cube","star","heart"] : SH.SH_B1, n = c.t>.5 ? 3 : 2, ks = shuffle(pool).slice(0, n), cols = shuffle(SH.C2);
+  G.tag = "math.shapes";
+  var q = "Put each shape on its shadow!"; setPrompt(q, "Drag a shape onto the dark shadow with the same outline."); H.sayFirst([q]);
+  var board = el("div", "field s98-board"), slots = shuffle(ks).map(function(k){ var s = el("button", "s98-shadow", img({kind:k, col:"blue"}, "s98-img s98-dark")); s.type = "button"; s.__k = k; s.dataset.k = k; s.setAttribute("aria-label", SH.SHAPE_KID[k]+" shadow"); board.appendChild(s); return s; });
+  area.appendChild(board);
+  var tray = el("div", "s72-tray s98-tray"), pcs = shuffle(ks).map(function(k, i){ var o = {kind:k, col:cols[i]}, p = el("button", "s72-pc s98-pc s98-sh", img(o, "s98-img")); p.type = "button"; p.__k = k; p.dataset.k = k; p.__o = o; p.setAttribute("aria-label", SH.SHAPE_KID[k]); p.dataset.say = SH.SHAPE_KID[k]; p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:board, hint:"Look at the outline. Is it round? Pointy?",
+    wrong:function(pk, sk){ return "That's the "+SH.SHAPE_KID[pk]+". Find its shadow!"; },
+    next:function(l){ return l===1 ? "Last one!" : "Now another one!"; },
+    fill:function(s, p){ s.innerHTML = img(p.__o, "s98-img"); s.classList.add("s98-lit"); },
+    say:function(k){ return [SH.SHAPE_KID[k]]; }, pick:function(k){ return [SH.SHAPE_KID[k]]; },
+    done:function(){ board.classList.add("s72-yay"); }});
+  warm(area);
+  window.__s98 = {game:"shape", mode:"shadow"};
+}
+function rollStack(area, c){
+  var V74 = window.__v74, rolls = ["sphere","cylinder"], stacks = ["cube","pyramid"];
+  var take = shuffle(rolls).slice(0, c.t>.5 ? 2 : 1).concat(shuffle(stacks).slice(0, c.t>.5 ? 2 : 1)).concat(c.t>.6 ? [pick(["sphere","cube"])] : []);
+  var cols = shuffle(SH.C2);
+  G.tag = "math.shapes";
+  var q = "Does it roll, or does it slide?"; setPrompt(q, "Round shapes roll. Shapes with only flat sides slide and stack."); H.sayFirst([q]);
+  var bins = [["roll", "Rolls", '<svg viewBox="0 0 60 30" aria-hidden="true"><path d="M6 22 Q30 2 54 22" fill="none" stroke="#2B8FC7" stroke-width="5" stroke-linecap="round"/><path d="M48 14 L56 23 L45 25" fill="none" stroke="#2B8FC7" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'], ["slide", "Slides", '<svg viewBox="0 0 60 30" aria-hidden="true"><rect x="10" y="4" width="20" height="20" rx="3" fill="#E7466B"/><path d="M34 14 H54" stroke="#E7466B" stroke-width="5" stroke-linecap="round"/></svg>']].map(function(b){
+    var x = el("div", "s74-bin s98-bin s98-"+b[0], '<b class="s98-bl">'+b[2]+b[1]+'</b><span class="s74-in"></span>'); x.__k = b[0]; x.dataset.k = b[0]; x.setAttribute("aria-label", b[1]); return x; });
+  var wrap = el("div", "field s98-bins"); bins.forEach(function(b){ wrap.appendChild(b); }); area.appendChild(wrap);
+  var tray = el("div", "s72-tray s98-tray"), pcs = take.map(function(k, i){ var o = {kind:k, col:cols[i % cols.length]}, p = el("button", "s72-pc s98-pc s98-sh", img(o, "s98-img")+'<b>'+k+'</b>'); p.type = "button"; p.__k = rolls.indexOf(k)>=0 ? "roll" : "slide"; p.dataset.k = p.__k; p.__s = k; p.__o = o; p.setAttribute("aria-label", k); p.dataset.say = k; p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  V74.sortInto(bins, pcs, {box:wrap, hint:"Has it got a round side? Then it can roll.",
+    wrong:function(p, b){ return p.__k==="roll" ? "A "+p.__s+" has a curved side, so it can roll!" : "A "+p.__s+" has only flat sides. It slides!"; },
+    mini:function(p){ return img(p.__o, "s98-img"); }, say:function(p){ return [p.__s+(p.__k==="roll" ? " rolls" : " slides")]; },
+    next:function(l){ return l===1 ? "Last one!" : l+" to go!"; }, done:function(){ wrap.classList.add("s72-yay"); }});
+  warm(area);
+  window.__s98 = {game:"shape", mode:"roll"};
+}
+var TOYLIKE = [{toy:"ball", shape:"sphere"}, {toy:"block", shape:"cube"}, {toy:"drum", shape:"cylinder"}];
+function toyMatch(area, c){
+  var set = c.t>.4 ? TOYLIKE.slice() : shuffle(TOYLIKE).slice(0, 2), extra = null, cols = shuffle(SH.C2);
+  G.tag = "math.shapes";
+  var q = "Which 3D shape is each toy like?"; setPrompt(q, "Drag each toy onto the shape it looks like."); H.sayFirst([q]);
+  var board = el("div", "field s98-board"), shapes = shuffle(set.map(function(x){ return x.shape; }).concat(extra ? [extra] : []));
+  var slots = shapes.map(function(k, i){ var s = el("button", "s98-shadow s98-named", img({kind:k, col:cols[i]}, "s98-img")+'<b>'+k+'</b>'); s.type = "button"; s.__k = k; s.dataset.k = k; s.setAttribute("aria-label", k); board.appendChild(s); return s; });
+  area.appendChild(board);
+  var tray = el("div", "s72-tray s98-tray"), pcs = shuffle(set).map(function(x, i){ var o = {kind:x.toy, col:cols[(i+3) % cols.length]}, p = el("button", "s72-pc s98-pc s98-sh", img(o, "s98-img")+'<b>'+SH.TOY_NAME[x.toy]+'</b>'); p.type = "button"; p.__k = x.shape; p.dataset.k = x.shape; p.__o = o; p.__t = SH.TOY_NAME[x.toy]; p.setAttribute("aria-label", p.__t); p.dataset.say = p.__t; p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  var real = slots.filter(function(s){ return s.__k!==extra; });
+  P.playSlots(area, real, pcs, {box:board, hint:"A ball is round all over. A block has flat square faces. A drum has two round flat ends.",
+    wrong:function(pk, sk){ return "Hmm, does it look like a "+sk+"? Look at its sides."; },
+    next:function(l){ return l===1 ? "Last toy!" : "Now another toy!"; },
+    fill:function(s, p){ s.classList.add("s98-lit"); var m = el("i", "s98-on", img(p.__o, "s98-img")); s.appendChild(m); },
+    say:function(k){ var t = set.filter(function(x){ return x.shape===k; })[0]; return [SH.TOY_NAME[t.toy]+" is like a "+k]; }, pick:function(k){ return []; },
+    done:function(){ board.classList.add("s72-yay"); }});
+  warm(area);
+  window.__s98 = {game:"shape", mode:"toys"};
+}
+ENGINES.t3bath = function(area, c){ if(c.a<=3 && c.round%2===0) return bath(area, c); return OLDB.apply(this, arguments); };
+ENGINES.t3shape = function(area, c){ if(c.a<=3 && c.round%2===0){ if(c.a===1) return shadows(area, c); if(c.a===2) return rollStack(area, c); return toyMatch(area, c); } return OLDS.apply(this, arguments); };
+window.__v98 = {bath:bath, shadows:shadows, rollStack:rollStack, toyMatch:toyMatch};
+})();
+/* v98 end */
 
 })();
 </script>
