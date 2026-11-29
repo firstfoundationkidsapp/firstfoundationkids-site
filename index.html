@@ -4634,6 +4634,31 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s112-lock{border:3px dashed #C9D6D8;box-shadow:none;background:#F4F8F8;cursor:default}
 .s112-mini .s112-q{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#E2EBEC;font:900 32px/1 var(--display,system-ui);color:#9FB2B5}
 /* v112 css end */
+
+/* v113 css start */
+/* ---------- v113: Pip's Story Adventures ---------- */
+.s113-pic{position:relative;width:100%;max-width:min(640px,calc((100vh - 400px)*1.6));min-width:min(100%,300px);margin:0 auto;aspect-ratio:8/5;border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 6px 0 rgba(23,59,64,.12);background:#DDF4FF}
+.s113-pic svg{width:100%;height:100%;display:block}
+.s113-ch{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:2px;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 3px 0 rgba(23,59,64,.12);animation:s113in .5s cubic-bezier(.3,1.5,.5,1)}
+.s113-ch b{font:900 clamp(14px,3.6vw,18px)/1.1 var(--display,system-ui);color:#D9581C}
+.s113-ch span{font:800 clamp(12px,3vw,14px)/1.2 var(--display,system-ui);color:#173B40}
+@keyframes s113in{from{transform:scale(.7);opacity:0}}
+.s113-tx{max-width:640px;margin:12px auto 0;padding:10px 14px;border-radius:16px;background:#FFF8EE;font:700 clamp(16px,4vw,20px)/1.4 var(--display,system-ui);color:#173B40;text-align:center}
+.s113-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px auto 0;max-width:680px}
+.s113-o{min-width:72px;min-height:64px;padding:6px 12px;border-radius:18px;border:4px solid #E8D6B0;background:#fff;box-shadow:0 5px 0 #E8D6B0;font:900 28px/1 var(--display,system-ui);color:#173B40;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.s113-o.s113-card{width:clamp(96px,27vw,150px);padding:4px}
+.s113-o.s113-card svg{width:100%;aspect-ratio:8/5;height:auto;border-radius:12px;display:block}
+.s113-o.s113-card span{font:800 15px/1.1 var(--display,system-ui)}
+.s113-pick .s113-o.s113-path{width:clamp(140px,42vw,260px)}
+.s113-pick .s113-o.s113-path span{font-size:clamp(14px,3.8vw,18px);padding:4px 2px}
+.s113-o.s113-yes{border-color:#4DB35A;background:#EAF8EC}
+.s113-o.s113-no{opacity:.35;animation:s72no .4s}
+.s113-sw{display:block;width:44px;height:30px;border-radius:10px;border:3px solid #173B40}
+.s113-o .s113-sw + span{font-size:16px}
+.s113-big{width:min(150px,40vw);margin:10px auto 0;border-radius:16px;overflow:hidden;border:4px solid #fff;box-shadow:0 4px 0 rgba(23,59,64,.12)}
+.s113-big svg{width:100%;height:auto;display:block}
+.s113-sp{letter-spacing:.12em;font-weight:900}
+/* v113 css end */
 </style>
 </head>
 <body>
@@ -20586,6 +20611,236 @@ if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
 window.__v106 = {house:house, tower:tower, plan:plan, mirror:mirror};
 })();
 /* v106 end */
+/* v113 start */
+/* v113: Pip's Story Adventures — a NEW premium story game (owner pick 2026-11-29: "Story adventures").
+   Three adventures x 5 chapters (levels 1-15; levels 16-30 replay them with tricky puzzles). Every level is one chapter of 5 story scenes,
+   drawn with the Story Books picture engine (BK_ART) and read aloud. Each scene has a puzzle woven into the story:
+     count / add the things in the picture (ages 2-3 count to 5, 4-5 count to 9, 6-7 add two groups),
+     a story word (2-3 find the picture, 4-5 first letter, 6-7 missing letter),
+     a choice that changes the path (round 3), and a "what happened?" question at the end of the chapter.
+   Misses go through answer(false). Installed with patchnew.py. */
+(function(){
+if(typeof GAMES==="undefined" || typeof ENGINES==="undefined") return;
+var ID = "adventure";
+function ART(){ return typeof BK_ART!=="undefined" ? BK_ART : null; }
+function sc(spec){ var A = ART(); return A ? A.scene(spec) : ""; }
+function cap(s){ s = String(s); return s.charAt(0).toUpperCase()+s.slice(1); }
+var PIP = function(x, y, o){ return ["frog", x||250, y||445, 1.4, o||{}]; };
+
+/* ---------- picture words (picture card = a full scene with the thing big in the middle) ---------- */
+var W = {
+  star:["star",300,6,{}], basket:["basket",430,2.8,{}], boat:["boat",400,1.6,{}], sled:["sled",420,3.6,{}], balloon:["balloon",330,2.4,{l:40}],
+  rocket:["rocket",450,2.6,{}], moon:["moon",260,3.6,{}], planet:["planet",270,4.6,{}], bed:["bed",450,1.6,{}], bus:["bus",440,1.6,{}],
+  bowl:["bowl",420,4,{}], cake:["cake",410,2,{}], book:["book",420,3,{}], apple:["apple",420,4.2,{}], berry:["berry",400,10,{}],
+  carrot:["carrot",420,4.2,{}], egg:["egg",420,6,{}], shell:["shell",430,6,{}], kite:["kite",320,2,{}], sun:["sun",250,2,{face:1}],
+  lamp:["lamp",450,2.2,{}], cup:["cup",430,3.8,{}], clock:["clock",320,3.6,{}], tree:["tree",460,1.4,{}], pumpkin:["pumpkin",430,4,{}],
+  owl:["owl",430,2.4,{}], duck:["duck",430,2.4,{}], bunny:["bunny",430,2.4,{}], bear:["bear",440,2.2,{}], mouse:["mouse",430,2.6,{}],
+  fox:["fox",430,2.4,{}], kitten:["kitten",430,2.4,{}], puppy:["puppy",430,2.4,{}], sheep:["sheep",430,2.2,{}], turtle:["turtle",430,2.4,{}],
+  hedgehog:["hedgehog",430,2.6,{}], fish:["fish",300,2.4,{}], frog:["frog",430,2.4,{}]
+};
+var NAMES = {owl:"Olive the owl", bunny:"Bramble the bunny", duck:"Dot the duck", turtle:"Tully the turtle", bear:"Benny the bear", mouse:"Mo the mouse", kitten:"Kiki the kitten", puppy:"Pepper the puppy", fox:"Fern the fox", hedgehog:"Hattie the hedgehog"};
+function card(w, bg){ var d = W[w]; if(!d) return ""; return sc({bg:bg||"meadow", it:[[d[0], 400, d[1], d[2], d[3]]]}); }
+
+/* ---------- things to count: where they go and how big ---------- */
+var Z = {
+  lily:[120,690,470,0.98], flower:[90,720,482,1.28], berry:[140,660,482,2.4], apple:[160,640,482,1.4], shell:[120,690,482,1.92],
+  star:[70,730,150,2.34], cloud:[80,720,120,0.6], fish:[110,690,430,0.8], mushroom:[110,700,482,1.12], carrot:[140,660,482,1.65],
+  pine:[60,740,482,0.55], snowman:[100,700,482,0.8], butterfly:[80,720,200,1.92], planet:[90,710,190,1.1], rock:[100,700,482,0.98],
+  book:[150,650,482,1], cake:[130,670,482,0.8], teddy:[120,680,482,1.4], egg:[150,650,482,1.68], strawberry:[140,660,482,1.4],
+  banana:[140,660,482,1.2], cup:[150,650,482,1.2], wheel:[120,680,482,0.98], leaf:[100,700,482,2], plate:[130,670,472,1.08],
+  balloon:[90,710,250,0.7], note:[90,710,200,2], bunny:[110,690,482,0.8], firefly:[80,720,260,3], lantern:[120,680,300,1.2], heart:[80,720,190,1.44]
+};
+var PL = {lily:"lily pads", flower:"flowers", berry:"berries", apple:"apples", shell:"shells", star:"yellow stars", cloud:"clouds", fish:"fish", mushroom:"mushrooms", carrot:"carrots", pine:"pine trees", snowman:"snowmen", butterfly:"butterflies", planet:"planets", rock:"moon rocks", book:"books", cake:"cakes", teddy:"teddy bears", egg:"eggs", strawberry:"strawberries", banana:"bananas", cup:"cups", wheel:"wheels", leaf:"leaves", plate:"plates", balloon:"balloons", note:"music notes", bunny:"bunnies", firefly:"fireflies", lantern:"lanterns", heart:"hearts"};
+function spread(p, n, x0, x1){ var z = Z[p], a = x0==null ? z[0] : x0, b = x1==null ? z[1] : x1, out = [];
+  for(var i=0;i<n;i++){ var x = n===1 ? (a+b)/2 : a + (b-a)*i/(n-1); out.push([p, Math.round(x), z[2] + ((i%2) ? -10 : 6), z[3]*(n>8 ? .8 : 1), p==="cloud" ? {a:"drift"} : p==="butterfly" ? {a:"fly"} : p==="balloon" ? {a:"float", l:30} : p==="fish" ? {a:"swim"} : {}]); }
+  return out; }
+
+/* ---------- the adventures: [bg, tod, items, words, puzzle]; puzzle = count p | word w | pick (choice) | ask recall ---------- */
+function S(bg, tod, it, t, q){ return {bg:bg, tod:tod, it:it, t:t, q:q}; }
+var ADV = [
+ {name:"The Rainbow Gate", ch:[
+  {t:"A Note by the Pond", s:[
+   S("pond","day",[PIP(380,440,{m:"wow"}),["sun",690,90,.8,{face:1}]],"One sunny morning, Pip finds a note by the pond. It says: Come to the big tree!",{k:"count", p:"lily"}),
+   S("forest","day",[["tree",560,440,1.4],["owl",560,215,1,{a:"bob"}],PIP(260,445)],"Olive the owl is waiting. The Rainbow Gate is locked, she says. We need five magic stars to open it!",{k:"word", w:"star"}),
+   {k:"pick", ask:"How will Pip cross the pond?", A:{l:"Hop on the lily pads", s:S("pond","day",[PIP(380,430,{a:"hop"})],"Hop, hop, hop! Pip jumps from pad to pad.",{k:"count", p:"lily"})},
+     B:{l:"Ride on Tully the turtle", s:S("pond","day",[["turtle",400,440,1.5,{a:"bob"}],PIP(400,380,{m:"laugh"})],"Tully the turtle gives Pip a ride. Splish, splash!",{k:"count", p:"fish"})}},
+   S("meadow","day",[PIP(250,445,{m:"wow"}),["sparkle",520,330,1.2]],"In the meadow, something shines under the flowers. It is the first magic star!",{k:"count", p:"flower"}),
+   S("meadow","sunset",[PIP(330,445,{m:"laugh",wave:1}),["owl",470,445,1.2],["star",400,200,1.2]],"One star found! Pip gives Olive a big hug. Four more to go!",{k:"ask", q:"Who told Pip about the Rainbow Gate?", a:"owl", o:["owl","duck","bunny"]})]},
+  {t:"Bramble's Berry Bush", s:[
+   S("garden","day",[["bunny",420,450,1.4,{m:"sad"}],PIP(240,450)],"Bramble the bunny is sad. Oh no, my berries rolled away!",{k:"count", p:"berry"}),
+   S("garden","day",[["bunny",470,450,1.4,{m:"laugh"}],PIP(280,450),["basket",380,455,1.2]],"Pip helps pick up every berry and puts them in a basket.",{k:"word", w:"basket"}),
+   {k:"pick", ask:"Where should they look for the next star?", A:{l:"Under the big pumpkin", s:S("garden","day",[["pumpkin",430,455,1.6],["mouse",560,455,1.1,{m:"laugh"}],PIP(250,450)],"Pip peeks under the pumpkin. It is just a little mouse!",{k:"count", p:"carrot"})},
+     B:{l:"Behind the fence", s:S("garden","day",[["fence",420,440,1],["hedgehog",420,450,1.3,{m:"sleepy"}],PIP(220,450)],"Behind the fence they find Hattie the sleepy hedgehog.",{k:"count", p:"mushroom"})}},
+   S("garden","day",[["tree",420,440,1.4],["star",420,180,.9],PIP(240,450,{m:"wow"}),["bunny",600,450,1.3]],"Look up! The second star is in the apple tree!",{k:"count", p:"apple"}),
+   S("garden","sunset",[["bunny",470,450,1.4,{m:"laugh"}],PIP(300,450,{m:"laugh"}),["basket",390,455,1]],"Two stars! Bramble shares a yummy berry snack.",{k:"ask", q:"What did Bramble lose?", a:"berry", o:["berry","boat","clock"]})]},
+  {t:"The Shell Island", s:[
+   S("beach","day",[["duck",520,450,1.4],["boat",650,445,.9],PIP(280,450)],"Pip and Bramble reach the sea. Dot the duck has a little boat.",{k:"count", p:"shell"}),
+   S("sea","day",[["boat",400,400,1.3],PIP(380,360,{m:"laugh"}),["sun",680,90,.7]],"They sail across the waves to a tiny island.",{k:"word", w:"boat"}),
+   {k:"pick", ask:"The wind is strong! What should they do?", A:{l:"Row the boat", s:S("sea","day",[["boat",400,400,1.3],PIP(380,360,{m:"wow"})],"Row, row, row! Pip and Bramble row together.",{k:"count", p:"cloud"})},
+     B:{l:"Ask the fish to push", s:S("sea","day",[["boat",400,380,1.3],PIP(380,340,{m:"laugh"})],"The friendly fish push the boat. Whoosh!",{k:"count", p:"fish"})}},
+   S("beach","day",[["island",400,420,1],["sparkle",400,300,1.3],PIP(220,455,{m:"wow"})],"On the island, the third star sparkles inside a big shell!",{k:"count", p:"shell"}),
+   S("beach","sunset",[["duck",480,450,1.4,{m:"laugh"}],PIP(300,450,{wave:1}),["star",400,180,1]],"Three stars! Dot the duck quacks hooray.",{k:"ask", q:"Who had a little boat?", a:"duck", o:["duck","fox","bear"]})]},
+  {t:"The Snowy Hill", s:[
+   S("snow","day",[PIP(260,450,{m:"wow"}),["star",600,120,.8]],"Brrr! The fourth star is on top of a snowy hill.",{k:"count", p:"pine"}),
+   S("snow","day",[["bear",470,450,1.5,{m:"laugh"}],["sled",330,460,1],PIP(220,450)],"Benny the bear lends them his sled.",{k:"word", w:"sled"}),
+   {k:"pick", ask:"How should they climb the hill?", A:{l:"Walk up slowly", s:S("snow","day",[PIP(300,450,{a:"hop"})],"Step, step, step. Slow and steady!",{k:"count", p:"pine"})},
+     B:{l:"Benny carries them", s:S("snow","day",[["bear",400,450,1.6],PIP(400,330,{m:"laugh"})],"Benny lifts them up. Big and strong!",{k:"count", p:"snowman"})}},
+   S("snow","night",[PIP(300,450,{m:"wow"})],"At the top of the hill, the fourth star is twinkling in the sky!",{k:"count", p:"star"}),
+   S("snow","day",[["sled",400,460,1.2],PIP(360,420,{m:"laugh"}),["bear",600,450,1.3]],"Wheee! They slide down the hill on the sled.",{k:"ask", q:"Who lent them the sled?", a:"bear", o:["bear","owl","kitten"]})]},
+  {t:"The Rainbow Gate", s:[
+   S("clouds","day",[["owl",520,300,1.2,{fly:1,a:"fly"}],PIP(280,450)],"The last star is up in the clouds. Olive will help!",{k:"count", p:"cloud"}),
+   S("clouds","day",[["balloon",400,150,1.4,{l:80}],PIP(400,330,{m:"laugh"})],"Pip floats up, up, up on a big balloon.",{k:"word", w:"balloon"}),
+   {k:"pick", ask:"Which cloud hides the star?", A:{l:"The fluffy cloud", s:S("clouds","day",[PIP(380,440,{m:"wow"}),["rainbow",400,300,1]],"Pip pats the fluffy cloud. Poof! A rainbow!",{k:"count", p:"butterfly"})},
+     B:{l:"The rainy cloud", s:S("clouds","day",[PIP(380,440,{m:"wow"}),["rain",400,200,1]],"Drip, drop! Under the rainy cloud is a little rainbow.",{k:"count", p:"cloud"})}},
+   S("clouds","day",[["rainbow",400,330,1.2],PIP(250,450,{m:"wow"})],"The fifth star! Pip puts all the stars on the Rainbow Gate.",{k:"count", p:"star"}),
+   S("meadow","day",[["rainbow",400,330,1.2],["confetti",400,200,1],PIP(260,445,{m:"laugh",wave:1}),["owl",400,445,1.1],["bunny",530,450,1.2],["duck",640,450,1.2]],"The gate opens! Rainbow light shines on all of Pip's friends. Hooray!",{k:"ask", q:"How many magic stars did they need?", a:5, o:[5,3,8]})]}
+ ]},
+ {name:"Pip's Space Trip", ch:[
+  {t:"Build a Rocket", s:[
+   S("room","day",[["mouse",470,450,1.3,{m:"wow"}],PIP(280,450)],"Pip and Mo the mouse want to visit the moon! First, they read about rockets.",{k:"count", p:"book"}),
+   S("garden","day",[["rocket",470,450,1],["mouse",620,455,1.1,{m:"laugh"}],PIP(260,450)],"They build a red rocket with a round window.",{k:"word", w:"rocket"}),
+   {k:"pick", ask:"What should they pack for the trip?", A:{l:"A space snack", s:S("room","day",[["mouse",470,450,1.3,{m:"laugh"}],PIP(280,450)],"Mo packs some yummy cakes. Space snacks!",{k:"count", p:"cake"})},
+     B:{l:"Cozy teddy bears", s:S("room","day",[["mouse",470,450,1.3],PIP(280,450,{m:"laugh"})],"Pip packs some soft teddy bears. Space is chilly!",{k:"count", p:"teddy"})}},
+   S("garden","night",[["rocket",420,450,1.1],PIP(220,450,{m:"wow"})],"Three, two, one... blast off!",{k:"count", p:"star"}),
+   S("space","night",[["rocket",400,330,1,{a:"zoom", r:20}]],"Zoom! The rocket flies past the clouds, all the way into space.",{k:"ask", q:"Who went to space with Pip?", a:"mouse", o:["mouse","sheep","bear"]})]},
+  {t:"Hello, Planets!", s:[
+   S("space","night",[["rocket",200,330,.8,{r:20}]],"Out in space, Pip sees so many twinkly stars!",{k:"count", p:"star"}),
+   S("space","night",[["moon",560,180,1.4],["rocket",230,330,.8,{r:20}]],"Far away, the moon is glowing. That is where we are going, says Mo.",{k:"word", w:"moon"}),
+   {k:"pick", ask:"Which planet should they visit first?", A:{l:"The red planet", s:S("space","night",[["planet",420,250,1.4,{c:"#E7466B"}],["rocket",200,350,.7]],"The red planet is dusty and warm.",{k:"count", p:"star"})},
+     B:{l:"The planet with rings", s:S("space","night",[["planet",420,250,1.4],["rocket",200,350,.7]],"The planet with rings spins round and round.",{k:"count", p:"star"})}},
+   S("space","night",[["rocket",400,330,.9,{r:20}]],"The rocket zooms past a sparkly path of stars.",{k:"count", p:"star"}),
+   S("moonland","night",[["rocket",560,450,1],PIP(300,450,{m:"wow"})],"Bump! The rocket lands softly on the moon.",{k:"ask", q:"What color was the rocket?", a:"red", o:["red","blue","green"]})]},
+  {t:"The Moon Bunnies", s:[
+   S("moonland","night",[PIP(250,450,{m:"wow"})],"Boing! Some moon bunnies hop over to say hello.",{k:"count", p:"bunny"}),
+   S("moonland","night",[["bunny",470,450,1.3,{a:"hop"}],PIP(260,450)],"The moon bunnies love to hop. They hop so high on the moon!",{k:"word", w:"moon"}),
+   {k:"pick", ask:"What should Pip do with the bunnies?", A:{l:"Bounce up high", s:S("moonland","night",[["bunny",470,400,1.3,{a:"hop"}],PIP(260,380,{a:"hop"})],"Boing, boing! Pip bounces higher than ever.",{k:"count", p:"star"})},
+     B:{l:"Collect moon rocks", s:S("moonland","night",[["bunny",500,450,1.3],PIP(260,450)],"Pip and the bunnies collect shiny moon rocks.",{k:"count", p:"rock"})}},
+   S("moonland","night",[["bunny",470,450,1.3,{m:"laugh"}],["cake",360,455,1],PIP(240,450,{m:"laugh"})],"The bunnies share their moon cakes. Yum!",{k:"count", p:"cake"}),
+   S("moonland","night",[["bunny",500,450,1.3,{wave:1}],PIP(280,450,{wave:1})],"Thank you, moon bunnies! See you next time!",{k:"ask", q:"Who lives on the moon in this story?", a:"bunny", o:["bunny","duck","puppy"]})]},
+  {t:"The Little Lost Star", s:[
+   S("space","night",[["star",420,250,1.4,{face:1}],["rocket",200,350,.7]],"On the way home, Pip hears a tiny voice. A little star is lost!",{k:"count", p:"heart"}),
+   S("space","night",[["star",420,250,1.4,{face:1}]],"I can't find my star family, says the little star.",{k:"word", w:"star"}),
+   {k:"pick", ask:"How can they help the little star?", A:{l:"Light the way", s:S("space","night",[["lantern",400,300,1.2]],"Pip holds up a lantern to light the way.",{k:"count", p:"lantern"})},
+     B:{l:"Sing a song", s:S("space","night",[["star",420,250,1.2,{face:1}]],"Mo sings a twinkly song. La la la!",{k:"count", p:"note"})}},
+   S("space","night",[["star",420,220,1.2,{face:1}]],"There they are! The little star finds its star family.",{k:"count", p:"star"}),
+   S("space","night",[["rocket",400,330,.9,{r:-20}]],"The stars twinkle thank you. Time to fly home!",{k:"ask", q:"Who was lost?", a:"star", o:["star","mouse","boat"]})]},
+  {t:"Home Again", s:[
+   S("garden","night",[["rocket",520,450,1],PIP(280,450,{m:"laugh"}),["mouse",380,455,1.1]],"Bump! The rocket lands back in Pip's garden.",{k:"count", p:"firefly"}),
+   S("room","night",[["bed",420,450,1],PIP(260,450,{m:"sleepy"})],"What a long trip! Pip is very sleepy.",{k:"word", w:"bed"}),
+   {k:"pick", ask:"What should Pip do before bed?", A:{l:"Have a warm bath", s:S("room","night",[["tub",420,455,1],PIP(420,420,{m:"laugh"})],"Splish, splash! A warm bubble bath.",{k:"count", p:"heart"})},
+     B:{l:"Read a book", s:S("room","night",[["lamp",560,450,1],PIP(330,450,{m:"happy"})],"Pip reads a book about the stars.",{k:"count", p:"book"})}},
+   S("room","night",[["bed",420,450,1],PIP(420,400,{m:"sleepy"}),["window",420,180,1]],"Through the window, the moon says goodnight.",{k:"count", p:"star"}),
+   S("room","night",[["bed",420,450,1],PIP(420,400,{m:"sleepy"}),["zzz",500,300,1]],"Goodnight, Pip. Dream about the moon bunnies!",{k:"ask", q:"Where did Pip go on the trip?", a:"moon", o:["moon","sea","snow"]})]}
+ ]},
+ {name:"The Big Bake Day", ch:[
+  {t:"Benny's Recipe", s:[
+   S("kitchen","day",[["bear",470,450,1.5,{m:"laugh"}],PIP(260,450)],"Benny the bear has a special recipe. Let's bake a cake together!",{k:"count", p:"egg"}),
+   S("kitchen","day",[["bear",470,450,1.5],["cake",370,455,1.2],PIP(220,450,{m:"wow"})],"First, they look at a picture of the cake.",{k:"word", w:"cake"}),
+   {k:"pick", ask:"Which cake should they bake?", A:{l:"Strawberry cake", s:S("kitchen","day",[["bear",470,450,1.5],PIP(260,450,{m:"laugh"})],"Strawberry cake it is! Pink and yummy.",{k:"count", p:"strawberry"})},
+     B:{l:"Banana cake", s:S("kitchen","day",[["bear",470,450,1.5],PIP(260,450,{m:"laugh"})],"Banana cake it is! Sweet and soft.",{k:"count", p:"banana"})}},
+   S("kitchen","day",[["bowl",400,455,1.4],["bear",560,450,1.4],PIP(240,450)],"Mix, mix, mix in the big bowl!",{k:"count", p:"egg"}),
+   S("kitchen","day",[["bear",470,450,1.5,{m:"laugh"}],PIP(230,450,{m:"laugh"}),["cake",360,455,1]],"The cake smells so good!",{k:"ask", q:"Who had the special recipe?", a:"bear", o:["bear","fish","owl"]})]},
+  {t:"To the Market", s:[
+   S("town","day",[["bus",520,450,.9],PIP(250,450)],"Oh no, no more eggs! Pip and Benny go to the market.",{k:"count", p:"balloon"}),
+   S("town","day",[["bus",450,450,1],PIP(240,450,{m:"wow"})],"Here comes the big town bus!",{k:"word", w:"bus"}),
+   {k:"pick", ask:"How should they get to the market?", A:{l:"Ride the bus", s:S("town","day",[["bus",400,450,1.1]],"Beep, beep! They ride the bus to the market.",{k:"count", p:"balloon"})},
+     B:{l:"Walk with Pepper", s:S("town","day",[["puppy",470,450,1.3,{a:"hop"}],PIP(280,450)],"Pepper the puppy walks with them. Woof!",{k:"count", p:"flower"})}},
+   S("town","day",[["basket",420,455,1.2],PIP(260,450),["bear",580,450,1.4]],"At the market they buy eggs, carrots and apples.",{k:"count", p:"carrot"}),
+   S("town","sunset",[["basket",400,455,1.2],PIP(260,450,{m:"laugh"}),["bear",560,450,1.4,{m:"laugh"}]],"Their basket is full. Time to go home!",{k:"ask", q:"What did they buy at the market?", a:"carrot", o:["carrot","rocket","sled"]})]},
+  {t:"Oops! Flour Everywhere", s:[
+   S("kitchen","day",[["kitten",470,450,1.3,{m:"wow"}],PIP(260,450)],"Kiki the kitten comes to help bake.",{k:"count", p:"cup"}),
+   S("kitchen","day",[["bowl",400,455,1.4],["kitten",560,450,1.2],PIP(240,450)],"She jumps up to look in the bowl.",{k:"word", w:"bowl"}),
+   {k:"pick", ask:"Oops! Kiki spilled the flour! What now?", A:{l:"Clean up together", s:S("kitchen","day",[["kitten",470,450,1.3,{m:"laugh"}],PIP(260,450,{m:"laugh"})],"Swish, swish! Everyone helps clean up.",{k:"count", p:"cup"})},
+     B:{l:"Make flour snow", s:S("kitchen","day",[["kitten",470,450,1.3,{m:"laugh"}],PIP(260,450,{m:"laugh"}),["sparkle",380,250,1.2]],"Whoosh! It looks like snow in the kitchen!",{k:"count", p:"heart"})}},
+   S("kitchen","day",[["clock",400,170,1],["bear",560,450,1.4],PIP(260,450)],"The cake goes in the oven. Tick, tock goes the clock.",{k:"word", w:"clock"}),
+   S("kitchen","day",[["cake",400,455,1.3],["kitten",560,450,1.2,{m:"laugh"}],PIP(240,450,{m:"laugh"})],"Ding! The cake is ready!",{k:"ask", q:"Who spilled the flour?", a:"kitten", o:["kitten","turtle","sheep"]})]},
+  {t:"Picnic Plans", s:[
+   S("meadow","day",[["basket",420,455,1.2],PIP(260,450)],"Let's have a picnic with the cake! Pip sets out the plates.",{k:"count", p:"plate"}),
+   S("meadow","day",[["basket",420,455,1.4],PIP(260,450,{m:"laugh"})],"Everything goes in the picnic basket.",{k:"word", w:"basket"}),
+   {k:"pick", ask:"Where should they have the picnic?", A:{l:"By the pond", s:S("pond","day",[["basket",420,455,1.1],PIP(260,450,{m:"laugh"})],"By the pond, the lily pads float by.",{k:"count", p:"lily"})},
+     B:{l:"Under the big tree", s:S("forest","day",[["tree",500,440,1.4],["basket",330,455,1.1],PIP(220,450)],"Under the big tree, leaves twirl down.",{k:"count", p:"leaf"})}},
+   S("meadow","day",[["fox",500,450,1.3,{wave:1}],["duck",620,450,1.2],PIP(260,450,{m:"laugh"})],"Friends arrive! Fern the fox and Dot the duck say hello.",{k:"count", p:"flower"}),
+   S("meadow","day",[["picnic",400,460,1],["fox",560,450,1.2],PIP(240,450,{m:"laugh"})],"Everyone sits on the picnic blanket.",{k:"ask", q:"What do you carry a picnic in?", a:"basket", o:["basket","boat","bed"]})]},
+  {t:"Party Time", s:[
+   S("meadow","day",[PIP(300,450,{m:"laugh",wave:1}),["bear",480,450,1.4]],"Surprise! It is a party for all of Pip's friends!",{k:"count", p:"balloon"}),
+   S("meadow","day",[["cake",400,455,1.4],PIP(240,450,{m:"wow"})],"The big cake has candles on top.",{k:"word", w:"cake"}),
+   {k:"pick", ask:"What game should they play?", A:{l:"Hide and seek", s:S("meadow","day",[["tree",520,440,1.2],["fox",600,450,1.1],PIP(260,450)],"Ready or not, here I come! Pip finds Fern behind a tree.",{k:"count", p:"butterfly"})},
+     B:{l:"Dance party", s:S("meadow","day",[["bunny",500,450,1.2,{a:"hop"}],PIP(280,450,{a:"hop"})],"Everyone dances to the happy music!",{k:"count", p:"note"})}},
+   S("meadow","day",[["cake",400,455,1.4],["bear",560,450,1.4,{m:"laugh"}],PIP(240,450,{m:"laugh"})],"Everyone gets a slice of cake. Yum, yum!",{k:"count", p:"plate"}),
+   S("meadow","sunset",[["confetti",400,200,1],PIP(260,445,{m:"laugh",wave:1}),["bear",400,450,1.3],["kitten",530,450,1.1],["duck",640,450,1.1]],"What a wonderful bake day. The end!",{k:"ask", q:"Who baked the cake with Pip?", a:"bear", o:["bear","fish","owl"]})]}
+ ]}
+];
+var NCH = ADV.length*5;
+function chapterOf(){ var lv = (G && G.level) || 1, i = (lv-1) % NCH; return {adv:ADV[Math.floor(i/5)], ch:ADV[Math.floor(i/5)].ch[i%5], n:i%5+1, replay:lv>NCH}; }
+
+/* ---------- the picture + the puzzle ---------- */
+var COLW = {red:"#E7466B", blue:"#3D8FE0", green:"#4DB35A"};
+function opt(html, label, cls){ var b = el("button", "s113-o"+(cls ? " "+cls : ""), html); b.type = "button"; b.setAttribute("aria-label", label); return b; }
+function picture(area, spec, extra, title){
+  var it = spec.it.concat(extra||[]), box = el("div", "s113-pic", sc({bg:spec.bg, tod:spec.tod, it:it}));
+  if(title) box.appendChild(el("div", "s113-ch", title));
+  var tx = el("p", "s113-tx", esc(spec.t)); area.appendChild(box); area.appendChild(tx); return box; }
+function answerRow(area, items, ok, onRight){
+  var row = el("div", "s113-row");
+  items.forEach(function(x){ var b = opt(x.html, x.label, x.cls); b.addEventListener("click", function(){ if(G.locked || b.disabled) return;
+    if(x.v===ok){ b.classList.add("s113-yes"); try{ say(pick(["Yes!","That's right!","You got it!"])); }catch(e){} if(onRight) onRight(); answer(true, b); }
+    else { b.disabled = true; b.classList.add("s113-no"); answer(false, b); } }); row.appendChild(b); });
+  area.appendChild(row); var tx = area.querySelector(".s113-tx"); if(tx) area.appendChild(tx); return row; }
+function nums(n, k, lo){ var o = [n], g = 0; while(o.length<k && g++<60){ var v = n + pick([-2,-1,1,2,3]); if(v>=(lo||1) && o.indexOf(v)<0) o.push(v); } return shuffle(o); }
+function puzzle(area, spec, c, title){
+  var q = spec.q, a = c.a;
+  if(q.k==="count"){
+    var p = q.p, extra, n, quest, spoken;
+    if(a===3){ var x = rand(2, c.t<.5 ? 4 : 6), y = rand(2, c.t<.5 ? 4 : 6); n = x+y;
+      extra = spread(p, x, Z[p][0], Z[p][0]+(Z[p][1]-Z[p][0])*.42).concat(spread(p, y, Z[p][0]+(Z[p][1]-Z[p][0])*.58, Z[p][1]));
+      quest = "There are "+x+" "+(x===1 ? p : PL[p])+" here and "+y+" more there. How many "+PL[p]+" altogether?"; G.tag = "math.add"; }
+    else { n = a===1 ? rand(1, lerp(3,5,c.t)) : rand(3, lerp(6,9,c.t)); extra = spread(p, n); quest = "How many "+PL[p]+" can you count?"; G.tag = "math.count"; }
+    picture(area, spec, extra, title); setPrompt(esc(quest), a===3 ? "Add the two groups." : "Count them in the picture.");
+    try{ say(spec.t+" "+quest); }catch(e){}
+    answerRow(area, nums(n, a===1 ? 3 : 4).map(function(v){ return {v:v, html:'<b>'+v+'</b>', label:String(v)}; }), n);
+    window.__s113 = {k:"count", ans:n}; return; }
+  if(q.k==="word"){ var w = q.w, pool = Object.keys(W).filter(function(k){ return k!==w && k.length>=3 && !NAMES[k] && k!=="frog"; });
+    picture(area, spec, null, title);
+    if(a===1){ var ch = shuffle([w].concat(shuffle(pool).slice(0, c.t<.5 ? 2 : 3)));
+      setPrompt("Find the "+esc(w)+"!", "Tap the picture."); try{ say(spec.t+" Can you find the "+w+"?"); }catch(e){} G.tag = "read.vocab";
+      answerRow(area, ch.map(function(v){ return {v:v, html:card(v), label:v, cls:"s113-card"}; }), w); window.__s113 = {k:"word", ans:w}; return; }
+    var L = "abcdefghijklmnoprstuw".split(""), first = w.charAt(0);
+    if(a===2){ var ls = [first].concat(shuffle(L.filter(function(l){ return l!==first; })).slice(0, c.t<.5 ? 2 : 3));
+      setPrompt(esc(cap(w))+" starts with which letter?", "Say "+esc(w)+" slowly. Listen to the first sound."); try{ say(spec.t+" "+cap(w)+". Which letter does "+w+" start with?"); }catch(e){} G.tag = "read.phonics";
+      area.appendChild(el("div", "s113-big", card(w)));
+      answerRow(area, shuffle(ls).map(function(v){ return {v:v, html:'<b>'+v+'</b>', label:v}; }), first); window.__s113 = {k:"letter", ans:first}; return; }
+    var pos = rand(0, w.length-1), miss = w.charAt(pos), sh = w.split("").map(function(l, i){ return i===pos ? "_" : l; }).join(" "), lo = [miss].concat(shuffle(L.filter(function(l){ return l!==miss && w.indexOf(l)<0; })).slice(0, 3));
+    setPrompt("Fill in the missing letter: <span class=\"s113-sp\">"+esc(sh)+"</span>", "Sound out the word "+esc(w)+"."); try{ say(spec.t+" Which letter is missing from "+w+"?"); }catch(e){} G.tag = "read.spelling";
+    area.appendChild(el("div", "s113-big", card(w)));
+    answerRow(area, shuffle(lo).map(function(v){ return {v:v, html:'<b>'+v+'</b>', label:v}; }), miss); window.__s113 = {k:"missing", ans:miss}; return; }
+  if(q.k==="ask"){ picture(area, spec, null, title); G.tag = "read.comprehension";
+    var o = q.o.slice(0, a===1 ? 2 : 3); if(o.indexOf(q.a)<0) o[0] = q.a;
+    setPrompt(esc(q.q), "Think about the story."); try{ say(spec.t+" "+q.q); }catch(e){}
+    answerRow(area, shuffle(o).map(function(v){ return typeof v==="number" ? {v:v, html:'<b>'+v+'</b>', label:String(v)} : COLW[v] ? {v:v, html:'<i class="s113-sw" style="background:'+COLW[v]+'"></i><span>'+v+'</span>', label:v} : {v:v, html:card(v)+'<span>'+esc(NAMES[v] ? NAMES[v].split(" ")[0] : cap(v))+'</span>', label:v, cls:"s113-card"}; }), q.a);
+    window.__s113 = {k:"ask", ans:q.a}; return; }
+}
+function choose(area, node, c, title){
+  var me = G, rd = G.round; G.tag = "read.comprehension";
+  setPrompt(esc(node.ask), "You choose! The story changes."); try{ say(node.ask+" You choose!"); }catch(e){}
+  var row = el("div", "s113-row s113-pick");
+  ["A","B"].forEach(function(k){ var br = node[k], b = opt(sc({bg:br.s.bg, tod:br.s.tod, it:br.s.it})+'<span>'+esc(br.l)+'</span>', br.l, "s113-card s113-path");
+    b.addEventListener("click", function(){ if(G!==me || G.round!==rd || G.locked) return; G.s113path = k; area.innerHTML = ""; try{ sfx.tap(3); }catch(e){} puzzle(area, br.s, c, title); }); row.appendChild(b); });
+  area.appendChild(row); window.__s113 = {k:"pick"}; }
+ENGINES[ID] = function(area, c){
+  if(typeof BK_ART==="undefined"){ setPrompt("Story Adventures are loading…", ""); return; }
+  var C = chapterOf(), node = C.ch.s[c.round], title = c.round===0 ? '<b>'+esc(C.adv.name)+'</b><span>Chapter '+C.n+': '+esc(C.ch.t)+(C.replay ? ' · tricky puzzles' : '')+'</span>' : '';
+  if(G && c.round===0) G.intro = "";
+  if(node.k==="pick") return choose(area, node, c, title);
+  puzzle(area, node, c, title);
+};
+var ICON = '<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#FFF1D6"/><path d="M20 30 Q75 12 130 30 V100 Q75 82 20 100Z" fill="#fff" stroke="#173B40" stroke-width="3"/><path d="M75 22 V92" stroke="#173B40" stroke-width="3"/><circle cx="48" cy="56" r="12" fill="#4DB35A"/><circle cx="44" cy="52" r="3" fill="#fff"/><circle cx="52" cy="52" r="3" fill="#fff"/><path d="M92 70 l8 -18 8 18 -8 -5z" fill="#E7466B"/><path d="M110 40 l3 6 6 1 -5 4 1 6 -5 -3 -5 3 1 -6 -5 -4 6 -1z" fill="#FFC23D"/></svg>';
+GAMES.push({id:ID, name:"Pip's Story Adventures", skill:"Story listening, counting, letters and choices", area:"Reading", age:"2–7", bg:"#FFF1D6", color:"#D9581C", tag:"read.comprehension",
+  about:"Chapter-by-chapter adventures with Pip: listen to the story, count and add what you see, find story words and letters, and choose which way the story goes.", art:ICON});
+if(typeof AGE_TXT!=="undefined") AGE_TXT[ID] = ["Listen to Pip's adventures, count to 5 and find the story pictures", "Count to 9, first letters and choosing the story path", "Add two groups, missing letters and story questions"];
+if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
+window.__v113 = {sc:sc, ADV:ADV, chapterOf:chapterOf, W:W, Z:Z, card:card, countScene:function(p){ return sc({bg:"meadow", it:spread(p, 6)}); }};
+})();
+/* v113 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
