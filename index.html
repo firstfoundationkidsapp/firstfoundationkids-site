@@ -4406,6 +4406,43 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s104-opt.s104-yes{border-color:#4DB35A;background:#EAF8EC;animation:s72pop .3s}
 .s104-opt.s104-off{opacity:.35;animation:s72no .4s}
 /* v104 css end */
+
+/* v105 css start */
+/* ---------- v105: Play Together (new game) ---------- */
+.s105-turn{--tc:#3D8FE0;display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 10px;max-width:360px;padding:6px 16px 6px 8px;border-radius:999px;background:var(--tc);box-shadow:0 4px 0 rgba(23,59,64,.2);color:#fff}
+.s105-turn b{font:900 clamp(18px,5vw,22px)/1 var(--display,system-ui)}
+.s105-av{display:block;width:44px;height:44px;border-radius:50%;background:#fff}
+.s105-av svg{width:100%;height:100%}
+.s105-flip{animation:s105flip .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes s105flip{from{transform:scale(.8) rotate(-3deg)}}
+.field.s105-grid{min-height:0;padding:10px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:420px;margin:0 auto;background:linear-gradient(#FFF6E3,#FFE9C2)}
+.field.s105-grid.s105-n8{grid-template-columns:repeat(4,minmax(0,1fr))}
+.field.s105-grid.s105-n10,.field.s105-grid.s105-n12{grid-template-columns:repeat(4,minmax(0,1fr));max-width:480px}
+@media(min-width:700px){.field.s105-grid.s105-n10{grid-template-columns:repeat(5,minmax(0,1fr));max-width:560px}.field.s105-grid.s105-n12{grid-template-columns:repeat(6,minmax(0,1fr));max-width:640px}}
+.s105-card{--tc:#4DB35A;position:relative;aspect-ratio:3/4;border:0;padding:0;background:none;cursor:pointer;perspective:600px;touch-action:manipulation}
+.s105-card>span{position:absolute;inset:0;border-radius:14px;display:flex;align-items:center;justify-content:center;backface-visibility:hidden;transition:transform .35s;border:3px solid #173B40}
+.s105-back{background:repeating-linear-gradient(45deg,#4A53C9 0 8px,#5B64D6 8px 16px);font:900 28px/1 var(--display,system-ui);color:#FFE98A}
+.s105-face{background:#fff;transform:rotateY(180deg);padding:6px}
+.s105-card.up .s105-back{transform:rotateY(-180deg)}
+.s105-card.up .s105-face{transform:none}
+.s105-face svg{width:88%;height:auto;max-height:88%}
+.s105-card.s105-got .s105-face{border-color:var(--tc);box-shadow:0 0 0 3px var(--tc);animation:s72pop .3s}
+.s105-num{font:900 clamp(28px,8vw,40px)/1 var(--display,system-ui);color:#173B40}
+.s105-sum{font:900 clamp(16px,4.6vw,22px)/1 var(--display,system-ui);color:#4A53C9;white-space:nowrap}
+.field.s105-jarf{min-height:0;padding:12px;display:flex;align-items:flex-end;justify-content:center;gap:16px;background:linear-gradient(#FFF6E3,#FFE9C2)}
+.s105-sign{display:flex;flex-direction:column;align-items:center;padding:8px 14px;border-radius:14px;background:#FFF;border:3px solid #9A6A44;align-self:center}
+.s105-sign small{font:800 13px/1 var(--body,system-ui);color:#7A3E16}
+.s105-sign b{font:900 40px/1 var(--display,system-ui);color:#E7466B}
+.s105-jar{position:relative;width:clamp(150px,42vw,190px);height:clamp(170px,46vw,210px);border:4px solid #173B40;border-top-width:10px;border-radius:18px 18px 36px 36px;background:rgba(200,235,255,.55);overflow:hidden}
+.s105-beans{position:absolute;left:6px;right:6px;bottom:6px;display:flex;flex-wrap:wrap-reverse;gap:4px;justify-content:center}
+.s105-bean{display:block;width:20px;height:20px;border-radius:50%;border:2px solid #173B40;animation:s105drop .35s ease-in}
+.s105-bean.s105-big{width:34px;height:34px;font:900 14px/30px var(--display,system-ui);color:#fff;text-align:center;font-style:normal;text-shadow:0 1px 0 #173B40}
+@keyframes s105drop{from{transform:translateY(-120px)}}
+.s105-cnt{position:absolute;top:6px;left:50%;transform:translateX(-50%);z-index:2;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.85);text-align:center;font:900 26px/1 var(--display,system-ui);color:#173B40}
+.s105-ctl{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.s105-add{min-width:76px;height:60px;border:0;border-radius:18px;background:#4DB35A;box-shadow:0 5px 0 #2E8A3B;font:900 26px/1 var(--display,system-ui);color:#fff;cursor:pointer;touch-action:manipulation}
+.s105-out{height:60px;border:0;border-radius:18px;background:#fff;box-shadow:0 0 0 3px #D7DBF7,0 5px 0 #C3C8EE;font:800 15px/1 var(--body,system-ui);color:#173B40;padding:0 14px;cursor:pointer}
+/* v105 css end */
 </style>
 </head>
 <body>
@@ -20114,6 +20151,103 @@ if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "numbers";
 window.__v104 = {gate:gate, PZ:PZ};
 })();
 /* v104 end */
+/* v105 start */
+/* v105: Play Together — a NEW premium game for a child and a grown-up on ONE device (owner brief 2026-11-29: cooperative parent-child activities).
+   Players take turns; a big banner says whose turn it is. It is a team game: there is no winner, the team wins together.
+   Even rounds: Team Memory Match. Take turns flipping two cards to find pairs.
+     Ages 2-3: same shape pairs (3-4 pairs). Ages 4-5: number and dots pairs (4-5 pairs). Ages 6-7: sum and answer pairs (5-6 pairs).
+   Odd rounds: Team Counting Jar. Take turns adding to the jar until it holds exactly the number on the sign, then tap Done.
+     Ages 2-3: add 1 each turn to 3-6. Ages 4-5: add 1 or 2 each turn to 6-12. Ages 6-7: count by 2s, 5s or 10s to the target.
+   Turning over a mismatched pair is part of memory play, not a miss. A wrong Done goes through answer(false). */
+(function(){
+if(typeof GAMES==="undefined" || typeof ENGINES==="undefined") return;
+var ID = "together";
+function H(){ return window.__v70 || {sayFirst:function(a){ try{ say(a.join(" ")); }catch(e){} }, flyTo:function(a, b, f){ f(); }}; }
+function talk(a){ try{ H().sayFirst(a); }catch(e){} }
+function V(b, s){ return '<svg viewBox="'+b+'" aria-hidden="true">'+s+'</svg>'; }
+function strip(svg){ return svg.replace(/^<svg[^>]*>|<\/svg>$/g, ""); }
+var INK = "#173B40";
+var KID = V("0 0 60 60", '<circle cx="30" cy="34" r="20" fill="#F2C29B" stroke="'+INK+'" stroke-width="2.5"/><path d="M12 30 Q14 12 30 12 Q46 12 48 30 Q40 22 30 24 Q20 22 12 30Z" fill="#6B3E1E" stroke="'+INK+'" stroke-width="2.5"/><circle cx="23" cy="35" r="2.6" fill="'+INK+'"/><circle cx="37" cy="35" r="2.6" fill="'+INK+'"/><path d="M24 43 Q30 48 36 43" stroke="'+INK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>');
+var ADULT = V("0 0 60 60", '<circle cx="30" cy="32" r="22" fill="#C68C5D" stroke="'+INK+'" stroke-width="2.5"/><path d="M8 30 Q8 8 30 8 Q52 8 52 30 Q46 16 30 17 Q16 17 8 30Z" fill="#2B1A10" stroke="'+INK+'" stroke-width="2.5"/><circle cx="22" cy="33" r="2.6" fill="'+INK+'"/><circle cx="38" cy="33" r="2.6" fill="'+INK+'"/><path d="M22 42 Q30 48 38 42" stroke="'+INK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M15 30 H27 V36 H15Z M33 30 H45 V36 H33Z M27 32 H33" stroke="'+INK+'" stroke-width="1.6" fill="none"/>');
+var WHO = [{n:"Kid", s:KID, c:"#3D8FE0"}, {n:"Grown-up", s:ADULT, c:"#E7466B"}];
+var COLS = ["#E7466B","#3D8FE0","#FFC23D","#4DB35A","#9B6BD6","#FF8A3D"];
+var SH = {circle:'<circle cx="40" cy="40" r="26"/>', square:'<rect x="15" y="15" width="50" height="50" rx="4"/>', triangle:'<path d="M40 12 L68 64 H12Z" stroke-linejoin="round"/>',
+  star:'<path d="M40 9 L48 30 L70 30 L52 44 L59 66 L40 52 L21 66 L28 44 L10 30 L32 30Z" stroke-linejoin="round"/>', heart:'<path d="M40 66 C15 49 11 34 21 25 C29 18 38 23 40 29 C42 23 51 18 59 25 C69 34 65 49 40 66Z"/>', moon:'<path d="M50 12 A28 28 0 1 0 64 56 A22 22 0 1 1 50 12Z"/>'};
+function shape(k, col){ return V("0 0 80 80", '<g fill="'+col+'" stroke="'+INK+'" stroke-width="3">'+SH[k]+'</g>'); }
+function dots(n){ var s = ""; for(var i=0;i<n;i++){ var x = 14+(i%3)*26, y = 14+Math.floor(i/3)*26; s += '<circle cx="'+x+'" cy="'+y+'" r="10" fill="#FFC23D" stroke="'+INK+'" stroke-width="2"/>'; } return V("0 0 80 "+(Math.ceil(n/3)*26+2), s); }
+
+/* the turn banner, shared by both activities */
+function banner(area){
+  var b = el("div", "s105-turn"), who = 0;
+  function show(){ var w = WHO[who]; b.innerHTML = '<span class="s105-av">'+w.s+'</span><b>'+w.n+"'s turn!</b>"; b.style.setProperty("--tc", w.c); b.classList.remove("s105-flip"); void b.offsetWidth; b.classList.add("s105-flip"); b.dataset.who = w.n; }
+  show(); area.appendChild(b);
+  return {next:function(){ who = 1-who; show(); return WHO[who]; }, who:function(){ return WHO[who]; }, el:b};
+}
+var told = false;
+function hello(){ if(told) return ""; told = true; return "Play with a grown-up! Take turns. "; }
+
+/* ---------- team memory match ---------- */
+function memory(area, c){
+  var pairs = c.a===1 ? (c.t<.5 ? 3 : 4) : c.a===2 ? (c.t<.5 ? 4 : 5) : (c.t<.5 ? 5 : 6), cards = [];
+  G.tag = c.a===1 ? "math.shapes" : c.a===2 ? "math.count" : "math.add";
+  if(c.a===1){ var ks = shuffle(Object.keys(SH)).slice(0, pairs), cs = shuffle(COLS.slice()); ks.forEach(function(k, i){ var h = shape(k, cs[i]); cards.push({p:k, h:h, say:k}); cards.push({p:k, h:h, say:k}); }); }
+  else if(c.a===2){ var ns = shuffle([1,2,3,4,5,6,7,8,9]).slice(0, pairs); ns.forEach(function(n){ cards.push({p:String(n), h:'<b class="s105-num">'+n+'</b>', say:String(n)}); cards.push({p:String(n), h:dots(n), say:n+" dots"}); }); }
+  else { var used = {}, g = 0; while(Object.keys(used).length<pairs && g++<200){ var a = rand(2, 9), b = rand(1, 9); if(a+b>18 || used[a+b]) continue; used[a+b] = [a, b]; }
+    Object.keys(used).forEach(function(s){ var ab = used[s]; cards.push({p:s, h:'<b class="s105-sum">'+ab[0]+' + '+ab[1]+'</b>', say:ab[0]+" plus "+ab[1]}); cards.push({p:s, h:'<b class="s105-num">'+s+'</b>', say:s}); }); }
+  cards = shuffle(cards);
+  var q = "Team Memory Match!"; setPrompt(q, hello()+(c.a===1 ? "Find two shapes that match." : c.a===2 ? "Match each number to its dots." : "Match each sum to its answer.")+" Flip two cards on your turn.");
+  talk([q, "Take turns. Flip two cards!"]);
+  var tb = banner(area), grid = el("div", "field s105-grid s105-n"+cards.length), open = [], found = 0, busy = false, tries = 0;
+  cards.forEach(function(cd, i){ var b = el("button", "s105-card", '<span class="s105-back">?</span><span class="s105-face">'+cd.h+'</span>'); b.type = "button"; b.dataset.p = cd.p; b.dataset.i = i; b.setAttribute("aria-label", "Card "+(i+1));
+    b.addEventListener("click", function(){ if(G.locked || busy || b.classList.contains("up")) return;
+      b.classList.add("up"); b.setAttribute("aria-label", cd.say); open.push(b); try{ sfx.tap(open.length); }catch(e){} talk([cd.say]);
+      if(open.length<2) return;
+      tries++; busy = true; var x = open[0], y = open[1]; open = [];
+      if(x.dataset.p===y.dataset.p){ found++; setTimeout(function(){ x.classList.add("s105-got"); y.classList.add("s105-got"); x.style.setProperty("--tc", tb.who().c); y.style.setProperty("--tc", tb.who().c); busy = false;
+          if(found===pairs){ grid.classList.add("s72-yay"); talk(["Team work! You found all the pairs!"]); setPrompt("You found all "+pairs+" pairs together!", "Great teamwork!"); answer(true, grid, function(){ return 600; }); }
+          else { talk([pick(["A match!","You found a pair!","Yes, they match!"]), tb.next().n+"'s turn!"]); } }, 600); }
+      else setTimeout(function(){ x.classList.remove("up"); y.classList.remove("up"); x.setAttribute("aria-label", "Card"); y.setAttribute("aria-label", "Card"); busy = false; talk(["Not a match. "+tb.next().n+"'s turn!"]); }, 1100);
+    });
+    grid.appendChild(b); });
+  area.appendChild(grid);
+  window.__s105 = {mode:"memory", pairs:pairs};
+}
+
+/* ---------- team counting jar ---------- */
+function jar(area, c){
+  var step = c.a===3 ? (c.t<.4 ? pick([2, 10]) : pick([2, 5, 10])) : 1, target = c.a===1 ? rand(3, c.t<.5 ? 5 : 6) : c.a===2 ? rand(6, c.t<.5 ? 9 : 12) : step*rand(c.t<.5 ? 4 : 5, step===10 ? 9 : 8), n = 0;
+  var adds = c.a===2 ? [1, 2] : [step];
+  G.tag = c.a===3 ? "math.skip" : "math.count";
+  var q = "Fill the jar with exactly "+target+"!"; setPrompt(q, hello()+(c.a===1 ? "Take turns. Each turn, add one and count out loud." : c.a===2 ? "Take turns. Each turn, add 1 or 2. Stop at "+target+"." : "Take turns adding "+step+" at a time. Count by "+step+"s to "+target+"."));
+  talk([q, c.a===3 ? "Count by "+step+"s!" : "Take turns!"]);
+  var tb = banner(area), field = el("div", "field s105-jarf"), sign = el("div", "s105-sign", '<small>Goal</small><b>'+target+'</b>'), jr = el("div", "s105-jar"), beans = el("div", "s105-beans"), cnt = el("b", "s105-cnt", "0");
+  jr.appendChild(beans); jr.appendChild(cnt); field.appendChild(sign); field.appendChild(jr); area.appendChild(field);
+  function draw(){ cnt.textContent = n; var per = c.a===3 && step>=5 ? step : 1, want = Math.round(n/per); while(beans.children.length<want){ var k = beans.children.length, bn = el("i", "s105-bean"+(per>1 ? " s105-big" : "")); bn.style.background = COLS[k%COLS.length]; if(per>1) bn.textContent = per; beans.appendChild(bn); } while(beans.children.length>want) beans.lastChild.remove(); }
+  var row = el("div", "s105-ctl");
+  adds.forEach(function(a){ var b = el("button", "s105-add", "+"+a); b.type = "button"; b.dataset.a = a; b.setAttribute("aria-label", "Add "+a);
+    b.addEventListener("click", function(){ if(G.locked) return; if(n+a>step*40) return; n += a; draw(); try{ sfx.tap(Math.min(8, n)); }catch(e){} talk([String(n)]); var w = tb.next(); setPrompt(n+" in the jar. "+w.n+"'s turn!", "Goal: "+target+". Tap Done when the jar has exactly "+target+"."); });
+    row.appendChild(b); });
+  var out = el("button", "s105-out", "Take "+(c.a===3 ? step : 1)+" out"); out.type = "button"; out.setAttribute("aria-label", "Take some out");
+  out.addEventListener("click", function(){ if(G.locked || n<=0) return; n = Math.max(0, n-(c.a===3 ? step : 1)); draw(); talk([String(n)]); });
+  row.appendChild(out); area.appendChild(row);
+  var r = el("div", "c70-row"), done = el("button", "btn btn-go c70-done", "Done!"); done.type = "button"; r.appendChild(done); area.appendChild(r);
+  done.addEventListener("click", function(){ if(G.locked) return;
+    if(n===target){ field.classList.add("s72-yay"); talk(["Exactly "+target+"! Great teamwork!"]); answer(true, done, function(){ return 500; }); return; }
+    answer(false, null); setPrompt(n<target ? "Not yet! You need "+(target-n)+" more." : "Too many! Take "+(n-target)+" out.", "Count the jar together: "+(c.a===3 ? "count by "+step+"s." : "touch each one.")); });
+  draw();
+  window.__s105 = {mode:"jar", target:target, adds:adds};
+}
+
+ENGINES[ID] = function(area, c){ if(c.round===0) told = false; return c.round%2===1 ? jar(area, c) : memory(area, c); };
+var ART = '<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#FFF0E0"/><g transform="translate(16 34) scale(1.1)">'+strip(ADULT)+'</g><g transform="translate(76 46) scale(.95)">'+strip(KID)+'</g>'+
+  '<path d="M75 22 C64 13 60 6 66 3 C70 1 74 4 75 7 C76 4 80 1 84 3 C90 6 86 13 75 22Z" fill="#E7466B" stroke="#173B40" stroke-width="2"/><rect x="40" y="100" width="70" height="12" rx="6" fill="#FFC23D" stroke="#173B40" stroke-width="2"/></svg>';
+GAMES.push({id:ID, name:"Play Together", skill:"Take turns with a grown-up: memory match and counting", area:"Logic", age:"2–7", bg:"#FFF0E0", color:"#D9466B", tag:"math.count",
+  about:"A team game for a child and a grown-up on one screen: take turns in a memory match and fill a counting jar together. Nobody loses, the team wins together.", art:ART});
+if(typeof AGE_TXT!=="undefined") AGE_TXT[ID] = ["Shape memory match and counting to 6, with a grown-up", "Number and dots match, add 1 or 2 to the jar together", "Sum and answer match, count by 2s, 5s and 10s together"];
+if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
+window.__v105 = {memory:memory, jar:jar};
+})();
+/* v105 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
