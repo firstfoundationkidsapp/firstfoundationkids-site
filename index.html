@@ -3860,6 +3860,35 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s92-cl{font:900 clamp(16px,4.6vw,20px)/1.1 var(--display,system-ui);color:#173B40}
 .s92-crates .s74-bin.s72-over{box-shadow:inset 0 0 0 4px #FFC83A}
 /* v92 css end */
+
+/* v93 css start */
+/* ---------- v93: Hide and Seek (hide Pip, line them up) ---------- */
+.field.s93-stage{position:relative;display:block;min-height:0;padding:0;margin:0 auto;width:min(100%,440px);aspect-ratio:200/160;border-radius:24px;overflow:hidden;background:linear-gradient(#E3F4FF,#F4FBFF)}
+.s93-pic{position:absolute;inset:0}
+.s93-pic svg{width:100%;height:100%;display:block}
+.s93-zone{position:absolute;width:22%;height:26%;transform:translate(-50%,-50%);border:3px dashed rgba(23,59,64,.28);border-radius:50%;background:rgba(255,255,255,.18);cursor:pointer;padding:0}
+.s93-zone.s72-over{border-color:#FFC83A;background:rgba(255,246,201,.6)}
+.s93-zone.s72-no{animation:s72no .4s}
+.s93-zone.s93-hit{border-color:transparent;background:transparent}
+.s72-pc.s93-pip{width:clamp(78px,22vw,100px);height:clamp(66px,19vw,86px);padding:4px}
+.s72-pc.s93-pip svg{width:100%;height:100%}
+.s93-tray{justify-content:center}
+.s93-clues{margin:0 auto 8px;max-width:520px;background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 4px 0 rgba(23,59,64,.1)}
+.s93-clues p{margin:4px 0;font:800 clamp(15px,4.2vw,18px)/1.3 var(--body,system-ui);color:#173B40}
+.field.s93-line{display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,1.4vw,8px);min-height:0;padding:10px 4px;flex-wrap:nowrap}
+.s93-flag{flex:none;width:20px;height:44px}
+.s93-flag svg{width:100%;height:100%}
+.s93-spot{flex:0 1 72px;min-width:0;aspect-ratio:1;border:3px dashed #9FB9BC;border-radius:14px;background:#fff;padding:3px;cursor:pointer;display:grid;place-items:center}
+.s93-spot svg{width:100%;height:100%}
+.s93-spot i{font:900 18px/1 var(--display,system-ui);font-style:normal;color:#CFE3E0}
+.s93-spot.s93-fixed{border-style:solid;border-color:#E3ECEB;cursor:default}
+.s93-spot.s72-in{border:3px solid #FFC83A;background:#FFF6C9;animation:s72pop .25s both}
+.s93-spot.s72-over{background:#FFF6C9}
+.s93-spot.s72-no{animation:s72no .4s}
+.s72-pc.s93-an{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.s72-pc.s93-an svg{width:100%;flex:1 1 auto;min-height:0}
+.s72-pc.s93-an b{font:800 11px/1 var(--body,system-ui);color:#173B40;margin-top:2px}
+/* v93 css end */
 </style>
 </head>
 <body>
@@ -11417,6 +11446,7 @@ vPacks = function(g){ var o = VPACKS0(g), f = (o[0]==="y_shared" ? "y_" : "")+"f
     if(gx.band>=4 && VP.man.packs.y_nums && o.indexOf("y_nums")<0) o.push("y_nums"); }
   return o; };
 window.__v25 = {monSVG:monSVG, hideCard:hideCard, pizzaSVG:pizzaSVG, buddySVG:buddySVG, BUDDIES:BUDDIES, openEgg:openEgg};
+window.__hideObj = HOBJ; /* v93: Hide and Seek rebuild reads the hiding objects */
 })();
 
 /* ---------- v35: car worlds (Garage Park, Traffic Lights, Car Wash, Road Race) ---------- */
@@ -22093,6 +22123,84 @@ ENGINES.veggies = function(area, c){
 window.__v92 = {shop:shop, fruitOrVeg:fruitOrVeg, colorCrates:colorCrates, count:count};
 })();
 /* v92 end */
+/* v93 start */
+/* v93: Hide and Seek rebuilt (owner 2026-11-29, game upgrade P2). Needs window.__hideObj (exported from the v25 block).
+   Ages 2-3: Hide Pip! Drag Pip on, under, in or next to the table or box.
+   Ages 4-5: Two hides per round with all the hiding places (behind, in front of, between...).
+   Ages 6-7: Line them up: read the clues and drag the animals into the line (first, last, between, left of, right of).
+   Odd rounds keep the old rounds. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.hide || !window.__v70 || !window.__v72 || !window.__hideObj) return;
+var OLD = ENGINES.hide.__orig || ENGINES.hide, H = window.__v70, P = window.__v72, HOBJ = window.__hideObj;
+var GROUND = '<rect x="0" y="134" width="200" height="26" fill="#BFE6A8"/>';
+/* where Pip sits for each place, in the 200x160 picture */
+var SPOT = {table:{on:[76,49], under:[76,111], "next to":[164,111]}, box:{"in":[78,79], on:[78,41], "next to":[164,111]},
+  bush:{behind:[92,62], "in front of":[83,117], "next to":[171,113]}, blocks:{between:[73,115], on:[28,75], "next to":[171,115]}};
+function scene(o, pos){ var d = HOBJ[o].draw(pos || HOBJ[o].pos[0]); if(!pos) d = d.replace(/<use href="#pip"[^>]*\/>/, ""); return '<svg viewBox="0 0 200 160" aria-hidden="true">'+GROUND+d+'</svg>'; }
+var PIP = '<svg viewBox="0 0 120 100" aria-hidden="true"><use href="#pip"/></svg>';
+function hideRound(area, c){
+  var objs = c.a===1 ? ["table","box"] : ["table","box","bush","blocks"], o = pick(objs);
+  var all = HOBJ[o].pos.filter(function(p){ return SPOT[o][p]; }), places = c.a===1 && c.t<=.5 ? all.slice(0, 2) : all.slice();
+  var asks = shuffle(places.slice()).slice(0, c.a===1 ? 1 : 2), ai = 0;
+  G.tag = "logic.position";
+  var stage = el("div", "field s93-stage"), pic = el("div", "s93-pic", scene(o)); stage.appendChild(pic);
+  var zones = places.map(function(p){ var z = el("button", "s93-zone"); z.type = "button"; z.__k = p; z.dataset.k = p; z.setAttribute("aria-label", p+" the "+HOBJ[o].w);
+    z.style.left = (SPOT[o][p][0]/200*100)+"%"; z.style.top = (SPOT[o][p][1]/160*100)+"%"; stage.appendChild(z); return z; });
+  area.appendChild(stage);
+  var tray = el("div", "s72-tray s93-tray"), pip = el("button", "s72-pc s93-pip", PIP); pip.type = "button"; pip.setAttribute("aria-label", "Pip"); tray.appendChild(pip); area.appendChild(tray);
+  var sel = false, busy = false;
+  function ask(){ var p = asks[ai], q = "Hide Pip "+p+" the "+HOBJ[o].w+"!"; setPrompt(q, "Drag Pip to the right place, or tap Pip and then the place."); H.sayFirst([q]); }
+  function drop(z){ if(G.locked || busy) return; sel = false; pip.classList.remove("s72-sel");
+    if(z.__k!==asks[ai]){ z.classList.remove("s72-no"); void z.offsetWidth; z.classList.add("s72-no"); P.back(pip); answer(false, null);
+      setPrompt("That's "+z.__k+" the "+HOBJ[o].w+". Hide Pip "+asks[ai]+" it!", "Listen to the hiding word again."); H.sayFirst([z.__k]); return; }
+    busy = true; H.flyTo(pip, z, function(){ pic.innerHTML = scene(o, z.__k); pip.style.transition = "none"; pip.style.transform = ""; pip.style.opacity = "0"; z.classList.add("s93-hit");
+      try{ sfx.boing(); }catch(e){} H.sayFirst([z.__k+" the "+HOBJ[o].w+"!"]);
+      ai++; if(ai>=asks.length){ stage.classList.add("s72-yay"); answer(true, stage); return; }
+      setTimeout(function(){ if(G.locked) return; busy = false; pic.innerHTML = scene(o); zones.forEach(function(x){ x.classList.remove("s93-hit"); }); pip.style.transition = ""; pip.style.opacity = ""; setPrompt("Great hiding! Now hide Pip "+asks[ai]+" the "+HOBJ[o].w+"!", "Drag Pip again."); H.sayFirst(["Now hide Pip "+asks[ai]+" the "+HOBJ[o].w+"!"]); }, 1300); });
+  }
+  zones.forEach(function(z){ z.addEventListener("click", function(){ if(sel) drop(z); }); });
+  P.piece(pip, function(){ return zones; }, drop, function(){ if(G.locked || busy) return; sel = !sel; pip.classList.toggle("s72-sel", sel); if(sel) H.sayFirst(["Where should Pip hide?"]); });
+  ask();
+  window.__s93 = {ask:function(){ return asks[ai]; }};
+}
+
+/* ---------- ages 6-7: line them up ---------- */
+var ORD = ["first","second","third","fourth","fifth"];
+function lineUp(area, c){
+  var names = shuffle(typeof ANIMAL_NAMES!=="undefined" ? ANIMAL_NAMES.slice() : ["cow","pig","cat","dog","duck"]).filter(function(n){ return ANIMALS[n]; }).slice(0, 5);
+  var free = c.t>.5 ? 3 : 2, slotsFree = shuffle([0,1,2,3,4]).slice(0, free).sort(), clues = [];
+  G.tag = "logic.position";
+  slotsFree.forEach(function(i){ var n = names[i], opts = [];
+    if(i===0) opts.push("The "+n+" is first in line.");
+    if(i===4) opts.push("The "+n+" is last in line.");
+    if(i>0 && i<4 && slotsFree.indexOf(i-1)<0 && slotsFree.indexOf(i+1)<0) opts.push("The "+n+" is between the "+names[i-1]+" and the "+names[i+1]+".");
+    if(i>0 && slotsFree.indexOf(i-1)<0) opts.push("The "+n+" is just right of the "+names[i-1]+".");
+    if(i<4 && slotsFree.indexOf(i+1)<0) opts.push("The "+n+" is just left of the "+names[i+1]+".");
+    opts.push("The "+n+" is "+ORD[i]+" in line.");
+    var ordinal = opts[opts.length-1], rel = opts.slice(0, -1);
+    clues.push(c.t>.5 && rel.length ? pick(rel) : ordinal); });
+  var q = "Line them up!"; setPrompt(q, "Read the clues. The line starts at the flag."); H.sayFirst([q].concat(clues));
+  var card = el("div", "s93-clues"); clues.forEach(function(t){ card.appendChild(el("p", "", esc(t))); }); area.appendChild(card);
+  var line = el("div", "field s93-line"); line.appendChild(el("span", "s93-flag", '<svg viewBox="0 0 40 80" aria-hidden="true"><path d="M8 78V6" stroke="#4C6B6F" stroke-width="5" stroke-linecap="round"/><path d="M10 8 L36 18 L10 30Z" fill="#E7466B"/></svg>'));
+  var slots = [];
+  names.forEach(function(n, i){ var s = el("button", "s93-spot", slotsFree.indexOf(i)<0 ? ANIMALS[n].svg.replace("<svg", '<svg aria-hidden="true"') : '<i>'+(i+1)+'</i>'); s.type = "button"; s.__k = n; s.dataset.k = n;
+    s.setAttribute("aria-label", slotsFree.indexOf(i)<0 ? n+", spot "+(i+1) : "Empty spot "+(i+1)); if(slotsFree.indexOf(i)<0) s.classList.add("s93-fixed"); else slots.push(s); line.appendChild(s); });
+  area.appendChild(line);
+  var tray = el("div", "s72-tray"), pcs = shuffle(slotsFree.map(function(i){ return names[i]; })).map(function(n, i){ var p = el("button", "s72-pc s93-an", ANIMALS[n].svg.replace("<svg", '<svg aria-hidden="true"')+'<b>'+n+'</b>'); p.type = "button"; p.__k = n; p.dataset.k = n; p.setAttribute("aria-label", n); p.dataset.say = n; p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  var hr = el("div", "c70-row"), hb = el("button", "btn btn-soft", "🔊 Read the clues"); hb.type = "button"; hb.addEventListener("click", function(){ if(!G.locked) say(clues.join(" ")); }); hr.appendChild(hb); area.appendChild(hr);
+  P.playSlots(area, slots, pcs, {box:line, hint:"Count from the flag: first, second, third...",
+    wrong:function(pk){ var t = clues.filter(function(x){ return x.indexOf("The "+pk+" ")===0; })[0]; return "Not there. "+(t || "Read the clue again."); },
+    next:function(l){ return l===1 ? "One more animal!" : l+" more animals!"; }, fill:function(s, p){ s.innerHTML = ANIMALS[p.__k].svg.replace("<svg", '<svg aria-hidden="true"'); },
+    say:function(k){ return [k]; }, pick:function(k){ return [k]; }, done:function(){ line.classList.add("s72-yay"); }});
+}
+ENGINES.hide = function(area, c){
+  if(c.a<=3 && c.round%2===0) return c.a===3 ? lineUp(area, c) : hideRound(area, c);
+  G.tag = "logic.position"; return OLD.apply(this, arguments);
+};
+window.__v93 = {hideRound:hideRound, lineUp:lineUp};
+})();
+/* v93 end */
 
 })();
 </script>
