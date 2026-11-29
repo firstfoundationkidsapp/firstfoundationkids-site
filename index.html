@@ -17395,23 +17395,41 @@ function prettyFace(hd, skinHex){ var T = T3.T(), d = T3.mat(0x2A1A14, {r:.25}),
   var sm = T3.M(new T.TorusGeometry(.055, .014, 8, 18, Math.PI), T3.mat(0xD9566B, {r:.4}), 0, -.19, 0); sm.rotation.z = Math.PI; f.add(sm); /* smile */
   f.position.set(0, -.02, .41); f.rotation.x = -.05; hd.add(f); return f; }
 /* the princess: built from clay; o = what she wears */
-function princess(o){ var T = T3.T(), g = T3.grp(), lk = o.look || 0, skin = T3.mat(SKIN[lk % SKIN.length], {r:.6}), hair = T3.mat((lk % SKIN.length)>=3 && [0,4].indexOf((lk>>1) % HAIR.length)>=0 ? 0x141012 : HAIR[(lk>>1) % HAIR.length], {r:.6}), style = (lk>>2) % 3;
-  var dm = o.dress ? dressMat(o.dress.col, o.dress.pat) : dressMat("white", "");
-  [-.14, .14].forEach(function(x){ g.add(T3.M(new T.CylinderGeometry(.08, .08, .5, 10), skin, x, .3, 0)); });
-  if(o.shoes) [-.14, .14].forEach(function(x){ var s = shoe(o.shoes.col); s.position.set(x, 0, 0); s.scale.setScalar(.8); g.add(s); }); else [-.14, .14].forEach(function(x){ g.add(T3.M(T3.S(), skin, x, .06, .06, .1, .07, .15)); });
-  g.add(skirt(dm)); var bod = T3.M(new T.CylinderGeometry(.26, .32, .5, 24), dm, 0, 1.78, 0); g.add(bod);
-  [-1, 1].forEach(function(s){ g.add(T3.M(T3.S(), dm, s*.32, 1.96, 0, .14)); var arm = T3.M(new T.CylinderGeometry(.06, .06, .55, 10), skin, s*.4, 1.68, .02); arm.rotation.z = s*.35; g.add(arm); g.add(T3.M(T3.S(), skin, s*.5, 1.42, .04, .08)); });
-  g.add(T3.M(new T.CylinderGeometry(.08, .09, .2, 12), skin, 0, 2.1, 0));
-  var hd = T3.grp(); hd.position.y = 2.5; g.add(hd); hd.add(T3.M(T3.S(), skin, 0, 0, 0, .44));
+function princess(o){ var T = T3.T(), g = T3.grp(), lk = o.look || 0, skin = T3.mat(SKIN[lk % SKIN.length], {r:.6}), hair = T3.mat((lk % SKIN.length)>=3 && [0,4].indexOf((lk>>1) % HAIR.length)>=0 ? 0x141012 : HAIR[(lk>>1) % HAIR.length], {r:.45}), style = (lk>>2) % 3;
+  /* v115: a real princess: floor-length ball gown, tulle, long flowing hair, tiara */
+  var dm = o.dress ? dressMat(o.dress.col, o.dress.pat) : dressMat("#F7E3F4", ""), tul = T3.mat(0xFFFFFF, {r:.2, op:.32}), pearl = T3.mat(0xFFF8F0, {r:.15, m:.2}), gold = T3.mat(0xF2C94C, {r:.25, m:.6});
+  if(o.shoes) [-.14, .14].forEach(function(x){ var s = shoe(o.shoes.col); s.position.set(x, 0, .55); s.scale.setScalar(.8); g.add(s); }); else [-.14, .14].forEach(function(x){ g.add(T3.M(T3.S(), T3.mat(0xFFD6E8, {r:.4}), x, .06, .6, .1, .07, .15)); });
+  function bell(rr, y0, y1, m, wav){ var pts = []; for(var i=0;i<=16;i++){ var t = i/16; pts.push(new T.Vector2(.3 + Math.pow(1-t, 1.7)*rr + Math.sin(t*Math.PI)*.06, y0 + t*(y1-y0))); } var me = new T.Mesh(new T.LatheGeometry(pts.reverse(), 48), m); me.castShadow = true; me.material.side = T.DoubleSide; return me; }
+  g.add(bell(.98, .06, 1.56, dm));
+  var hem = T3.M(new T.TorusGeometry(1.27, .07, 10, 48), dm, 0, .1, 0); hem.rotation.x = Math.PI/2; g.add(hem);
+  for(var r=0;r<16;r++){ var ra = r/16*Math.PI*2; g.add(T3.M(T3.S(), dm, Math.sin(ra)*1.27, .16, Math.cos(ra)*1.27, .13, .1, .13)); }
+  g.add(bell(1.02, .32, 1.5, tul));
+  for(var sp=0; sp<14; sp++){ var sa = sp*2.4, sy = .35 + (sp%5)*.22, sr = .32 + Math.pow(1-(sy-.06)/1.5, 1.7)*1.02 + .03; g.add(T3.M(T3.S(), T3.mat(0xFFFFFF, {r:.1, e:.6}), Math.sin(sa)*sr, sy, Math.cos(sa)*sr, .03)); }
+  var bod = T3.M(new T.CylinderGeometry(.25, .3, .52, 24), dm, 0, 1.8, 0); g.add(bod);
+  var sash = T3.M(new T.TorusGeometry(.3, .045, 8, 32), gold, 0, 1.56, 0); sash.rotation.x = Math.PI/2; g.add(sash);
+  g.add(T3.M(T3.S(), gold, 0, 1.56, .31, .06));
+  [-1, 1].forEach(function(s){ g.add(T3.M(T3.S(), dm, s*.32, 1.97, 0, .17)); g.add(T3.M(T3.S(), tul, s*.33, 1.98, 0, .21));
+    var arm = T3.M(new T.CylinderGeometry(.055, .05, .55, 10), skin, s*.4, 1.66, .04); arm.rotation.z = s*.32; g.add(arm); g.add(T3.M(T3.S(), skin, s*.49, 1.4, .07, .075)); });
+  g.add(T3.M(new T.CylinderGeometry(.075, .085, .24, 12), skin, 0, 2.12, 0));
+  var hd = T3.grp(); hd.position.y = 2.5; g.add(hd); hd.add(T3.M(T3.S(), skin, 0, 0, 0, .42));
   prettyFace(hd, SKIN[lk % SKIN.length]);
-  hd.add(T3.M(T3.S(), hair, 0, .1, -.06, .47, .44, .45));
-  if(style===0){ hd.add(T3.M(T3.S(), hair, 0, -.45, -.25, .42, .62, .26)); }
-  else if(style===1){ [-1, 1].forEach(function(s){ hd.add(T3.M(T3.S(), hair, s*.36, .32, -.05, .17)); }); }
-  else { for(var i=0;i<9;i++){ var a = Math.PI*.15 + i/8*Math.PI*.7; hd.add(T3.M(T3.S(), hair, Math.cos(a)*.42, -.05 - Math.sin(a)*.0 - (i%2)*.06, -Math.sin(a)*.25, .14)); } }
-  hd.add(T3.M(T3.S(), hair, 0, .3, .2, .3, .1, .2));
-  if(o.crown){ var cr = crown(o.crown.n, o.crown.col, o.crown.gems); cr.position.set(0, .34, -.02); cr.scale.setScalar(.8); hd.add(cr); }
-  else if(o.bow){ var bw = bow(o.bow.col); bw.position.set(.3, .3, .2); hd.add(bw); }
-  if(o.wand){ var w = wand(o.wand.top, o.wand.col); w.position.set(.52, 1.25, .1); w.rotation.z = -.3; g.add(w); }
+  [-1, 1].forEach(function(s){ hd.add(T3.M(T3.S(), pearl, s*.41, -.16, .03, .045)); });
+  /* hair: cap, side-swept fringe, a long flowing mass down the back, and soft locks over both shoulders */
+  hd.add(T3.M(T3.S(), hair, 0, .12, -.05, .465, .44, .46));
+  var fr1 = T3.M(T3.S(), hair, -.12, .3, .24, .28, .09, .17); fr1.rotation.z = -.35; hd.add(fr1); var fr2 = T3.M(T3.S(), hair, .2, .27, .24, .2, .08, .15); fr2.rotation.z = .5; hd.add(fr2);
+  [-1, 1].forEach(function(s){ var sd = T3.M(T3.S(), hair, s*.36, .08, .14, .14, .3, .2); sd.rotation.z = s*.15; hd.add(sd); });
+  for(var b=0;b<7;b++){ var by = -.12 - b*.2, bw = .44 + Math.sin(b/6*Math.PI)*.1 - b*.02; hd.add(T3.M(T3.S(), hair, (b%2 ? .03 : -.03), by, -.34 - b*.015, bw, .2, .2)); }
+  [-1, 1].forEach(function(s){ var l1 = T3.M(T3.S(), hair, s*.38, -.28, .06, .14, .36, .14); l1.rotation.z = s*.08; l1.rotation.x = -.15; hd.add(l1);
+    var l2 = T3.M(T3.S(), hair, s*.4, -.72, .16, .12, .3, .12); l2.rotation.z = -s*.12; l2.rotation.x = -.25; hd.add(l2);
+    hd.add(T3.M(T3.S(), hair, s*(style===1 ? .36 : .39), -1.0, .23, style===1 ? .12 : .09, style===1 ? .1 : .12, .09)); });
+  if(style===2) [-1, 1].forEach(function(s){ hd.add(T3.M(T3.S(), T3.mat(0xFF8FC1, {r:.4}), s*.3, .28, -.2, .07)); });
+  if(o.crown){ var cr = crown(o.crown.n, o.crown.col, o.crown.gems); cr.position.set(0, .36, -.03); cr.scale.setScalar(.8); hd.add(cr); }
+  else if(o.bow){ var bw2 = bow(o.bow.col); bw2.position.set(.3, .3, .2); hd.add(bw2); }
+  else { /* a little silver tiara so she is a princess from the start */
+    var sil = T3.mat(0xE3EAF0, {r:.2, m:.7}), tg = T3.grp(); tg.position.set(0, .4, .1); tg.rotation.x = -.95; tg.scale.setScalar(1.12); hd.add(tg);
+    var ti = T3.M(new T.TorusGeometry(.34, .03, 8, 32, Math.PI), sil, 0, 0, 0); tg.add(ti);
+    [[-.24,.24,.1],[0,.34,.16],[.24,.24,.1]].forEach(function(q, i){ var pk = T3.M(new T.ConeGeometry(.05, q[2], 8), sil, q[0], q[1]+q[2]/2-.02, 0); pk.rotation.z = -q[0]*1.4; tg.add(pk); tg.add(T3.M(T3.S(), T3.mat(i===1 ? 0xFF8FC1 : 0x9FDFFA, {r:.15, e:.3}), q[0], q[1]-.03, .03, i===1 ? .06 : .04)); }); }
+  if(o.wand){ var w = wand(o.wand.top, o.wand.col); w.position.set(.52, 1.25, .12); w.rotation.z = -.3; g.add(w); }
   if(o.neck){ var nk = necklace(o.neck.cols); nk.position.set(0, 2.0, -.02); g.add(nk); }
   return g; }
 function stage(sc){ var T = T3.T(), xm = document.documentElement.classList.contains("xmas"), g = T3.grp();
