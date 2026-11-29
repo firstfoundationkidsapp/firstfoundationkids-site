@@ -4198,6 +4198,50 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s100-fl{display:block;width:80%;margin:0 auto -4px;animation:s100grow .5s}
 .s100-fl svg{width:100%;height:auto;display:block}
 /* v100 css end */
+
+/* v101 css start */
+/* ---------- v101: Solar System (new game) ---------- */
+.field.s101-bins{min-height:0;padding:10px;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:stretch;justify-content:center;gap:12px;background:none}
+.s74-bin.s101-bin{flex:1 1 0;max-width:200px;min-height:150px}
+.s74-bin.s101-day{background:linear-gradient(#8FD6FA,#DFF4FF)}
+.s74-bin.s101-night{background:linear-gradient(#1E2563,#3A3F8F)}
+.s101-night .s101-bl{color:#FFE98A}
+.s101-bl{font:900 clamp(16px,4.6vw,20px)/1.1 var(--display,system-ui);text-align:center;color:#173B40}
+.s101-bins .s74-mini svg{width:44px;height:44px}
+.s72-pc.s101-pc{width:clamp(74px,20vw,90px);height:auto;min-height:clamp(74px,20vw,90px);padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.s72-pc.s101-pc svg{width:clamp(46px,13vw,56px);height:clamp(46px,13vw,56px)}
+.s72-pc.s101-pc b{font:800 12.5px/1.1 var(--body,system-ui);color:#173B40}
+.field.s101-pad{min-height:0;padding:12px;display:flex;align-items:flex-end;justify-content:center;gap:14px;background:linear-gradient(#1E2563,#3A3F8F 80%,#4DB35A 80%);overflow:hidden}
+.s101-rocket{width:clamp(56px,15vw,70px);transform:translateY(calc(var(--k,0)*-12px));transition:transform .3s}
+.s101-rocket svg{width:100%;height:auto;display:block}
+.s101-rocket .s101-fire{opacity:calc(var(--k,0));transform-origin:30px 86px}
+.s101-rocket.s101-go{animation:s101go 1.2s ease-in forwards}
+@keyframes s101go{to{transform:translateY(-420px) rotate(-4deg)}}
+.s101-nums{display:grid;grid-template-columns:repeat(3,clamp(52px,14vw,64px));gap:8px;margin-bottom:8px}
+.s101-nums.s101-ten{grid-template-columns:repeat(5,clamp(44px,11.5vw,56px))}
+.s101-n{aspect-ratio:1;border:0;border-radius:50%;background:#FFE98A;box-shadow:0 4px 0 #C9A52C;font:900 clamp(22px,6.5vw,30px)/1 var(--display,system-ui);color:#173B40;cursor:pointer;touch-action:manipulation}
+.s101-n.s101-done{background:#4DB35A;color:#fff;box-shadow:0 4px 0 #2E8A3B;opacity:.55}
+.s101-n.s72-no{animation:s72no .4s}
+.field.s101-line{min-height:0;padding:10px 8px;display:flex;align-items:center;justify-content:center;gap:clamp(3px,1.4vw,8px);flex-wrap:wrap;background:radial-gradient(circle at 0 50%,#3A3F8F,#1E2563 70%)}
+.s101-sun{width:clamp(44px,12vw,60px);flex:none;margin-right:2px}
+.s101-sun svg{width:100%;height:auto;display:block}
+.s101-orbit{width:clamp(56px,15vw,76px);min-height:clamp(76px,20vw,96px);border:3px dashed rgba(255,233,138,.55);border-radius:16px;background:rgba(255,255,255,.08);padding:4px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.s101-many .s101-orbit{width:clamp(56px,18vw,76px)}
+.s101-orbit b{font:900 13px/1 var(--display,system-ui);color:#FFE98A}
+.s101-slotpic{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px}
+.s101-slotpic svg{width:clamp(40px,11vw,52px);height:clamp(40px,11vw,52px)}
+.s101-orbit.s72-over,.s101-fact.s72-over{border-color:#FFC83A;background:rgba(255,200,58,.25)}
+.s101-orbit.s72-no,.s101-fact.s72-no{animation:s72no .4s}
+.s101-orbit.s101-full{border-style:solid;border-color:#7BD08A;animation:s72pop .25s both}
+.s101-size .s101-orbit{width:clamp(66px,19vw,92px);min-height:clamp(96px,26vw,118px)}
+.s101-sizes .s72-pc.s101-pc{min-width:clamp(74px,20vw,90px);width:auto}
+.field.s101-facts{min-height:0;padding:10px;display:flex;flex-direction:column;gap:8px;background:linear-gradient(#1E2563,#3A3F8F)}
+.s101-fact{display:flex;align-items:center;gap:10px;min-height:64px;border:3px dashed rgba(255,233,138,.6);border-radius:16px;background:rgba(255,255,255,.1);padding:6px 12px;cursor:pointer;text-align:left}
+.s101-fpic{flex:none;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.12)}
+.s101-fpic svg{width:100%;height:100%}
+.s101-ft{font:800 clamp(15px,4.2vw,18px)/1.25 var(--body,system-ui);color:#fff}
+.s101-fact.s101-full{border-style:solid;border-color:#7BD08A}
+/* v101 css end */
 </style>
 </head>
 <body>
@@ -19200,6 +19244,164 @@ if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
 window.__v100 = {colors:colors, needs:needs, cycle:cycle, plantN:plantN, parts:parts, measure:measure};
 })();
 /* v100 end */
+/* v101 start */
+/* v101: Solar System — a NEW premium game (owner 2026-11-29, game upgrade: new games).
+   Pip's rocket trip through space.
+   Ages 2-3: Day sky or night sky? Sort the sun, moon and stars (even rounds). Rocket countdown: tap the numbers from 5 (or 3) down to 1, then blast off (odd rounds).
+   Ages 4-5: Line up the planets from the Sun (Mercury, Venus, Earth, Mars, then Jupiter) (even rounds). Smallest to biggest planet (odd rounds).
+   Ages 6-7: All the planets in order with a memory sentence (even rounds). Planet clues: drag each planet onto its fact card (odd rounds).
+   Real facts only. Misses go through answer(false). Installed with patchnew.py, helpers read lazily. */
+(function(){
+if(typeof GAMES==="undefined" || typeof ENGINES==="undefined") return;
+var ID = "solar";
+function H(){ return window.__v70 || {sayFirst:function(a){ try{ say(a.join(" ")); }catch(e){} }, flyTo:function(a, b, f){ f(); }}; }
+function P(){ return window.__v72; }
+function talk(a){ try{ H().sayFirst(a); }catch(e){} }
+function V(b, s){ return '<svg viewBox="'+b+'" aria-hidden="true">'+s+'</svg>'; }
+function strip(svg){ return svg.replace(/^<svg[^>]*>|<\/svg>$/g, ""); }
+/* planets: real order from the Sun, a size rank (1 = smallest) and a kid fact */
+var PL = [
+  {k:"mercury", n:"Mercury", c:"#B5ADA6", r:14, size:1, fact:"I am the closest planet to the Sun."},
+  {k:"venus", n:"Venus", c:"#E8C27A", r:20, size:3, fact:"I am the hottest planet."},
+  {k:"earth", n:"Earth", c:"#3D8FE0", r:21, size:4, fact:"I am our home. I have oceans and living things."},
+  {k:"mars", n:"Mars", c:"#D9603B", r:17, size:2, fact:"I am the red planet."},
+  {k:"jupiter", n:"Jupiter", c:"#D9A46B", r:38, size:8, fact:"I am the biggest planet."},
+  {k:"saturn", n:"Saturn", c:"#E8CF8E", r:33, size:7, fact:"I have big, bright rings."},
+  {k:"uranus", n:"Uranus", c:"#8FDCE0", r:27, size:6, fact:"I spin on my side."},
+  {k:"neptune", n:"Neptune", c:"#4A6FE0", r:26, size:5, fact:"I am the farthest planet from the Sun."}
+];
+function planet(p, face){
+  var s = "", R = 30;
+  if(p.k==="saturn") s += '<ellipse cx="40" cy="40" rx="38" ry="10" fill="none" stroke="#C9A55C" stroke-width="5" transform="rotate(-18 40 40)"/>';
+  s += '<circle cx="40" cy="40" r="'+R+'" fill="'+p.c+'" stroke="#173B40" stroke-width="2.5"/>';
+  if(p.k==="earth") s += '<path d="M22 30 Q30 20 40 26 Q44 34 36 38 Q28 42 22 30Z M44 46 Q54 40 60 48 Q58 60 48 62 Q42 56 44 46Z" fill="#4DB35A"/>';
+  if(p.k==="jupiter") s += '<path d="M12 30 H68 M10 42 H70 M14 54 H66" stroke="#A9733F" stroke-width="4"/><ellipse cx="52" cy="50" rx="7" ry="4" fill="#C2502D"/>';
+  if(p.k==="mars") s += '<circle cx="30" cy="32" r="5" fill="#B8462A"/><circle cx="50" cy="50" r="4" fill="#B8462A"/>';
+  if(p.k==="mercury") s += '<circle cx="28" cy="34" r="5" fill="#8E8781"/><circle cx="48" cy="48" r="6" fill="#8E8781"/><circle cx="50" cy="28" r="3" fill="#8E8781"/>';
+  if(p.k==="venus") s += '<path d="M16 36 Q40 28 64 38 M18 48 Q40 42 62 50" stroke="#D2A55A" stroke-width="3" fill="none"/>';
+  if(p.k==="uranus" || p.k==="neptune") s += '<path d="M14 36 Q40 30 66 36" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none"/>';
+  if(p.k==="saturn") s += '<path d="M4.5 51.5 A38 10 -18 0 0 75.5 28.5" fill="none" stroke="#C9A55C" stroke-width="5"/>';
+  if(face) s += '<circle cx="31" cy="38" r="3.4" fill="#173B40"/><circle cx="49" cy="38" r="3.4" fill="#173B40"/><path d="M33 48 Q40 54 47 48" stroke="#173B40" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  return V("0 0 80 80", s);
+}
+var SUN = V("0 0 80 80", '<circle cx="40" cy="40" r="22" fill="#FFC23D" stroke="#E09A12" stroke-width="3"/>'+[0,45,90,135,180,225,270,315].map(function(a){ var r = a*Math.PI/180; return '<path d="M'+(40+Math.cos(r)*28).toFixed(1)+' '+(40+Math.sin(r)*28).toFixed(1)+' L'+(40+Math.cos(r)*37).toFixed(1)+' '+(40+Math.sin(r)*37).toFixed(1)+'" stroke="#E09A12" stroke-width="5" stroke-linecap="round"/>'; }).join("")+'<circle cx="33" cy="37" r="3" fill="#7A4A1E"/><circle cx="47" cy="37" r="3" fill="#7A4A1E"/><path d="M33 46 Q40 52 47 46" stroke="#7A4A1E" stroke-width="2.6" fill="none" stroke-linecap="round"/>');
+var SKY = {
+  sun:{n:"sun", b:"day", s:SUN},
+  moon:{n:"moon", b:"night", s:V("0 0 80 80", '<path d="M52 12 A30 30 0 1 0 66 58 A24 24 0 1 1 52 12Z" fill="#FFE98A" stroke="#C9A52C" stroke-width="3"/>')},
+  stars:{n:"stars", b:"night", s:V("0 0 80 80", '<path d="M28 10 L33 22 L46 23 L36 31 L39 44 L28 37 L17 44 L20 31 L10 23 L23 22Z" fill="#FFE98A" stroke="#C9A52C" stroke-width="2.5" stroke-linejoin="round"/><path d="M58 40 L61 48 L70 48 L63 54 L65 62 L58 57 L51 62 L53 54 L46 48 L55 48Z" fill="#FFE98A" stroke="#C9A52C" stroke-width="2.5" stroke-linejoin="round"/>')},
+  rainbow:{n:"rainbow", b:"day", s:V("0 0 80 60", '<path d="M8 54 A32 32 0 0 1 72 54" fill="none" stroke="#E7466B" stroke-width="7"/><path d="M15 54 A25 25 0 0 1 65 54" fill="none" stroke="#FFC23D" stroke-width="7"/><path d="M22 54 A18 18 0 0 1 58 54" fill="none" stroke="#4DB35A" stroke-width="7"/><path d="M29 54 A11 11 0 0 1 51 54" fill="none" stroke="#3D8FE0" stroke-width="7"/>')},
+  owl:{n:"owl", b:"night", s:V("0 0 80 80", '<ellipse cx="40" cy="46" rx="22" ry="26" fill="#9A6A44" stroke="#5E3B1A" stroke-width="3"/><circle cx="31" cy="38" r="9" fill="#fff"/><circle cx="49" cy="38" r="9" fill="#fff"/><circle cx="31" cy="38" r="4" fill="#173B40"/><circle cx="49" cy="38" r="4" fill="#173B40"/><path d="M36 48 L40 54 L44 48Z" fill="#FFC23D"/><path d="M22 22 L28 30 M58 22 L52 30" stroke="#5E3B1A" stroke-width="4" stroke-linecap="round"/>')},
+  kite:{n:"kite", b:"day", s:V("0 0 80 80", '<path d="M40 6 L62 32 L40 58 L18 32Z" fill="#E7466B" stroke="#173B40" stroke-width="3" stroke-linejoin="round"/><path d="M40 6 V58 M18 32 H62" stroke="#173B40" stroke-width="2"/><path d="M40 58 Q34 66 42 70 Q50 74 44 78" stroke="#173B40" stroke-width="2" fill="none"/>')}
+};
+var ROCKET = V("0 0 60 100", '<path d="M30 4 Q46 20 46 52 V74 H14 V52 Q14 20 30 4Z" fill="#fff" stroke="#173B40" stroke-width="3"/><circle cx="30" cy="38" r="8" fill="#8FD0F8" stroke="#173B40" stroke-width="3"/><path d="M14 58 L4 78 H14Z M46 58 L56 78 H46Z" fill="#E7466B" stroke="#173B40" stroke-width="3" stroke-linejoin="round"/><path d="M20 74 H40 L36 84 H24Z" fill="#9AA7AD" stroke="#173B40" stroke-width="2.5"/><path class="s101-fire" d="M24 86 Q30 104 36 86Z" fill="#FF8A3D"/>');
+function pcBtn(k, html, label, i, cls){ var p = el("button", "s72-pc s101-pc"+(cls ? " "+cls : ""), html+(label ? '<b>'+label+'</b>' : '')); p.type = "button"; p.__k = k; p.dataset.k = k; p.setAttribute("aria-label", label || k); p.dataset.say = label || k; p.style.animationDelay = (i*0.07)+"s"; return p; }
+
+/* ---------- ages 2-3 ---------- */
+function dayNight(area, c){
+  var V74 = window.__v74, items = shuffle(c.t<.4 ? ["sun","moon","stars"] : shuffle(["sun","moon","stars"]).concat(shuffle(["rainbow","owl","kite"]).slice(0, c.t>.7 ? 2 : 1)));
+  G.tag = "science.space";
+  var q = "Day sky or night sky?"; setPrompt(q, "Drag each one into the day sky or the night sky."); talk([q]);
+  var bins = [["day","Day sky"],["night","Night sky"]].map(function(b){ var x = el("div", "s74-bin s101-bin s101-"+b[0], '<b class="s101-bl">'+b[1]+'</b><span class="s74-in"></span>'); x.__k = b[0]; x.dataset.k = b[0]; x.setAttribute("aria-label", b[1]); return x; });
+  var wrap = el("div", "field s101-bins"); bins.forEach(function(b){ wrap.appendChild(b); }); area.appendChild(wrap);
+  var tray = el("div", "s72-tray s101-tray"), pcs = items.map(function(k, i){ var p = pcBtn(SKY[k].b, SKY[k].s, SKY[k].n, i); p.__n = SKY[k].n; p.__s = SKY[k].s; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  V74.sortInto(bins, pcs, {box:wrap, hint:"We see the sun in the day. We see the moon and stars at night.",
+    wrong:function(p){ return p.__k==="night" ? "We see the "+p.__n+" at night!" : "We see the "+p.__n+" in the day!"; },
+    mini:function(p){ return p.__s; }, say:function(p){ return [p.__n]; },
+    next:function(l){ return l===1 ? "Last one!" : l+" to go!"; }, done:function(){ wrap.classList.add("s72-yay"); }});
+  window.__s101 = {mode:"daynight"};
+}
+function countdown(area, c){
+  var top = c.t<.4 ? 3 : c.t<.75 ? 5 : 10, nums = [], want = top;
+  for(var i=1;i<=top;i++) nums.push(i);
+  G.tag = "math.count";
+  var q = "Count down to blast off! "+top+", "+(top-1)+"..."; setPrompt("Count down to blast off!", "Tap the numbers from "+top+" down to 1."); talk([q]);
+  var pad = el("div", "field s101-pad"), rk = el("div", "s101-rocket", ROCKET), grid = el("div", "s101-nums"+(top>5 ? " s101-ten" : ""));
+  pad.appendChild(rk); pad.appendChild(grid); area.appendChild(pad);
+  shuffle(nums).forEach(function(n){ var b = el("button", "s101-n", String(n)); b.type = "button"; b.setAttribute("aria-label", String(n)); b.dataset.n = n;
+    b.addEventListener("click", function(){ if(G.locked || b.disabled) return;
+      if(n!==want){ b.classList.remove("s72-no"); void b.offsetWidth; b.classList.add("s72-no"); answer(false, null); setPrompt("We need "+want+" next!", "Count down: "+want+", then "+(want-1 || "blast off")+"."); talk([String(want)]); return; }
+      b.disabled = true; b.classList.add("s101-done"); try{ sfx.tap(top-n+1); }catch(e){} talk([String(n)]); rk.style.setProperty("--k", (top-n+1)/top); want--;
+      if(want===0){ setPrompt("Blast off!", ""); rk.classList.add("s101-go"); talk(["Blast off!"]); answer(true, rk, function(){ return 700; }); } else setPrompt(String(want)+"...", "Tap "+want+" next."); });
+    grid.appendChild(b); });
+  window.__s101 = {mode:"countdown", top:top};
+}
+
+/* ---------- ages 4-5 / 6-7: planet line-ups ---------- */
+function lineUp(area, c, list, title, hint, labels){
+  var line = el("div", "field s101-line"+(list.length>5 ? " s101-many" : "")), sun = el("div", "s101-sun", SUN); line.appendChild(sun);
+  var slots = list.map(function(p, i){ var s = el("button", "s101-orbit", '<span class="s101-slotpic"></span><b>'+(labels ? labels[i] : String(i+1))+'</b>'); s.type = "button"; s.__k = p.k; s.dataset.k = p.k; s.setAttribute("aria-label", "Spot "+(i+1)); line.appendChild(s); return s; });
+  area.appendChild(line);
+  var order = shuffle(list.slice()), g = 0; while(order.every(function(v, i){ return v===list[i]; }) && g++<10) order = shuffle(order);
+  var tray = el("div", "s72-tray s101-tray"), pcs = order.map(function(p, i){ var b = pcBtn(p.k, planet(p, true), p.n, i, "s101-pl"); b.__p = p; tray.appendChild(b); return b; });
+  area.appendChild(tray);
+  return {line:line, slots:slots, pcs:pcs};
+}
+function fromSun(area, c, all){
+  var list = all ? (c.t<.5 ? PL.slice(0, 6) : PL.slice()) : (c.t<.5 ? PL.slice(0, 4) : PL.slice(0, 5));
+  G.tag = "science.space";
+  var q = "Line up the planets from the Sun!"; setPrompt(q, all ? "My Very Easy Method Just Speeds Up Naming: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune." : "Mercury is closest to the Sun. Earth is third."); talk([q]);
+  var u = lineUp(area, c, list);
+  P().playSlots(area, u.slots, u.pcs, {box:u.line, hint:all ? "Remember: My Very Easy Method Just Speeds Up Naming." : "Mercury, Venus, Earth, Mars"+(list.length>4 ? ", then big Jupiter." : "."),
+    wrong:function(pk, sk){ var a = PL.filter(function(p){ return p.k===pk; })[0], i = PL.indexOf(a)+1; return a.n+" is planet number "+i+" from the Sun."; },
+    next:function(l){ return l===1 ? "Last planet!" : l+" planets to go!"; },
+    fill:function(s, p){ $(".s101-slotpic", s).innerHTML = planet(p.__p, true); s.classList.add("s101-full"); },
+    say:function(k){ return [PL.filter(function(p){ return p.k===k; })[0].n]; }, pick:function(k){ return [PL.filter(function(p){ return p.k===k; })[0].n]; },
+    done:function(){ u.line.classList.add("s72-yay"); talk([list.map(function(p){ return p.n; }).join(", ")+"!"]); }});
+  window.__s101 = {mode:"order"};
+}
+function bySize(area, c){
+  var pool = shuffle(PL.slice()), n = c.t<.5 ? 3 : 4, pick_ = [], seen = {};
+  pool.forEach(function(p){ if(pick_.length<n && !seen[p.size]){ seen[p.size] = 1; pick_.push(p); } });
+  var list = pick_.sort(function(a, b){ return a.size - b.size; }), labels = list.map(function(p, i){ return i===0 ? "smallest" : i===list.length-1 ? "biggest" : ""; });
+  G.tag = "math.measure";
+  var q = "Line up the planets from smallest to biggest!"; setPrompt(q, "Look at how big each planet is. The smallest goes first."); talk([q]);
+  var line = el("div", "field s101-line s101-size"), slots = list.map(function(p, i){ var s = el("button", "s101-orbit", '<span class="s101-slotpic"></span><b>'+(labels[i] || "")+'</b>'); s.type = "button"; s.__k = p.k; s.dataset.k = p.k; s.setAttribute("aria-label", "Spot "+(i+1)); line.appendChild(s); return s; });
+  area.appendChild(line);
+  var order = shuffle(list.slice()), g = 0; while(order.every(function(v, i){ return v===list[i]; }) && g++<10) order = shuffle(order);
+  var tray = el("div", "s72-tray s101-tray s101-sizes"), pcs = order.map(function(p, i){ var b = pcBtn(p.k, planet(p, true), p.n, i, "s101-pl"); b.__p = p; var sv = b.querySelector("svg"); var px = Math.round(28 + (p.size-1)*7.5); sv.style.width = sv.style.height = px+"px"; tray.appendChild(b); return b; });
+  area.appendChild(tray);
+  P().playSlots(area, slots, pcs, {box:line, hint:"Look at the sizes. Which planet is the smallest?",
+    wrong:function(pk){ return "Look again. Is "+PL.filter(function(p){ return p.k===pk; })[0].n+" bigger or smaller?"; },
+    next:function(l){ return l===1 ? "Last one!" : l+" to go!"; },
+    fill:function(s, p){ $(".s101-slotpic", s).innerHTML = planet(p.__p, true); var sv = $(".s101-slotpic svg", s); var px = Math.round(28 + (p.__p.size-1)*7.5); sv.style.width = sv.style.height = px+"px"; s.classList.add("s101-full"); },
+    say:function(k){ return [PL.filter(function(p){ return p.k===k; })[0].n]; }, pick:function(k){ return [PL.filter(function(p){ return p.k===k; })[0].n]; },
+    done:function(){ line.classList.add("s72-yay"); talk([list[list.length-1].n+" is the biggest!"]); }});
+  window.__s101 = {mode:"size"};
+}
+function facts(area, c){
+  var list = shuffle(PL.slice()).slice(0, c.t<.5 ? 3 : 4);
+  G.tag = "science.space";
+  var q = "Who am I? Match each planet to its clue!"; setPrompt(q, "Read each clue. Drag the planet onto it. Pick up a planet to hear its name."); talk([q]);
+  var board = el("div", "field s101-facts"), slots = shuffle(list.slice()).map(function(p){ var s = el("button", "s101-fact", '<span class="s101-fpic"></span><span class="s101-ft">'+esc(p.fact)+'</span>'); s.type = "button"; s.__k = p.k; s.dataset.k = p.k; s.setAttribute("aria-label", p.fact); board.appendChild(s); return s; });
+  area.appendChild(board);
+  var tray = el("div", "s72-tray s101-tray"), pcs = shuffle(list.slice()).map(function(p, i){ var b = pcBtn(p.k, planet(p, true), p.n, i, "s101-pl"); b.__p = p; tray.appendChild(b); return b; });
+  area.appendChild(tray);
+  var hr = el("div", "c70-row"), hb = el("button", "btn btn-soft", "🔊 Read the clues"); hb.type = "button"; hb.addEventListener("click", function(){ if(!G.locked) say(list.map(function(p){ return p.fact; }).join(" ")); }); hr.appendChild(hb); area.appendChild(hr);
+  P().playSlots(area, slots, pcs, {box:board, hint:"Read the clue again. Which planet fits?",
+    wrong:function(pk, sk){ var a = PL.filter(function(p){ return p.k===pk; })[0]; return "Not "+a.n+". "+a.n+" says: "+a.fact; },
+    next:function(l){ return l===1 ? "Last clue!" : l+" clues to go!"; },
+    fill:function(s, p){ $(".s101-fpic", s).innerHTML = planet(p.__p, true); s.classList.add("s101-full"); },
+    say:function(k){ var a = PL.filter(function(p){ return p.k===k; })[0]; return [a.n+"! "+a.fact]; }, pick:function(k){ return [PL.filter(function(p){ return p.k===k; })[0].n]; },
+    done:function(){ board.classList.add("s72-yay"); }});
+  window.__s101 = {mode:"facts"};
+}
+
+ENGINES[ID] = function(area, c){
+  var odd = c.round%2===1;
+  if(c.a===1) return odd ? countdown(area, c) : dayNight(area, c);
+  if(c.a===2) return odd ? bySize(area, c) : fromSun(area, c, false);
+  return odd ? facts(area, c) : fromSun(area, c, true);
+};
+var ART = '<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#1E2563"/>'+[[14,18],[40,10],[70,22],[120,12],[136,40],[20,70],[60,96],[100,104],[140,90]].map(function(p){ return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.8" fill="#FFE98A"/>'; }).join("")+
+  '<g transform="translate(-14 26) scale(.9)">'+strip(SUN)+'</g><g transform="translate(58 18) scale(.36)">'+strip(planet(PL[2], true))+'</g><g transform="translate(84 46) scale(.62)">'+strip(planet(PL[5]))+'</g><g transform="translate(46 62) scale(.28)">'+strip(planet(PL[3]))+'</g><g transform="translate(112 64) scale(.42) rotate(30 30 50)">'+strip(ROCKET)+'</g></svg>';
+GAMES.push({id:ID, name:"Solar System", skill:"Space, planets and counting down", area:"Science", age:"2–7", bg:"#E4E6FF", color:"#4A53C9", tag:"science.space",
+  about:"Blasts off with Pip: sorts the day sky and night sky, counts down to launch, lines up the planets from the Sun and by size, and matches planets to real clues.", art:ART});
+if(typeof AGE_TXT!=="undefined") AGE_TXT[ID] = ["Day sky or night sky, and count down to blast off", "Planets from the Sun, and smallest to biggest", "All 8 planets in order, and planet clues"];
+if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
+window.__v101 = {dayNight:dayNight, countdown:countdown, fromSun:fromSun, bySize:bySize, facts:facts, PL:PL};
+})();
+/* v101 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
