@@ -3463,6 +3463,34 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s79-drops{display:block;min-height:18px;font:700 13px/1.3 var(--body,system-ui);color:#4b6b70;text-align:center}
 @media (prefers-reduced-motion:reduce){.s79-splash,.s79-bowl.s79-swirl svg,.s79-canvas.s79-done .s79-pic svg{animation:none}}
 /* v79 css end */
+
+
+/* v80 css start */
+/* ---------- v80: Farm Chorus (barn doors, animal homes, animal science) ---------- */
+.s80-bub{display:inline-block;padding:2px 10px;border-radius:14px;background:#FFF1B8;color:#173B40;margin-right:4px}
+.field.s80-barn{position:relative;display:block;min-height:0;margin:0 auto;padding:0 10px 12px;width:min(100%,460px);border-radius:0 0 18px 18px;background:#E35D4F;box-shadow:inset 0 -8px 0 rgba(0,0,0,.12)}
+.s80-roof{height:44px;margin:0 -10px 10px;background:linear-gradient(135deg,transparent 50%,#8E2F26 50%) left/50% 100% no-repeat,linear-gradient(225deg,transparent 50%,#8E2F26 50%) right/50% 100% no-repeat}
+.s80-stalls{display:flex;justify-content:center;gap:clamp(8px,3vw,16px)}
+.s80-stall{display:flex;flex-direction:column;align-items:center;gap:8px;flex:0 1 120px;min-width:0}
+.s80-win{width:58%;aspect-ratio:1;border-radius:50%;background:#FFF6D8;border:4px solid #fff;overflow:hidden;display:grid;place-items:center}
+.s80-win svg{width:90%;height:90%;transform:translateY(18%)}
+.s80-door{position:relative;width:100%;aspect-ratio:8/9;border:0;padding:0;background:#3B2A22;border-radius:6px;cursor:pointer;perspective:400px}
+.s80-in{position:absolute;inset:8%;display:grid;place-items:center}
+.s80-in svg{width:100%;height:100%;opacity:0;transform:scale(.6);transition:opacity .25s .15s,transform .35s .15s}
+.s80-leaf{position:absolute;inset:0;transform-origin:left center;transition:transform .45s ease}
+.s80-leaf svg{width:100%;height:100%;display:block}
+.s80-door.s80-open .s80-leaf{transform:rotateY(-105deg)}
+.s80-door.s80-open .s80-in svg{opacity:1;transform:scale(1)}
+.s80-door.right{box-shadow:0 0 0 5px #FFC83A}
+.s74-bin.s80-home,.s74-bin.s80-sci{background:#F4FAF9;flex:0 1 140px}
+.s80-home>svg{width:100%;max-width:120px}
+.s80-hl{font:900 clamp(14px,4vw,18px)/1.1 var(--display,system-ui);color:#173B40;text-align:center}
+.s80-ic{display:block;width:44px;height:44px;margin-top:6px}
+.s80-ic svg{width:100%;height:100%}
+.s72-pc.s80-an svg{width:100%;height:100%}
+.s80-row .s74-mini{width:28px;height:28px}
+@media (prefers-reduced-motion:reduce){.s80-leaf,.s80-in svg{transition:none}}
+/* v80 css end */
 </style>
 </head>
 <body>
@@ -20606,6 +20634,94 @@ ENGINES.colors = function(area, c){
 window.__v79 = {mix:mix, same:same, paintPic:paintPic, mixer:mixer};
 })();
 /* v79 end */
+/* v80 start */
+/* v80: Farm Chorus rebuilt (owner 2026-11-29, game upgrade P1).
+   Ages 2-3: Barn doors: Pip hears a sound ("Moo!"); the animals peek out of the barn windows; open the right barn door.
+             A wrong door opens too and that animal says its own sound, then it shuts again (a gentle miss).
+   Ages 4-5: Animal homes: drag each animal to where it lives: farm barn, pond, jungle or ice.
+   Ages 6-7: Animal science: sort animals by their covering (fur, feathers, scales) or by legs (2, 4 or none).
+   Other rounds keep the old sound and fact questions. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.animals || !window.__v70 || !window.__v72 || !window.__v74 || !window.__v74.sortInto) return;
+var OLD = ENGINES.animals.__orig || ENGINES.animals, H = window.__v70, P = window.__v72, V = window.__v74;
+function has(w){ try{ return !!(ANIMALS[w] && ANIMALS[w].svg); }catch(e){ return false; } }
+function img(w){ return ANIMALS[w].svg.replace("<svg", '<svg aria-hidden="true"'); }
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+
+/* ---------- barn doors (ages 2-3) ---------- */
+var DOOR = '<svg viewBox="0 0 80 90" aria-hidden="true"><rect x="2" y="2" width="76" height="86" rx="4" fill="#C8463A" stroke="#fff" stroke-width="4"/><path d="M6 6 L74 84 M74 6 L6 84" stroke="#fff" stroke-width="4"/></svg>';
+function barn(area, c){
+  var pool = ["cow","pig","cat","dog","duck","sheep","horse","chicken","goat"].filter(function(w){ return has(w) && ANIMALS[w].sound; });
+  var n = c.t>.5 ? 3 : 2, used0 = G.__s80 || [], opts = shuffle(shuffle(pool.filter(function(w){ return used0.indexOf(w)<0; })).slice(0, 1).concat(shuffle(pool)).filter(function(w, i, a){ return a.indexOf(w)===i; }).slice(0, n)), u = G.__s80 = G.__s80 || [], t = pick(opts.filter(function(w){ return u.indexOf(w)<0; })) || opts[0]; u.push(t);
+  var snd = ANIMALS[t].sound;
+  G.tag = "science.animals";
+  setPrompt('<span class="s80-bub">'+cap(snd)+'!</span> Who says “'+snd+'”?', "Open the barn door of the animal that says "+snd+".");
+  H.sayFirst([cap(snd)+"! "+cap(snd)+"! Who says "+snd+"?", "Who says "+snd+"?"]);
+  var b = el("div", "field s80-barn"), roof = el("div", "s80-roof"), row = el("div", "s80-stalls");
+  b.appendChild(roof);
+  opts.forEach(function(w){
+    var st = el("div", "s80-stall"), win = el("div", "s80-win", img(w)), door = el("button", "s80-door", '<span class="s80-in">'+img(w)+'</span><span class="s80-leaf">'+DOOR+'</span>');
+    door.type = "button"; door.setAttribute("aria-label", "Barn door of the "+w); door.dataset.say = w; door.dataset.k = w; door.__ok = w===t;
+    door.addEventListener("click", function(){ if(G.locked || door.classList.contains("s80-open")) return;
+      door.classList.add("s80-open"); try{ sfx.tap(2); }catch(e){}
+      if(w===t){ $$(".s80-door", row).forEach(function(d){ d.disabled = true; }); answer(true, door); return; }
+      var s2 = ANIMALS[w].sound; setPrompt('The '+w+' says “'+s2+'”!', "Who says "+snd+"? Try another door.");
+      H.sayFirst([cap(s2)+"!", w]); answer(false, null);
+      setTimeout(function(){ if(!G.locked) door.classList.remove("s80-open"); }, 1500); });
+    st.appendChild(win); st.appendChild(door); row.appendChild(st); });
+  b.appendChild(row); area.appendChild(b);
+}
+
+/* ---------- animal homes (ages 4-5) ---------- */
+var HOMES = {
+  farm:{label:"Farm", a:["cow","pig","sheep","horse","chicken","goat"], svg:'<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M10 34 L50 8 L90 34 V66 H10Z" fill="#C8463A"/><path d="M10 34 L50 8 L90 34" stroke="#fff" stroke-width="4" fill="none"/><rect x="38" y="40" width="24" height="26" fill="#fff"/><path d="M38 40 L62 66 M62 40 L38 66" stroke="#C8463A" stroke-width="3"/></svg>'},
+  pond:{label:"Pond", a:["duck","frog","fish","turtle"], svg:'<svg viewBox="0 0 100 70" aria-hidden="true"><ellipse cx="50" cy="48" rx="44" ry="18" fill="#6FC3E6"/><ellipse cx="38" cy="44" rx="14" ry="4" fill="#BFE8F7"/><path d="M14 46 V18 M20 46 V24 M84 46 V20" stroke="#4DB35A" stroke-width="4" stroke-linecap="round"/><ellipse cx="14" cy="18" rx="3" ry="7" fill="#9A6A44"/><ellipse cx="84" cy="20" rx="3" ry="7" fill="#9A6A44"/></svg>'},
+  jungle:{label:"Jungle", a:["lion","monkey","elephant","giraffe","tiger","zebra","hippo"], svg:'<svg viewBox="0 0 100 70" aria-hidden="true"><path d="M30 68 Q34 40 28 22" stroke="#9A6A44" stroke-width="6" fill="none"/><path d="M28 22 q-20 -6 -24 6 q14 -6 24 -6 q-4 -18 -18 -18 q12 8 18 18 q8 -18 26 -14 q-18 4 -26 14 q22 -2 26 12 q-12 -10 -26 -12z" fill="#4DB35A"/><path d="M72 68 Q70 46 76 30" stroke="#9A6A44" stroke-width="6" fill="none"/><path d="M76 30 q-18 -8 -24 4 q12 -4 24 -4 q2 -16 16 -18 q-12 8 -16 18 q16 -6 22 6 q-12 -4 -22 -6z" fill="#3E9F52"/></svg>'},
+  ice:{label:"Ice", a:["penguin","whale","octopus"], svg:'<svg viewBox="0 0 100 70" aria-hidden="true"><rect x="0" y="50" width="100" height="20" rx="6" fill="#6FC3E6"/><path d="M16 52 L30 20 L44 34 L56 12 L80 52Z" fill="#EAF6FF" stroke="#9CC8EC" stroke-width="3"/><path d="M30 20 L34 30 L40 30 M56 12 L60 26 L66 24" stroke="#BFE0F5" stroke-width="3" fill="none"/></svg>'}
+};
+HOMES.ice.label = "Ice and sea";
+function homeBin(k, h){ var b = el("button", "s74-bin s80-home", h.svg+'<b class="s80-hl">'+h.label+'</b><span class="s74-in"></span>'); b.type = "button"; b.__k = k; b.dataset.k = k; b.setAttribute("aria-label", h.label); return b; }
+function animalItem(w, k, i){ var p = el("button", "s72-pc s80-an", img(w)); p.type = "button"; p.__k = k; p.__w = w; p.__mini = img(w); p.dataset.k = k; p.setAttribute("aria-label", w); p.dataset.say = w; p.style.animationDelay = (i*0.06)+"s"; return p; }
+function sortAnimals(area, q, hint, bins, items, wrong, tag){
+  setPrompt(q, hint); H.sayFirst([q]); G.tag = tag;
+  var row = el("div", "field s74-bins s80-row"), tray = el("div", "s72-tray");
+  bins.forEach(function(b){ row.appendChild(b); }); items = shuffle(items); items.forEach(function(p, i){ p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); });
+  area.appendChild(row); area.appendChild(tray);
+  V.sortInto(bins, items, {box:row, hint:hint, wrong:wrong, mini:function(p){ return p.__mini; }, say:function(p){ return [p.__w]; },
+    next:function(l){ return l===1 ? "One more animal!" : l+" more animals!"; }, done:function(){ row.classList.add("s72-yay"); }});
+}
+function homes(area, c){
+  var keys = shuffle(Object.keys(HOMES)).slice(0, c.t>.5 ? 3 : 2), items = [];
+  keys.forEach(function(k){ shuffle(HOMES[k].a.filter(has)).slice(0, 2).forEach(function(w){ items.push(animalItem(w, k, items.length)); }); });
+  sortAnimals(area, "Help the animals get home!", "Where does each animal live? Drag it there, or tap it and then its home.",
+    keys.map(function(k){ return homeBin(k, HOMES[k]); }), items, function(p, b){ return "A "+p.__w+" doesn't live in the "+HOMES[b.__k].label.toLowerCase()+"."; }, "science.animals");
+}
+
+/* ---------- animal science (ages 6-7) ---------- */
+var COVER = {fur:["cow","dog","cat","lion","bear","rabbit","monkey","horse","sheep","tiger","panda","fox","mouse","camel"], feathers:["duck","chicken","owl","penguin"], scales:["fish","crocodile"]};
+var LEGS = {two:["duck","chicken","owl","penguin","kangaroo"], four:["cow","dog","cat","lion","horse","elephant","giraffe","zebra","pig","sheep","tiger","rabbit"], none:["fish","whale","octopus"]};
+var LBL = {fur:"Fur", feathers:"Feathers", scales:"Scales", two:"2 legs", four:"4 legs", none:"No legs"};
+var PAW = '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="9" ry="7" fill="#9A6A44"/><circle cx="10" cy="16" r="4" fill="#9A6A44"/><circle cx="17" cy="10" r="4" fill="#9A6A44"/><circle cx="24" cy="10" r="4" fill="#9A6A44"/><circle cx="31" cy="16" r="4" fill="#9A6A44"/></svg>';
+var ICON = {fur:PAW, feathers:'<svg viewBox="0 0 40 40"><path d="M30 4 Q8 10 10 34 L14 30 Q32 26 30 4Z" fill="#3E9BDB"/><path d="M28 7 L8 36" stroke="#173B40" stroke-width="2"/></svg>',
+  scales:'<svg viewBox="0 0 40 40"><g fill="none" stroke="#1FB5A8" stroke-width="3"><path d="M4 16 q6 8 12 0 q6 8 12 0 q6 8 12 0"/><path d="M4 26 q6 8 12 0 q6 8 12 0 q6 8 12 0"/><path d="M10 6 q6 8 12 0 q6 8 12 0"/></g></svg>',
+  two:'<svg viewBox="0 0 40 40"><text x="20" y="30" text-anchor="middle" font-size="28" font-weight="900" fill="#173B40">2</text></svg>', four:'<svg viewBox="0 0 40 40"><text x="20" y="30" text-anchor="middle" font-size="28" font-weight="900" fill="#173B40">4</text></svg>', none:'<svg viewBox="0 0 40 40"><text x="20" y="30" text-anchor="middle" font-size="28" font-weight="900" fill="#173B40">0</text></svg>'};
+function science(area, c, which){
+  var set = which==="legs" ? LEGS : COVER, keys = Object.keys(set), items = [];
+  keys.forEach(function(k){ shuffle(set[k].filter(has)).slice(0, k==="scales" || k==="none" ? (c.t>.5 ? 2 : 1) : 2).forEach(function(w){ items.push(animalItem(w, k, items.length)); }); });
+  var bins = keys.map(function(k){ var b = el("button", "s74-bin s80-sci", '<span class="s80-ic" aria-hidden="true">'+ICON[k]+'</span><b class="s80-hl">'+LBL[k]+'</b><span class="s74-in"></span>'); b.type = "button"; b.__k = k; b.dataset.k = k; b.setAttribute("aria-label", LBL[k]); return b; });
+  sortAnimals(area, which==="legs" ? "Sort the animals by their legs!" : "Fur, feathers or scales?", which==="legs" ? "Count the legs each animal walks on. Some have none!" : "What covers the animal's body?",
+    bins, items, function(p){ return which==="legs" ? "Count the "+p.__w+"'s legs again." : "Think: what covers a "+p.__w+"?"; }, "science.animals");
+}
+
+ENGINES.animals = function(area, c){
+  if(c.a===1){ if(c.round%2===0) return barn(area, c); }
+  else if(c.a===2){ if(c.round===0 || c.round===3) return homes(area, c); if(c.round===4) return barn(area, c); }
+  else { if(c.round===0) return science(area, c, "cover"); if(c.round===2) return science(area, c, "legs"); if(c.round===4) return homes(area, Object.assign({}, c, {t:1})); }
+  G.tag = "science.animals"; return OLD.apply(this, arguments);
+};
+window.__v80 = {barn:barn, homes:homes, science:science};
+})();
+/* v80 end */
 
 })();
 </script>
