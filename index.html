@@ -4548,6 +4548,21 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s109-row i svg{width:100%;height:100%;display:block}
 .s109-row i.got svg{animation:s109pop .6s cubic-bezier(.3,1.6,.5,1)}
 /* v109 css end */
+
+/* v110 css start */
+/* ---------- v110: Lily Pad Drums free play + turns ---------- */
+.s110-ban{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 6px;max-width:460px;padding:6px 14px;border-radius:999px;color:#fff;background:linear-gradient(90deg,#3E9BDB,#4DB35A);box-shadow:0 4px 0 #2C6F9E;animation:s110in .4s cubic-bezier(.3,1.5,.5,1)}
+.s110-ban.s110-big{background:linear-gradient(90deg,#9B6BD6,#E7466B);box-shadow:0 4px 0 #6B3FA6}
+.s110-ban b{font:900 clamp(14px,4vw,18px)/1.2 var(--display,system-ui);text-align:center}
+.s110-who{flex:none;width:34px;height:34px;border-radius:50%;background:#fff;padding:2px}
+.s110-who svg{width:100%;height:100%;display:block}
+@keyframes s110in{from{transform:scale(.7);opacity:0}}
+.s110-dots{display:flex;justify-content:center;gap:8px;min-height:26px;margin:4px 0}
+.s110-dots i{width:22px;height:22px;border-radius:50%;border:3px dashed #9FBFC4;display:block;box-sizing:border-box}
+.s110-dots i.on{border:3px solid #173B40;animation:s110in .25s cubic-bezier(.3,1.6,.5,1)}
+.s110-drums .drum:disabled{filter:saturate(.75)}
+.s110-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+/* v110 css end */
 </style>
 </head>
 <body>
@@ -24867,6 +24882,62 @@ function stroke(box, svg, p, gw, clean, n, total){
 window.__v109 = {stroke:stroke, init:init};
 })();
 /* v109 end */
+/* v110 start */
+/* v110: Lily Pad Drums polish (P3) — free play + taking turns.
+   Round 3 (all ages): "Make your own song" — tap any drums to compose a short song, hear it played back, then play it again from memory.
+   Round 5 (ages 4-5 and 6-7): "Take turns" — a grown-up makes a song, then the kid copies it. No grown-up nearby? "Pip makes one" (an honest fallback, same copy task).
+   Other rounds keep the original listen-and-repeat game. Wrong taps go through answer(false) and the song plays again. */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.music) return;
+var base = ENGINES.music;
+var NOTES = [262,330,392,523], COLS = ["#E7466B","#FFC83A","#4DB35A","#3E9BDB"], NAMES = ["red","yellow","green","blue"];
+function talk(a){ try{ (window.__v70 ? window.__v70.sayFirst : function(x){ say(x.join(" ")); })(a); }catch(e){} }
+var KID = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="15" r="9" fill="#F6C9A0" stroke="#173B40" stroke-width="2"/><path d="M11 13 Q20 3 29 13" fill="#7A4A2A"/><path d="M8 38 Q20 22 32 38Z" fill="#3E9BDB" stroke="#173B40" stroke-width="2"/></svg>';
+var BIG = '<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="12" r="8" fill="#E8B48A" stroke="#173B40" stroke-width="2"/><path d="M12 10 Q20 1 28 10" fill="#3A2A1A"/><path d="M6 39 Q20 18 34 39Z" fill="#9B6BD6" stroke="#173B40" stroke-width="2"/></svg>';
+function round(area, c, mode){
+  var me = G, rnd = G.round, nd = c.a===1 ? 2 : 4, N = c.a===1 ? 3 : c.a===2 ? lerp(3,4,c.t) : lerp(4,6,c.t), seq = [], pos = 0, phase = "make", playing = false;
+  function alive(){ return G===me && G.round===rnd; }
+  G.tag = "music.listening";
+  var ban = el("div", "s110-ban"), dots = el("div", "s110-dots"), wrap = el("div", "drums s110-drums"), pads = [];
+  area.appendChild(ban); area.appendChild(dots);
+  for(var i=0;i<nd;i++) (function(i){ var b = el("button", "drum"); b.type = "button"; b.style.background = COLS[i]; b.setAttribute("aria-label", NAMES[i]+" drum"); b.addEventListener("click", function(){ hit(i); }); pads.push(b); wrap.appendChild(b); })(i);
+  area.appendChild(wrap);
+  var row = el("div", "center s110-row"), redo = el("button", "btn btn-soft btn-sm", "Start over"), hear = el("button", "btn btn-soft btn-sm", "Hear it again"), pip = el("button", "btn btn-soft btn-sm", "No grown-up? Pip makes one");
+  [redo, hear, pip].forEach(function(b){ b.type = "button"; });
+  row.appendChild(redo); row.appendChild(hear); if(mode==="turns") row.appendChild(pip); area.appendChild(row);
+  function flash(i){ if(!alive()) return; pads[i].classList.add("lit"); try{ tone(NOTES[i], 0, .4, "triangle", .22); }catch(e){} setTimeout(function(){ pads[i].classList.remove("lit"); }, 320); }
+  function drawDots(){ var h = ""; for(var k=0;k<N;k++){ var v = phase==="make" ? seq[k] : (k<pos ? seq[k] : undefined); h += '<i'+(v!==undefined ? ' style="background:'+COLS[v]+'" class="on"' : '')+'></i>'; } dots.innerHTML = h; }
+  function setBan(who, txt){ ban.innerHTML = (who ? '<span class="s110-who">'+(who==="big" ? BIG : KID)+'</span>' : '')+'<b>'+esc(txt)+'</b>'; ban.className = "s110-ban s110-"+(who||"kid"); }
+  function show(){ redo.style.display = phase==="make" && seq.length ? "" : "none"; hear.style.display = phase==="copy" ? "" : "none"; pip.style.display = phase==="make" && !seq.length ? "" : "none"; }
+  function startMake(){ phase = "make"; seq = []; pos = 0; drawDots(); show();
+    if(mode==="free"){ setBan("kid", "Free play! Make your own song."); setPrompt("Make your own song!", "Tap any "+N+" drums. You choose!"); talk(["Make your own song! Tap any "+N+" drums."]); }
+    else { setBan("big", "Grown-up's turn: make a song of "+N+" drums."); setPrompt("Take turns!", "Grown-up: tap "+N+" drums to make a song. Then it's the kid's turn."); talk(["Take turns! Grown-up, make a song with "+N+" drums."]); } }
+  function play(then){ playing = true; pads.forEach(function(p){ p.disabled = true; }); var t0 = 450;
+    seq.forEach(function(n, k){ setTimeout(function(){ flash(n); }, t0+k*600); });
+    setTimeout(function(){ if(!alive()) return; playing = false; pads.forEach(function(p){ p.disabled = false; }); if(then) then(); }, t0+seq.length*600); }
+  function startCopy(){ phase = "copy"; pos = 0; drawDots(); show();
+    setBan("kid", mode==="free" ? "Listen to your song!" : "Kid's turn! Listen, then copy it.");
+    setPrompt(mode==="free" ? "Listen to your song!" : "Kid's turn!", "Watch the drums light up.");
+    talk([mode==="free" ? "Listen to your song!" : "Kid's turn! Listen to the song."]);
+    setTimeout(function(){ if(!alive()) return; play(function(){ setBan("kid", mode==="free" ? "Now play your song again!" : "Copy the song!"); setPrompt(mode==="free" ? "Now play your song again!" : "Copy the song!", "Tap the drums in the same order."); talk([mode==="free" ? "Now play your song again!" : "Your turn! Copy the song."]); }); }, 700); }
+  function hit(i){ if(playing || G.locked || !alive()) return; flash(i);
+    if(phase==="make"){ seq.push(i); drawDots(); show(); if(seq.length===N){ pads.forEach(function(p){ p.disabled = true; }); setTimeout(function(){ if(alive()) startCopy(); }, 600); } return; }
+    if(i===seq[pos]){ pos++; drawDots(); if(pos===seq.length){ setBan("kid", mode==="free" ? "You played your own song!" : "Great teamwork!"); answer(true, null); } }
+    else { answer(false, null); pos = 0; drawDots(); setPrompt("Listen again!", "Here is the song one more time."); setTimeout(function(){ if(alive() && !G.locked) play(function(){ setPrompt("Try again!", "Tap the drums in the same order."); }); }, 700); } }
+  redo.addEventListener("click", function(){ if(!playing && !G.locked) startMake(); });
+  hear.addEventListener("click", function(){ if(!playing && !G.locked){ pos = 0; drawDots(); play(); } });
+  pip.addEventListener("click", function(){ if(playing || G.locked || phase!=="make") return; seq = []; for(var k=0;k<N;k++) seq.push(rand(0, nd-1)); setBan("kid", "Pip made a song for you!"); pads.forEach(function(p){ p.disabled = true; }); drawDots(); setTimeout(function(){ if(alive()) startCopy(); }, 500); });
+  startMake();
+  window.__s110 = {mode:mode, N:N, get seq(){ return seq.slice(); }, get phase(){ return phase; }};
+}
+ENGINES.music = function(area, c){
+  if(c.round===2) return round(area, c, "free");
+  if(c.round===4 && c.a>=2) return round(area, c, "turns");
+  window.__s110 = {mode:"base"}; return base(area, c);
+};
+window.__v110 = {round:round};
+})();
+/* v110 end */
 
 })();
 </script>
