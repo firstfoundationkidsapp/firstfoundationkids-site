@@ -4605,6 +4605,35 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s111-del{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 2px 0 #E8D6B0;font:900 18px/1 system-ui;color:#8A5A12;cursor:pointer}
 .s111-empty{color:#4C6B6F;margin-top:8px}
 /* v111 css end */
+
+/* v112 css start */
+/* ---------- v112: animal fact cards ---------- */
+.s112-fin{display:flex;flex-direction:column;align-items:center;margin:10px auto}
+.s112-card{width:min(300px,100%);background:#fff;border-radius:22px;border:4px solid #FFC23D;box-shadow:0 6px 0 #E3A52B;padding:10px 14px 12px;text-align:center;cursor:pointer;animation:s112in .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes s112in{0%{transform:rotateY(90deg) scale(.7);opacity:0}100%{transform:none}}
+.s112-top{display:flex;justify-content:center}
+.s112-tag{display:inline-block;padding:4px 12px;border-radius:999px;background:#E7466B;color:#fff;font:900 14px/1 var(--display,system-ui)}
+.s112-tag.s112-dyk{background:#3E9BDB}
+.s112-card .a56card.s112-pic{width:130px;height:130px;margin:4px auto 0}
+.s112-card .a56emo{font-size:84px;line-height:1}
+.s112-card h4{margin:2px 0 4px;font:900 24px/1.1 var(--display,system-ui);color:#173B40}
+.s112-f{margin:0 0 8px;font-weight:700;color:#173B40;font-size:16px;line-height:1.35}
+.s112-card dl{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0}
+.s112-card dl div{background:#FFF6DD;border-radius:12px;padding:4px 6px}
+.s112-card dt{font-size:11px;font-weight:800;color:#8A5A12;text-transform:uppercase;letter-spacing:.04em}
+.s112-card dd{margin:0;font-size:13px;font-weight:700;color:#173B40}
+.s112-cnt{margin:8px 0 0;font-weight:700;color:#4C6B6F;font-size:14px}
+.s112-cnt a{margin-left:6px}
+.s112-how{color:#4C6B6F;margin:4px 0 0}
+.s112-alb{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.s112-mini{display:flex;flex-direction:column;align-items:center;gap:2px;background:#fff;border:3px solid #FFC23D;border-radius:18px;padding:8px;box-shadow:0 4px 0 #E3A52B;font:inherit;color:#173B40;cursor:pointer;text-align:center}
+.s112-mini b{font:900 15px/1.2 var(--display,system-ui)}
+.s112-mini span{font-size:12px;line-height:1.3;color:#4C6B6F}
+.s112-mini .a56card.xs{width:64px;height:64px}
+.s112-mini .a56emo{font-size:44px;line-height:1}
+.s112-lock{border:3px dashed #C9D6D8;box-shadow:none;background:#F4F8F8;cursor:default}
+.s112-mini .s112-q{display:flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:#E2EBEC;font:900 32px/1 var(--display,system-ui);color:#9FB2B5}
+/* v112 css end */
 </style>
 </head>
 <body>
@@ -25141,6 +25170,89 @@ if(location.hash==="#prizes") setTimeout(shelf, 300);
 window.__v111 = {ok:function(){ return {mon:monOK(), rp:typeof renderPrizes, id:G && G.id}; }, store:store, list:list, shelf:shelf, monster:monsterStudio, face:faceStudio, toy:toyStudio, grab:grabStage, get dress(){ return lastDress; }};
 })();
 /* v111 end */
+/* v112 start */
+/* v112: Animal fact cards to collect (P3) — Safari Seek, Jungle Peekaboo, Ocean and Ice, Farm Forest and Outback.
+   Each time one of these worlds is finished, the finish screen deals a fact card for one of that world's 6 star animals
+   (a new one until all 6 are collected, then a "Did you know?" repeat with the other fact). Pip reads the fact aloud.
+   Cards are kept in the child's profile (S.facts, synced with the account) and shown in an "Animal fact cards" album on the prizes page
+   (24 cards; tap a card to hear its fact). Facts are short, true, and written for ages 2-7. */
+(function(){
+if(typeof ENGINES==="undefined") return;
+var FACTS = {
+  lion:["Lions live in family groups called prides.","A lion's roar can be heard far, far away."],
+  elephant:["Elephants are the biggest animals on land.","An elephant uses its trunk to smell, drink and say hello."],
+  giraffe:["Giraffes are the tallest animals in the world.","A giraffe's long tongue is dark purple."],
+  zebra:["Every zebra has its very own stripe pattern.","Zebras live together in big groups called herds."],
+  hippo:["Hippos stay in the water to keep cool in the hot sun.","A baby hippo can be born under the water."],
+  rhino:["Rhinos have very thick skin.","A rhino's horn is made of the same stuff as your fingernails."],
+  monkey:["Monkeys use their hands and feet to climb trees.","Some monkeys can hang from branches by their tails."],
+  tiger:["Tigers are the biggest cats in the world.","Tigers like water and are good swimmers."],
+  panda:["Pandas eat bamboo for most of the day.","A newborn panda is tiny, about as small as a stick of butter."],
+  sloth:["Sloths spend almost their whole lives up in the trees.","Sloths move so slowly that tiny green plants can grow in their fur."],
+  toucan:["A toucan's big beak is light, not heavy.","Toucans live in the rainforests of South America."],
+  frog:["Frogs start life as tadpoles that swim in the water.","Many frogs can jump many times their own length."],
+  penguin:["Penguins are birds that swim instead of fly.","Emperor penguin dads keep the egg warm on their feet."],
+  "polar bear":["Polar bears have black skin under their white fur.","Polar bears are great swimmers."],
+  dolphin:["Dolphins breathe air through a blowhole on top of their head.","Dolphins talk to each other with clicks and whistles."],
+  whale:["The blue whale is the biggest animal that has ever lived.","Whales breathe air, so they swim up to the top to breathe."],
+  turtle:["Sea turtles lay their eggs in the sand on the beach.","A turtle carries its shell, its home, everywhere it goes."],
+  octopus:["An octopus has eight arms.","An octopus can change color to hide."],
+  cow:["Cows give us milk.","A cow's stomach has four parts."],
+  pig:["Pigs are very smart animals.","Pigs roll in mud to stay cool."],
+  bear:["Some bears sleep all winter long in a den.","Bears have a super strong sense of smell."],
+  fox:["A fox curls its bushy tail around itself like a warm blanket.","Foxes have very good hearing."],
+  kangaroo:["A baby kangaroo is called a joey.","Kangaroos hop on their big strong back legs."],
+  koala:["Koalas eat the leaves of eucalyptus trees.","Koalas sleep most of the day."]
+};
+var WID = {wsafari:"safari", wjungle:"jungle", wocean:"ocean", wfarm:"farm"};
+function V(){ return window.__v56 || null; }
+function talk(a){ try{ (window.__v70 ? window.__v70.sayFirst : function(x){ say(x.join(" ")); })(a); }catch(e){} }
+function prof(){ try{ return S; }catch(e){ return null; } }
+function got(){ var s = prof(); return s && s.facts && typeof s.facts==="object" && !Array.isArray(s.facts) ? s.facts : {}; }
+function file(n){ return n.replace(/ /g, ""); }
+function pic(n, cls){ var v = V(), a = v && v.AN[n]; if(!a) return "";
+  return '<span class="a56card'+(cls ? " "+cls : "")+'">'+(a.d3 ? '<img alt="" draggable="false" decoding="async" src="meshy/animals/'+file(n)+'.webp">' : '<b class="a56emo" aria-hidden="true">'+a.e+'</b>')+'</span>'; }
+function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
+function lives(a){ var c = (a.c||[]).filter(Boolean); return c.length>=5 ? "All over the world" : c.join(", "); }
+function card(n, k, isNew){ var v = V(), a = v && v.AN[n]; if(!a) return "";
+  return '<div class="s112-card'+(isNew ? " s112-new" : "")+'"><div class="s112-top">'+(isNew ? '<b class="s112-tag">New fact card!</b>' : '<b class="s112-tag s112-dyk">Did you know?</b>')+'</div>'+pic(n, "s112-pic")+'<h4>'+esc(cap(n))+'</h4><p class="s112-f">'+esc(FACTS[n][k])+'</p>'+
+    '<dl><div><dt>Lives in</dt><dd>'+esc(lives(a))+'</dd></div><div><dt>Home</dt><dd>'+esc(cap(a.h||""))+'</dd></div><div><dt>Kind</dt><dd>'+esc(cap(a.g||""))+'</dd></div><div><dt>Legs</dt><dd>'+(a.legs||0)+'</dd></div></dl></div>'; }
+/* deal one card for this world; returns {n, k, isNew} */
+function deal(w){ var v = V(); if(!v || !v.WORLD[w]) return null; var H = v.WORLD[w].heroes.filter(function(n){ return FACTS[n] && v.AN[n]; }), g = got(), s = prof();
+  var todo = H.filter(function(n){ return !g[n]; }), n, isNew = todo.length>0;
+  n = isNew ? todo[0] : H[Math.floor(Math.random()*H.length)];
+  if(s){ if(!s.facts || typeof s.facts!=="object" || Array.isArray(s.facts)) s.facts = {}; s.facts[n] = (+s.facts[n]||0) + 1; try{ save(); }catch(e){} }
+  return {n:n, k:isNew ? 0 : 1, isNew:isNew}; }
+var mo = typeof MutationObserver!=="undefined" ? new MutationObserver(function(){
+  var f = document.querySelector(".finish"); if(!f || !G || !WID[G.id] || f.querySelector(".s112-fin") || f.dataset.s112) return;
+  f.dataset.s112 = "1"; var d = deal(WID[G.id]); if(!d) return;
+  var total = Object.keys(FACTS).length, have = Object.keys(got()).filter(function(n){ return FACTS[n]; }).length;
+  var box = el("div", "s112-fin", card(d.n, d.k, d.isNew)+'<p class="s112-cnt">'+have+' of '+total+' animal fact cards <a href="#prizes">See my album</a></p>');
+  var at = f.querySelector(".s108-badge") || f.querySelector("h2, h3, .fin-title") || f.firstChild; if(at && at.parentNode) at.parentNode.insertBefore(box, at.nextSibling); else f.appendChild(box);
+  box.querySelector(".s112-card").addEventListener("click", function(){ talk([FACTS[d.n][d.k]]); });
+  setTimeout(function(){ talk([(d.isNew ? "A new fact card! " : "Did you know? ")+FACTS[d.n][d.k]]); }, 1600);
+  window.__s112 = {n:d.n, isNew:d.isNew, have:have};
+}) : null;
+if(mo) mo.observe(document.body, {childList:true, subtree:true});
+/* the album on the prizes page */
+function album(){
+  var at = document.getElementById("stkGrid"); if(!at || !V()) return;
+  var sec = document.getElementById("s112-sec");
+  if(!sec){ sec = el("div", "s112-sec"); sec.id = "s112-sec"; var h = at.previousElementSibling, ref = h && h.tagName==="H2" ? h : at; ref.parentNode.insertBefore(sec, ref); }
+  var g = got(), v = V(), names = [];
+  ["safari","jungle","ocean","farm"].forEach(function(w){ (v.WORLD[w] ? v.WORLD[w].heroes : []).forEach(function(n){ if(FACTS[n] && v.AN[n]) names.push({n:n, w:v.WORLD[w].name}); }); });
+  var have = names.filter(function(x){ return g[x.n]; }).length;
+  sec.innerHTML = '<h2 style="font-size:30px;margin-top:36px">Animal fact cards <span class="count">'+have+' of '+names.length+'</span></h2><p class="s112-how">Finish Safari Seek, Jungle Peekaboo, Ocean and Ice or Farm, Forest and Outback to win a card. Tap a card to hear its fact.</p><div class="s112-alb">'+
+    names.map(function(x){ return g[x.n] ? '<button type="button" class="s112-mini" data-n="'+esc(x.n)+'">'+pic(x.n, "xs")+'<b>'+esc(cap(x.n))+'</b><span>'+esc(FACTS[x.n][0])+'</span></button>'
+      : '<div class="s112-mini s112-lock" aria-label="Not won yet"><span class="s112-q">?</span><b>???</b><span>'+esc(x.w)+'</span></div>'; }).join("")+'</div>';
+  $$(".s112-mini[data-n]", sec).forEach(function(b){ b.addEventListener("click", function(){ var n = b.dataset.n, k = (+g[n]||1)>1 ? Math.floor(Math.random()*2) : 0; talk([cap(n)+". "+FACTS[n][k]]); }); });
+}
+try{ if(typeof renderPrizes==="function"){ var baseRP = renderPrizes; renderPrizes = function(){ var r = baseRP.apply(this, arguments); try{ album(); }catch(e){} return r; }; } }catch(e){}
+window.addEventListener("hashchange", function(){ if(location.hash==="#prizes") setTimeout(album, 80); });
+if(location.hash==="#prizes") setTimeout(album, 350);
+window.__v112 = {FACTS:FACTS, deal:deal, album:album, got:got};
+})();
+/* v112 end */
 
 })();
 </script>
