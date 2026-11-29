@@ -3185,6 +3185,7 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 @media (prefers-reduced-motion:reduce){.v69-tip,.v69-out{transition:none}.v69-glow,.v69-badge,.v69-coinwin.pop b,.pipbox.v69-think svg{animation:none!important}}
 /* v69 css end */
 
+
 /* v70 css start */
 /* ---------- v70: Counting Garden (Feed Pip, ten frame, tens and ones) ---------- */
 .field.c70-stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,4vw,40px);min-height:0;padding:10px 12px 4px}
@@ -3226,6 +3227,37 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .c70-built b{font-family:var(--display,system-ui);font-size:1.2em}
 @media (prefers-reduced-motion:reduce){.c70-fruit,.c70-pip,.c70-cell::after{animation:none!important}}
 /* v70 css end */
+
+/* v71 css start */
+/* ---------- v71: Snack Sums (plates, bowl, number line hops) ---------- */
+.field.s71-stage{display:flex;align-items:center;justify-content:center;gap:clamp(8px,3vw,24px);flex-wrap:nowrap;min-height:0;padding:10px}
+.s71-jar,.s71-plate{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px;width:clamp(110px,30vw,200px);min-height:110px;padding:10px;border-radius:50%;background:radial-gradient(#fff 55%,#E6EFEE 56%,#fff 70%);box-shadow:0 6px 0 rgba(23,59,64,.12)}
+.s71-jar{border-radius:26px 26px 40px 40px;background:linear-gradient(rgba(190,230,255,.55),rgba(190,230,255,.9));border:4px solid #9CC8EC;box-shadow:none}
+.s71-bowl{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:clamp(140px,40vw,250px);min-height:130px;padding:12px 10px 18px;border-radius:20px 20px 120px 120px;background:linear-gradient(#FFDCA8,#F5B860);box-shadow:inset 0 -8px 0 rgba(122,82,0,.18),0 6px 0 rgba(23,59,64,.12);transition:transform .2s}
+.s71-bowl.c70-open{transform:scale(1.06)}
+.s71-in{display:flex;flex-wrap:wrap;justify-content:center;gap:3px;max-width:100%}
+.s71-sn{display:inline-block;width:clamp(36px,9vw,48px);height:clamp(36px,9vw,48px);border:0;padding:0;background:none}
+.s71-sn svg{width:100%;height:100%;pointer-events:none}
+.s71-mv{cursor:grab;border-radius:14px;background:rgba(255,255,255,.75);padding:3px;touch-action:none;animation:c70in .35s both}
+.s71-mv.c70-hold{position:relative;z-index:5;box-shadow:0 10px 18px rgba(0,0,0,.2)}
+.s71-mv.s71-rest{opacity:.35}
+.s71-new{animation:c70in .3s both}
+.s71-cnt{position:absolute;top:-16px;right:-10px;min-width:46px;height:46px;border-radius:999px;display:grid;place-items:center;background:#FFC83A;color:#173B40;font:900 26px/1 var(--display,system-ui);box-shadow:0 3px 0 #E5A70F}
+.s71-op{font:900 clamp(30px,7vw,44px)/1 var(--display,system-ui);color:#4b6b70}
+.s71-skip{display:block;margin:6px auto 0;border:0;background:none;color:#1E5E8C;font:700 15px/1.3 var(--body,system-ui);text-decoration:underline;cursor:pointer;min-height:40px}
+.field.s71-line{position:relative;display:block;overflow-x:auto;overflow-y:hidden;padding:64px 10px 12px;min-height:0;-webkit-overflow-scrolling:touch}
+.s71-track{display:flex;gap:4px;width:max-content;margin:0 auto;padding-bottom:4px;border-bottom:5px solid #173B40}
+.s71-tick{width:44px;height:52px;border:0;border-radius:12px 12px 4px 4px;background:#fff;box-shadow:0 3px 0 rgba(23,59,64,.15);cursor:pointer;font:900 20px/1 var(--display,system-ui);color:#173B40}
+.s71-tick.s71-start{background:#DFF3DA}
+.s71-tick.s71-no{background:#FFE3E8}
+.s71-tick.right{background:#FFC83A}
+.s71-frog{position:absolute;top:6px;left:0;width:52px;height:44px;transition:left .3s ease-in-out}
+.s71-frog svg{width:52px;height:44px}
+.s71-frog.s71-jump{animation:s71jump .32s ease-out}
+@keyframes s71jump{50%{transform:translateY(-26px)}}
+@media (max-width:420px){.s71-op{display:none}}
+@media (prefers-reduced-motion:reduce){.s71-frog{transition:none}.s71-frog.s71-jump,.s71-mv,.s71-new{animation:none}}
+/* v71 css end */
 </style>
 </head>
 <body>
@@ -19532,9 +19564,86 @@ ENGINES.count = function(area, c){
   if(r%2===0) return buildTens(area, c);
   G.tag = "math.placevalue"; return OLD.apply(this, arguments);
 };
-window.__v70 = {feedPip:feedPip, tenFrame:tenFrame, buildTens:buildTens};
+window.__v70 = {feedPip:feedPip, tenFrame:tenFrame, buildTens:buildTens, draggable:draggable, flyTo:flyTo, hasClip:hasClip, sayFirst:sayFirst};
 })();
 /* v70 end */
+/* v71 start */
+/* v71: Snack Sums rebuilt (owner 2026-11-29, game upgrade P1).
+   Ages 2-3: "One more!" drag (or tap) one snack from the jar onto Pip's plate, then count how many now.
+   Ages 4-5: "Put them together": move the snacks from the second plate into Pip's bowl and count on
+             (the bowl counter goes 4, 5, 6...), then pick how many in all.
+   Ages 6-7: Number line hops: Pip starts on the first number and hops the second number; tap where Pip lands.
+             Other rounds keep the make-ten and missing-number questions.
+   Answers go through answer() and choiceRow(), so stars, hints, coins and the learning record all work. */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.sums || !window.__v70) return;
+var OLD = ENGINES.sums.__orig || ENGINES.sums, H = window.__v70;
+var SN = [["apple","apples"],["strawberry","strawberries"],["cherry","cherries"],["orange","oranges"],["banana","bananas"]].filter(function(f){ return FOOD_BY[f[0]]; });
+function snack(c){ return SN[(G.level + c.round) % SN.length]; }
+function img(f){ return FOOD_BY[f[0]].svg.replace("<svg", '<svg aria-hidden="true"'); }
+
+/* ages 2-3 and 4-5: plates and a bowl */
+function together(area, c, A, B){
+  var f = snack(c), many = f[1];
+  var one = c.a===1;
+  var q = one ? A+" "+(A===1 ? f[0] : many)+" and one more!" : A+" + "+B+" = ?";
+  setPrompt(q, one ? "Put one more on Pip's plate. Then count them all!" : "Move the "+many+" into Pip's bowl. Count on: "+A+", "+(A+1)+"...");
+  H.sayFirst([one ? A+" "+(A===1 ? f[0] : many)+" and one more. How many now?" : A+" "+many+" and "+B+" more. How many in all?", A+" plus "+B+"!"]);
+  G.tag = "math.add";
+  var st = el("div", "field s71-stage"), bowl = el("div", "s71-bowl"), side = el("div", one ? "s71-jar" : "s71-plate");
+  var bin = el("div", "s71-in"), cnt = el("b", "s71-cnt", String(A)), moved = 0, need = B;
+  for(var i=0;i<A;i++) bin.appendChild(el("span", "s71-sn", img(f)));
+  bowl.appendChild(bin); bowl.appendChild(cnt); bowl.setAttribute("aria-label", "Pip's "+(one ? "plate" : "bowl"));
+  var chooseRow = null;
+  function ready(){ if(chooseRow) return; chooseRow = true; var N = A+B;
+    setPrompt(one ? "How many now?" : "How many in all?", "Count them in Pip's "+(one ? "plate" : "bowl")+".");
+    H.sayFirst([one ? "How many now?" : "How many in all?"]);
+    numChoices(area, N, near(N, one ? 2 : 3, 1, 10)); try{ readChoices(); }catch(e){} }
+  var count = one ? 3 : B;
+  for(var j=0;j<count;j++){ (function(){
+    var b = el("button", "s71-sn s71-mv", img(f)); b.type = "button"; b.setAttribute("aria-label", "Move a "+f[0]);
+    H.draggable(b, bowl, function(){ if(b.disabled || G.locked || moved>=need) return; b.disabled = true;
+      H.flyTo(b, bowl, function(){ b.remove(); moved++; bin.appendChild(el("span", "s71-sn s71-new", img(f))); cnt.textContent = A+moved; try{ sfx.tap(A+moved); }catch(e){} say(String(A+moved));
+        if(moved>=need){ $$(".s71-mv", side).forEach(function(x){ x.disabled = true; x.classList.add("s71-rest"); }); setTimeout(function(){ if(G && !G.locked) ready(); }, 500); } }); });
+    side.appendChild(b); })(); }
+  st.appendChild(side); st.appendChild(el("span", "s71-op", "→")); st.appendChild(bowl); area.appendChild(st);
+  var skip = el("button", "s71-skip", "I can count without moving"); skip.type = "button"; skip.addEventListener("click", function(){ skip.remove(); ready(); });
+  if(!one) area.appendChild(skip);
+}
+
+/* ages 6-7: number line hops */
+function hops(area, c){
+  var a = rand(2, Math.round(8 + 6*c.t)), b = rand(2, Math.min(9, 20-a)), n = a + b, lo = 0, hi = 20;
+  var q = a+" + "+b+" = ?"; setPrompt(q, "Pip starts on "+a+" and hops "+b+" times. Tap where Pip lands!");
+  H.sayFirst([a+" plus "+b+". Where does Pip land?", a+" plus "+b+". What is the answer?"]);
+  G.tag = "math.add";
+  var wrap = el("div", "field s71-line"), track = el("div", "s71-track"), pip = el("div", "s71-frog", pipSVG(S.closet && S.closet.wear));
+  var cells = [];
+  for(var i=lo;i<=hi;i++){ (function(i){ var t = el("button", "s71-tick"+(i===a ? " s71-start" : ""), '<b>'+i+'</b>'); t.type = "button"; t.setAttribute("aria-label", String(i)); t.dataset.say = (typeof numSay==="function" ? numSay(i) : String(i));
+    t.addEventListener("click", function(){ if(G.locked) return; if(i===n){ hopTo(n, function(){}); answer(true, t); } else { t.classList.add("s71-no"); answer(false, t); } });
+    cells.push(t); track.appendChild(t); })(i); }
+  wrap.appendChild(pip); wrap.appendChild(track); area.appendChild(wrap);
+  var hopBtn = el("button", "btn btn-soft s71-hop", "Watch Pip hop 1"); hopBtn.type = "button";
+  var at = a;
+  function place(k, cb){ var c0 = cells[k], r = c0.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+    pip.style.left = (r.left - wr.left + r.width/2 - 26 + wrap.scrollLeft)+"px"; pip.classList.remove("s71-jump"); void pip.offsetWidth; pip.classList.add("s71-jump"); if(cb) setTimeout(cb, 380); }
+  function hopTo(k, cb){ var step = function(){ if(at>=k){ if(cb) cb(); return; } at++; place(at, step); try{ sfx.boing(); }catch(e){} }; step(); }
+  hopBtn.addEventListener("click", function(){ if(G.locked || at>=a+b) return; at++; place(at); try{ sfx.boing(); }catch(e){} say(String(at-a)); hopBtn.textContent = at-a<b ? "Watch Pip hop "+(at-a+1) : "Now tap where Pip landed!"; if(at-a>=b){ hopBtn.disabled = true; } });
+  var row = el("div", "c70-row"); row.appendChild(hopBtn); area.appendChild(row);
+  setTimeout(function(){ place(a); try{ cells[a].scrollIntoView({block:"nearest", inline:"center"}); }catch(e){} }, 60);
+  window.addEventListener("resize", function rs(){ if(!document.body.contains(wrap)){ window.removeEventListener("resize", rs); return; } place(at); });
+}
+
+ENGINES.sums = function(area, c){
+  if(c.a===1) return together(area, c, rand(1, Math.round(2 + 2*c.t)), 1);
+  if(c.a===2){ if(c.round===2){ G.tag = "math.add"; return OLD.apply(this, arguments); }
+    var mx = Math.round(5 + 5*c.t), A = rand(1, mx-1), B = rand(1, Math.min(mx-A, 5)); return together(area, c, A, B); }
+  if(c.round%2===0) return hops(area, c);
+  G.tag = "math.add"; return OLD.apply(this, arguments);
+};
+window.__v71 = {together:together, hops:hops};
+})();
+/* v71 end */
 
 })();
 </script>
