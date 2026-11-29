@@ -3988,6 +3988,47 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s96-b.s96-yes{background:#7BD08A;color:#fff}
 .s96-b.s96-no{animation:s72no .4s;opacity:.45}
 /* v96 css end */
+
+/* v97 css start */
+/* ---------- v97: Story Sums (act it out, number sentence, bar model) ---------- */
+.s97-card{margin-bottom:0}
+.field.s97-stage{min-height:0;padding:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
+.s97-plate{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;min-width:150px;max-width:300px;padding:16px 20px;border-radius:999px;background:radial-gradient(#fff 58%,#EAF2F3 60%,#fff 72%);box-shadow:0 6px 0 rgba(23,59,64,.12),inset 0 0 0 4px #D5E5E7}
+.s97-it,.s97-spot{width:clamp(44px,12vw,56px);height:clamp(44px,12vw,56px);display:block;padding:0}
+.s97-it svg,.s97-spot svg,.s97-pc svg{width:100%;height:100%;display:block}
+.s97-spot{border:3px dashed #8FB4B8;border-radius:50%;background:rgba(255,255,255,.6);cursor:pointer}
+.s97-spot.s72-over{background:rgba(255,200,58,.35);border-color:#FFC83A}
+.s97-spot.s97-full{border:0;background:none;animation:s72pop .25s both}
+.s97-spot.s72-no{animation:s72no .4s}
+.s72-pc.s97-pc{width:clamp(60px,17vw,74px);height:clamp(60px,17vw,74px);padding:8px}
+.s72-pc.s97-pc.s97-on{width:clamp(48px,13vw,58px);height:clamp(48px,13vw,58px);padding:4px;background:transparent;box-shadow:none}
+.s97-zone{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 12px;border-radius:20px;background:#FFF6E3}
+.s97-zone b{font:900 16px/1 var(--display,system-ui);color:#173B40}
+.s97-who{width:clamp(70px,20vw,90px);height:clamp(70px,20vw,90px);display:block}
+.s97-who svg{width:100%;height:100%}
+.s97-spots{display:flex;gap:6px}
+.field.s97-eq{min-height:0;padding:12px;display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,12px);flex-wrap:nowrap}
+.s97-box{width:clamp(54px,15vw,76px);height:clamp(60px,16vw,80px);border:4px dashed #8FB4B8;border-radius:16px;background:#fff;font:900 clamp(30px,9vw,44px)/1 var(--display,system-ui);color:#173B40;cursor:pointer;padding:0}
+.s97-box i{font-style:normal;color:#B5CACC}
+.s97-box.s97-opb{width:clamp(44px,12vw,60px);background:#FFF6E3}
+.s97-box.s97-ans{background:#EAF7EC}
+.s97-box.s72-over,.s97-bar.s72-over{border-color:#FFC83A;background:#FFF3C7}
+.s97-box.s97-full{border-style:solid;border-color:#4DB35A;animation:s72pop .25s both}
+.s97-box.s72-no,.s97-bar.s72-no{animation:s72no .4s}
+.s97-eqs{font:900 clamp(30px,9vw,44px)/1 var(--display,system-ui);color:#173B40}
+.s72-pc.s97-t{font:900 clamp(26px,8vw,36px)/1 var(--display,system-ui);color:#173B40;min-width:clamp(56px,15vw,70px);height:clamp(56px,15vw,70px)}
+.s72-pc.s97-t.s97-op{background:#FFF6E3;color:#E7466B}
+.field.s97-model{min-height:0;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.s97-bar{height:clamp(52px,14vw,64px);border:4px solid #173B40;border-radius:12px;font:900 clamp(26px,8vw,34px)/1 var(--display,system-ui);color:#173B40;cursor:pointer;padding:0}
+.s97-bar i{font-style:normal}
+.s97-whole{width:100%;background:#BFE3F5}
+.s97-parts{display:flex;gap:0;width:100%}
+.s97-part{background:#FFE29A;border-radius:12px 0 0 12px}
+.s97-part.s97-p2{background:#FFC6D3;border-radius:0 12px 12px 0;border-left-width:2px}
+.s97-bar.s97-unk i{color:#E7466B}
+.s97-bar.s97-full{animation:s72pop .25s both}
+.s97-lbl{margin:0;text-align:center;font:800 15px/1.2 var(--body,system-ui);color:#4C6B6F}
+/* v97 css end */
 </style>
 </head>
 <body>
@@ -22585,6 +22626,134 @@ ENGINES.facts = function(area, c){
 window.__v96 = {dash:dash};
 })();
 /* v96 end */
+/* v97 start */
+/* v97: Story Sums rebuilt (owner 2026-11-29, game upgrade P2).
+   Every even round is hands-on:
+   Ages 2-3: Act it out. Pip reads a tiny story; the child drags the things in (one more) or takes them away (eats, gives) and counts what is left.
+   Ages 4-5: Build the number sentence. Drag the numbers and the + or − sign into the boxes, then the answer.
+   Ages 6-7: Bar model. Drag the numbers onto the bars (the whole on top, the parts below); one number is the answer you work out.
+   Misses go through answer(false). Odd rounds keep the old rounds. Grades 1-4 keep their own rounds. */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.storysums || !window.__v70 || !window.__v72 || typeof SS_OWN==="undefined" || typeof ssStory!=="function" || typeof stCast!=="function" || typeof chSVG!=="function") return;
+var OLD = ENGINES.storysums.__orig || ENGINES.storysums, H = window.__v70, P = window.__v72;
+function noA(s){ return String(s||"").replace("<svg", '<svg aria-hidden="true"'); }
+function ask(area, lines, q, hint){
+  var card = storyCard(lines.concat([q])); card.classList.add("math", "s97-card"); area.appendChild(card);
+  var nodes = $$(".sn", card); nodes[nodes.length-1].classList.add("q");
+  setPrompt(q, hint); lastSpoken = lines.join(" ")+" "+q;
+  try{ readAlong(nodes); }catch(e){ H.sayFirst([lines.join(" ")+" "+q]); }
+  return card;
+}
+function tile(k, html, label, i, cls){ var p = el("button", "s72-pc s97-t"+(cls ? " "+cls : ""), html); p.type = "button"; p.__k = k; p.dataset.k = k; p.setAttribute("aria-label", label); p.dataset.say = label; p.style.animationDelay = (i*0.07)+"s"; return p; }
+function opWord(o){ return o==="+" ? "plus" : "minus"; }
+
+/* ---------- ages 2-3: act it out ---------- */
+function actIt(area, c){
+  var cast = stCast(), ch = cast.c, c2 = cast.c2, Pr = PRON[ch.g];
+  var add = c.t<.35 ? true : Math.random()<.5, it, a, b, lines, q, hint;
+  G.tag = "math.wordproblems";
+  if(add){
+    it = pick(SS_OWN.filter(function(x){ return x.w!=="star sticker"; })); a = rand(1, c.t>.5 ? 3 : 2); b = c.t>.6 ? rand(1, 2) : 1;
+    lines = [ch.n+" has "+ssN(a, it)+".", Pr.S+" "+it.add+" "+b+" more."]; q = "Put "+(b===1 ? "1 more "+it.w : b+" more "+it.pl)+" on the plate!"; hint = "Drag the "+(b===1 ? it.w : it.pl)+" onto the plate.";
+  } else {
+    it = pick(SS_OWN.filter(function(x){ return x.sub==="eat" || x.sub==="give"; })); a = rand(2, c.t>.5 ? 5 : 4); b = c.t>.6 && a>2 ? rand(1, 2) : 1;
+    lines = [ch.n+" has "+ssN(a, it)+".", it.sub==="eat" ? Pr.S+" eats "+b+"." : Pr.S+" gives "+b+" to "+c2.n+"."];
+    q = it.sub==="eat" ? "Feed "+ch.n+" "+(b===1 ? "1 "+it.w : b+" "+it.pl)+"!" : "Give "+c2.n+" "+(b===1 ? "1 "+it.w : b+" "+it.pl)+"!";
+    hint = "Drag "+(b===1 ? "1 "+it.w : b+" "+it.pl)+" to "+(it.sub==="eat" ? ch.n : c2.n)+".";
+  }
+  var ans = add ? a+b : a-b, card = ask(area, lines, q, hint);
+  var stage = el("div", "field s97-stage"), plate = el("div", "s97-plate"), slots = [], pcs = [];
+  stage.appendChild(plate);
+  if(add){
+    for(var i=0;i<a;i++) plate.appendChild(el("span", "s97-it", noA(it.svg)));
+    for(var j=0;j<b;j++){ var s = el("button", "s97-spot"); s.type = "button"; s.__k = "it"; s.dataset.k = "it"; s.setAttribute("aria-label", "Empty spot on the plate"); plate.appendChild(s); slots.push(s); }
+    var tray = el("div", "s72-tray s97-tray"), other = pick(SS_OWN.filter(function(x){ return x.w!==it.w && x.w!=="star sticker"; })), list = [];
+    for(var k=0;k<b;k++) list.push(tile("it", noA(it.svg), it.w, k, "s97-pc"));
+    if(c.t>.25) list.push(tile("x", noA(other.svg), other.w, b, "s97-pc"));
+    shuffle(list).forEach(function(p){ tray.appendChild(p); pcs.push(p); });
+    area.appendChild(stage); area.appendChild(tray);
+  } else {
+    var who = it.sub==="eat" ? ch : c2, zone = el("div", "s97-zone");
+    zone.innerHTML = '<span class="s97-who">'+noA(chSVG(who))+'</span><b>'+who.n+'</b>';
+    var spots = el("div", "s97-spots");
+    for(var m=0;m<b;m++){ var z = el("button", "s97-spot"); z.type = "button"; z.__k = "it"; z.dataset.k = "it"; z.setAttribute("aria-label", "Spot for "+who.n); spots.appendChild(z); slots.push(z); }
+    zone.appendChild(spots); stage.appendChild(zone);
+    for(var n=0;n<a;n++){ var p = tile("it", noA(it.svg), it.w, n, "s97-pc s97-on"); plate.appendChild(p); pcs.push(p); }
+    area.appendChild(stage);
+  }
+  var fills = 0;
+  P.playSlots(area, slots, pcs, {box:stage, hint:hint,
+    wrong:function(pk){ return pk==="x" ? "That's not "+aAn(it.w)+"! The story is about "+it.pl+"." : "Try another spot."; },
+    next:function(l){ return l===1 ? "One more!" : l+" more!"; },
+    fill:function(s, p){ s.innerHTML = noA(it.svg); s.classList.add("s97-full"); },
+    say:function(){ fills++; return [String(add ? a+fills : a-fills)]; }, pick:function(){ return [it.w]; },
+    done:function(){ var end = ch.n+" has "+ssN(ans, it)+" now!"; card.appendChild(el("p", "eqline", a+(add ? " + " : " − ")+b+" = "+ans)); setPrompt(end, ""); setTimeout(function(){ H.sayFirst([end]); }, 350); }});
+  window.__s97 = {kind:"act", add:add, a:a, b:b};
+}
+
+/* ---------- ages 4-5: build the number sentence ---------- */
+function sentence(area, c){
+  var cast = stCast(), it = pick(SS_OWN.concat(SS_SCENE)), mx = Math.round(lerp(6, 10, c.t)), add = c.t<.3 || Math.random()<.55, a, b;
+  if(add){ a = rand(1, mx-1); b = rand(1, Math.min(5, mx-a)); } else { a = rand(3, mx); b = rand(1, Math.min(5, a-1)); }
+  var st = ssStory(add ? "+" : "-", a, b, it, cast), ans = st.ans;
+  G.tag = "math.wordproblems";
+  var card = ask(area, st.lines, "Build the number sentence!", "Drag the numbers and the sign into the boxes. The last box is the answer: "+st.q);
+  if(c.t<.6) area.appendChild(ssPicture(add ? "+" : "-", a, b, it, 30));
+  var row = el("div", "field s97-eq"), keys = add ? ["p", "op+", "p", "n"+ans] : ["n"+a, "op-", "n"+b, "n"+ans], lab = ["first number", "sign", "second number", "answer"], slots = [];
+  keys.forEach(function(k, i){ if(i===3) row.appendChild(el("span", "s97-eqs", "=")); var s = el("button", "s97-box"+(i===1 ? " s97-opb" : "")+(i===3 ? " s97-ans" : ""), "<i>?</i>"); s.type = "button"; s.__k = k; s.dataset.k = k; s.setAttribute("aria-label", lab[i]); row.appendChild(s); slots.push(s); });
+  area.appendChild(row);
+  var used = [a, b, ans], dec = [ans+1, ans-1, add ? Math.abs(a-b) : a+b, ans+2].filter(function(v){ return v>=0 && v<=20 && used.indexOf(v)<0; });
+  var list = [tile(add ? "p" : "n"+a, String(a), String(a), 0), tile(add ? "p" : "n"+b, String(b), String(b), 1), tile("op+", "+", "plus", 2, "s97-op"), tile("op-", "−", "minus", 3, "s97-op"), tile("n"+ans, String(ans), String(ans), 4)];
+  if(dec.length) list.push(tile("n"+dec[0], String(dec[0]), String(dec[0]), 5));
+  var tray = el("div", "s72-tray s97-tray"); shuffle(list).forEach(function(p){ tray.appendChild(p); }); area.appendChild(tray);
+  P.playSlots(area, slots, list, {box:row, hint:"Did "+(it.at ? "more come" : cast.c.n+" get more")+", or did some go away? Then work out the answer.",
+    wrong:function(pk, sk){ if(sk.indexOf("op")===0) return pk.indexOf("op")===0 ? "Did they get more, or did some go away?" : "That box is for + or −."; if(pk.indexOf("op")===0) return "That box is for a number."; return sk===keys[3] ? "Count it out. Is that the answer?" : "Which number is in the story first?"; },
+    next:function(l){ return l===1 ? "Last box!" : l+" boxes to go!"; },
+    fill:function(s, p){ s.textContent = p.textContent; s.classList.add("s97-full"); },
+    say:function(k){ return [k==="op+" ? "plus" : k==="op-" ? "minus" : ""]; }, pick:function(k){ return []; },
+    done:function(){ var sayEq = a+" "+opWord(add ? "+" : "-")+" "+b+" equals "+ans; card.appendChild(el("p", "eqline", st.eq)); setPrompt(st.eq, st.q.replace(/\?$/, "")+": "+ans+"!"); setTimeout(function(){ H.sayFirst([sayEq]); }, 350); }});
+  window.__s97 = {kind:"sentence", a:a, b:b, ans:ans, add:add};
+}
+
+/* ---------- ages 6-7: bar model ---------- */
+function bars(area, c){
+  var cast = stCast(), ch = cast.c, c2 = cast.c2, Pr = PRON[ch.g], it = pick(SS_OWN), lim = Math.round(lerp(12, 20, c.t));
+  var kind = pick(c.t<.35 ? ["add", "sub"] : ["add", "sub", "missing", "together"]), a, b, whole, p1, p2, unknown, lines, q;
+  if(kind==="add" || kind==="together"){ p1 = rand(3, lim-4); p2 = rand(2, Math.min(9, lim-p1)); whole = p1+p2; unknown = "w";
+    lines = kind==="add" ? [ch.n+" has "+ssN(p1, it)+".", Pr.S+" "+it.add+" "+p2+" more."] : [ch.n+" has "+ssN(p1, it)+".", c2.n+" has "+ssN(p2, it)+"."];
+    q = kind==="add" ? "How many does "+ch.n+" have now?" : "How many do they have in all?"; }
+  else if(kind==="sub"){ whole = rand(8, lim); p2 = rand(2, Math.min(9, whole-2)); p1 = whole-p2; unknown = "p1";
+    lines = [ch.n+" has "+ssN(whole, it)+".", it.sub==="eat" ? Pr.S+" eats "+p2+"." : it.sub==="pop" ? p2+" pop." : Pr.S+" gives "+p2+" to "+c2.n+"."]; q = "How many are left?"; }
+  else { p1 = rand(3, lim-5); p2 = rand(2, Math.min(9, lim-p1)); whole = p1+p2; unknown = "p2";
+    lines = [ch.n+" has "+ssN(p1, it)+".", Pr.S+" "+it.add+" some more.", "Now "+Pr.s+" has "+whole+"."]; q = "How many more did "+Pr.s+" get?"; }
+  var ansV = unknown==="w" ? whole : unknown==="p1" ? p1 : p2;
+  G.tag = "math.wordproblems";
+  var card = ask(area, lines, q, "Drag the numbers onto the bars. The long bar is all of them. The short bars are the parts.");
+  var model = el("div", "field s97-model"), top = el("button", "s97-bar s97-whole"), bot = el("div", "s97-parts");
+  var b1 = el("button", "s97-bar s97-part"), b2 = el("button", "s97-bar s97-part s97-p2");
+  var w1 = Math.max(26, Math.min(74, Math.round(p1/whole*100)));
+  b1.style.flexBasis = w1+"%"; b2.style.flexBasis = (100-w1)+"%";
+  [[top, whole, "whole", "the whole, all of them"], [b1, p1, "p1", "the first part"], [b2, p2, "p2", "the second part"]].forEach(function(x){ var s = x[0]; s.type = "button"; s.__k = "n"+x[1]; s.dataset.k = "n"+x[1]; s.dataset.role = x[2]; s.innerHTML = "<i>"+(x[2]===unknown ? "?" : "")+"</i>"; s.setAttribute("aria-label", x[3]); if(x[2]===unknown) s.classList.add("s97-unk"); });
+  model.appendChild(top); bot.appendChild(b1); bot.appendChild(b2); model.appendChild(bot);
+  var lbl = el("p", "s97-lbl", it.pl); model.appendChild(lbl); area.appendChild(model);
+  var need = [whole, p1, p2], dec = shuffle([whole+p2, ansV+1, ansV-1, Math.abs(p1-p2), ansV+2].filter(function(v, i, A){ return v>0 && v<=40 && need.indexOf(v)<0 && A.indexOf(v)===i; })).slice(0, c.t>.5 ? 2 : 1);
+  var list = need.map(function(v, i){ return tile("n"+v, String(v), String(v), i); }).concat(dec.map(function(v, i){ return tile("n"+v, String(v), String(v), 3+i); }));
+  var tray = el("div", "s72-tray s97-tray"); shuffle(list).forEach(function(p){ tray.appendChild(p); }); area.appendChild(tray);
+  P.playSlots(area, [top, b1, b2], list, {box:model, hint:"The long bar is all of them together. The two short bars add up to the long bar.",
+    wrong:function(pk, sk){ var v = +pk.slice(1), s = +sk.slice(1); if(need.indexOf(v)<0) return v===whole+p2 || v===Math.abs(p1-p2) ? "Hmm, check that number again. Do the parts make the whole?" : "Close! Count it out again."; return s===whole ? "The long bar is all of them together." : "That number goes on another bar."; },
+    next:function(l){ return l===1 ? "Last bar!" : l+" bars to go!"; },
+    fill:function(s, p){ s.innerHTML = "<i>"+p.textContent+"</i>"; s.classList.add("s97-full"); },
+    say:function(k){ return [k.slice(1)]; }, pick:function(k){ return [k.slice(1)]; },
+    done:function(){ var eq = unknown==="w" ? p1+" + "+p2+" = "+whole : unknown==="p1" ? whole+" − "+p2+" = "+p1 : p1+" + "+p2+" = "+whole; card.appendChild(el("p", "eqline", eq)); setPrompt("The answer is "+ansV+"!", eq); setTimeout(function(){ H.sayFirst(["The answer is "+ansV+"!"]); }, 350); }});
+  window.__s97 = {kind:"bars", whole:whole, p1:p1, p2:p2, ans:ansV, unknown:unknown};
+}
+ENGINES.storysums = function(area, c){
+  if(c.a<=3 && c.round%2===0){ if(c.a===1) return actIt(area, c); if(c.a===2) return sentence(area, c); return bars(area, c); }
+  return OLD.apply(this, arguments);
+};
+window.__v97 = {actIt:actIt, sentence:sentence, bars:bars};
+})();
+/* v97 end */
 
 })();
 </script>
