@@ -4488,6 +4488,35 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s106-m.s106-fixed{cursor:default;background:#F3F6F7}
 .s106-m.on{border-color:#173B40}
 /* v106 css end */
+
+/* v107 css start */
+/* ---------- v107: Coin Shop pay at the counter ---------- */
+.field.s107-shop{min-height:0;padding:12px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;background:linear-gradient(#FFF3D6 0 70%,#E8C68E 70%)}
+.s107-item .st-item{transform:scale(1.1)}
+.s107-counter{position:relative;flex:1 1 200px;max-width:340px;min-height:110px;border:3px dashed #C98A12;border-radius:18px;background:rgba(255,255,255,.75);padding:22px 8px 8px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.s107-cl{position:absolute;top:4px;left:12px;font:900 12px/1 var(--display,system-ui);color:#8A5A12}
+.s107-tot{position:absolute;top:4px;right:12px;font:900 16px/1 var(--display,system-ui);color:#173B40}
+.s107-in{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;min-height:56px}
+.s107-cc{border:0;background:none;padding:0;cursor:pointer;animation:s107in .25s cubic-bezier(.3,1.6,.5,1)}
+.s107-cc .st-coin{width:44px;height:44px;display:block}
+.s107-cc .st-coin svg{width:100%;height:100%}
+@keyframes s107in{from{transform:translateY(-30px) scale(.6)}}
+.s107-counter.s72-over{border-color:#FFC83A;background:rgba(255,200,58,.3)}
+.s107-counter.s107-has{border-style:solid}
+.s107-paid{border-color:#4DB35A;background:#EAF8EC}
+.s107-bank{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.s107-coin{width:clamp(70px,19vw,86px);border:3px solid #E8D6B0;border-radius:18px;background:#fff;box-shadow:0 4px 0 #E8D6B0;padding:4px;display:flex;flex-direction:column;align-items:center;cursor:grab;touch-action:none;color:#173B40}
+.s107-coin .st-coin{width:54px;height:54px;display:block}
+.s107-coin .st-coin svg{width:100%;height:100%}
+.s107-coin b{font:900 14px/1.1 var(--display,system-ui)}
+.s107-coin:disabled{opacity:.45}
+.s107-ghost{position:fixed;z-index:9999;width:60px;height:60px;margin:-30px 0 0 -30px;pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.s107-ghost .st-coin,.s107-ghost svg{width:100%;height:100%;display:block}
+.s107-ch{display:flex;justify-content:center;gap:12px;margin:12px 0 0;flex-wrap:wrap}
+.s107-opt{min-width:86px;height:64px;border-radius:18px;border:4px solid #E8D6B0;background:#fff;box-shadow:0 5px 0 #E8D6B0;font:900 24px/1 var(--display,system-ui);color:#173B40;cursor:pointer}
+.s107-opt.s107-yes{border-color:#4DB35A;background:#EAF8EC}
+.s107-opt.s107-off{opacity:.35;animation:s72no .4s}
+/* v107 css end */
 </style>
 </head>
 <body>
@@ -15065,7 +15094,7 @@ renderCards = function(){ _rc.apply(this, arguments);
   finally { if(S) S.band = keep; }
 };
 document.addEventListener("click", function(e){ var t = e.target && e.target.closest && e.target.closest(".st-gall"); if(t) pickGrade(0); });
-window.__v52 = {gradeHas:gradeHas, COINS:COINS, money:money, moneySay:moneySay, PRICES5:PRICES5, UNIT6:UNIT6, EACH6:EACH6, ROUND6:ROUND6, BANK_DOLLAR:BANK_DOLLAR, W3:W3, W4:W4, W5:W5, W_SPELL3:W_SPELL3, W_SPELL4:W_SPELL4, END5:END5, PLUR5:PLUR5, AFFIX6:AFFIX6, COMP6:COMP6, SEASON_Q:SEASON_Q, WEAR:WEAR, DN_Q:DN_Q, FACT_Q:FACT_Q, BIG_Q:BIG_Q, SPAN6:SPAN6, CMP6:CMP6, DAYS:DAYS, MONTHS:MONTHS, picOf:picOf, pickGrade:pickGrade};
+window.__v52 = {coinSVG:coinSVG, itemCard:itemCard, defs:defs, SHOP:SHOP, gradeHas:gradeHas, COINS:COINS, money:money, moneySay:moneySay, PRICES5:PRICES5, UNIT6:UNIT6, EACH6:EACH6, ROUND6:ROUND6, BANK_DOLLAR:BANK_DOLLAR, W3:W3, W4:W4, W5:W5, W_SPELL3:W_SPELL3, W_SPELL4:W_SPELL4, END5:END5, PLUR5:PLUR5, AFFIX6:AFFIX6, COMP6:COMP6, SEASON_Q:SEASON_Q, WEAR:WEAR, DN_Q:DN_Q, FACT_Q:FACT_Q, BIG_Q:BIG_Q, SPAN6:SPAN6, CMP6:CMP6, DAYS:DAYS, MONTHS:MONTHS, picOf:picOf, pickGrade:pickGrade};
 })();
 
 /* ---------- v51: easy find: kids' launcher, age picker, Story Time shelf, big kids row, search, phone tab bar ---------- */
@@ -24636,6 +24665,76 @@ ENGINES.t3shape = function(area, c){ if(c.a<=3 && c.round%2===0){ if(c.a===1) re
 window.__v98 = {bath:bath, shadows:shadows, rollStack:rollStack, toyMatch:toyMatch};
 })();
 /* v98 end */
+/* v107 start */
+/* v107: Coin Shop polish (P3) — pay at the shop counter by dragging real coins, and get change back.
+   Adds a "pay" round to Coin Shop for ages 4-5 (band 2), 6-7 (band 3) and Grade 1 (band 4), on rounds 2 and 4; the other rounds keep the v52 questions.
+   Drag a coin (or tap it) from the coin tray onto the counter. Tap a coin on the counter to take it back. Then tap Pay.
+   Band 2: pennies and nickels, the running total is shown. Band 3: dimes, nickels, pennies, no total shown (count it).
+   Band 4: quarters too; you hold only bigger coins, so you pay a little more and then pick the change you get back.
+   Needs window.__v52 to export coinSVG, itemCard, defs and SHOP (exp107.py adds them). Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.coins) return;
+var base = ENGINES.coins;
+function S(){ return window.__v52 || {}; }
+function talk(a){ try{ (window.__v70 ? window.__v70.sayFirst : function(x){ say(x.join(" ")); })(a); }catch(e){} }
+var VAL = {penny:1, nickel:5, dime:10, quarter:25};
+function pay(area, c){
+  var s = S(), band = c.a, kinds = band===2 ? ["penny","nickel"] : band===3 ? ["dime","nickel","penny"] : ["quarter","dime"];
+  var price = band===2 ? rand(3, c.t<.5 ? 8 : 12) : band===3 ? rand(12, c.t<.5 ? 35 : 60) : rand(3, 17)*5, changeMode = band===4;
+  if(band===2 && c.t<.4) kinds = ["penny"];
+  var paid = [], item = pick(s.SHOP || [{w:"apple"}]).w;
+  try{ s.defs(); }catch(e){}
+  G.tag = "math.money";
+  var q = changeMode ? "Pay for the "+item+". It costs "+s.money(price)+"." : "Pay exactly "+s.money(price)+" for the "+item+"!";
+  var sub = changeMode ? "Drag coins to the counter. Pay at least "+s.money(price)+", then get your change." : "Drag coins to the counter, or tap them. Then tap Pay.", warned = false;
+  setPrompt(esc(q), sub);
+  talk([changeMode ? "Pay for the "+item+". It costs "+s.moneySay(price)+"." : "Pay exactly "+s.moneySay(price)+" for the "+item+"!"]);
+  var field = el("div", "field s107-shop"), it = el("div", "s107-item", s.itemCard(item, price)), counter = el("div", "s107-counter", '<b class="s107-cl">Counter</b><span class="s107-in"></span><b class="s107-tot"></b>');
+  field.appendChild(it); field.appendChild(counter); area.appendChild(field);
+  var inEl = counter.querySelector(".s107-in"), tot = counter.querySelector(".s107-tot");
+  function total(){ return paid.reduce(function(a, k){ return a+VAL[k]; }, 0); }
+  function show(){ if(warned){ warned = false; setPrompt(esc(q), sub); } tot.textContent = band===2 ? s.money(total()) : ""; counter.classList.toggle("s107-has", paid.length>0); }
+  function add(k){ if(G.locked || paid.length>=24) return; paid.push(k); var cn = el("button", "s107-cc", s.coinSVG(k, true)); cn.type = "button"; cn.dataset.k = k; cn.setAttribute("aria-label", "Take back the "+k);
+    cn.addEventListener("click", function(){ if(G.locked) return; var i = Array.prototype.indexOf.call(inEl.children, cn); if(i>=0){ paid.splice(i, 1); cn.remove(); show(); } });
+    inEl.appendChild(cn); try{ sfx.tap(Math.min(8, paid.length)); }catch(e){} try{ tone(1100+paid.length*40, 0, .06, "triangle", .07); }catch(e){} show(); }
+  var bank = el("div", "s107-bank");
+  kinds.forEach(function(k){ var b = el("button", "s107-coin", s.coinSVG(k)+'<b>'+(VAL[k])+'¢</b>'); b.type = "button"; b.dataset.k = k; b.setAttribute("aria-label", k+", "+VAL[k]+" cents");
+    /* drag a copy of the coin to the counter; a short press is a tap and also adds it */
+    b.addEventListener("pointerdown", function(e){ if(G.locked) return; e.preventDefault(); var x0 = e.clientX, y0 = e.clientY, moved = false, gh = null;
+      function mv(ev){ var dx = ev.clientX-x0, dy = ev.clientY-y0; if(!moved && dx*dx+dy*dy>64){ moved = true; gh = el("span", "s107-ghost", s.coinSVG(k)); document.body.appendChild(gh); }
+        if(gh){ gh.style.left = ev.clientX+"px"; gh.style.top = ev.clientY+"px"; var r = counter.getBoundingClientRect(); counter.classList.toggle("s72-over", ev.clientX>r.left && ev.clientX<r.right && ev.clientY>r.top && ev.clientY<r.bottom); } }
+      function up(ev){ window.removeEventListener("pointermove", mv); window.removeEventListener("pointerup", up); window.removeEventListener("pointercancel", up); counter.classList.remove("s72-over");
+        if(gh){ gh.remove(); var r = counter.getBoundingClientRect(); if(ev.clientX>r.left && ev.clientX<r.right && ev.clientY>r.top && ev.clientY<r.bottom) add(k); }
+        else if(ev.type==="pointerup") add(k); }
+      window.addEventListener("pointermove", mv); window.addEventListener("pointerup", up); window.addEventListener("pointercancel", up); });
+    b.addEventListener("keydown", function(e){ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); add(k); } });
+    bank.appendChild(b); });
+  area.appendChild(bank);
+  var r = el("div", "c70-row"), go = el("button", "btn btn-go c70-done", "Pay!"); go.type = "button"; r.appendChild(go); area.appendChild(r);
+  go.addEventListener("click", function(){ if(G.locked) return; var t = total();
+    if(t<price){ answer(false, null); setPrompt("Not enough yet. You need "+esc(s.money(price-t))+" more.", "Count the coins on the counter."); warned = true; talk(["Not enough yet."]); return; }
+    if(t>price && !changeMode){ answer(false, null); setPrompt("That is too much. Take "+esc(s.money(t-price))+" back.", "Tap a coin on the counter to take it back."); warned = true; talk(["That is too much."]); return; }
+    if(t===price){ done(); return; }
+    /* paid more: what change comes back? */
+    var ch = t-price, opts = [ch], g = 0; while(opts.length<3 && g++<50){ var v = ch+pick([-10,-5,5,10]); if(v>0 && opts.indexOf(v)<0) opts.push(v); }
+    $$(".s107-coin", bank).forEach(function(b){ b.disabled = true; }); go.disabled = true; $$(".s107-cc", inEl).forEach(function(b){ b.disabled = true; });
+    G.tag = "math.money";
+    setPrompt("You paid "+esc(s.money(t))+". It costs "+esc(s.money(price))+". How much change do you get back?", "Count up from "+esc(s.money(price))+" to "+esc(s.money(t))+".");
+    talk(["You paid "+s.moneySay(t)+". How much change do you get back?"]);
+    var row = el("div", "s107-ch"); shuffle(opts).forEach(function(v){ var b = el("button", "s107-opt", '<b>'+esc(s.money(v))+'</b>'); b.type = "button"; b.dataset.ok = v===ch ? "1" : "0"; b.setAttribute("aria-label", s.moneySay(v));
+      b.addEventListener("click", function(){ if(G.locked || b.disabled) return; if(v===ch){ b.classList.add("s107-yes"); talk([s.moneySay(ch)+" back!"]); done(b); } else { b.disabled = true; b.classList.add("s107-off"); answer(false, b); setPrompt("Count up from "+esc(s.money(price))+". How many cents to get to "+esc(s.money(t))+"?", "Your change is what you paid take away the price."); } });
+      row.appendChild(b); }); area.insertBefore(row, r); });
+  function done(node){ counter.classList.add("s107-paid"); field.classList.add("s72-yay"); talk([pick(["Paid! Thank you!","Here is your "+item+"!","Perfect pay!"])]); answer(true, node || go, function(){ return 700; }); }
+  show();
+  window.__s107 = {mode:"pay", price:price, kinds:kinds, change:changeMode};
+}
+ENGINES.coins = function(area, c){
+  if(c.a>=2 && c.a<=4 && (c.round===2 || c.round===4) && window.__v52 && window.__v52.coinSVG) return pay(area, c);
+  window.__s107 = {mode:"base"}; return base(area, c);
+};
+window.__v107 = {pay:pay};
+})();
+/* v107 end */
 
 })();
 </script>
