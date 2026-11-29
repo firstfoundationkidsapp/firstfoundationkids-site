@@ -4659,6 +4659,75 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s113-big svg{width:100%;height:auto;display:block}
 .s113-sp{letter-spacing:.12em;font-weight:900}
 /* v113 css end */
+
+/* v114 css start */
+/* ---------- v114: Princess Lumi snow princess games ---------- */
+.s114-pic{position:relative;width:100%;max-width:min(640px,calc((100vh - 380px)*1.6));min-width:min(100%,300px);margin:0 auto;aspect-ratio:8/5;border-radius:22px;overflow:hidden;border:4px solid #fff;box-shadow:0 6px 0 rgba(44,127,196,.18);background:#DDF4FF}
+.s114-pic>svg{width:100%;height:100%;display:block}
+.s114-ch{position:absolute;left:10px;top:10px;display:flex;flex-direction:column;gap:2px;padding:6px 12px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 3px 0 rgba(44,127,196,.15)}
+.s114-ch b{font:900 clamp(14px,3.6vw,18px)/1.1 var(--display,system-ui);color:#2C7FC4}
+.s114-ch span{font:800 clamp(12px,3vw,14px)/1.2 var(--display,system-ui);color:#173B40}
+.s114-lumi{transition:transform 1s cubic-bezier(.45,.05,.3,1)}
+.s114-lumi.s114-cast{animation:s114cast .9s ease}
+.s114-lumi.s114-wob{animation:s114wob .5s}
+@keyframes s114cast{40%{transform:translateY(-14px)}}
+@keyframes s114wob{25%{transform:rotate(-2deg)}75%{transform:rotate(2deg)}}
+.s114-fl{animation:s114fl 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes s114fl{50%{transform:translateY(-6px) rotate(20deg)}}
+.lumi-snow{animation:s114fall 7s linear infinite}
+@keyframes s114fall{from{transform:translateY(-20px)}to{transform:translateY(40px)}}
+.lumi-magic{animation:s114glow 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes s114glow{50%{opacity:.7;transform:scale(1.12) rotate(15deg)}}
+.s114-burst{position:absolute;left:50%;top:45%;width:0;height:0;pointer-events:none}
+.s114-burst i{position:absolute;font-style:normal;font-size:26px;color:#fff;text-shadow:0 0 8px #7FD3F5,0 0 2px #2C7FC4;animation:s114b 1.3s ease-out forwards}
+@keyframes s114b{from{transform:rotate(var(--a)) translateY(0) scale(.4);opacity:1}to{transform:rotate(var(--a)) translateY(calc(var(--d) * -1.6)) scale(1.2);opacity:0}}
+.s114-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:12px auto 0;max-width:680px}
+.s114-o{min-width:72px;min-height:64px;padding:6px 12px;border-radius:18px;border:4px solid #BFE6FF;background:#fff;box-shadow:0 5px 0 #BFE6FF;font:900 28px/1 var(--display,system-ui);color:#173B40;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.s114-o.s114-card{width:clamp(92px,27vw,140px);padding:4px}
+.s114-o.s114-card svg{width:100%;height:auto;display:block}
+.s114-o.s114-card span{font:800 15px/1.1 var(--display,system-ui)}
+.s114-tw{height:clamp(90px,22vw,120px);width:auto!important}
+.s114-o.s114-gemb{min-width:64px;padding:6px}
+.s114-gem{width:44px;height:44px;display:block}
+.s114-yes{border-color:#4DB35A!important;background:#EAF8EC!important}
+.s114-no{opacity:.35}
+.s114-seq{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;margin:12px auto 0;padding:8px 12px;max-width:640px;border-radius:18px;background:#F4FBFF;border:3px dashed #BFE6FF}
+.s114-seq .s114-gem{width:clamp(30px,8vw,44px);height:auto}
+.s114-q{font:900 30px/1 var(--display,system-ui);color:#7457C4;width:40px;text-align:center}
+.s114-mini{display:flex;justify-content:center;align-items:flex-end;gap:6px;margin:10px auto 0}
+.s114-mini svg{width:64px;height:auto}
+.s114-mini b{font:900 30px/1 var(--display,system-ui);color:#2C7FC4;align-self:center}
+.s114-cl{height:clamp(70px,18vw,96px);width:auto!important}
+.s114-o.s114-ice{position:absolute;transform:translate(-50%,-50%);width:clamp(64px,19%,108px);min-width:0;min-height:0;aspect-ratio:1;padding:0;border:none;border-radius:50%;background:transparent;box-shadow:none}
+.s114-ice .s114-st{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 3px 0 rgba(44,127,196,.35))}
+.s114-ice b{position:relative;top:3%;font:900 clamp(22px,5.6vw,36px)/1 var(--display,system-ui);color:#2B2360}
+.s114-ice b.s114-sm{font-size:clamp(13px,3.4vw,20px)}
+.s114-ice.s114-tile{width:clamp(78px,22%,130px);aspect-ratio:8/5;border-radius:14px;background:#fff;border:3px solid #fff;box-shadow:0 4px 0 rgba(44,127,196,.35)}
+.s114-ice.s114-tile .s114-cd{width:100%;border:none}
+.s114-ice .s114-cd{position:relative;width:78%;border-radius:10px;overflow:hidden;border:2px solid #fff}
+.s114-ice .s114-cd svg{width:100%;height:auto;display:block}
+.s114-ice.s114-yes{animation:s114pop .5s}
+.s114-ice.s114-yes .s114-st path{fill:#D9F7DD;stroke:#4DB35A}
+.s114-ice.s114-no{animation:s114wob .4s}
+@keyframes s114pop{50%{transform:translate(-50%,-50%) scale(1.25)}}
+.s114-top{position:absolute;right:10px;top:10px}
+.s114-big{display:block;min-width:56px;padding:4px 12px;border-radius:14px;background:rgba(255,255,255,.92);font:900 clamp(28px,7vw,44px)/1.1 var(--display,system-ui);color:#7457C4;text-align:center;box-shadow:0 3px 0 rgba(44,127,196,.15)}
+.s114-big.s114-bw{font-size:clamp(20px,5vw,30px)}
+.s114-cdb{display:block;width:clamp(80px,22vw,130px);border-radius:12px;overflow:hidden;border:3px solid #fff;box-shadow:0 3px 0 rgba(44,127,196,.15)}
+.s114-cdb svg{width:100%;height:auto;display:block}
+.s114-sp{letter-spacing:.12em;font-weight:900}
+.s114home{margin:18px auto;max-width:1100px;padding:16px;border-radius:24px;background:linear-gradient(135deg,#E6F6FF,#F1ECFF);box-shadow:0 5px 0 rgba(116,87,196,.15)}
+.s114home-h h2{margin:2px 0;font:900 clamp(22px,5vw,30px)/1.15 var(--display,system-ui);color:#7457C4}
+.s114home-h p{margin:4px 0 10px;font:700 15px/1.4 var(--display,system-ui);color:#173B40}
+.s114home-b{display:inline-block;padding:3px 10px;border-radius:999px;background:#F28AB6;color:#fff;font:900 13px/1.3 var(--display,system-ui)}
+.s114home-r{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.s114hg{display:flex;flex-direction:column;gap:4px;padding:8px;border-radius:18px;background:#fff;text-decoration:none;color:#173B40;box-shadow:0 4px 0 rgba(116,87,196,.18)}
+.s114hg-a{display:block;aspect-ratio:8/5;border-radius:12px;overflow:hidden;background:#E6F6FF}
+.s114hg-a svg,.s114hg-a img{width:100%;height:100%;display:block;object-fit:cover}
+.s114hg b{font:900 15px/1.2 var(--display,system-ui)}
+.s114hg small{font:700 13px/1.2 var(--display,system-ui);color:#5A6B70}
+@media (prefers-reduced-motion:reduce){.s114-lumi,.s114-fl,.lumi-snow,.lumi-magic,.s114-burst i{animation:none!important;transition:none!important}}
+/* v114 css end */
 </style>
 </head>
 <body>
@@ -20841,6 +20910,279 @@ if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
 window.__v113 = {sc:sc, ADV:ADV, chapterOf:chapterOf, W:W, Z:Z, card:card, countScene:function(p){ return sc({bg:"meadow", it:spread(p, 6)}); }};
 })();
 /* v113 end */
+/* v114 start */
+/* v114 art: Princess Lumi, our own original snow princess (owner 2026-11-29 asked for a pretty princess "like Elsa";
+   Elsa is Disney's, so this is an ORIGINAL design: silver-lilac waves, snowflake tiara, ice gown with starry cape).
+   lumi(o) -> SVG <g> string, local coords: feet at (0,0), about 300 tall, 0 centre.
+   o: {gown:"ice|lilac|rose|mint|gold", skin:0-4, hair:0-4, pose:"stand|magic|skate", wink:0/1} */
+(function(){
+var N = 0;
+var GOWN = {ice:["#E6F8FF","#9FDFFA","#4FB3E8","#2C7FC4"], lilac:["#F4EDFF","#D4C2FA","#A88AE8","#7457C4"], rose:["#FFF0F6","#FFC4DC","#F28AB6","#C9508A"],
+  mint:["#EDFFF7","#B8F0DA","#6FD3AE","#2F9C7C"], gold:["#FFF9E6","#FFE7A3","#F5C451","#C98F1C"]};
+var SKIN = [["#FDE7D8","#F5C9B0"],["#F6D2B4","#E7B08A"],["#E2B08A","#C98E66"],["#B87D57","#9A623F"],["#8A5636","#6E4128"]];
+var HAIR = [["#FBF8FF","#D9CCF5","#A996DC"],["#FFF1C2","#F2CF73","#C99A35"],["#B97A4E","#8A5232","#5E351E"],["#5A3A2A","#3A2418","#22140C"],["#3A2E3E","#1F1824","#0E0A12"]];
+function flake(x, y, r, c, w){ var s = "", i; for(i=0;i<6;i++){ var a = i*Math.PI/3, cx = Math.cos(a), sy = Math.sin(a);
+  s += "M"+x+" "+y+"l"+(cx*r).toFixed(1)+" "+(sy*r).toFixed(1);
+  var bx = x+cx*r*.55, by = y+sy*r*.55, a1 = a+.7, a2 = a-.7;
+  s += "M"+bx.toFixed(1)+" "+by.toFixed(1)+"l"+(Math.cos(a1)*r*.3).toFixed(1)+" "+(Math.sin(a1)*r*.3).toFixed(1)+"M"+bx.toFixed(1)+" "+by.toFixed(1)+"l"+(Math.cos(a2)*r*.3).toFixed(1)+" "+(Math.sin(a2)*r*.3).toFixed(1); }
+  return '<path d="'+s+'" stroke="'+(c||"#fff")+'" stroke-width="'+(w||2)+'" stroke-linecap="round" fill="none"/>'; }
+function spark(x, y, r, c){ return '<path d="M'+x+' '+(y-r)+'Q'+x+' '+y+' '+(x+r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y+r)+'Q'+x+' '+y+' '+(x-r)+' '+y+'Q'+x+' '+y+' '+x+' '+(y-r)+'z" fill="'+(c||"#fff")+'"/>'; }
+function lumi(o){
+  o = o || {}; var id = "lm"+(++N), g = GOWN[o.gown] || GOWN.ice, sk = SKIN[(o.skin||0) % SKIN.length], hr = HAIR[(o.hair||0) % HAIR.length], pose = o.pose || "stand";
+  var d = '<defs>'+
+    '<linearGradient id="'+id+'s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+g[1]+'"/><stop offset=".55" stop-color="'+g[2]+'"/><stop offset="1" stop-color="'+g[3]+'"/></linearGradient>'+
+    '<linearGradient id="'+id+'b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="'+g[0]+'"/><stop offset="1" stop-color="'+g[2]+'"/></linearGradient>'+
+    '<linearGradient id="'+id+'c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+g[0]+'" stop-opacity=".85"/><stop offset="1" stop-color="'+g[1]+'" stop-opacity=".35"/></linearGradient>'+
+    '<linearGradient id="'+id+'h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+hr[0]+'"/><stop offset=".5" stop-color="'+hr[1]+'"/><stop offset="1" stop-color="'+hr[2]+'"/></linearGradient>'+
+    '<radialGradient id="'+id+'f" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="'+sk[0]+'"/><stop offset="1" stop-color="'+sk[1]+'"/></radialGradient>'+
+    '</defs>';
+  var s = d;
+  /* sheer starry cape behind */
+  s += '<path d="M-24 -196C-58 -150 -96 -70 -108 -2Q0 14 108 -2C96 -70 58 -150 24 -196z" fill="url(#'+id+'c)" stroke="'+g[1]+'" stroke-width="1.5"/>';
+  [[-70,-40],[-50,-110],[64,-56],[44,-128],[-86,-14],[84,-20],[0,-150]].forEach(function(p, i){ s += spark(p[0], p[1], 4+(i%3), "#fff"); });
+  /* long flowing hair behind the head and body (one soft mass) */
+  s += '<path d="M0 -276C-44 -276 -56 -244 -52 -212C-54 -176 -70 -136 -62 -96Q-56 -84 -46 -92Q-40 -112 -34 -140H34Q40 -112 46 -92Q56 -84 62 -96C70 -136 54 -176 52 -212C56 -244 44 -276 0 -276z" fill="url(#'+id+'h)"/>';
+  s += '<path d="M-44 -200C-50 -170 -58 -140 -54 -110M44 -200C50 -170 58 -140 54 -110" stroke="#fff" stroke-width="2" fill="none" opacity=".35" stroke-linecap="round"/>';
+  /* skirt: wide bell with a sheer over-layer, hem waves and snowflakes */
+  s += '<path d="M-20 -134C-40 -104 -74 -50 -96 -8Q-72 6 -48 -4Q-24 8 0 -4Q24 8 48 -4Q72 6 96 -8C74 -50 40 -104 20 -134z" fill="url(#'+id+'s)"/>';
+  s += '<path d="M-14 -134C-26 -100 -46 -56 -60 -14Q-30 -4 0 -10Q30 -4 60 -14C46 -56 26 -100 14 -134z" fill="#fff" opacity=".22"/>';
+  s += '<path d="M-96 -8Q-72 6 -48 -4Q-24 8 0 -4Q24 8 48 -4Q72 6 96 -8" fill="none" stroke="#fff" stroke-width="3" opacity=".8"/>';
+  s += flake(-50,-30,9,"#fff",1.8)+flake(42,-46,8,"#fff",1.6)+flake(-14,-70,6,"#fff",1.4)+flake(66,-18,6,"#fff",1.4)+flake(10,-24,7,"#fff",1.5);
+  [[-30,-52],[26,-84],[-64,-16],[-6,-44],[56,-60],[30,-14]].forEach(function(p){ s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="1.8" fill="#fff"/>'; });
+  /* bodice with sparkle neckline */
+  s += '<path d="M-20 -186Q0 -180 20 -186L24 -148Q22 -134 20 -132H-20Q-22 -134 -24 -148z" fill="url(#'+id+'b)"/>';
+  s += '<path d="M-20 -134Q0 -128 20 -134" stroke="'+g[3]+'" stroke-width="3" fill="none"/>';
+  [[-12,-170],[0,-160],[12,-170],[-6,-148],[6,-148]].forEach(function(p){ s += spark(p[0], p[1], 3, "#fff"); });
+  /* neck + shoulders */
+  s += '<path d="M-8 -206h16v18q-8 6 -16 0z" fill="url(#'+id+'f)"/>';
+  s += '<path d="M-20 -188Q-28 -190 -32 -184L-26 -176Q-22 -184 -16 -186z M20 -188Q28 -190 32 -184L26 -176Q22 -184 16 -186z" fill="url(#'+id+'f)"/>';
+  /* arms (sheer sleeves) by pose */
+  var armL, armR, hand = '';
+  if(pose==="magic"){ armL = "M-28 -182C-44 -164 -48 -146 -42 -132"; armR = "M28 -182C46 -196 58 -214 62 -232";
+    hand = '<circle cx="-42" cy="-130" r="6" fill="url(#'+id+'f)"/><circle cx="63" cy="-236" r="6" fill="url(#'+id+'f)"/>';
+    hand += '<g class="lumi-magic">'+flake(70,-262,13,"#BFEFFF",2.4)+spark(88,-244,6,"#fff")+spark(52,-270,5,"#fff")+spark(86,-280,4,"#E9DBFF")+'<circle cx="70" cy="-262" r="22" fill="#CFF3FF" opacity=".35"/></g>'; }
+  else if(pose==="skate"){ armL = "M-28 -182C-50 -178 -66 -170 -78 -160"; armR = "M28 -182C50 -178 66 -170 78 -160";
+    hand = '<circle cx="-80" cy="-158" r="6" fill="url(#'+id+'f)"/><circle cx="80" cy="-158" r="6" fill="url(#'+id+'f)"/>'; }
+  else { armL = "M-28 -182C-40 -162 -42 -146 -34 -132"; armR = "M28 -182C40 -162 42 -146 34 -132";
+    hand = '<circle cx="-33" cy="-130" r="6" fill="url(#'+id+'f)"/><circle cx="33" cy="-130" r="6" fill="url(#'+id+'f)"/>'; }
+  s += '<path d="'+armL+'" stroke="url(#'+id+'f)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="'+armR+'" stroke="url(#'+id+'f)" stroke-width="9" stroke-linecap="round" fill="none"/>';
+  s += '<path d="'+armL+'" stroke="'+g[0]+'" stroke-width="13" stroke-linecap="round" fill="none" opacity=".45"/><path d="'+armR+'" stroke="'+g[0]+'" stroke-width="13" stroke-linecap="round" fill="none" opacity=".45"/>';
+  s += hand;
+  /* head */
+  s += '<ellipse cx="0" cy="-232" rx="27" ry="30" fill="url(#'+id+'f)"/>';
+  s += '<ellipse cx="-27" cy="-230" rx="4" ry="6" fill="'+sk[1]+'"/><ellipse cx="27" cy="-230" rx="4" ry="6" fill="'+sk[1]+'"/>';
+  /* face: small natural eyes, lashes, brows, blush, lips */
+  var ey = -232, ec = (o.skin||0)>=2 ? "#6B4226" : ((o.hair||0)===2 ? "#4E8A5A" : "#5B8FD6");
+  if(o.wink) s += '<path d="M-15 '+ey+'q5 4 10 0" stroke="#2A1A22" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+  else s += '<ellipse cx="-10" cy="'+ey+'" rx="4.6" ry="5.6" fill="#2B2340"/><ellipse cx="-10" cy="'+(ey+.5)+'" rx="3" ry="3.8" fill="'+ec+'"/><circle cx="-8.6" cy="'+(ey-2)+'" r="1.6" fill="#fff"/>';
+  s += '<ellipse cx="10" cy="'+ey+'" rx="4.6" ry="5.6" fill="#2B2340"/><ellipse cx="10" cy="'+(ey+.5)+'" rx="3" ry="3.8" fill="'+ec+'"/><circle cx="11.4" cy="'+(ey-2)+'" r="1.6" fill="#fff"/>';
+  s += '<path d="M-16 '+(ey-5)+'q6 -5 12 -1M4 '+(ey-6)+'q6 -4 12 1" stroke="#2A1A22" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M-17 '+(ey-4)+'l-3 -2M17 '+(ey-4)+'l3 -2" stroke="#2A1A22" stroke-width="1.6" stroke-linecap="round"/>';
+  s += '<path d="M-15 '+(ey-12)+'q6 -3 11 0M4 '+(ey-12)+'q6 -3 11 0" stroke="'+hr[2]+'" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+  s += '<path d="M-1 '+(ey+8)+'q1 3 3 1" stroke="'+sk[1]+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+  s += '<ellipse cx="-17" cy="'+(ey+10)+'" rx="6" ry="3.6" fill="#FF8FAE" opacity=".45"/><ellipse cx="17" cy="'+(ey+10)+'" rx="6" ry="3.6" fill="#FF8FAE" opacity=".45"/>';
+  s += '<path d="M-7 '+(ey+16)+'Q0 '+(ey+22)+' 7 '+(ey+16)+'Q0 '+(ey+19)+' -7 '+(ey+16)+'z" fill="#E0577E"/>';
+  /* hair on top: soft side-swept fringe + one long wave over the shoulder */
+  s += '<path d="M-30 -226C-36 -262 -14 -280 6 -276C28 -274 38 -256 30 -224C26 -240 18 -250 8 -252C-2 -240 -18 -236 -26 -240C-28 -234 -29 -230 -30 -226z" fill="url(#'+id+'h)"/>';
+  s += '<path d="M24 -246C40 -228 34 -204 30 -186C26 -166 34 -148 30 -126C24 -112 14 -110 10 -116C18 -126 18 -142 16 -158C14 -178 26 -198 22 -220z" fill="url(#'+id+'h)"/>';
+  s += '<path d="M30 -214C32 -190 24 -170 26 -150" stroke="#fff" stroke-width="1.8" fill="none" opacity=".45" stroke-linecap="round"/>';
+  s += '<path d="M-14 -266C-4 -272 10 -270 20 -262" stroke="#fff" stroke-width="2.4" fill="none" opacity=".6" stroke-linecap="round"/>';
+  /* snowflake tiara with gems */
+  s += '<path d="M-20 -262Q0 -272 20 -262" stroke="#E8F7FF" stroke-width="3.4" fill="none" stroke-linecap="round"/>';
+  s += flake(0,-280,10,"#E8F7FF",2.6)+'<circle cx="0" cy="-280" r="3.4" fill="'+g[2]+'"/>';
+  s += '<circle cx="-13" cy="-268" r="2.6" fill="'+g[2]+'"/><circle cx="13" cy="-268" r="2.6" fill="'+g[2]+'"/>';
+  /* feet: skates or little shoes */
+  if(pose==="skate") s += '<path d="M-26 -2h20M6 -2h20" stroke="#C9D6E3" stroke-width="3" stroke-linecap="round"/>';
+  return '<g class="lumi">'+s+'</g>';
+}
+function scene(o){ /* full 800x500 ice palace scene: lumi in it */
+  o = o || {}; var id = "lp"+(++N), x = o.x || 400, y = o.y || 470, scl = o.scale || 1.35;
+  var s = '<svg viewBox="0 0 800 500" xmlns="http://www.w3.org/2000/svg"><defs>'+
+    '<linearGradient id="'+id+'k" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+(o.night ? "#24305E" : "#BFE6FF")+'"/><stop offset="1" stop-color="'+(o.night ? "#6E5AA8" : "#F3E8FF")+'"/></linearGradient>'+
+    '<linearGradient id="'+id+'i" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EAF9FF"/><stop offset="1" stop-color="#A7DDF6"/></linearGradient>'+
+    '</defs><rect width="800" height="500" fill="url(#'+id+'k)"/>';
+  if(o.night){ for(var i=0;i<22;i++) s += spark(30+((i*137)%740), 20+((i*71)%200), 2+(i%3), "#fff"); s += '<path d="M0 120Q200 60 400 110T800 90" stroke="#7FF5D2" stroke-width="18" fill="none" opacity=".35"/><path d="M0 150Q220 100 420 140T800 120" stroke="#B9A2FF" stroke-width="12" fill="none" opacity=".35"/>'; }
+  /* ice palace with spires */
+  s += '<g opacity="'+(o.palace===0 ? 0 : 1)+'"><path d="M560 340V200l30 -60 30 60V340z M640 340V160l36 -80 36 80V340z M720 340V210l26 -50 26 50V340z" fill="url(#'+id+'i)" stroke="#fff" stroke-width="3"/>'+
+    '<path d="M600 340V250q20 -30 40 0V340z" fill="#7CC4EA"/><rect x="664" y="190" width="24" height="34" rx="12" fill="#7CC4EA"/></g>';
+  /* snowy hills + frozen lake */
+  s += '<path d="M0 360Q140 300 300 350T600 330T800 350V500H0z" fill="#fff"/>';
+  if(o.lake) s += '<ellipse cx="400" cy="440" rx="380" ry="70" fill="#CDEFFF" stroke="#fff" stroke-width="5"/><path d="M120 430q40 -8 80 0M560 452q50 -8 100 0M330 470q30 -6 60 0" stroke="#fff" stroke-width="4" opacity=".8" fill="none"/>';
+  s += '<path d="M60 360l26 -60 26 60z M90 330l20 -46 20 46z" fill="#E6F6FF" stroke="#fff" stroke-width="2"/>';
+  if(!o.noSnow) [[120,60],[260,120],[480,70],[720,40],[380,200],[40,220]].forEach(function(p, i){ s += '<g class="lumi-snow" style="animation-delay:'+(-i*1.3)+'s">'+flake(p[0], p[1], 8+(i%3)*3, "#fff", 2)+'</g>'; });
+  s += (o.extra || "");
+  if(!o.noLumi) s += '<g class="'+(o.cls||"")+'"><g transform="translate('+x+' '+y+') scale('+scl+')">'+lumi(o)+'</g></g>';
+  return s + (o.over || "") + '</svg>'; }
+window.__lumi = {lumi:lumi, scene:scene, flake:flake, spark:spark, GOWN:GOWN, SKIN:SKIN, HAIR:HAIR};
+})();
+/* v114: Princess Lumi snow princess games (owner 2026-11-29: "make princess games and princess pretty like Elsa").
+   Elsa belongs to Disney, so Lumi is our OWN original snow princess (art in lumi114.js, included above this block).
+   Two new games:
+     snowmagic  "Snow Princess Magic"     (Numbers): count snowflakes, ice towers, ice-gem patterns, gowns, more/less + adding/taking away.
+     iceskate   "Princess Skating Letters" (Reading): Lumi skates across the frozen lake to the right ice star (letters, sounds, words, rhymes).
+   Every level picks a new look for Lumi (gown colour, skin, hair) so every child can see a princess like them.
+   Misses go through answer(false). Installed with patchnew.py 114 snow114. Home gets a "Princess games" row. */
+(function(){
+if(typeof GAMES==="undefined" || typeof ENGINES==="undefined") return;
+var L = window.__lumi; if(!L) return;
+var GOWNS = ["ice","lilac","rose","mint","gold"], GCOL = {ice:"blue", lilac:"purple", rose:"pink", mint:"green", gold:"yellow"};
+var COLHEX = {blue:"#4FB3E8", purple:"#A88AE8", pink:"#F28AB6", green:"#6FD3AE", yellow:"#F5C451", white:"#FFFFFF"};
+function look(){ var lv = (G && G.level) || 1; return {gown:GOWNS[(lv-1) % 5], skin:(lv*3) % 5, hair:(lv*7+1) % 5}; }
+function mix(a, b){ var o = {}, k; for(k in a) o[k] = a[k]; for(k in b) o[k] = b[k]; return o; }
+function cap(s){ s = String(s); return s.charAt(0).toUpperCase()+s.slice(1); }
+function opt(html, label, cls){ var b = el("button", "s114-o"+(cls ? " "+cls : ""), html); b.type = "button"; b.setAttribute("aria-label", label); return b; }
+function cheer(){ return pick(["Snow magic!","Sparkly! You got it!","Yes! Beautiful!","Princess power!","That's right!"]); }
+function burst(box){ if(!box) return; var b = el("div", "s114-burst", ""); for(var i=0;i<14;i++){ var f = el("i", "", "❄"); f.style.setProperty("--a", (i*360/14)+"deg"); f.style.setProperty("--d", (60+(i%3)*30)+"px"); b.appendChild(f); } box.appendChild(b); setTimeout(function(){ if(b.parentNode) b.parentNode.removeChild(b); }, 1400); }
+function pic(area, svg, title){ var box = el("div", "s114-pic", svg); if(title) box.appendChild(el("div", "s114-ch", title)); area.appendChild(box); return box; }
+function row(area, items, ok, box, onRight){
+  var r = el("div", "s114-row");
+  items.forEach(function(x){ var b = opt(x.html, x.label, x.cls); b.addEventListener("click", function(){ if(G.locked || b.disabled) return;
+    if(x.v===ok){ b.classList.add("s114-yes"); try{ say(cheer()); }catch(e){} magic(box); if(onRight) onRight(b); answer(true, b); }
+    else { b.disabled = true; b.classList.add("s114-no"); answer(false, b); } }); r.appendChild(b); });
+  area.appendChild(r); return r; }
+function magic(box){ if(!box) return; var lu = box.querySelector(".s114-lumi"); if(lu) lu.classList.add("s114-cast"); burst(box); }
+function nums(n, k, lo){ var o = [n], g = 0; while(o.length<k && g++<80){ var v = n + pick([-3,-2,-1,1,2,3]); if(v>=(lo||0) && o.indexOf(v)<0) o.push(v); } return shuffle(o); }
+function numItems(o){ return o.map(function(v){ return {v:v, html:'<b>'+v+'</b>', label:String(v)}; }); }
+function title(c, name){ return c.round===0 ? '<b>'+esc(name)+'</b><span>Level '+((G && G.level)||1)+'</span>' : ''; }
+/* snowflakes spread in the sky, two colours for adding */
+function flakes(n, col, x0, x1, y0, y1, seed){ var s = "", per = Math.ceil(Math.sqrt(n*1.6)), cols = Math.max(1, per), rows = Math.ceil(n/cols);
+  for(var i=0;i<n;i++){ var cx = cols===1 ? (x0+x1)/2 : x0 + (i % cols)*(x1-x0)/(cols-1 || 1), cy = rows===1 ? (y0+y1)/2 : y0 + Math.floor(i/cols)*(y1-y0)/(rows-1 || 1);
+    cx += ((i*37+seed) % 13) - 6; s += '<g class="s114-fl" style="animation-delay:'+(-(i%5)*.4)+'s">'+L.flake(cx, cy, 34, "#fff", 13)+L.flake(cx, cy, 34, col, 6.5)+'<circle cx="'+cx+'" cy="'+cy+'" r="9" fill="'+col+'" stroke="#fff" stroke-width="2"/></g>'; }
+  return s; }
+function lumiScene(o, extra){ return L.scene(mix(mix(look(), {x:150, y:478, scale:1.2, pose:"stand"}), mix(o||{}, {extra:extra||"", cls:"s114-lumi"}))); }
+
+/* ================= Snow Princess Magic (numbers) ================= */
+function towerSVG(n, col, w){ w = w || 190; var s = '<svg viewBox="0 0 120 '+w+'" class="s114-tw">', h = Math.min(30, (w-34)/Math.max(n,1));
+  for(var i=0;i<n;i++) s += '<rect x="25" y="'+(w-6-(i+1)*h)+'" width="70" height="'+(h-3)+'" rx="6" fill="'+(col||"#4FB3E8")+'" stroke="#2C7FC4" stroke-width="2.5"/><rect x="31" y="'+(w-3-(i+1)*h)+'" width="20" height="4" rx="2" fill="#fff" opacity=".6"/>';
+  return s + '<path d="M25 '+(w-6-n*h)+'l35 -22 35 22z" fill="#E6F8FF" stroke="#2C7FC4" stroke-width="2.5"/></svg>'; }
+var GEMC = ["#4FB3E8","#F28AB6","#A88AE8","#F5C451","#6FD3AE"];
+function gem(c){ return '<svg viewBox="0 0 40 40" class="s114-gem"><path d="M20 3L35 15L20 37L5 15z" fill="'+c+'" stroke="#fff" stroke-width="3"/><path d="M5 15H35M14 15L20 37L26 15" stroke="#fff" stroke-width="1.6" opacity=".7" fill="none"/></svg>'; }
+function gownCard(gw, n){ var g = L.GOWN[gw], s = '<svg viewBox="-60 -70 120 80" class="s114-gw"><path d="M-12 -62H12L16 -40C30 -24 44 -10 52 2Q0 10 -52 2C-44 -10 -30 -24 -16 -40z" fill="'+g[2]+'" stroke="'+g[3]+'" stroke-width="2.5"/>';
+  for(var i=0;i<(n||0);i++){ var x = -30 + (i % 4)*20 + (Math.floor(i/4) % 2)*10, y = -26 + Math.floor(i/4)*14; s += L.flake(x, y, 6, "#fff", 1.8); }
+  return s + '</svg>'; }
+ENGINES.snowmagic = function(area, c){
+  var a = c.a || 1, rd = c.round, t = c.t || 0, T = title(c, "Snow Princess Magic"); G.tag = "math.counting";
+  if(rd===0){ /* count the snowflakes Lumi made */
+    if(a<3){ var n = a===1 ? rand(1, Math.round(lerp(3,5,t))) : rand(3, Math.round(lerp(6,10,t)));
+      var box = pic(area, lumiScene({pose:"stand", noSnow:1}, flakes(n, "#2C8FD6", 340, 740, 70, 290, 3)), T);
+      setPrompt("How many snowflakes?", "Princess Lumi made snow magic. Count them!"); try{ say("Princess Lumi made snow magic! How many snowflakes can you count?"); }catch(e){}
+      row(area, numItems(nums(n, a===1 ? 3 : 4, 1)), n, box); window.__s114 = {k:"count", ans:n}; return; }
+    var p = rand(2, Math.round(lerp(4,7,t))), q = rand(1, Math.round(lerp(3,6,t)));
+    var box3 = pic(area, lumiScene({pose:"stand", noSnow:1}, flakes(p, "#2C8FD6", 320, 520, 80, 300, 1)+flakes(q, "#8A5FE0", 590, 750, 80, 300, 5)), T);
+    setPrompt(p+" blue + "+q+" purple snowflakes = ?", "Add the two groups."); try{ say("Lumi made "+p+" blue snowflakes and "+q+" purple snowflakes. How many altogether?"); }catch(e){} G.tag = "math.addition";
+    row(area, numItems(nums(p+q, 4, 2)), p+q, box3); window.__s114 = {k:"add", ans:p+q}; return; }
+  if(rd===1){ /* ice towers */
+    var box1 = pic(area, lumiScene({pose:"stand", night:1}), T);
+    if(a===1){ var hs = shuffle([rand(1,2), rand(4,5)]), tall = Math.max(hs[0], hs[1]);
+      setPrompt("Which ice tower is taller?", "Look at the towers."); try{ say("Lumi is building ice towers. Which tower is taller?"); }catch(e){} G.tag = "math.measure";
+      row(area, hs.map(function(h){ return {v:h, html:towerSVG(h), label:"tower of "+h, cls:"s114-card"}; }), tall, box1); window.__s114 = {k:"taller", ans:"tower of "+tall}; return; }
+    if(a===2){ var nn = rand(2, Math.round(lerp(5,8,t))), o2 = nums(nn, 3, 1);
+      setPrompt("Find the tower with "+nn+" ice blocks", "Count the blocks in each tower."); try{ say("Find the ice tower with "+nn+" blocks!"); }catch(e){}
+      row(area, o2.map(function(h){ return {v:h, html:towerSVG(h), label:"tower of "+h, cls:"s114-card"}; }), nn, box1); window.__s114 = {k:"tower", ans:"tower of "+nn}; return; }
+    var x = rand(3, Math.round(lerp(5,9,t))), y = rand(2, Math.round(lerp(4,8,t)));
+    setPrompt("The tower has "+x+" blocks. Lumi adds "+y+" more. How many now?", "Add them up."); try{ say("The ice tower has "+x+" blocks. Lumi adds "+y+" more blocks. How many blocks now?"); }catch(e){} G.tag = "math.addition";
+    box1.innerHTML = ""; box1.appendChild(el("div","",lumiScene({pose:"magic", night:1, palace:0}, towerSVG(x, "#4FB3E8").replace('<svg ', '<svg x="330" y="150" width="170" height="330" ')+'<text x="545" y="350" font-size="70" font-weight="900" fill="#fff" text-anchor="middle">+</text>'+towerSVG(y, "#A88AE8").replace('<svg ', '<svg x="590" y="150" width="170" height="330" '))).firstChild); if(T) box1.appendChild(el("div", "s114-ch", T));
+    row(area, numItems(nums(x+y, 4, 2)), x+y, box1); window.__s114 = {k:"towerAdd", ans:x+y}; return; }
+  if(rd===2){ /* ice-gem patterns */
+    var box2 = pic(area, lumiScene({pose:"stand"}), T), cs = shuffle(GEMC.slice()), unit, seq, ansI, show = 5;
+    if(a===3 && t>.4){ var st = pick([2,5,10]), s0 = st*rand(1,3), ns = [0,1,2,3].map(function(i){ return s0+i*st; }), nx = s0+4*st;
+      setPrompt("What comes next? "+ns.join(", ")+", ?", "Count by "+st+"s."); try{ say("Lumi's magic counts by "+st+"s. "+ns.join(", ")+". What comes next?"); }catch(e){} G.tag = "math.skipcount";
+      row(area, numItems(shuffle([nx, nx+st, nx-1, nx+1].filter(function(v, i, arr){ return arr.indexOf(v)===i; }).slice(0, 4))), nx, box2); window.__s114 = {k:"skip", ans:nx}; return; }
+    unit = a===1 ? [0,1] : pick([[0,1,2],[0,0,1],[0,1,1]]); if(a===3) unit = pick([[0,1,1,2],[0,1,2,2],[0,0,1,2]]);
+    show = a===1 ? 5 : unit.length*2+1; seq = []; for(var i=0;i<show;i++) seq.push(unit[i % unit.length]); ansI = unit[show % unit.length];
+    G.tag = "math.patterns"; setPrompt("Which ice gem comes next?", "Say the pattern out loud."); try{ say("Lumi is making a sparkly ice-gem necklace. Which gem comes next?"); }catch(e){}
+    area.appendChild(el("div", "s114-seq", seq.map(function(k){ return gem(cs[k]); }).join("")+'<span class="s114-q">?</span>'));
+    var mk = Math.max.apply(null, unit), choices = []; for(var j=0;j<=mk;j++) choices.push(j); if(a>1 && choices.length<3) choices.push(mk+1);
+    row(area, shuffle(choices).map(function(k){ return {v:k, html:gem(cs[k]), label:"gem "+k, cls:"s114-gemb"}; }), ansI, box2); window.__s114 = {k:"pattern", ans:"gem "+ansI}; return; }
+  if(rd===3){ /* gowns */
+    var box4 = pic(area, lumiScene({pose:"stand"}), T), gs = shuffle(GOWNS.slice());
+    if(a===1){ var want = gs[0], set = gs.slice(0, 3); G.tag = "art.colors";
+      setPrompt("Find the "+GCOL[want]+" gown!", "Lumi wants to wear "+GCOL[want]+" to the ball."); try{ say("Princess Lumi wants to wear a "+GCOL[want]+" gown to the snow ball. Can you find the "+GCOL[want]+" gown?"); }catch(e){}
+      row(area, shuffle(set).map(function(g){ return {v:g, html:gownCard(g, 3)+'<span>'+GCOL[g]+'</span>', label:GCOL[g], cls:"s114-card"}; }), want, box4); window.__s114 = {k:"gown", ans:GCOL[want]}; return; }
+    var m = a===2 ? rand(2, Math.round(lerp(4,7,t))) : 0, p2 = rand(2,4), q2 = rand(1,3); if(a===3) m = p2+q2;
+    var counts = nums(m, 3, 1);
+    setPrompt(a===2 ? "Find the gown with "+m+" snowflakes" : "Find the gown with "+p2+" + "+q2+" snowflakes", "Count the snowflakes on each gown."); try{ say(a===2 ? "Find the gown with "+m+" snowflakes!" : "Find the gown with "+p2+" plus "+q2+" snowflakes!"); }catch(e){}
+    row(area, counts.map(function(k, i){ return {v:k, html:gownCard(gs[i], k), label:k+" snowflakes", cls:"s114-card"}; }), m, box4); window.__s114 = {k:"gownCount", ans:m+" snowflakes"}; return; }
+  /* round 4: more / bigger / take away */
+  var box5 = pic(area, lumiScene({pose:"magic", night:1}), T);
+  if(a===1){ var g1 = rand(1,2), g2 = rand(4,5), ar = shuffle([g1, g2]); G.tag = "math.compare";
+    setPrompt("Which cloud has more snowflakes?", "More means a bigger group."); try{ say("Which snow cloud has more snowflakes?"); }catch(e){}
+    row(area, ar.map(function(k){ return {v:k, html:'<svg viewBox="0 0 160 120" class="s114-cl"><path d="M22 58a24 24 0 0 1 32-32a30 30 0 0 1 56 4a22 22 0 0 1 28 28z" fill="#fff" stroke="#7FC8EE" stroke-width="4"/>'+(function(){ var s=""; for(var i=0;i<k;i++) s += L.flake(24+i*28, 92+(i%2)*14, 12, "#2C8FD6", 3.6); return s; })()+'</svg>', label:k+" snowflakes", cls:"s114-card"}; }), g2, box5); window.__s114 = {k:"more", ans:g2+" snowflakes"}; return; }
+  if(a===2){ var b1 = rand(1, Math.round(lerp(8,15,t))), b2 = b1 + pick([-3,-2,-1,1,2,3]); if(b2<0) b2 = b1+2; G.tag = "math.compare";
+    setPrompt("Which number is bigger?", "Lumi's snow magic picks the bigger number."); try{ say("Which number is bigger, "+b1+" or "+b2+"?"); }catch(e){}
+    row(area, numItems(shuffle([b1, b2])), Math.max(b1, b2), box5); window.__s114 = {k:"bigger", ans:Math.max(b1,b2)}; return; }
+  var h = rand(6, Math.round(lerp(9,15,t))), mel = rand(1, Math.min(h-1, Math.round(lerp(4,8,t)))); G.tag = "math.subtraction";
+  setPrompt("Lumi made "+h+" snowflakes. "+mel+" melted. How many are left?", "Take away."); try{ say("Lumi made "+h+" snowflakes. "+mel+" melted in the sun. How many are left?"); }catch(e){}
+  row(area, numItems(nums(h-mel, 4, 0)), h-mel, box5); window.__s114 = {k:"take", ans:h-mel};
+};
+
+/* ================= Princess Skating Letters (reading) ================= */
+var ABC = "ABCDEFGHIJKLMNOPRSTW".split("");
+var SIGHT = [["the","to","and","a","I","is","it","in"],["see","can","we","my","you","like","go","look","said","was","here","play"],["they","have","what","where","come","some","there","when","were","said","because","friend"]];
+var RHY = [["snow","glow",["cat","sun","pig"]],["cake","lake",["dog","hat","bus"]],["star","car",["fish","bed","top"]],["night","light",["cup","map","hen"]],["king","ring",["box","pen","mud"]],["bell","shell",["rug","fan","sock"]],["cold","gold",["pig","jam","nut"]],["hat","cat",["sun","bed","fox"]]];
+function V(){ return window.__v113 || null; }
+function words(){ var v = V(); return v ? Object.keys(v.W).filter(function(k){ return k.length>=3 && k.length<=6 && ["frog","kitten","hedgehog","pumpkin"].indexOf(k)<0; }) : []; }
+function star(lbl, small){ return '<svg viewBox="0 0 100 100" class="s114-st"><path d="M50 6L62 36L94 38L69 58L78 90L50 72L22 90L31 58L6 38L38 36z" fill="#E6F8FF" stroke="#7FC8EE" stroke-width="5" stroke-linejoin="round"/></svg><b class="'+(small ? "s114-sm" : "")+'">'+lbl+'</b>'; }
+function lake(area, c, opts, ok, sub, speak, tag, extraTop){
+  var T = title(c, "Princess Skating Letters"), lk = mix(look(), {pose:"skate", x:120, y:430, scale:.95, lake:1, palace:1});
+  var box = pic(area, lumiScene(lk), T), xs = opts.length===2 ? [42, 72] : opts.length===3 ? [36, 59, 82] : [30, 48, 66, 84];
+  if(extraTop) box.appendChild(el("div", "s114-top", extraTop));
+  setPrompt(sub[0], sub[1]); try{ say(speak); }catch(e){} G.tag = tag;
+  var lu = box.querySelector(".s114-lumi");
+  opts.forEach(function(x, i){ var b = opt(x.html, x.label, "s114-ice"+(x.cls ? " "+x.cls : "")); b.style.left = xs[i]+"%"; b.style.top = (i%2 ? 60 : 72)+"%";
+    b.addEventListener("click", function(){ if(G.locked || b.disabled) return;
+      if(x.v===ok){ b.classList.add("s114-yes"); if(lu){ var ty = (i%2 ? 60 : 72); lu.style.transform = "translate("+Math.round(xs[i]*8-120-56)+"px,"+Math.round(Math.min(0, ty*5+46-430))+"px)"; } try{ say(cheer()); }catch(e){} setTimeout(function(){ burst(box); }, 350); answer(true, b); }
+      else { b.disabled = true; b.classList.add("s114-no"); if(lu){ lu.classList.remove("s114-wob"); void lu.getBoundingClientRect(); lu.classList.add("s114-wob"); } answer(false, b); } });
+    box.appendChild(b); });
+  window.__s114 = {k:"skate", ans:typeof ok==="string" ? ok : String(ok)}; return box; }
+ENGINES.iceskate = function(area, c){
+  var a = c.a || 1, rd = c.round, t = c.t || 0, k = a===1 ? 3 : (t<.5 ? 3 : 4), W = words(), v = V();
+  function letters(ans, pool){ return shuffle([ans].concat(shuffle(pool.filter(function(l){ return l!==ans; })).slice(0, k-1))); }
+  if(a===1){
+    if(rd===3 && v && W.length){ var w = pick(W), ch = shuffle([w].concat(shuffle(W.filter(function(x){ return x!==w; })).slice(0, 2)));
+      return lake(area, c, ch.map(function(x){ return {v:x, html:'<span class="s114-cd">'+v.card(x)+'</span>', label:x, cls:"s114-tile"}; }), w, ["Skate to the "+w+"!", "Find the picture."], "Help Princess Lumi skate to the "+w+"!", "read.vocab"); }
+    if(rd===1){ var cl = pick(Object.keys(COLHEX).filter(function(x){ return x!=="white"; })), cs = shuffle([cl].concat(shuffle(Object.keys(COLHEX).filter(function(x){ return x!==cl && x!=="white"; })).slice(0, 2)));
+      return lake(area, c, cs.map(function(x){ return {v:x, html:'<svg viewBox="0 0 60 60" class="s114-st">'+L.flake(30,30,24,COLHEX[x],6)+'</svg><b class="s114-sm">'+x+'</b>', label:x}; }), cl, ["Skate to the "+cl+" snowflake!", "Find the colour."], "Skate to the "+cl+" snowflake!", "art.colors"); }
+    var A = pick(ABC.slice(0, Math.round(lerp(8, 20, t))));
+    return lake(area, c, letters(A, ABC).map(function(x){ return {v:x, html:star(x), label:x}; }), A, ["Skate to the letter "+A+"!", "Find "+A+" on the ice."], "Help Princess Lumi skate to the letter "+A+"!", "read.letters", rd===2 ? '<b class="s114-big">'+A+'</b>' : ""); }
+  if(a===2){
+    if((rd===1 || rd===3) && v && W.length){ var w2 = pick(W), f = w2.charAt(0).toUpperCase();
+      return lake(area, c, letters(f, ABC).map(function(x){ return {v:x, html:star(x+x.toLowerCase(), 1), label:x}; }), f, [cap(w2)+" starts with…?", "Say "+w2+" slowly."], "Lumi found a "+w2+"! "+cap(w2)+" starts with which letter?", "read.phonics", '<span class="s114-cd s114-cdb">'+v.card(w2)+'</span>'); }
+    if(rd===4){ var sw = pick(SIGHT[0].concat(SIGHT[1])), sws = shuffle([sw].concat(shuffle(SIGHT[0].concat(SIGHT[1]).filter(function(x){ return x!==sw; })).slice(0, k-1)));
+      return lake(area, c, sws.map(function(x){ return {v:x, html:star(x, 1), label:x}; }), sw, ["Skate to the word “"+sw+"”", "Look at each word."], "Skate to the word "+sw+"!", "read.sightwords"); }
+    var U = pick(ABC), lo = U.toLowerCase();
+    return lake(area, c, letters(lo, ABC.map(function(x){ return x.toLowerCase(); })).map(function(x){ return {v:x, html:star(x), label:x}; }), lo, ["Find little "+lo+" for big "+U, "Match the big and little letters."], "Big "+U+" is lost on the ice! Skate to little "+lo+"!", "read.letters", '<b class="s114-big">'+U+'</b>'); }
+  /* ages 6-7 */
+  if(rd===1 || rd===4){ var sw3 = pick(SIGHT[2].concat(SIGHT[1])), pool3 = SIGHT[2].concat(SIGHT[1]).filter(function(x){ return x!==sw3; });
+    return lake(area, c, shuffle([sw3].concat(shuffle(pool3).slice(0, k-1))).map(function(x){ return {v:x, html:star(x, 1), label:x}; }), sw3, ["Skate to the word “"+sw3+"”", "Read each word on the ice."], "Skate to the word "+sw3+"!", "read.sightwords"); }
+  if(rd===2){ var r = pick(RHY), ro = shuffle([r[1]].concat(r[2].slice(0, k-1)));
+    return lake(area, c, ro.map(function(x){ return {v:x, html:star(x, 1), label:x}; }), r[1], ["Which word rhymes with “"+r[0]+"”?", "Rhymes sound the same at the end."], "Which word rhymes with "+r[0]+"?", "read.rhyme", '<b class="s114-big s114-bw">'+r[0]+'</b>'); }
+  var ww = (v && W.length) ? pick(W) : pick(["snow","star","cake","bell","king"]), pos = rand(0, ww.length-1), miss = ww.charAt(pos), sh = ww.split("").map(function(l, i){ return i===pos ? "_" : l; }).join(" ");
+  var LL = "abcdefghiklmnoprstuw".split("").filter(function(l){ return l!==miss && ww.indexOf(l)<0; });
+  return lake(area, c, shuffle([miss].concat(shuffle(LL).slice(0, k-1))).map(function(x){ return {v:x, html:star(x), label:x}; }), miss, ["Fill in the missing letter: <span class=\"s114-sp\">"+esc(sh)+"</span>", "Sound out "+esc(ww)+"."], "Which letter is missing from "+ww+"?", "read.spelling", v ? '<span class="s114-cd s114-cdb">'+v.card(ww)+'</span>' : "");
+};
+
+/* ================= register ================= */
+function icon(o){ return L.scene(mix({gown:"ice", x:400, y:560, scale:2.3, pose:"magic", palace:1}, o)); }
+var ICON1 = icon({}), ICON2 = icon({gown:"lilac", hair:1, skin:2, pose:"skate", lake:1, night:1});
+GAMES.push({id:"snowmagic", name:"Snow Princess Magic", skill:"Counting, patterns, adding and taking away", area:"Numbers", age:"2–7", bg:"#E6F6FF", color:"#2C7FC4", tag:"math.counting",
+  about:"Princess Lumi's ice palace: count her snowflakes, build ice towers, finish ice-gem patterns, pick her ball gown and use snow magic to add and take away.", art:ICON1});
+GAMES.push({id:"iceskate", name:"Princess Skating Letters", skill:"Letters, first sounds, sight words and rhymes", area:"Reading", age:"2–7", bg:"#F1ECFF", color:"#7457C4", tag:"read.letters",
+  about:"Help Princess Lumi skate across the frozen lake to the right ice star: letters, big and little letters, first sounds, sight words, rhymes and missing letters.", art:ICON2});
+if(typeof AGE_TXT!=="undefined"){ AGE_TXT.snowmagic = ["Count snowflakes to 5, taller tower, colour gowns, more or less", "Count to 10, patterns, count snowflakes on gowns, bigger number", "Add two groups, skip counting, take away"];
+  AGE_TXT.iceskate = ["Skate to letters, colours and pictures", "Big and little letters, first sounds, sight words", "Sight words, rhymes and missing letters"]; }
+if(typeof MUSIC_OF!=="undefined"){ MUSIC_OF.snowmagic = "art"; MUSIC_OF.iceskate = "art"; }
+
+/* home: a "Princess games" row with Lumi, the new games first, then the older princess games */
+function homeRow(){ var at = document.querySelector("#v-home .v54new") || document.querySelector("#v-home .ef-hi"); if(!at || document.querySelector(".s114home")) return;
+  var C = window.__T3COVER || {}, list = [["snowmagic","Snow Princess Magic","Counting with snow magic"],["iceskate","Princess Skating Letters","Skate to letters and words"],["t3dress","Princess Dress-Up Closet","Dress up and learn"],["t3tea","Royal Tea Party","Count and share"]].filter(function(g){ return typeof gameById!=="function" || gameById(g[0]); });
+  var sec = el("section", "s114home", '<div class="s114home-h"><span class="s114home-b">New</span><h2>Princess games</h2><p>Meet Princess Lumi, our snow princess! Count her snowflakes, skate to letters, dress up and have a royal tea party.</p></div><div class="s114home-r">'+
+    list.map(function(g){ var art = g[0]==="snowmagic" ? ICON1 : g[0]==="iceskate" ? ICON2 : C[g[0]] ? '<img src="'+C[g[0]]+'" alt="" decoding="async">' : ""; return '<a class="s114hg" href="#world-'+g[0]+'-2"><span class="s114hg-a">'+art+'</span><b>'+g[1]+'</b><small>'+g[2]+'</small></a>'; }).join("")+'</div>');
+  at.parentNode.insertBefore(sec, at); }
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", homeRow); else setTimeout(homeRow, 0);
+window.__v114 = {look:look, lumiScene:lumiScene};
+})();
+/* v114 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
