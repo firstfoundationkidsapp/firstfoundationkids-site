@@ -3655,6 +3655,52 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s72-pc.s86-sign svg{width:100%;height:auto}
 .s72-pc.s86-sign b{font:900 22px/1 var(--display,system-ui);color:#173B40}
 /* v86 css end */
+
+
+
+/* v87 css start */
+/* ---------- v87: Clock Shop (day or night, Pip's day, set the clock, wind the clock, order times) ---------- */
+.s72-pc.s87-it{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px}
+.s72-pc.s87-it svg{width:100%;flex:1 1 auto;min-height:0}
+.s72-pc.s87-it b{font:800 11px/1 var(--body,system-ui);color:#173B40;margin-top:2px;white-space:nowrap}
+.s87-bl{font:900 clamp(16px,4.6vw,20px)/1.1 var(--display,system-ui)}
+.s74-bin.s87-day{flex:0 1 170px;min-height:150px;background:linear-gradient(#BFE6F5,#E9F7FF);color:#173B40}
+.s74-bin.s87-day::after{content:"";position:absolute;right:10px;top:8px;width:26px;height:26px;border-radius:50%;background:#FFC83A;box-shadow:0 0 0 5px rgba(255,200,58,.35)}
+.s74-bin.s87-night{flex:0 1 170px;min-height:150px;background:linear-gradient(#2B3A6B,#44508A);color:#fff}
+.s74-bin.s87-night::after{content:"";position:absolute;right:10px;top:8px;width:24px;height:24px;border-radius:50%;box-shadow:-7px 3px 0 0 #FFE08A}
+.s74-bin.s87-day.s72-over,.s74-bin.s87-night.s72-over{box-shadow:inset 0 0 0 4px #FFC83A}
+.field.s87-days{display:flex;justify-content:center;gap:clamp(6px,2.4vw,14px);min-height:0;padding:10px 4px;flex-wrap:nowrap}
+.s87-slot{position:relative;flex:0 1 120px;min-width:0;aspect-ratio:.82;border:3px dashed #9FB9BC;border-radius:18px;padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.s87-slot i{font:900 16px/1 var(--display,system-ui);font-style:normal;color:#4b6b70;align-self:flex-start}
+.s87-slot b{font:800 13px/1 var(--body,system-ui);color:#173B40}
+.s87-on{display:block;width:70%;flex:1 1 auto;min-height:0}
+.s87-on svg{width:100%;height:100%}
+.s87-slot.s87-morning{background:linear-gradient(#FFE6B8,#FFF6E0)}
+.s87-slot.s87-lunch{background:linear-gradient(#BFE6F5,#EAF7FF)}
+.s87-slot.s87-night{background:linear-gradient(#C9C6EE,#E8E6FA)}
+.s87-slot.s72-in{border-style:solid;border-color:#FFC83A}
+.s87-slot.s72-over{box-shadow:inset 0 0 0 4px #FFC83A}
+.s87-slot.s72-no{animation:s72no .4s}
+.field.s87-face{display:grid;place-items:center;min-height:0;padding:8px}
+.s87-face svg{width:clamp(220px,62vw,300px);height:auto;touch-action:none;cursor:grab;border-radius:50%;filter:drop-shadow(0 6px 0 rgba(23,59,64,.15));outline:none}
+.s87-face svg:focus-visible{box-shadow:0 0 0 4px #FFC83A}
+.s87-grab svg{cursor:grabbing}
+.s87-hour .s87-hh path{stroke:#3E9BDB;stroke-width:8}
+.s87-min .s87-knob{animation:s87pulse 1.4s ease-in-out infinite}
+.s87-face svg, .s87-nudge .btn{-webkit-user-select:none;user-select:none}
+@keyframes s87pulse{50%{r:6.5}}
+@media (prefers-reduced-motion:reduce){.s87-min .s87-knob{animation:none}}
+.field.s87-line{display:flex;align-items:center;justify-content:center;gap:clamp(3px,1.4vw,8px);min-height:0;padding:12px 4px;flex-wrap:nowrap}
+.s87-spot{flex:0 1 96px;min-width:0;aspect-ratio:1;border:3px dashed #9FB9BC;border-radius:50%;background:#fff;padding:3px;cursor:pointer;display:grid;place-items:center}
+.s87-spot svg{width:100%;height:100%}
+.s87-spot i{font:900 20px/1 var(--display,system-ui);font-style:normal;color:#CFE3E0}
+.s87-spot.s72-in{border:3px solid #FFC83A;background:#FFF6C9}
+.s87-spot.s72-over{background:#FFF6C9}
+.s87-spot.s72-no{animation:s72no .4s}
+.s87-arrow{flex:none;font:800 11px/1 var(--body,system-ui);color:#4b6b70;writing-mode:vertical-rl;transform:rotate(180deg)}
+.s72-pc.s87-ck{border-radius:50%;padding:3px;width:clamp(76px,22vw,96px);height:clamp(76px,22vw,96px)}
+.s72-pc.s87-ck svg{width:100%;height:100%}
+/* v87 css end */
 </style>
 </head>
 <body>
@@ -21288,6 +21334,142 @@ ENGINES.berries = function(area, c){
 window.__v86 = {fill:fill, gator:gator};
 })();
 /* v86 end */
+/* v87 start */
+/* v87: Clock Shop rebuilt (owner 2026-11-29, game upgrade P2).
+   Ages 2-3: Day or night? Drag pictures to the sunny sky or the night sky. Pip's day: put morning, lunch and bedtime in order.
+   Ages 4-5: Set the clock: drag the short hand to the hour (the long hand stays on 12), then tap Done. Checked exactly.
+   Ages 6-7: Wind the clock: drag the long hand around, the short hand moves with it like a real clock, then tap Done.
+             Other rounds: put three clocks in order from earliest to latest.
+   Grades 1-3 keep their own clock rounds. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.clock || !window.__v70 || !window.__v72 || !window.__v74 || !window.__v74.sortInto || typeof clockSVG!=="function") return;
+var OLD = ENGINES.clock.__orig || ENGINES.clock, H = window.__v70, P = window.__v72, V = window.__v74, pic = V.pic;
+var NAME = {night:"moon", icecream:"ice cream", sunglasses:"sunglasses", bed:"bed"};
+function nm(w){ return NAME[w] || w; }
+function img(w){ return (pic(w)||"").replace("<svg", '<svg aria-hidden="true"'); }
+function has(w){ return !!pic(w); }
+function hNext(h, d){ return ((h-1+d)%12+12)%12+1; }
+function tWord(h, m){ return m===0 ? h+" o'clock" : m===30 ? "half past "+h : m===15 ? "quarter past "+h : m===45 ? "quarter to "+hNext(h, 1) : h+":"+(m<10 ? "0" : "")+m; }
+function dT(h, m){ return h+":"+(m<10 ? "0" : "")+m; }
+
+/* ---------- ages 2-3: day or night ---------- */
+function item(w, k, i){ var p = el("button", "s72-pc s87-it", img(w)+'<b>'+nm(w)+'</b>'); p.type = "button"; p.__k = k; p.__w = nm(w); p.__mini = img(w); p.dataset.k = k; p.dataset.w = w; p.setAttribute("aria-label", nm(w)); p.dataset.say = nm(w); p.style.animationDelay = (i*0.06)+"s"; return p; }
+function bin(k, cls, html, label){ var b = el("button", "s74-bin "+cls, html+'<span class="s74-in"></span>'); b.type = "button"; b.__k = k; b.dataset.k = k; b.setAttribute("aria-label", label); return b; }
+function dayNight(area, c){
+  var D = shuffle(["sun","ball","kite","sunglasses","icecream"].filter(has)), N = shuffle(["bed","night"].filter(has));
+  var n = Math.min(c.t>.5 ? 2 : 1, N.length) || 1, items = [];
+  D.slice(0, n).forEach(function(w){ items.push(item(w, "day", items.length)); });
+  N.slice(0, n).forEach(function(w){ items.push(item(w, "night", items.length)); });
+  G.tag = "math.time";
+  var q = "Day or night?", hint = "Sunny things go in the day sky. Sleepy things go in the night sky.";
+  setPrompt(q, hint); H.sayFirst([q, "Is it day, or night?"]);
+  var row = el("div", "field s74-bins s87-dn");
+  var bins = [bin("day", "s87-day", '<b class="s87-bl">Day</b>', "Day sky"), bin("night", "s87-night", '<b class="s87-bl">Night</b>', "Night sky")];
+  bins.forEach(function(b){ row.appendChild(b); });
+  var tray = el("div", "s72-tray"); items = shuffle(items); items.forEach(function(p, i){ p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); });
+  area.appendChild(row); area.appendChild(tray);
+  V.sortInto(bins, items, {box:row, hint:hint, wrong:function(p){ return p.__k==="day" ? "We see the "+p.__w+" in the day!" : "The "+p.__w+" is for night time!"; },
+    mini:function(p){ return p.__mini; }, say:function(p){ return [p.__w, p.__k]; }, next:function(l){ return l===1 ? "One more!" : l+" more!"; },
+    done:function(){ row.classList.add("s72-yay"); }});
+}
+var STEPS = [["morning", "Morning", "sun", "Wake up"], ["lunch", "Lunch", "soup", "Eat lunch"], ["night", "Bedtime", "bed", "Go to bed"]];
+function myDay(area, c){
+  var st = STEPS.filter(function(s){ return has(s[2]); }); if(st.length<3) return dayNight(area, c);
+  G.tag = "math.time";
+  var q = "Put Pip's day in order!"; setPrompt(q, "What does Pip do first? Morning, then lunch, then bedtime."); H.sayFirst([q, "What comes first?"]);
+  var line = el("div", "field s87-days"), slots = st.map(function(s, i){ var b = el("button", "s87-slot s87-"+s[0], '<i>'+(i+1)+'</i><span class="s87-on"></span><b>'+s[1]+'</b>'); b.type = "button"; b.__k = s[0]; b.dataset.k = s[0]; b.setAttribute("aria-label", (i+1)+": "+s[1]); line.appendChild(b); return b; });
+  var tray = el("div", "s72-tray"), pcs = shuffle(st.slice()).map(function(s, i){ var p = el("button", "s72-pc s87-it", img(s[2])+'<b>'+s[3]+'</b>'); p.type = "button"; p.__k = s[0]; p.dataset.k = s[0]; p.__w = s[2]; p.setAttribute("aria-label", s[3]); p.dataset.say = s[3].toLowerCase(); p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(line); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:line, hint:"Morning comes first. Bedtime is last.", wrong:function(k){ return "Hmm, that's not when Pip does that."; },
+    next:function(l){ return l===1 ? "One more!" : l+" more!"; }, fill:function(s, p){ $(".s87-on", s).innerHTML = img(p.__w); }, say:function(){ return []; }, pick:function(){ return []; },
+    done:function(){ line.classList.add("s72-yay"); }});
+}
+
+/* ---------- a clock you can turn ---------- */
+function face(){
+  var s = clockSVG(12, 0), cut = s.indexOf('<path d="M50 50L');
+  return s.slice(0, cut) + '<g class="s87-hh"><path d="M50 50V30" stroke="#173B40" stroke-width="7" stroke-linecap="round"/></g><g class="s87-mh"><path d="M50 50V19" stroke="#E7466B" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="19" r="5" fill="#E7466B" class="s87-knob"/></g><circle cx="50" cy="50" r="4.5" fill="#173B40"/></svg>';
+}
+function liveClock(area, total, which, onMove){
+  /* total = minutes past 12:00 (0..719). which: "hour" (short hand, whole hours) or "min" (long hand, 5-minute steps, short hand follows). */
+  var wrap = el("div", "field s87-face s87-"+which); wrap.innerHTML = face();
+  var svg = $("svg", wrap); svg.setAttribute("tabindex", "0"); svg.setAttribute("role", "slider"); svg.removeAttribute("aria-hidden");
+  svg.setAttribute("aria-label", which==="hour" ? "Clock. Drag the short hand." : "Clock. Drag the long hand around.");
+  var hh = $(".s87-hh", wrap), mh = $(".s87-mh", wrap);
+  function draw(){ var t = ((total%720)+720)%720, m = t%60, h = Math.floor(t/60)||12;
+    hh.setAttribute("transform", "rotate("+((t/60)*30)+" 50 50)"); mh.setAttribute("transform", "rotate("+(m*6)+" 50 50)");
+    svg.setAttribute("aria-valuetext", tWord(h, m)); }
+  function ang(e){ var r = svg.getBoundingClientRect(), x = e.clientX-(r.left+r.width/2), y = e.clientY-(r.top+r.height/2); return (Math.atan2(x, -y)*180/Math.PI+360)%360; }
+  var dragging = false, lastM = 0;
+  function setFromAngle(a){
+    if(which==="hour"){ var h = Math.round(a/30)%12; var nt = h*60; if(nt!==total%720){ total = nt; draw(); onMove(api); } return; }
+    var m = Math.round(a/6/5)*5%60, cur = ((total%60)+60)%60, d = m-cur; if(d>30) d -= 60; if(d<-30) d += 60;
+    if(d){ total = (total+d+720)%720; draw(); onMove(api); }
+  }
+  svg.addEventListener("pointerdown", function(e){ if(G.locked) return; dragging = true; try{ svg.setPointerCapture(e.pointerId); }catch(x){} wrap.classList.add("s87-grab"); setFromAngle(ang(e)); e.preventDefault(); });
+  svg.addEventListener("pointermove", function(e){ if(!dragging || G.locked) return; setFromAngle(ang(e)); });
+  function up(){ if(!dragging) return; dragging = false; wrap.classList.remove("s87-grab"); try{ sfx.tap(1); }catch(x){} }
+  svg.addEventListener("pointerup", up); svg.addEventListener("pointercancel", up);
+  svg.addEventListener("keydown", function(e){ if(G.locked) return; var st = which==="hour" ? 60 : 5;
+    if(e.key==="ArrowRight" || e.key==="ArrowUp"){ total = (total+st)%720; } else if(e.key==="ArrowLeft" || e.key==="ArrowDown"){ total = (total-st+720)%720; } else return;
+    e.preventDefault(); draw(); onMove(api); });
+  var api = {wrap:wrap, get t(){ return ((total%720)+720)%720; }, set:function(t){ total = t; draw(); }};
+  draw(); area.appendChild(wrap); return api;
+}
+function nudgeRow(area, clk, step, labels){
+  var row = el("div", "c70-row s87-nudge"), b1 = el("button", "btn btn-soft", labels[0]), b2 = el("button", "btn btn-soft", labels[1]);
+  [b1, b2].forEach(function(b, i){ b.type = "button"; b.addEventListener("click", function(){ if(G.locked) return; clk.set((clk.t+(i ? step : -step)+720)%720); try{ sfx.tap(i+1); }catch(e){} }); row.appendChild(b); });
+  area.appendChild(row);
+}
+function doneBtn(area, check){ var row = el("div", "c70-row"), d = el("button", "btn btn-go c70-done", "Done!"); d.type = "button"; row.appendChild(d); area.appendChild(row); d.addEventListener("click", function(){ if(G.locked) return; check(d); }); return d; }
+function hm(t){ return [Math.floor(t/60)||12, t%60]; }
+
+/* ages 4-5: set the hour */
+function setHour(area, c){
+  var h = rand(1, 12), start = hNext(h, rand(2, 9)); G.tag = "math.time";
+  var q = "Make the clock say "+h+" o'clock!"; setPrompt(q, "Drag the short hand to "+h+". The long hand stays on 12."); H.sayFirst([q]);
+  var clk = liveClock(area, (start%12)*60, "hour", function(a){ var x = hm(a.t); H.sayFirst([String(x[0])]); });
+  nudgeRow(area, clk, 60, ["◀ Back", "Forward ▶"]);
+  doneBtn(area, function(d){ var x = hm(clk.t); if(x[0]===h){ answer(true, clk.wrap); return; } answer(false, null);
+    setPrompt("Your clock says "+x[0]+" o'clock. We need "+h+".", x[0]<h ? "Move the short hand forward to "+h+"." : "Move the short hand back to "+h+"."); });
+  window.__s87 = {want:(h%12)*60, which:"hour"};
+}
+/* ages 6-7: wind the long hand */
+function windClock(area, c){
+  var h = rand(1, 12), m = c.t>.6 ? pick([0, 15, 30, 45]) : pick([0, 30]), want = (h%12)*60+m;
+  var start = (want + 60*rand(1, 3) + (m===0 ? 30 : 0)) % 720; if(Math.random()<.5) start = (want - 60*rand(1, 2) + 720) % 720;
+  G.tag = "math.time";
+  var q = "Wind the clock to "+tWord(h, m)+"!"; setPrompt(q, "Turn the long hand around. Each full turn moves the short hand one hour."); H.sayFirst([q, "Make the clock say "+tWord(h, m)+"."]);
+  var clk = liveClock(area, start, "min", function(){});
+  nudgeRow(area, clk, 5, ["◀ 5 min", "5 min ▶"]);
+  doneBtn(area, function(d){ if(clk.t===want){ answer(true, clk.wrap); return; } answer(false, null); var x = hm(clk.t);
+    var tip = x[1]!==m ? (m===0 ? "The long hand points to 12 at o'clock." : m===30 ? "At half past, the long hand points to 6." : m===15 ? "At quarter past, the long hand points to 3." : "At quarter to, the long hand points to 9.") : "Keep turning the long hand to move the short hand to the right hour.";
+    setPrompt("Your clock says "+dT(x[0], x[1])+". We need "+dT(h, m)+".", tip); });
+  window.__s87 = {want:want, which:"min"};
+}
+/* ages 6-7: earliest to latest */
+function orderTimes(area, c){
+  var base = rand(1, 8), steps = c.t>.5 ? [0, 30, 60+rand(0, 1)*30, 120+rand(0, 2)*30] : [0, 60, 120], ts = steps.slice(0, c.t>.5 ? 4 : 3).map(function(d){ return (base%12)*60 + d; });
+  ts = ts.filter(function(t, i){ return ts.indexOf(t)===i; }).sort(function(a, b){ return a-b; });
+  G.tag = "math.time";
+  var q = "Put the clocks in order: earliest to latest!"; setPrompt(q, "Earliest means first in the day. Read each clock, then drag it to a spot."); H.sayFirst([q]);
+  var line = el("div", "field s87-line"), slots = ts.map(function(t, i){ var s = el("button", "s87-spot", '<i>'+(i+1)+'</i>'); s.type = "button"; s.__k = String(t); s.dataset.k = String(t); s.setAttribute("aria-label", "Spot "+(i+1)); line.appendChild(s); return s; });
+  line.insertBefore(el("span", "s87-arrow", "first"), line.firstChild); line.appendChild(el("span", "s87-arrow", "last"));
+  var tray = el("div", "s72-tray"), pcs = shuffle(ts.slice()).map(function(t, i){ var x = hm(t % 720), p = el("button", "s72-pc s87-ck", clockSVG(x[0], x[1]).replace("<svg", '<svg aria-hidden="true"')); p.type = "button"; p.__k = String(t); p.dataset.k = String(t); p.__t = t; p.setAttribute("aria-label", tWord(x[0], x[1])); p.dataset.say = tWord(x[0], x[1]); p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(line); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:line, hint:"Look at the short hand first. A smaller hour comes earlier.", wrong:function(){ return "Not that spot. Which time comes first?"; },
+    next:function(l){ return l===1 ? "One more!" : l+" more!"; }, fill:function(s, p){ var x = hm(p.__t % 720); s.innerHTML = clockSVG(x[0], x[1]).replace("<svg", '<svg aria-hidden="true"'); }, say:function(){ return []; }, pick:function(){ return []; },
+    done:function(){ line.classList.add("s72-yay"); }});
+}
+ENGINES.clock = function(area, c){
+  if(c.a===1){ if(c.round===0) return dayNight(area, c); if(c.round===2) return myDay(area, c); }
+  else if(c.a===2){ if(c.round%2===0) return setHour(area, c); }
+  else if(c.a===3){ return c.round%2===0 ? windClock(area, c) : orderTimes(area, c); }
+  return OLD.apply(this, arguments);
+};
+window.__v87 = {dayNight:dayNight, myDay:myDay, setHour:setHour, windClock:windClock, orderTimes:orderTimes};
+})();
+/* v87 end */
 
 })();
 </script>
