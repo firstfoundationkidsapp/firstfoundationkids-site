@@ -1,5 +1,6 @@
 // POST {plan, email, code?} -> {url} of a Stripe Checkout page for that plan.
 import { stripe, priceIds, parseDiscount, json, fail, PLANS, currentSale } from "../_stripe.js";
+import { codeAllowed } from "../_cloud.js";
 
 export async function onRequestPost({ request, env }) {
   try {
@@ -25,6 +26,8 @@ export async function onRequestPost({ request, env }) {
       const d = await parseDiscount(b.code);
       if (!d) return fail("That discount code isn't right or has ended.");
       if (d.plans.indexOf(plan) < 0) return fail("That code doesn't work on this plan.");
+      const al = await codeAllowed(env, d.code); // v68: only codes on the owner's list
+      if (!al.ok) return fail(al.msg);
       const id = "ffk-" + d.code.toLowerCase().replace(/[^a-z0-9-]/g, "").slice(0, 40);
       try { await stripe(env, "GET", "coupons/" + id); }
       catch (e) { if (e.status !== 404) throw e; await stripe(env, "POST", "coupons", { id, percent_off: d.pct, duration: "once", name: (d.pct + "% off " + d.code).slice(0, 40) }); }
