@@ -4517,6 +4517,21 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s107-opt.s107-yes{border-color:#4DB35A;background:#EAF8EC}
 .s107-opt.s107-off{opacity:.35;animation:s72no .4s}
 /* v107 css end */
+
+/* v108 css start */
+/* ---------- v108: boss rounds ---------- */
+.s108-boss{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 10px;max-width:520px;padding:6px 12px;border-radius:999px;background:linear-gradient(90deg,#4A53C9,#9B6BD6);color:#fff;box-shadow:0 4px 0 #2E3590;animation:s108in .5s cubic-bezier(.3,1.5,.5,1)}
+.s108-boss b{font:900 clamp(14px,4vw,18px)/1.2 var(--display,system-ui);text-align:center}
+.s108-toad{flex:none;width:46px;animation:s108bob 1s ease-in-out infinite}
+.s108-toad svg,.s108-flag svg,.s108-badge span svg{width:100%;height:auto;display:block}
+.s108-flag{flex:none;width:30px}
+@keyframes s108in{from{transform:scale(.6);opacity:0}}
+@keyframes s108bob{50%{transform:translateY(-3px) rotate(-4deg)}}
+.s108-badge{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px auto;padding:6px 14px;border-radius:999px;background:#FFC23D;box-shadow:0 4px 0 #C9901E;width:max-content;max-width:100%;animation:s108in .6s cubic-bezier(.3,1.5,.5,1)}
+.s108-badge span{width:38px}
+.s108-badge b{font:900 17px/1 var(--display,system-ui);color:#173B40}
+.mcard .s108-ct{font-family:var(--display,system-ui);font-weight:900;color:#173B40;line-height:1}
+/* v108 css end */
 </style>
 </head>
 <body>
@@ -24735,6 +24750,83 @@ ENGINES.coins = function(area, c){
 window.__v107 = {pay:pay};
 })();
 /* v107 end */
+/* v108 start */
+/* v108: Boss rounds + Lily Flip card sets (P3 polish) — Road Race, Letter Kart Rally and Lily Flip get a boss finale; Lily Flip odd rounds use new card sets.
+   On levels 10, 20 and 30 the last round (round 5) is a Boss round: the game's hardest setting for that age group (c.t = 1),
+   a boss banner with Turbo Toad (a friendly racing toad, no fighting), a drum roll, and a gold boss badge on the finish when won.
+   The question itself is still the game's own learning question; only its difficulty and the frame change. */
+(function(){
+if(typeof ENGINES==="undefined") return;
+function V(b, s){ return '<svg viewBox="'+b+'" aria-hidden="true">'+s+'</svg>'; }
+var INK = "#173B40";
+var TOAD = V("0 0 80 64", '<ellipse cx="40" cy="42" rx="30" ry="18" fill="#9B6BD6" stroke="'+INK+'" stroke-width="2.5"/><circle cx="26" cy="22" r="10" fill="#9B6BD6" stroke="'+INK+'" stroke-width="2.5"/><circle cx="54" cy="22" r="10" fill="#9B6BD6" stroke="'+INK+'" stroke-width="2.5"/><circle cx="26" cy="22" r="5" fill="#fff"/><circle cx="54" cy="22" r="5" fill="#fff"/><circle cx="27" cy="23" r="2.4" fill="'+INK+'"/><circle cx="55" cy="23" r="2.4" fill="'+INK+'"/><path d="M28 46 Q40 54 52 46" stroke="'+INK+'" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M14 30 L6 26 M66 30 L74 26" stroke="'+INK+'" stroke-width="2"/><rect x="20" y="6" width="40" height="8" rx="4" fill="#E7466B" stroke="'+INK+'" stroke-width="2"/><path d="M60 10 H70" stroke="'+INK+'" stroke-width="2.5"/>');
+var FLAG = V("0 0 40 40", '<path d="M8 4 V38" stroke="'+INK+'" stroke-width="3"/>'+[0,1,2,3].map(function(r){ return [0,1,2,3].map(function(c2){ return '<rect x="'+(10+c2*7)+'" y="'+(4+r*6)+'" width="7" height="6" fill="'+((r+c2)%2 ? "#fff" : INK)+'"/>'; }).join(""); }).join(""));
+var WHAT = {race:"Boss race! Beat Turbo Toad to the finish!", t3kart:"Boss race! Turbo Toad is fast. Find the right gate!", memory:"Boss board! The biggest card puzzle!"};
+function isBoss(c){ return G && G.level && G.level%10===0 && c.round===4; }
+function wrap(id){
+  var base = ENGINES[id]; if(!base) return;
+  ENGINES[id] = function(area, c){
+    if(!isBoss(c)) return base(area, c);
+    var c2 = {}; for(var k in c) c2[k] = c[k]; c2.t = 1;
+    var r = base(area, c2);
+    var b = el("div", "s108-boss", '<span class="s108-toad">'+TOAD+'</span><b>'+WHAT[id]+'</b><span class="s108-flag">'+FLAG+'</span>');
+    area.insertBefore(b, area.firstChild);
+    G.s108 = true;
+    try{ for(var i=0;i<6;i++) tone(140+i*12, i*.07, .06, "triangle", .12); tone(392, .5, .25, "triangle", .14); tone(523, .7, .35, "triangle", .14); }catch(e){}
+    try{ (window.__v70 ? window.__v70.sayFirst : function(x){ say(x.join(" ")); })([WHAT[id]]); }catch(e){}
+    window.__s108 = {boss:true, id:id};
+    return r;
+  };
+}
+/* ---------- Lily Flip: more card sets (P3). Odd rounds use a new set; even rounds keep the original pictures / number-dice set ---------- */
+(function(){
+  var base = ENGINES.memory; if(!base) return;
+  var COLS = {red:"#E7466B", blue:"#3D8FE0", yellow:"#FFC23D", green:"#4DB35A", purple:"#9B6BD6", orange:"#FF8A3D"};
+  var SH = {circle:'<circle cx="50" cy="50" r="32"/>', square:'<rect x="18" y="18" width="64" height="64" rx="5"/>', triangle:'<path d="M50 14 L86 82 H14Z" stroke-linejoin="round"/>', star:'<path d="M50 10 L60 38 L90 38 L66 56 L75 86 L50 68 L25 86 L34 56 L10 38 L40 38Z" stroke-linejoin="round"/>', heart:'<path d="M50 86 C18 64 12 44 26 32 C37 23 48 30 50 38 C52 30 63 23 74 32 C88 44 82 64 50 86Z"/>'};
+  function shp(k, c){ return V("0 0 100 100", '<g fill="'+c+'" stroke="'+INK+'" stroke-width="4">'+SH[k]+'</g>'); }
+  function dots(n){ var s = ""; for(var i=0;i<n;i++) s += '<circle cx="'+(22+(i%4)*19)+'" cy="'+(30+Math.floor(i/4)*22)+'" r="8" fill="#E7466B" stroke="'+INK+'" stroke-width="2"/>'; return V("0 0 100 100", s); }
+  function T(t, f){ return '<span class="s108-ct" style="font-size:'+(f||40)+'px">'+t+'</span>'; }
+  function deckFor(c, pairs){
+    var d = [];
+    if(c.a===1){ /* same shape, same colour */
+      var ks = shuffle(Object.keys(SH)).slice(0, pairs), cs = shuffle(Object.keys(COLS));
+      ks.forEach(function(k, i){ var h = shp(k, COLS[cs[i]]); d.push({key:k, html:h, w:cs[i]+" "+k}); d.push({key:k, html:h, w:cs[i]+" "+k}); }); return d; }
+    if(c.a===2){ /* big letter and little letter, or number and dots */
+      if(Math.random()<.5){ var L = shuffle("ABDEFGHMNQRT".split("")).slice(0, pairs); L.forEach(function(x){ d.push({key:x, html:T(x, 46), w:"big "+x}); d.push({key:x, html:T(x.toLowerCase(), 46), w:"little "+x.toLowerCase()}); }); return d; }
+      var ns = shuffle([2,3,4,5,6,7,8]).slice(0, pairs); ns.forEach(function(n){ d.push({key:n, html:T(n, 46), w:String(n)}); d.push({key:n, html:dots(n), w:n+" dots"}); }); return d; }
+    /* ages 6-7: a sum and its answer */
+    var used = {}, g = 0; while(Object.keys(used).length<pairs && g++<200){ var a = rand(2, 9), b = rand(1, 9); if(a+b>15 || used[a+b]) continue; used[a+b] = [a, b]; }
+    Object.keys(used).forEach(function(k){ var ab = used[k]; d.push({key:k, html:T(ab[0]+"+"+ab[1], 30), w:ab[0]+" plus "+ab[1]}); d.push({key:k, html:T(k, 44), w:k}); }); return d;
+  }
+  ENGINES.memory = function(area, c){
+    if(c.round%2===0) return base(area, c);
+    var pairs = c.a===1 ? lerp(2,3,c.t) : c.a===2 ? lerp(3,4,c.t) : lerp(4,6,c.t), deck = shuffle(deckFor(c, pairs));
+    var q = c.a===1 ? "Find the matching shapes!" : c.a===2 ? "Match each pair!" : "Match each sum to its answer!";
+    setPrompt(q, "Flip two lily pads at a time."); say(q);
+    G.tag = c.a===1 ? "math.shapes" : c.a===2 ? "read.letters" : "math.add";
+    var grid = el("div","mem"), open = [], found = 0, misses = 0, busy = false;
+    if(deck.length<=6) grid.style.gridTemplateColumns = "repeat("+Math.min(deck.length,3)+",minmax(0,1fr))";
+    deck.forEach(function(t){ var b = el("button","mcard"); b.type = "button"; b.setAttribute("aria-label","Hidden card"); b.dataset.k = t.key;
+      b.addEventListener("click", function(){ if(busy || b.classList.contains("up") || G.locked) return;
+        b.classList.add("up"); b.innerHTML = t.html; b.setAttribute("aria-label", t.w); try{ sfx.tap(open.length+1); }catch(e){} open.push({b:b,t:t});
+        if(open.length<2) return; var x = open[0], y = open[1]; open = [];
+        if(String(x.t.key)===String(y.t.key)){ x.b.classList.add("got"); y.b.classList.add("got"); found++; if(found===pairs){ if(misses > pairs+1) G.first = false; answer(true, null); } }
+        else { misses++; busy = true; setTimeout(function(){ [x,y].forEach(function(z){ z.b.classList.remove("up"); z.b.innerHTML = ""; z.b.setAttribute("aria-label","Hidden card"); }); busy = false; }, 900); } });
+      grid.appendChild(b); });
+    area.appendChild(grid);
+  };
+})();
+["race","t3kart","memory"].forEach(wrap);
+/* a gold boss badge on the finish screen when the boss round was won */
+var mo = typeof MutationObserver!=="undefined" ? new MutationObserver(function(){
+  var f = document.querySelector(".finish"); if(!f || !G || !G.s108 || f.querySelector(".s108-badge")) return;
+  var won = G.results && G.results[4]!==undefined;
+  if(won){ var bd = el("div", "s108-badge", '<span>'+TOAD+'</span><b>Boss beaten!</b>'); var at = f.querySelector("h2, h3, .fin-title") || f.firstChild; if(at && at.parentNode) at.parentNode.insertBefore(bd, at.nextSibling); else f.appendChild(bd); }
+}) : null;
+if(mo) mo.observe(document.body, {childList:true, subtree:true});
+window.__v108 = {isBoss:isBoss};
+})();
+/* v108 end */
 
 })();
 </script>
