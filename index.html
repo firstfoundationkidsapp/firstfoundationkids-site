@@ -3419,6 +3419,21 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s77-sz{display:grid;place-items:center;width:100%;height:100%}
 .s77-num{font:900 clamp(28px,8vw,40px)/1 var(--display,system-ui);color:#173B40}
 /* v77 css end */
+
+/* v78 css start */
+/* ---------- v78: Shadow Match (shadow board) ---------- */
+.field.s78-wall{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(10px,3vw,20px);min-height:0;padding:16px 10px;margin:0 auto;width:min(100%,520px);border-radius:26px;background:radial-gradient(ellipse at 50% 0%,#FFF6D8,#E9DFC8 70%);box-shadow:inset 0 -8px 0 rgba(0,0,0,.06);transition:background .6s}
+.field.s78-wall.s78-day{background:radial-gradient(ellipse at 50% 0%,#FFFBEA,#FFE9A8 70%)}
+.s78-sh{width:clamp(80px,24vw,120px);height:clamp(80px,24vw,120px);border:0;padding:8px;border-radius:20px;background:rgba(255,255,255,.35);cursor:pointer;transition:background .2s,box-shadow .2s}
+.s78-in{display:block;width:100%;height:100%}
+.s78-in svg{width:100%;height:100%;filter:brightness(0);opacity:.72;pointer-events:none}
+.s78-in.s78-lit svg{filter:none;opacity:1;animation:s72pop .4s both}
+.s78-sh.s72-over{background:#FFF6C9;box-shadow:0 0 0 4px #FFC83A}
+.s78-sh.s72-in{background:rgba(255,255,255,.75);box-shadow:0 0 0 4px #FFC83A}
+.s78-sh.s72-no{animation:s72no .4s}
+.s72-pc.s78-pc svg{width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.s78-in.s78-lit svg{animation:none}}
+/* v78 css end */
 </style>
 </head>
 <body>
@@ -20415,6 +20430,48 @@ ENGINES.odd = function(area, c){
 window.__v77 = {bug:bug, byColor:byColor, byKind:byKind, bySize:bySize, oddEven:oddEven, groups:groups, tens:tens};
 })();
 /* v77 end */
+/* v78 start */
+/* v78: Shadow Match rebuilt (owner 2026-11-29, game upgrade P1).
+   Shadow board: drag each picture onto its shadow (or tap the picture, then the shadow). When it fits, the shadow lights
+   up in color. Ages 2-3: two shadows. Ages 4-5: three or four, with an extra picture that has no shadow. Ages 6-7: four
+   shadows that are flipped or turned. Other rounds keep "whose shadow is this?". Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.shadow || !window.__v70 || !window.__v72 || !window.__v74) return;
+var OLD = ENGINES.shadow.__orig || ENGINES.shadow, H = window.__v70, P = window.__v72, pic = window.__v74.pic;
+var EASY = ["cow","duck","fish","banana","star","flower","apple","cat","ball","pear"];
+var MORE = ["pig","dog","sheep","lion","elephant","giraffe","rabbit","horse","monkey","penguin","owl","whale","frog","carrot","grapes","pineapple","kite","umbrella","key","spoon","boat","leaf","tree","butterfly","snowman","turtle","camel","kangaroo","crocodile"];
+var SIMILAR = [["apple","peach","orange","ball","lemon"],["cat","dog","fox"],["pig","sheep","cow"],["lion","tiger"]];
+function img(w){ return pic(w).replace("<svg", '<svg aria-hidden="true"'); }
+function clash(a, list){ return SIMILAR.some(function(g){ return g.indexOf(a)>=0 && list.some(function(b){ return b!==a && g.indexOf(b)>=0; }); }); }
+
+function board(area, c){
+  var pool = (c.a===1 ? EASY : EASY.concat(MORE)).filter(function(w){ return pic(w); });
+  var k = c.a===1 ? (c.t>.6 ? 3 : 2) : c.a===2 ? (c.t>.4 ? 4 : 3) : 4, ws = [];
+  shuffle(pool).forEach(function(w){ if(ws.length<k && !clash(w, ws) && ws.indexOf(w)<0) ws.push(w); });
+  var extra = c.a===1 ? [] : shuffle(pool.filter(function(w){ return ws.indexOf(w)<0 && !clash(w, ws); })).slice(0, 1);
+  G.tag = "logic.visual";
+  var q = "Put each picture on its shadow!"; setPrompt(q, c.a===3 ? "Some shadows are flipped or turned around!" : "Drag a picture to the shadow with the same shape. Or tap the picture, then the shadow.");
+  H.sayFirst([q, "Whose shadow is this?"]);
+  var wall = el("div", "field s78-wall"), tray = el("div", "s72-tray");
+  var slots = shuffle(ws).map(function(w){
+    var tf = c.a===3 ? "scaleX("+pick([1,-1])+") rotate("+pick([-30,25,90,180,-90])+"deg)" : (c.a===2 && c.t>.7 ? "scaleX(-1)" : "none");
+    var s = el("button", "s78-sh", '<span class="s78-in" style="transform:'+tf+'">'+img(w)+'</span>'); s.type = "button"; s.__k = w; s.dataset.k = w; s.setAttribute("aria-label", "A shadow"); wall.appendChild(s); return s; });
+  var pcs = shuffle(ws.concat(extra)).map(function(w, i){ var p = el("button", "s72-pc s78-pc", img(w)); p.type = "button"; p.__k = w; p.dataset.k = w; p.setAttribute("aria-label", w); p.dataset.say = w; p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(wall); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:wall, hint:"Look at the outline: ears, legs, tails...",
+    wrong:function(a){ return "The "+a+" doesn't fit that shadow."; }, next:function(l){ return l===1 ? "One more shadow!" : l+" more shadows!"; },
+    fill:function(s){ s.innerHTML = '<span class="s78-in s78-lit">'+img(s.__k)+'</span>'; s.setAttribute("aria-label", s.__k); },
+    say:function(w){ return [w]; }, pick:function(w){ return [w]; },
+    done:function(){ wall.classList.add("s78-day"); pcs.forEach(function(p){ if(!p.disabled){ p.disabled = true; p.classList.add("s72-rest"); } }); }});
+}
+
+ENGINES.shadow = function(area, c){
+  if(c.round%2===0) return board(area, c);
+  G.tag = "logic.visual"; return OLD.apply(this, arguments);
+};
+window.__v78 = {board:board};
+})();
+/* v78 end */
 
 })();
 </script>
