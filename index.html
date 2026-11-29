@@ -3371,6 +3371,32 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s75-twin b{color:#fff}
 .s75-twin i{color:#FFF3B0}
 /* v75 css end */
+
+
+
+
+/* v76 css start */
+/* ---------- v76: Pattern Train (load the train) ---------- */
+.field.s76-wrap{display:block;min-height:0;padding:10px 4px 4px;overflow:hidden}
+.s76-train{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;row-gap:22px;column-gap:6px;padding-bottom:6px;background:linear-gradient(transparent calc(100% - 6px),#9A6A44 calc(100% - 6px));transition:transform 1.4s ease-in}
+.s76-loco{flex:none;width:clamp(58px,16vw,90px);height:clamp(50px,14vw,78px)}
+.s76-loco svg{width:100%;height:100%}
+.s76-car{position:relative;flex:none;width:clamp(46px,13vw,76px);height:clamp(46px,13vw,72px);padding:5px;border-radius:12px 12px 6px 6px;background:#fff;border:4px solid var(--cc,#3E9BDB);display:grid;place-items:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.08)}
+.s76-car::before,.s76-car::after{content:"";position:absolute;bottom:-10px;width:14px;height:14px;border-radius:50%;background:#173B40}
+.s76-car::before{left:8px}.s76-car::after{right:8px}
+.s76-car svg{width:100%;height:100%;pointer-events:none}
+.s76-empty{cursor:pointer;border-style:dashed;background:#F4FAF9}
+.s76-q{font:900 clamp(26px,7vw,36px)/1 var(--display,system-ui);color:#9FB9BC}
+.s76-empty.s72-over{background:#FFF6C9}
+.s76-empty.s72-in{border-style:solid;background:#FFF6C9}
+.s76-empty.s72-in svg,.s76-empty.s72-in .s76-num{animation:s72pop .35s both}
+.s76-empty.s72-no{animation:s72no .4s}
+.s76-num{font:900 clamp(20px,5.6vw,30px)/1 var(--display,system-ui);color:#173B40}
+.s72-pc.s76-cargo{display:grid;place-items:center}
+.s72-pc.s76-cargo svg{width:100%;height:100%}
+.s76-train.s76-go{transform:translateX(120vw)}
+@media (prefers-reduced-motion:reduce){.s76-train{transition:none}.s76-train.s76-go{transform:none}}
+/* v76 css end */
 </style>
 </head>
 <body>
@@ -20202,6 +20228,90 @@ ENGINES.words = function(area, c){
 window.__v75 = {spell:spell, twins:twins, family:family, missing:missing};
 })();
 /* v75 end */
+/* v76 start */
+/* v76: Pattern Train rebuilt (owner 2026-11-29, game upgrade P1).
+   Load the train: drag the right cargo into the empty cars (or tap the cargo, then the car). Empty cars can be at the end or
+   in the middle. Ages 2-3: two-color and animal AB patterns, one empty car. Ages 4-5: AB, AAB, ABB with shapes and colors,
+   two empty cars at higher levels. Ages 6-7: ABC, AABB, ABBC patterns and skip counting with numbers, two or three empty cars.
+   The whole train fits on a phone screen (cars wrap to a second row), so nothing scrolls sideways. When the train is full
+   it toots and drives off. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.patterns || !window.__v70 || !window.__v72) return;
+var OLD = ENGINES.patterns.__orig || ENGINES.patterns, H = window.__v70, P = window.__v72;
+var LOCO = '<svg viewBox="0 0 96 84" aria-hidden="true"><rect x="6" y="30" width="62" height="40" rx="8" fill="#E7466B"/><rect x="46" y="10" width="34" height="60" rx="8" fill="#E7466B"/><rect x="52" y="18" width="22" height="18" rx="4" fill="#D6EEF8"/><rect x="12" y="14" width="14" height="18" rx="3" fill="#173B40"/><circle cx="22" cy="74" r="10" fill="#173B40"/><circle cx="58" cy="74" r="10" fill="#173B40"/><circle cx="22" cy="74" r="4" fill="#9FB9BC"/><circle cx="58" cy="74" r="4" fill="#9FB9BC"/></svg>';
+var CARC = ["#3E9BDB","#4DB35A","#FFC83A","#8C5BD6","#FF9E3E","#1FB5A8"];
+var ANIM = ["cow","pig","duck","cat","dog","sheep","lion","frog"];
+function animal(w){ try{ return ANIMALS[w].svg.replace("<svg", '<svg aria-hidden="true"'); }catch(e){ return ""; } }
+
+function loadTrain(area, cells, tray, opt){
+  /* cells: [{html, k} | {blank:true, k}] ; tray: [{html, k, label}] */
+  var wrap = el("div", "field s76-wrap"), train = el("div", "s76-train"), slots = [];
+  train.appendChild(el("div", "s76-loco", LOCO));
+  cells.forEach(function(cell, i){
+    var car = el(cell.blank ? "button" : "div", "s76-car"+(cell.blank ? " s76-empty" : ""), cell.blank ? '<span class="s76-q">?</span>' : cell.html);
+    car.style.setProperty("--cc", CARC[i % CARC.length]);
+    if(cell.blank){ car.type = "button"; car.__k = cell.k; car.dataset.k = cell.k; car.setAttribute("aria-label", "Empty car "+(i+1)); slots.push(car); }
+    train.appendChild(car); });
+  wrap.appendChild(train); area.appendChild(wrap);
+  var tr = el("div", "s72-tray s76-tray"), pcs = shuffle(tray).map(function(t, i){ var p = el("button", "s72-pc s76-cargo", t.html); p.type = "button"; p.__k = t.k; p.__html = t.html; p.dataset.k = t.k; p.setAttribute("aria-label", t.label); if(t.say) p.dataset.say = t.say; p.style.animationDelay = (i*0.06)+"s"; tr.appendChild(p); return p; });
+  area.appendChild(tr);
+  P.playSlots(area, slots, pcs, {box:train, hint:opt.hint,
+    wrong:function(){ return opt.wrong || "Hmm, that breaks the pattern."; }, next:function(l){ return l===1 ? "One more car to fill!" : l+" more cars to fill!"; },
+    fill:function(s, p){ s.innerHTML = p.__html; }, say:function(){ return []; }, pick:function(){ return []; },
+    done:function(){ pcs.forEach(function(x){ if(!x.disabled){ x.disabled = true; x.classList.add("s72-rest"); } });
+      try{ tone(392, 0, .18, "square", .05); tone(523, .2, .25, "square", .05); }catch(e){}
+      setTimeout(function(){ train.classList.add("s76-go"); }, reduce ? 0 : 450); }});
+}
+
+function blanksFor(c, len){
+  var n = c.a===1 ? 1 : c.a===2 ? (c.t>.45 ? 2 : 1) : (c.t>.6 ? 3 : 2), mid = c.a===1 ? c.t>.6 : c.t>.3, out = [];
+  if(mid) out.push(rand(2, Math.max(2, len-3)));
+  for(var j=len-1; j>=2 && out.length<n; j--){ if(out.every(function(o){ return Math.abs(o-j)>1; })) out.push(j); }
+  return out.sort(function(a, b){ return a-b; });
+}
+
+function shapeTrain(area, c){
+  var kinds = c.a===1 ? ["AB"] : c.a===2 ? ["AB","AAB","ABB"] : ["ABC","AABB","ABBC","AAB"];
+  var k = kinds[(G.level + c.round) % kinds.length];
+  var useAnimals = c.a===1 && c.round%2===1, shapes = shuffle(["circle","triangle","square","star","heart","hexagon"]), cols = shuffle(["red","yellow","blue","green","purple","orange"].filter(function(x){ return COLORS[x]; }));
+  var an = shuffle(ANIM.filter(function(w){ return animal(w); }));
+  var keys = k.split("").filter(function(x, i, a){ return a.indexOf(x)===i; });
+  var tok = {}; keys.forEach(function(x, i){
+    if(useAnimals) tok[x] = {html:animal(an[i]), label:an[i], say:an[i]};
+    else { var s = c.a===1 ? "circle" : shapes[i], col = cols[i]; tok[x] = {html:shapeSVG(s, COLORS[col]), label:col+" "+s, say:col+(c.a===1 ? "" : " "+s)}; } });
+  var len = c.a===1 ? 4 : c.a===2 ? 7 : 9, seq = []; for(var i=0;i<len;i++) seq.push(k[i % k.length]);
+  var bl = blanksFor(c, len);
+  var cells = seq.map(function(x, i){ return bl.indexOf(i)>=0 ? {blank:true, k:x} : {html:tok[x].html, k:x}; });
+  var tray = bl.map(function(i){ return {html:tok[seq[i]].html, k:seq[i], label:tok[seq[i]].label, say:tok[seq[i]].say}; });
+  keys.forEach(function(x){ tray.push({html:tok[x].html, k:x, label:tok[x].label, say:tok[x].say}); });
+  G.tag = "logic.patterns";
+  var q = bl.length>1 ? "Load the train: fill the empty cars!" : "What goes in the empty car?";
+  setPrompt(q, "Say the pattern out loud, car by car. What repeats?");
+  H.sayFirst([q, "What comes next on the train?"]);
+  loadTrain(area, cells, tray, {hint:"Look for the part that repeats."});
+}
+
+function numberTrain(area, c){
+  var step = pick(c.t>.5 ? [2,3,5,10] : [2,5,10]), start = step*rand(0, 4), len = 6, seq = [];
+  for(var i=0;i<len;i++) seq.push(start + step*i);
+  var bl = blanksFor(c, len).slice(0, 2);
+  var cells = seq.map(function(v, i){ return bl.indexOf(i)>=0 ? {blank:true, k:String(v)} : {html:'<span class="s76-num">'+v+'</span>', k:String(v)}; });
+  var tray = bl.map(function(i){ return {html:'<span class="s76-num">'+seq[i]+'</span>', k:String(seq[i]), label:String(seq[i]), say:numSay(seq[i])}; });
+  var wrongs = []; bl.forEach(function(i){ [seq[i]+1, seq[i]-1, seq[i]+step*2].forEach(function(v){ if(v>=0 && seq.indexOf(v)<0 && wrongs.indexOf(v)<0) wrongs.push(v); }); });
+  shuffle(wrongs).slice(0, 2).forEach(function(v){ tray.push({html:'<span class="s76-num">'+v+'</span>', k:String(v), label:String(v), say:numSay(v)}); });
+  G.tag = "logic.patterns";
+  setPrompt("Count by "+step+"s: fill the empty cars!", "Each car is "+step+" more than the one before.");
+  H.sayFirst(["Count by "+step+"s. What comes next?"]);
+  loadTrain(area, cells, tray, {hint:"Add "+step+" each time.", wrong:"Count by "+step+"s from the car before."});
+}
+
+ENGINES.patterns = function(area, c){
+  if(c.a===3 && c.round%2===1) return numberTrain(area, c);
+  return shapeTrain(area, c);
+};
+window.__v76 = {loadTrain:loadTrain, shapeTrain:shapeTrain, numberTrain:numberTrain};
+})();
+/* v76 end */
 
 })();
 </script>
