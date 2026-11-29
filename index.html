@@ -4288,6 +4288,78 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s72-pc.s102-clue{width:clamp(104px,29vw,130px)}
 .s102-cl{font:800 11.5px/1.2 var(--body,system-ui);color:#173B40;text-align:center}
 /* v102 css end */
+
+/* v103 css start */
+/* ---------- v103: Music Maker (new game) ---------- */
+.field.s103-stage{min-height:0;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px;background:linear-gradient(#FFF6E3,#FFE9C2)}
+.field.s103-stage.s103-dark{background:linear-gradient(#1E2563,#3A3F8F)}
+.s103-drum{position:relative;width:clamp(110px,30vw,140px)}
+.s103-drum>svg{width:100%;height:auto;display:block}
+.s103-stick{position:absolute;right:-18%;top:-16%;width:46%;transform-origin:10% 90%;transform:rotate(18deg)}
+.s103-stick svg{width:100%;height:auto;display:block}
+.s103-hit>svg{animation:s103hit .2s}
+.s103-hit .s103-stick{animation:s103stick .2s}
+@keyframes s103hit{50%{transform:scale(1.06,.94)}}
+@keyframes s103stick{50%{transform:rotate(-6deg)}}
+.s103-wave{width:clamp(200px,60vw,280px);opacity:.55}
+.s103-wave svg{width:100%;height:auto;display:block}
+.s103-wave.s103-on{animation:s103wave 1s}
+@keyframes s103wave{0%{opacity:.4;transform:scaleY(.4)}20%{opacity:1;transform:none}100%{opacity:.55}}
+.s103-play{border:0;border-radius:999px;background:#FFC23D;box-shadow:0 4px 0 #C9901E;padding:8px 16px;font:900 15px/1 var(--display,system-ui);color:#173B40;cursor:pointer;touch-action:manipulation}
+.s103-play span{font-size:13px}
+.s103-ch{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:14px}
+.s103-cho{width:clamp(100px,28vw,128px);min-height:clamp(100px,28vw,128px);border-radius:22px;border:4px solid var(--line,#E2E8EA);background:var(--card,#fff);box-shadow:0 5px 0 rgba(23,59,64,.15);padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;cursor:pointer;touch-action:manipulation;color:#173B40}
+.s103-cho svg{width:clamp(62px,17vw,80px);height:clamp(62px,17vw,80px)}
+.s103-cho b{font:900 17px/1 var(--display,system-ui)}
+.s103-cho.wrong{animation:s72no .4s}
+.s103-cho.right{border-color:#4DB35A;background:#EAF8EC}
+.field.s103-row{min-height:0;padding:12px 8px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,2.4vw,14px);background:linear-gradient(#FFF6E3,#FFE9C2)}
+.s103-slot{flex:1 1 0;max-width:110px;height:clamp(130px,36vw,170px);border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:pointer;position:relative}
+.s103-slot::before{content:"";position:absolute;left:8%;right:8%;bottom:0;height:var(--h);border:3px dashed #D9A44A;border-radius:14px 14px 6px 6px;background:rgba(255,255,255,.6)}
+.s103-slot b{position:relative;order:2;font:900 13px/1.4 var(--display,system-ui);color:#7A4A12}
+.s103-sp{position:relative;display:block;width:80%;aspect-ratio:1}
+.s103-sp svg{width:100%;height:100%}
+.s103-slot.s72-over::before{border-color:#FFC83A;background:rgba(255,200,58,.3)}
+.s103-slot.s72-no{animation:s72no .4s}
+.s103-slot.s103-full::before{border-style:solid;border-color:#4DB35A}
+.s72-pc.s103-pc{width:clamp(72px,20vw,88px);height:auto;min-height:clamp(72px,20vw,88px);padding:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.s72-pc.s103-pc svg{width:clamp(46px,13vw,56px);height:clamp(46px,13vw,56px)}
+.s72-pc.s103-pc b{font:800 12px/1.1 var(--body,system-ui);color:#173B40;text-align:center}
+.s103-tray{gap:8px;margin-top:10px}
+.field.s103-line{min-height:0;padding:10px 6px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;background:linear-gradient(#FFF6E3,#FFE9C2)}
+.s103-beat{width:clamp(48px,13vw,62px);height:clamp(48px,13vw,62px);border-radius:14px;background:#fff;box-shadow:0 0 0 2px #E8D6B0;display:flex;align-items:center;justify-content:center;padding:3px}
+.s103-beat svg{width:100%;height:100%}
+.s103-gap{border:3px dashed #D9A44A;box-shadow:none;background:rgba(255,255,255,.6);cursor:pointer}
+.s103-gap i{font:900 20px/1 var(--display,system-ui);color:#C9A06A;font-style:normal}
+.s103-gap.s72-over{border-color:#FFC83A;background:rgba(255,200,58,.3)}
+.s103-gap.s72-no{animation:s72no .4s}
+.s103-gap.s103-full{border-style:solid;border-color:#4DB35A}
+.s103-lit{animation:s103lit .35s}
+@keyframes s103lit{40%{transform:scale(1.15);box-shadow:0 0 0 4px #FFC23D}}
+.field.s103-bars{min-height:0;padding:10px;display:flex;flex-direction:column;gap:10px;background:#FFFDF6}
+.s103-bar{position:relative;width:100%;max-width:520px;margin:0 auto}
+.s103-bar>svg{width:100%;height:auto;display:block}
+.s103-hole{position:absolute;top:8%;height:84%;border:3px dashed #D9A44A;border-radius:12px;background:rgba(255,233,170,.35);padding:2px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.s103-hole i{font:800 clamp(11px,3vw,13px)/1.1 var(--body,system-ui);color:#7A4A12;font-style:normal}
+.s103-hole.s72-over{border-color:#FFC83A;background:rgba(255,200,58,.35)}
+.s103-hole.s72-no{animation:s72no .4s}
+.s103-hole.s103-full{border-color:transparent;background:none}
+.s103-fn{display:block;height:100%}
+.s103-fn svg{height:100%;width:auto}
+.s72-pc.s103-nv{width:auto;min-width:clamp(72px,20vw,88px)}
+.field.s103-staff{min-height:0;padding:8px;display:flex;justify-content:center;background:#FFFDF6;overflow-x:auto}
+.s103-staff svg{width:100%;max-width:440px;height:auto}
+.s103-sn{transition:opacity .2s}
+.s103-sn.s103-done{opacity:.35}
+.s103-now ellipse{stroke:#E7466B;stroke-width:3.5}
+.s103-now{animation:s103bob 1s infinite}
+@keyframes s103bob{50%{transform:translateY(-3px)}}
+.s103-xylo{display:flex;align-items:center;justify-content:center;gap:6px;height:clamp(140px,38vw,180px);margin:12px auto 4px;padding:8px 10px;background:#9A6A44;border-radius:16px;max-width:460px}
+.s103-key{flex:1 1 0;max-width:62px;border:3px solid #173B40;border-radius:10px;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:8px;touch-action:manipulation;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15)}
+.s103-key b{font:900 18px/1 var(--display,system-ui);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.s103-key.s103-tap{animation:s103tap .2s}
+@keyframes s103tap{50%{transform:translateY(4px) scale(.97)}}
+/* v103 css end */
 </style>
 </head>
 <body>
@@ -19692,6 +19764,215 @@ if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
 window.__v102 = {face:face, senses:senses, build:build, sortSenses:sortSenses, labels:labels, organs:organs};
 })();
 /* v102 end */
+/* v103 start */
+/* v103: Music Maker — a NEW premium game (owner 2026-11-29, game upgrade: new games).
+   Ages 2-3: Fast or slow? Listen to (and watch) the drum and pick the rabbit or the turtle (even rounds). High or low? Is the sound high like a bird or low like a bear (odd rounds).
+   Ages 4-5: Line up the bells from low to high: tap each bell to hear it, then drag it into place (even rounds). Rhythm patterns: clap, stomp, bell, what comes next (odd rounds).
+   Ages 6-7: Fill the bar: quarter = 1 beat, half = 2, dotted half = 3, whole = 4, every bar has 4 beats (even rounds). Read the music: play the notes on the staff on the xylophone (odd rounds).
+   Real music facts only. Misses go through answer(false). Installed with patchnew.py, helpers read lazily. */
+(function(){
+if(typeof GAMES==="undefined" || typeof ENGINES==="undefined") return;
+var ID = "musicmaker";
+function H(){ return window.__v70 || {sayFirst:function(a){ try{ say(a.join(" ")); }catch(e){} }, flyTo:function(a, b, f){ f(); }}; }
+function P(){ return window.__v72; }
+function talk(a){ try{ H().sayFirst(a); }catch(e){} }
+function V(b, s){ return '<svg viewBox="'+b+'" aria-hidden="true">'+s+'</svg>'; }
+function strip(svg){ return svg.replace(/^<svg[^>]*>|<\/svg>$/g, ""); }
+function T(f, s, d, ty, v){ try{ tone(f, s, d, ty, v); }catch(e){} }
+var INK = "#173B40", SW = ' stroke="'+INK+'" stroke-width="2.5"';
+function isMuted(){ try{ return !!muted; }catch(e){ return false; } }
+function soundTip(){ return isMuted() ? " Turn the sound on to hear it!" : ""; }
+var timers = [];
+function later(f, ms){ var me = G; timers.push(setTimeout(function(){ if(G===me) f(); }, ms)); }
+function stopAll(){ timers.forEach(clearTimeout); timers = []; }
+function pcBtn(k, html, label, i, cls){ var p = el("button", "s72-pc s103-pc"+(cls ? " "+cls : ""), html+(label ? '<b>'+label+'</b>' : '')); p.type = "button"; p.__k = k; p.dataset.k = k; p.setAttribute("aria-label", label || k); p.dataset.say = label || k; p.style.animationDelay = (i*0.07)+"s"; return p; }
+function playBtn(label){ var b = el("button", "s103-play", '<span>▶</span> '+(label || "Play again")); b.type = "button"; b.setAttribute("aria-label", label || "Play again"); return b; }
+
+/* ---------- pictures ---------- */
+var DRUM = V("0 0 80 80", '<ellipse cx="40" cy="62" rx="28" ry="9" fill="#C2334F"'+SW+'/><rect x="12" y="32" width="56" height="30" fill="#E7466B"'+SW+'/><path d="M12 32 L26 62 L40 32 L54 62 L68 32" stroke="#FFE98A" stroke-width="3" fill="none"/><ellipse cx="40" cy="32" rx="28" ry="9" fill="#FFF6E3"'+SW+'/>');
+var STICK = V("0 0 40 40", '<path d="M6 34 L30 10" stroke="#9A6A44" stroke-width="5" stroke-linecap="round"/><circle cx="31" cy="9" r="6" fill="#FFC23D"'+SW+'/>');
+var RABBIT = V("0 0 80 80", '<ellipse cx="30" cy="16" rx="6" ry="16" fill="#fff"'+SW+'/><ellipse cx="46" cy="16" rx="6" ry="16" fill="#fff"'+SW+'/><ellipse cx="40" cy="58" rx="22" ry="17" fill="#fff"'+SW+'/><circle cx="38" cy="38" r="15" fill="#fff"'+SW+'/><circle cx="33" cy="36" r="2.5" fill="'+INK+'"/><circle cx="43" cy="36" r="2.5" fill="'+INK+'"/><circle cx="38" cy="42" r="2.5" fill="#F28B9A"/><circle cx="62" cy="60" r="6" fill="#fff"'+SW+'/><path d="M8 50 H18 M6 58 H16 M8 66 H18" stroke="#9AA7AD" stroke-width="3" stroke-linecap="round"/>');
+var TURTLE = V("0 0 80 80", '<ellipse cx="40" cy="48" rx="26" ry="18" fill="#4DB35A"'+SW+'/><path d="M28 38 L40 48 L52 38 M40 48 V64" stroke="#2E8A3B" stroke-width="2.5" fill="none"/><circle cx="70" cy="50" r="8" fill="#9ED36A"'+SW+'/><circle cx="72" cy="48" r="1.8" fill="'+INK+'"/><rect x="22" y="60" width="8" height="10" rx="3" fill="#9ED36A"'+SW+'/><rect x="48" y="60" width="8" height="10" rx="3" fill="#9ED36A"'+SW+'/>');
+var BIRD = V("0 0 80 80", '<ellipse cx="38" cy="46" rx="22" ry="18" fill="#3D8FE0"'+SW+'/><circle cx="54" cy="32" r="12" fill="#3D8FE0"'+SW+'/><path d="M64 30 L76 34 L64 38Z" fill="#FFC23D"'+SW+' stroke-linejoin="round"/><circle cx="56" cy="29" r="2.4" fill="'+INK+'"/><path d="M24 44 Q34 34 42 46" fill="#8FD0F8"'+SW+'/><path d="M16 46 L4 40 L8 52Z" fill="#3D8FE0"'+SW+'/><path d="M58 8 Q62 2 66 8 M68 14 Q72 8 76 14" stroke="'+INK+'" stroke-width="2" fill="none"/>');
+var BEAR = V("0 0 80 80", '<circle cx="20" cy="18" r="10" fill="#9A6A44"'+SW+'/><circle cx="60" cy="18" r="10" fill="#9A6A44"'+SW+'/><circle cx="40" cy="42" r="28" fill="#9A6A44"'+SW+'/><ellipse cx="40" cy="52" rx="13" ry="10" fill="#E2C29E"/><circle cx="30" cy="36" r="3" fill="'+INK+'"/><circle cx="50" cy="36" r="3" fill="'+INK+'"/><ellipse cx="40" cy="47" rx="5" ry="3.6" fill="'+INK+'"/><path d="M34 56 Q40 61 46 56" stroke="'+INK+'" stroke-width="2.5" fill="none"/>');
+function wave(high){ var s = "M4 40", n = high ? 9 : 2.5, w = 152; for(var x=0;x<=w;x+=2){ s += " L"+(4+x)+" "+(40 - Math.sin(x/w*n*2*Math.PI)*(high ? 14 : 26)).toFixed(1); } return V("0 0 160 80", '<path d="'+s+'" stroke="#FFE98A" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'); }
+var BELLC = ["#E7466B","#FFC23D","#4DB35A","#3D8FE0","#9B6BD6"];
+function bell(c){ return V("0 0 80 80", '<path d="M40 10 Q60 12 60 40 L66 58 H14 L20 40 Q20 12 40 10Z" fill="'+c+'"'+SW+' stroke-linejoin="round"/><circle cx="40" cy="64" r="6" fill="#C9A52C"'+SW+'/><circle cx="40" cy="8" r="4" fill="#C9A52C"'+SW+'/><path d="M28 24 Q30 18 36 16" stroke="#fff" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/>'); }
+var BEAT = {
+  clap:{n:"clap", s:V("0 0 80 80", '<path d="M30 70 Q14 60 16 40 L22 18 Q24 12 29 14 Q33 16 31 22 L28 36 L36 14 Q38 9 43 11 Q47 13 45 19 L38 40 Q46 46 44 60 Q42 70 30 70Z" fill="#F2C29B"'+SW+' stroke-linejoin="round"/><path d="M50 66 Q64 56 62 38 L58 20 Q56 14 51 16 Q48 18 49 23 L52 36 L46 18" fill="#E8B48A"'+SW+' stroke-linejoin="round"/><path d="M58 8 L62 2 M68 14 L76 10 M70 26 L78 26" stroke="#FFC23D" stroke-width="3" stroke-linecap="round"/>'),
+    play:function(t){ T(1800, t, .05, "square", .08); T(900, t, .06, "triangle", .1); }},
+  stomp:{n:"stomp", s:V("0 0 80 80", '<path d="M24 10 H44 V44 Q66 46 70 58 Q72 68 60 68 H22 Q16 68 16 60 L20 14 Q20 10 24 10Z" fill="#E7466B"'+SW+' stroke-linejoin="round"/><path d="M16 60 H70" stroke="'+INK+'" stroke-width="2"/><path d="M8 74 H24 M56 74 H74" stroke="#9AA7AD" stroke-width="3" stroke-linecap="round"/>'),
+    play:function(t){ T(90, t, .22, "sine", .35); T(60, t, .25, "sine", .3); }},
+  ding:{n:"bell", s:bell("#FFC23D"), play:function(t){ T(1568, t, .5, "triangle", .14); T(2093, t, .3, "sine", .05); }}
+};
+/* notes */
+var NV = {
+  "1":{n:"quarter note", b:1, s:V("0 0 60 80", '<ellipse cx="24" cy="60" rx="11" ry="8" fill="'+INK+'" transform="rotate(-20 24 60)"/><path d="M34 57 V10" stroke="'+INK+'" stroke-width="3.5"/>')},
+  "2":{n:"half note", b:2, s:V("0 0 60 80", '<ellipse cx="24" cy="60" rx="11" ry="8" fill="#fff" stroke="'+INK+'" stroke-width="3.5" transform="rotate(-20 24 60)"/><path d="M34 57 V10" stroke="'+INK+'" stroke-width="3.5"/>')},
+  "3":{n:"dotted half note", b:3, s:V("0 0 60 80", '<ellipse cx="22" cy="60" rx="11" ry="8" fill="#fff" stroke="'+INK+'" stroke-width="3.5" transform="rotate(-20 22 60)"/><path d="M32 57 V10" stroke="'+INK+'" stroke-width="3.5"/><circle cx="44" cy="60" r="4" fill="'+INK+'"/>')},
+  "4":{n:"whole note", b:4, s:V("0 0 60 80", '<ellipse cx="30" cy="50" rx="14" ry="9" fill="#fff" stroke="'+INK+'" stroke-width="4.5"/>')}
+};
+/* the staff: C4 (ledger line) up to G4 */
+var NOTE = {C:{f:261.63, y:110, c:"#E7466B"}, D:{f:293.66, y:104, c:"#FF8A3D"}, E:{f:329.63, y:98, c:"#FFC23D"}, F:{f:349.23, y:92, c:"#4DB35A"}, G:{f:392.00, y:86, c:"#3D8FE0"}, A:{f:440.00, y:80, c:"#9B6BD6"}};
+var LETTERS = ["C","D","E","F","G","A"];
+function playNote(L, t, d){ T(NOTE[L].f, t||0, d||.45, "triangle", .22); T(NOTE[L].f*2, t||0, (d||.45)*.6, "sine", .04); }
+
+/* ---------- ages 2-3 ---------- */
+function fastSlow(area, c){
+  stopAll();
+  var fast = Math.random()<.5;
+  G.tag = "music.listen";
+  var q = "Listen to the drum. Is it fast or slow?"; setPrompt(q, "Tap the rabbit for fast, or the turtle for slow."+soundTip()); talk([q]);
+  var stage = el("div", "field s103-stage"), dr = el("div", "s103-drum", DRUM+'<i class="s103-stick">'+STICK+'</i>'); stage.appendChild(dr); area.appendChild(stage);
+  var gap = fast ? 260 : 900, n = fast ? 8 : 4;
+  function go(){ stopAll(); for(var i=0;i<n;i++) (function(i){ later(function(){ T(110, 0, .18, "sine", .35); T(220, 0, .05, "triangle", .1); dr.classList.remove("s103-hit"); void dr.offsetWidth; dr.classList.add("s103-hit"); }, 900+i*gap); })(i); }
+  var pb = playBtn(); pb.addEventListener("click", go); stage.appendChild(pb);
+  var ch = el("div", "s103-ch");
+  [["fast", RABBIT, "fast"], ["slow", TURTLE, "slow"]].forEach(function(o){ var b = el("button", "s103-cho", o[1]+'<b>'+o[2]+'</b>'); b.type = "button"; b.setAttribute("aria-label", o[2]); b.dataset.k = o[0];
+    b.addEventListener("click", function(){ if(G.locked) return;
+      if((o[0]==="fast")===fast){ stopAll(); talk([fast ? "Yes! That was fast, like a rabbit!" : "Yes! That was slow, like a turtle!"]); answer(true, b, function(){ return 600; }); }
+      else { answer(false, b); setPrompt("Listen again. Is it fast or slow?", "Tap Play again and watch the drum."); } });
+    ch.appendChild(b); });
+  area.appendChild(ch); go();
+  window.__s103 = {mode:"fastslow", right:fast ? "fast" : "slow"};
+}
+function highLow(area, c){
+  stopAll();
+  var high = Math.random()<.5, f = high ? pick([784, 880, 988]) : pick([110, 131, 147]);
+  G.tag = "music.listen";
+  var q = "Is this sound high or low?"; setPrompt(q, "High like a little bird, or low like a big bear?"+soundTip()); talk([q]);
+  var stage = el("div", "field s103-stage s103-dark"), wv = el("div", "s103-wave", wave(high)); stage.appendChild(wv); area.appendChild(stage);
+  function go(){ stopAll(); later(function(){ T(f, 0, .9, high ? "sine" : "triangle", .28); wv.classList.remove("s103-on"); void wv.offsetWidth; wv.classList.add("s103-on"); }, 900); }
+  var pb = playBtn(); pb.addEventListener("click", go); stage.appendChild(pb);
+  var ch = el("div", "s103-ch");
+  [["high", BIRD, "high"], ["low", BEAR, "low"]].forEach(function(o){ var b = el("button", "s103-cho", o[1]+'<b>'+o[2]+'</b>'); b.type = "button"; b.setAttribute("aria-label", o[2]); b.dataset.k = o[0];
+    b.addEventListener("click", function(){ if(G.locked) return;
+      if((o[0]==="high")===high){ stopAll(); talk([high ? "Yes! High, like a bird!" : "Yes! Low, like a bear!"]); answer(true, b, function(){ return 600; }); }
+      else { answer(false, b); setPrompt("Listen again. High or low?", "Tap Play again. Look at the wave too: high sounds wiggle fast."); } });
+    ch.appendChild(b); });
+  area.appendChild(ch); go();
+  window.__s103 = {mode:"highlow", right:high ? "high" : "low"};
+}
+
+/* ---------- ages 4-5 ---------- */
+function bells(area, c){
+  stopAll();
+  var n = c.t<.45 ? 3 : 4, ls = (c.t<.45 ? ["C","E","G","A"] : LETTERS).slice();
+  ls = shuffle(ls).slice(0, n).sort(function(a, b){ return NOTE[a].f-NOTE[b].f; });
+  var cols = shuffle(BELLC.slice());
+  G.tag = "music.pitch";
+  var q = "Line up the bells from low to high!"; setPrompt(q, "Tap a bell to hear it. Put the lowest sound first."+soundTip()); talk([q]);
+  var row = el("div", "field s103-row");
+  var slots = ls.map(function(L, i){ var s = el("button", "s103-slot", '<b>'+(i===0 ? "lowest" : i===n-1 ? "highest" : String(i+1))+'</b><span class="s103-sp"></span>'); s.type = "button"; s.__k = L; s.dataset.k = L; s.setAttribute("aria-label", i===0 ? "lowest" : i===n-1 ? "highest" : "spot "+(i+1)); s.style.setProperty("--h", (40+i*14)+"%"); row.appendChild(s); return s; });
+  area.appendChild(row);
+  var order = shuffle(ls.slice()), g = 0; while(order.join()===ls.join() && g++<10) order = shuffle(order);
+  var tray = el("div", "s72-tray s103-tray"), pcs = order.map(function(L, i){ var p = pcBtn(L, bell(cols[i]), "", i, "s103-bell"); p.setAttribute("aria-label", "Bell "+(i+1)); p.__c = cols[i]; p.addEventListener("pointerdown", function(){ if(!G.locked) playNote(L); }); tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  P().playSlots(area, slots, pcs, {box:row, hint:"Tap each bell. The low one sounds deep, like a bear. The high one sounds like a bird.",
+    wrong:function(){ return "Listen again. Is that bell higher or lower?"; },
+    next:function(l){ return l===1 ? "Last bell!" : l+" bells to go!"; },
+    fill:function(s, p){ $(".s103-sp", s).innerHTML = bell(p.__c); s.classList.add("s103-full"); playNote(s.__k); },
+    say:function(){ return [""]; }, pick:function(){ return [""]; },
+    done:function(){ row.classList.add("s72-yay"); ls.forEach(function(L, i){ playNote(L, .5+i*.35, .4); }); talk(["Low to high! Like going up the stairs!"]); }});
+  window.__s103 = {mode:"bells", order:ls};
+}
+var PAT = {AB:["A","B"], AAB:["A","A","B"], ABB:["A","B","B"], ABC:["A","B","C"]};
+function rhythm(area, c){
+  stopAll();
+  var kinds = c.t<.35 ? ["AB"] : c.t<.7 ? ["AB","AAB","ABB"] : ["AAB","ABB","ABC"], pk = pick(kinds), unit = PAT[pk];
+  var names = shuffle(["clap","stomp","ding"]), map = {A:names[0], B:names[1], C:names[2]};
+  var seq = unit.concat(unit).concat(unit).map(function(x){ return map[x]; }), miss = c.t<.5 ? 1 : 2, shown = seq.slice(0, seq.length-miss), want = seq.slice(seq.length-miss);
+  G.tag = "music.rhythm";
+  var q = "What comes next in the rhythm?"; setPrompt(q, "Tap Play to hear it. Drag the missing beat"+(miss>1 ? "s" : "")+" to the end."+soundTip()); talk([q]);
+  var line = el("div", "field s103-line"), cells = [];
+  shown.forEach(function(k){ var x = el("span", "s103-beat", BEAT[k].s); x.dataset.k = k; line.appendChild(x); cells.push(x); });
+  var slots = want.map(function(k){ var s = el("button", "s103-beat s103-gap", "<i>?</i>"); s.type = "button"; s.__k = k; s.dataset.k = k; s.setAttribute("aria-label", "Missing beat"); line.appendChild(s); cells.push(s); return s; });
+  area.appendChild(line);
+  function go(full){ stopAll(); var list = full ? seq : shown; list.forEach(function(k, i){ later(function(){ BEAT[k].play(0); if(cells[i]){ cells[i].classList.remove("s103-lit"); void cells[i].offsetWidth; cells[i].classList.add("s103-lit"); } }, 300+i*420); }); }
+  var r = el("div", "c70-row"), pb = playBtn("Play"); pb.addEventListener("click", function(){ go(false); }); r.appendChild(pb); area.appendChild(r);
+  var opts = names.slice(0, unit.indexOf("C")>=0 ? 3 : 2); if(opts.length<3) opts.push(names[2]);
+  var tray = el("div", "s72-tray s103-tray"), pcs = [];
+  want.forEach(function(k, i){ var p = pcBtn(k, BEAT[k].s, BEAT[k].n, i); p.addEventListener("pointerdown", function(){ if(!G.locked) BEAT[k].play(0); }); pcs.push(p); });
+  opts.filter(function(k){ return want.indexOf(k)<0; }).slice(0, 1).forEach(function(k){ var p = pcBtn(k, BEAT[k].s, BEAT[k].n, 3); p.addEventListener("pointerdown", function(){ if(!G.locked) BEAT[k].play(0); }); pcs.push(p); });
+  shuffle(pcs).forEach(function(p){ tray.appendChild(p); }); area.appendChild(tray);
+  P().playSlots(area, slots, pcs.filter(function(p){ return true; }), {box:line, hint:"Say it out loud: "+unit.map(function(x){ return BEAT[map[x]].n; }).join(", ")+"... and again!",
+    wrong:function(pk2){ return "Hmm. Say the pattern out loud. Does "+BEAT[pk2].n+" come there?"; },
+    next:function(l){ return "One more beat!"; },
+    fill:function(s, p){ s.innerHTML = BEAT[p.__k].s; s.classList.add("s103-full"); },
+    say:function(k){ return [BEAT[k].n+"!"]; }, pick:function(k){ return [BEAT[k].n]; },
+    done:function(){ line.classList.add("s72-yay"); go(true); }});
+  later(function(){ go(false); }, 600);
+  window.__s103 = {mode:"rhythm"};
+}
+
+/* ---------- ages 6-7 ---------- */
+var FILLS = [[["1","1"],"2"], [["1","1","1"],"1"], [["2"],"2"], [["2","1"],"1"], [["1"],"3"], [["1","2"],"1"], [[],"4"], [["1","1"],"2"], [["3"],"1"]];
+function measureSvg(notes, gapB){
+  var s = '<path d="M4 20 H296 M4 30 H296 M4 40 H296 M4 50 H296 M4 60 H296" stroke="#9AA7AD" stroke-width="1.5"/><path d="M4 20 V60 M296 20 V60" stroke="'+INK+'" stroke-width="3"/>', x = 14;
+  notes.forEach(function(k){ var w = 70*NV[k].b; s += '<g transform="translate('+(x+w/2-24)+' -8) scale(.8)">'+strip(NV[k].s)+'</g>'; x += w; });
+  return {s:s, gx:x, gw:70*gapB};
+}
+function fillBar(area, c){
+  stopAll();
+  var nb = c.t<.4 ? 1 : 2, use = c.t<.4 ? FILLS.filter(function(f){ return f[1]!=="3"; }) : FILLS, bars = shuffle(use.slice()).slice(0, nb), g = 0;
+  while(nb===2 && bars[0][1]===bars[1][1] && g++<10) bars = shuffle(use.slice()).slice(0, 2);
+  G.tag = "music.beats";
+  var q = "Every bar needs 4 beats. Fill each bar!"; setPrompt(q, "Quarter note = 1 beat. Half note = 2. Dotted half = 3. Whole note = 4."); talk([q, "Every bar needs 4 beats."]);
+  var box = el("div", "field s103-bars"), slots = [];
+  bars.forEach(function(b, i){ var m = measureSvg(b[0], +b[1]), wrap = el("div", "s103-bar", V("0 0 300 80", m.s));
+    var s = el("button", "s103-hole", '<i>'+b[1]+' beat'+(b[1]==="1" ? "" : "s")+' missing</i>'); s.type = "button"; s.__k = b[1]; s.dataset.k = b[1]; s.style.left = (m.gx/300*100)+"%"; s.style.width = (Math.min(m.gw, 296-m.gx)/300*100)+"%"; s.setAttribute("aria-label", "Gap in bar "+(i+1));
+    if(c.t>=.7) s.innerHTML = "<i>?</i>";
+    wrap.appendChild(s); box.appendChild(wrap); slots.push(s); });
+  area.appendChild(box);
+  var ks = ["1","2","4"].concat(c.t<.4 ? [] : ["3"]), tray = el("div", "s72-tray s103-tray");
+  var pcs = shuffle(ks).map(function(k, i){ var p = pcBtn(k, NV[k].s, NV[k].n+" · "+NV[k].b, i, "s103-nv"); tray.appendChild(p); return p; });
+  /* an extra copy when two bars need the same note */
+  area.appendChild(tray);
+  P().playSlots(area, slots, pcs, {box:box, hint:"Count the beats already in the bar. How many more make 4?",
+    wrong:function(pk, sk){ var have = 4-(+sk); return "That makes "+(have+(+pk))+" beats. The bar needs exactly 4."; },
+    next:function(){ return "Now the other bar!"; },
+    fill:function(s, p){ s.innerHTML = '<span class="s103-fn">'+NV[p.__k].s+'</span>'; s.classList.add("s103-full"); },
+    say:function(k){ return ["A "+NV[k].n+" is "+NV[k].b+" beat"+(k==="1" ? "" : "s")+". Now there are 4 beats!"]; }, pick:function(k){ return [NV[k].n]; },
+    done:function(){ box.classList.add("s72-yay"); for(var i=0;i<4;i++) T(523.25, .4+i*.4, .2, "triangle", .15); }});
+  window.__s103 = {mode:"bars"};
+}
+var TUNES = [["E","D","C"], ["E","D","C","D","E","E","E"], ["C","D","E","F","G"], ["G","F","E","D","C"], ["C","E","G","E","C"], ["G","E","G","E"], ["C","C","G","G","A","A","G"]];
+function readStaff(area, c){
+  stopAll();
+  var len = c.t<.35 ? 3 : c.t<.7 ? 5 : 7, pool = TUNES.filter(function(t){ return t.length<=len; }), tune = Math.random()<.5 && pool.length ? pick(pool).slice() : (function(){ var a = [], last = ""; for(var i=0;i<Math.min(len, 5);i++){ var L; do{ L = pick(c.t<.35 ? ["C","D","E"] : ["C","D","E","F","G"]); }while(L===last); a.push(L); last = L; } return a; })();
+  var color = c.t<.5, at = 0;
+  G.tag = "music.read";
+  var q = "Read the music! Play the notes on the xylophone."; setPrompt(q, (color ? "Match each note to its colour and letter." : "Notes higher on the staff sound higher. The note C sits on its own little line.")+soundTip()); talk([q]);
+  var W = 40+tune.length*44, s = '<path d="M6 50 H'+(W-6)+' M6 62 H'+(W-6)+' M6 74 H'+(W-6)+' M6 86 H'+(W-6)+' M6 98 H'+(W-6)+'" stroke="#9AA7AD" stroke-width="1.6"/>';
+  tune.forEach(function(L, i){ var x = 52+i*44, y = NOTE[L].y; if(L==="C") s += '<path d="M'+(x-14)+' 110 H'+(x+14)+'" stroke="'+INK+'" stroke-width="2"/>'; s += '<g class="s103-sn" data-i="'+i+'"><ellipse cx="'+x+'" cy="'+y+'" rx="8.5" ry="6.5" fill="'+(color ? NOTE[L].c : INK)+'" stroke="'+INK+'" stroke-width="2" transform="rotate(-18 '+x+' '+y+')"/><path d="M'+(x+8)+' '+(y-2)+' V'+(y-36)+'" stroke="'+INK+'" stroke-width="2.4"/></g>'; });
+  var staff = el("div", "field s103-staff", V("0 0 "+W+" 122", s)); area.appendChild(staff);
+  function mark(){ $$(".s103-sn", staff).forEach(function(g2){ var i = +g2.getAttribute("data-i"); g2.classList.toggle("s103-now", i===at); g2.classList.toggle("s103-done", i<at); }); }
+  var xy = el("div", "s103-xylo"), keys = c.t<.35 ? ["C","D","E"] : ["C","D","E","F","G","A"];
+  keys.forEach(function(L, i){ var b = el("button", "s103-key", '<b>'+L+'</b>'); b.type = "button"; b.dataset.k = L; b.setAttribute("aria-label", "Note "+L); b.style.background = NOTE[L].c; b.style.height = (100-i*7)+"%";
+    b.addEventListener("click", function(){ if(G.locked) return; playNote(L); b.classList.remove("s103-tap"); void b.offsetWidth; b.classList.add("s103-tap");
+      if(L===tune[at]){ at++; mark(); if(at===tune.length){ staff.classList.add("s72-yay"); later(function(){ tune.forEach(function(N, j){ playNote(N, j*.38, .35); }); }, 400); answer(true, staff, function(){ return 400+tune.length*380; }); } }
+      else { answer(false, b); setPrompt("That was "+L+". Look at note "+(at+1)+" again.", color ? "Find the bar with the same colour." : "Is the note on a line or a space? Count up from C."); } });
+    xy.appendChild(b); });
+  area.appendChild(xy); mark();
+  window.__s103 = {mode:"staff", tune:tune};
+}
+
+ENGINES[ID] = function(area, c){
+  var odd = c.round%2===1;
+  if(c.a===1) return odd ? highLow(area, c) : fastSlow(area, c);
+  if(c.a===2) return odd ? rhythm(area, c) : bells(area, c);
+  return odd ? readStaff(area, c) : fillBar(area, c);
+};
+var ART = '<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#FFF1D6"/>'+
+  ['#E7466B','#FF8A3D','#FFC23D','#4DB35A','#3D8FE0'].map(function(c2, i){ return '<rect x="'+(14+i*20)+'" y="'+(48+i*4)+'" width="16" height="'+(60-i*8)+'" rx="4" fill="'+c2+'" stroke="#173B40" stroke-width="2"/>'; }).join("")+
+  '<g transform="translate(100 6) scale(.7)">'+strip(NV["1"].s)+'</g><g transform="translate(116 22) scale(.55)">'+strip(NV["2"].s)+'</g><path d="M96 92 L128 70" stroke="#9A6A44" stroke-width="5" stroke-linecap="round"/><circle cx="130" cy="68" r="7" fill="#FFC23D" stroke="#173B40" stroke-width="2"/></svg>';
+GAMES.push({id:ID, name:"Music Maker", skill:"Listening, rhythm, pitch and reading music", area:"Music", age:"2–7", bg:"#FFF1D6", color:"#E08A12", tag:"music.listen",
+  about:"Listens for fast and slow, high and low, lines up bells by pitch, finishes rhythm patterns, fills bars with the right note values and reads notes on the staff.", art:ART});
+if(typeof AGE_TXT!=="undefined") AGE_TXT[ID] = ["Fast or slow, and high or low sounds", "Bells low to high, and rhythm patterns", "Note beats in a bar, and reading the staff"];
+if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = null; /* no background music: the game is about listening */
+window.__v103 = {fastSlow:fastSlow, highLow:highLow, bells:bells, rhythm:rhythm, fillBar:fillBar, readStaff:readStaff};
+})();
+/* v103 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
