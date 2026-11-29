@@ -3083,6 +3083,7 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 @media (max-width:560px){ .av-fly{width:46px;height:48px} .av-fly svg{width:48px;height:48px;left:-1px} .av-mzgrid{gap:6px} .av-st{border-radius:14px} .av-sus{grid-template-columns:repeat(2,1fr)} .av-side{font-size:16px;padding:5px 8px} .av-dpip svg{width:34px} .av-left b{font-size:32px} .av-tk{min-width:86px} }
 @media (prefers-reduced-motion:reduce){ .av-fly,.av-fly svg,.av-pip,.av-sc.sel{animation:none} }
 
+
 /* v69 css start */
 /* ---------- v69: premium game layer ---------- */
 .v69-tip{display:flex;align-items:center;gap:10px;margin:2px auto 8px;max-width:520px;padding:0 14px;border-radius:999px;background:#FFF7D6;border:3px solid #FFC83A;color:#173B40;font:800 clamp(15px,3.6vw,18px)/1.3 var(--body,system-ui);max-height:0;opacity:0;overflow:hidden;transform:translateY(-6px);transition:max-height .25s,opacity .25s,transform .25s,padding .25s}
@@ -3183,6 +3184,48 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 }
 @media (prefers-reduced-motion:reduce){.v69-tip,.v69-out{transition:none}.v69-glow,.v69-badge,.v69-coinwin.pop b,.pipbox.v69-think svg{animation:none!important}}
 /* v69 css end */
+
+/* v70 css start */
+/* ---------- v70: Counting Garden (Feed Pip, ten frame, tens and ones) ---------- */
+.field.c70-stage{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,4vw,40px);min-height:0;padding:10px 12px 4px}
+.c70-want{display:flex;align-items:center;gap:6px;background:#fff;border-radius:22px;padding:8px 14px;box-shadow:0 4px 0 rgba(23,59,64,.12);align-self:center}
+.c70-want svg{width:48px;height:48px}
+.c70-wantn{font:900 clamp(34px,9vw,52px)/1 var(--display,system-ui);color:#E7466B}
+.c70-pip{position:relative;width:clamp(130px,34vw,190px);aspect-ratio:120/100;transition:transform .2s}
+.c70-pip svg{width:100%;height:100%;overflow:visible}
+.c70-pip .c70-mouth{position:absolute;left:38%;top:60%;width:24%;height:13%;border-radius:0 0 50% 50%;background:#B32A4C;transform:scaleY(.25);transform-origin:top;transition:transform .15s}
+.c70-pip.c70-open{transform:scale(1.08)}
+.c70-pip.c70-open .c70-mouth{transform:scaleY(1.4)}
+.c70-pip.c70-chomp{animation:c70chomp .35s ease-out}
+.c70-pip.c70-happy{animation:c70hop .6s ease-out 2}
+@keyframes c70chomp{30%{transform:scale(1.14,.9)}60%{transform:scale(.94,1.08)}}
+@keyframes c70hop{40%{transform:translateY(-22px)}}
+.c70-count{position:absolute;right:-12px;top:-10px;min-width:44px;height:44px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:#FFC83A;color:#173B40;font:900 26px/1 var(--display,system-ui);box-shadow:0 3px 0 #E5A70F}
+.c70-basket{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,2vw,12px);margin:6px auto 0;padding:12px;max-width:560px;border-radius:26px;background:linear-gradient(#F3D8A8,#E5BE80);box-shadow:inset 0 -6px 0 rgba(122,82,0,.18)}
+.c70-fruit{width:clamp(54px,14vw,72px);height:clamp(54px,14vw,72px);border:0;padding:4px;border-radius:18px;background:rgba(255,255,255,.7);cursor:grab;animation:c70in .4s var(--d,0s) both;touch-action:none;user-select:none}
+.c70-fruit svg{width:100%;height:100%;pointer-events:none}
+.c70-fruit.c70-hold{cursor:grabbing;z-index:5;position:relative;box-shadow:0 10px 18px rgba(0,0,0,.2)}
+.c70-fruit:focus-visible{outline:4px solid #3E9BDB}
+@keyframes c70in{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
+.c70-row{display:flex;justify-content:center;margin:12px 0 4px}
+.c70-done{font-size:clamp(20px,5vw,26px);padding:14px 30px;min-height:56px}
+.c70-tenwrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.field.c70-ten{display:grid;grid-template-columns:repeat(5,clamp(48px,12vw,64px));gap:6px;padding:10px;background:#fff;border-radius:18px;border:4px solid #173B40;min-height:0}
+.c70-cell{aspect-ratio:1;border:3px dashed #9CC8EC;border-radius:12px;background:#F4FAFF;cursor:pointer;position:relative}
+.c70-cell[aria-pressed="true"]{border-style:solid;border-color:#E7466B}
+.c70-cell[aria-pressed="true"]::after{content:"";position:absolute;inset:14%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FF8FA8,#E7466B);animation:c70in .25s both}
+.c70-tenn{font:900 44px/1 var(--display,system-ui);min-width:60px;text-align:center}
+.c70-bin{display:flex;justify-content:center;gap:14px;margin-bottom:8px}
+.c70-rodbtn{display:flex;align-items:center;gap:8px;border:0;border-radius:16px;background:#fff;padding:8px 14px;box-shadow:0 4px 0 rgba(23,59,64,.14);cursor:pointer;font:900 20px/1 var(--display,system-ui);color:#173B40;min-height:56px}
+.c70-rod{display:inline-grid;grid-template-rows:repeat(10,1fr);width:18px;height:90px;gap:1px;padding:1px;border:0;background:#2F6FB0;border-radius:4px;cursor:pointer}
+.c70-rodbtn .c70-rod{height:56px;width:14px;cursor:inherit}
+.c70-rod i{background:#5BA4E6;border-radius:1px}
+.c70-cube{display:inline-block;width:18px;height:18px;border:0;padding:0;background:#FFB23F;border-radius:3px;box-shadow:inset 0 0 0 2px #E58F0F;cursor:pointer}
+.field.c70-tray{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:5px;min-height:110px;padding:10px;background:#fff;border-radius:18px;border:3px dashed #BFD3D0}
+.c70-built{text-align:center;font:700 clamp(17px,4.4vw,21px)/1.3 var(--body,system-ui);margin:8px 0 0}
+.c70-built b{font-family:var(--display,system-ui);font-size:1.2em}
+@media (prefers-reduced-motion:reduce){.c70-fruit,.c70-pip,.c70-cell::after{animation:none!important}}
+/* v70 css end */
 </style>
 </head>
 <body>
@@ -19031,6 +19074,7 @@ window.__v67 = {present:present, glb:glb};
 })();
 
 
+
 /* v69 start */
 /* v69: premium game layer (owner 2026-11-29). Works inside every game without changing each one:
    - Pip the guide: after a wrong tap Pip takes that answer away; after a second miss Pip points at the right one (a real hint, saved in the learning record)
@@ -19063,7 +19107,7 @@ var TAGS = {count:"math.count", letters:"read.letters", shapes:"math.shapes", co
   bxrun:"play.action", bxcomet:"play.action", bxrace:"play.action", bxbrick:"play.action", bxstack:"play.action", bxmaze:"play.action"};
 var TAG_NAME = {"math.count":"Counting", "math.add":"Adding", "math.subtract":"Taking away", "math.shapes":"Shapes", "math.numbers":"Numbers", "math.measure":"Sizes and measuring",
   "math.compare":"More and less", "math.time":"Telling time", "math.money":"Money", "math.fractions":"Fractions", "math.facts":"Math facts", "math.share":"Sharing fairly",
-  "math.numberline":"Number lines", "math.wordproblems":"Math stories", "math.data":"Graphs and tallies", "math.mixed":"Mixed math",
+  "math.numberline":"Number lines", "math.placevalue":"Tens and ones", "math.wordproblems":"Math stories", "math.data":"Graphs and tallies", "math.mixed":"Mixed math",
   "read.letters":"Letters", "read.phonics":"Letter sounds", "read.sight":"Sight words", "read.spelling":"Spelling", "read.grammar":"Grammar", "read.comprehension":"Story understanding",
   "write.handwriting":"Handwriting", "logic.patterns":"Patterns", "logic.sorting":"Sorting", "logic.visual":"Looking closely", "logic.memory":"Memory", "logic.position":"Position words",
   "logic.coding":"First coding", "logic.puzzles":"Logic puzzles", "logic.strategy":"Thinking ahead", "science.animals":"Animals", "science.food":"Fruits and vegetables",
@@ -19370,6 +19414,127 @@ document.addEventListener("click", function(e){ if(!e.target.closest || !e.targe
 V.R = R; V.tagOf = tagOf; V.TAGS = TAGS;
 })();
 /* v69 end */
+/* v70 start */
+/* v70: Counting Garden rebuilt (owner 2026-11-29, game upgrade P1).
+   Ages 2-3 and 4-5: "Feed Pip!" Pip asks for a number of fruits. Drag a fruit (or tap it) into Pip's mouth; Pip chomps and
+   counts out loud; press "Yum, done!" when Pip has the right number. Too few or too many is a gentle miss (it really
+   checks counting, it is not automatic). Other rounds: count the garden and pick the number (the old way, kept), and for
+   ages 4-5 "fill the ten frame". Ages 6-7: build a number with tens rods and ones cubes, or count tens and ones (old way).
+   Every right answer goes through answer(), so stars, hints, coins and the learning record all work as before. */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.count) return;
+var OLD = ENGINES.count.__orig || ENGINES.count;
+var FR = [["apple","apples"],["banana","bananas"],["orange","oranges"],["strawberry","strawberries"],["pear","pears"],["cherry","cherries"],["peach","peaches"],["lemon","lemons"]]
+  .filter(function(f){ return typeof FOOD_BY!=="undefined" && FOOD_BY[f[0]]; });
+function hasClip(t){ try{ if(!vOn()) return true; var sg = vSegs(t); return sg.length>0 && sg.every(function(x){ return !!vFindKey(vKey(x)); }); }catch(e){ return false; } }
+function sayFirst(lines){ for(var i=0;i<lines.length;i++){ if(hasClip(lines[i])){ say(lines[i]); return; } } }
+function numWord(n){ return (typeof NUMW!=="undefined" && NUMW[n]) || String(n); }
+function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
+
+/* drag helper: pointer drag with a tap fallback. onDrop(target) gets called when released over target */
+function draggable(node, target, onDrop){
+  var sx = 0, sy = 0, dx = 0, dy = 0, on = false, moved = false, id = null;
+  node.style.touchAction = "none";
+  node.addEventListener("pointerdown", function(e){ if(node.disabled) return; on = true; moved = false; id = e.pointerId; sx = e.clientX; sy = e.clientY; try{ node.setPointerCapture(id); }catch(x){} node.classList.add("c70-hold"); });
+  node.addEventListener("pointermove", function(e){ if(!on || e.pointerId!==id) return; dx = e.clientX - sx; dy = e.clientY - sy; if(Math.abs(dx)+Math.abs(dy) > 8) moved = true;
+    node.style.transform = "translate("+dx+"px,"+dy+"px) scale(1.15)"; var r = target.getBoundingClientRect(); target.classList.toggle("c70-open", e.clientX>r.left && e.clientX<r.right && e.clientY>r.top && e.clientY<r.bottom); });
+  var end = function(e){ if(!on || e.pointerId!==id) return; on = false; node.classList.remove("c70-hold"); target.classList.remove("c70-open");
+    var r = target.getBoundingClientRect(), hit = e.clientX>r.left-20 && e.clientX<r.right+20 && e.clientY>r.top-20 && e.clientY<r.bottom+20;
+    if(!moved || hit) onDrop(); else { node.style.transition = "transform .25s"; node.style.transform = ""; setTimeout(function(){ node.style.transition = ""; }, 260); } };
+  node.addEventListener("pointerup", end); node.addEventListener("pointercancel", end);
+  node.addEventListener("keydown", function(e){ if(e.key==="Enter" || e.key===" "){ e.preventDefault(); onDrop(); } });
+}
+function flyTo(node, target, done){
+  var a = node.getBoundingClientRect(), b = target.getBoundingClientRect();
+  var tx = b.left + b.width/2 - (a.left + a.width/2), ty = b.top + b.height*0.55 - (a.top + a.height/2);
+  node.style.transition = reduce ? "none" : "transform .32s cubic-bezier(.5,-0.3,.7,1), opacity .32s";
+  node.style.transform = "translate("+tx+"px,"+ty+"px) scale(.35)"; node.style.opacity = "0";
+  setTimeout(done, reduce ? 0 : 330);
+}
+
+/* ---------- Feed Pip ---------- */
+function feedPip(area, c, n){
+  var f = FR[(G.level + c.round) % FR.length], food = FOOD_BY[f[0]], many = n===1 ? f[0] : f[1];
+  var q = "Feed Pip "+n+" "+many+"!"; setPrompt(q, "Drag "+(n===1 ? "it" : "them")+" to Pip's mouth, or tap. Then tap Yum, done!");
+  sayFirst([q, "Feed Pip "+numWord(n)+" "+many+"!", "Can you give Pip "+n+"?", String(n)]);
+  G.tag = "math.count";
+  var st = el("div", "field c70-stage"), pip = el("div", "c70-pip", pipSVG(S.closet && S.closet.wear)+'<span class="c70-mouth" aria-hidden="true"></span><b class="c70-count" aria-live="polite">0</b>');
+  pip.setAttribute("role", "img"); pip.setAttribute("aria-label", "Pip, hungry");
+  var want = el("div", "c70-want", '<span class="c70-wantn">'+n+'</span>'+food.svg.replace("<svg", '<svg aria-hidden="true"'));
+  var basket = el("div", "c70-basket"), eaten = 0, total = Math.min(10, n + (c.a===1 ? 2 : 3));
+  var cnt = $(".c70-count", pip);
+  for(var i=0;i<total;i++){ (function(){
+    var b = el("button", "c70-fruit", food.svg); b.type = "button"; b.setAttribute("aria-label", "Give Pip a "+f[0]); b.style.setProperty("--d", (i*0.06)+"s");
+    draggable(b, pip, function(){ if(b.disabled || G.locked) return; b.disabled = true; flyTo(b, pip, function(){ b.style.visibility = "hidden"; eaten++; cnt.textContent = eaten; pip.classList.remove("c70-chomp"); void pip.offsetWidth; pip.classList.add("c70-chomp"); try{ sfx.tap(eaten); }catch(e){} say(String(eaten)); }); });
+    basket.appendChild(b); })(); }
+  st.appendChild(want); st.appendChild(pip); area.appendChild(st); area.appendChild(basket);
+  var done = el("button", "btn btn-go c70-done", "Yum, done!"); done.type = "button";
+  done.addEventListener("click", function(){ if(G.locked) return;
+    if(eaten===n){ pip.classList.add("c70-happy"); answer(true, done); return; }
+    answer(false, null);
+    if(eaten<n){ setPrompt(eaten===0 ? "Pip is hungry!" : "Pip wants "+n+". That's only "+eaten+".", "Give Pip "+(n-eaten)+" more."); }
+    else { setPrompt("Oops, "+eaten+" is too many!", "Pip only wanted "+n+". Pip gives some back.");
+      var back = $$(".c70-fruit", basket).filter(function(x){ return x.disabled; }).slice(0, eaten-n);
+      back.forEach(function(x){ x.disabled = false; x.style.visibility = ""; x.style.transition = ""; x.style.transform = ""; x.style.opacity = ""; }); eaten = $$(".c70-fruit", basket).filter(function(x){ return x.disabled; }).length; cnt.textContent = eaten; }
+    });
+  var dr = el("div", "c70-row"); dr.appendChild(done); area.appendChild(dr);
+}
+
+/* ---------- Ten frame (ages 4-5): fill to show a number ---------- */
+function tenFrame(area, c, n){
+  var q = "Make "+n+" on the ten frame!"; setPrompt(q, "Tap the boxes to put in a counter. Tap again to take it out."); sayFirst([q, "Show "+n+"!", String(n)]);
+  G.tag = "math.count";
+  var fr = el("div", "field c70-ten"), on = 0, cells = [];
+  for(var i=0;i<10;i++){ (function(i){ var b = el("button", "c70-cell"); b.type = "button"; b.setAttribute("aria-label", "Box "+(i+1)); b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", function(){ if(G.locked) return; var p = b.getAttribute("aria-pressed")==="true"; b.setAttribute("aria-pressed", String(!p)); on += p ? -1 : 1; try{ sfx.tap(on); }catch(e){} say(String(on)); lab.textContent = on; });
+    cells.push(b); fr.appendChild(b); })(i); }
+  var lab = el("b", "c70-tenn", "0"); var wrap = el("div", "c70-tenwrap"); wrap.appendChild(fr); wrap.appendChild(lab); area.appendChild(wrap);
+  var done = el("button", "btn btn-go c70-done", "Done!"); done.type = "button";
+  done.addEventListener("click", function(){ if(G.locked) return; if(on===n){ answer(true, done); return; } answer(false, null); setPrompt("That shows "+on+".", on<n ? "Put in "+(n-on)+" more." : "Take out "+(on-n)+"."); });
+  var dr = el("div", "c70-row"); dr.appendChild(done); area.appendChild(dr);
+}
+
+/* ---------- Build a number with tens rods and ones (ages 6-7) ---------- */
+function buildTens(area, c){
+  var tens = rand(1, Math.max(2, Math.round(2 + 6*c.t))), ones = rand(0, 9), n = tens*10 + ones;
+  var q = "Build "+n+"!"; setPrompt(q, "Tap a ten rod or a one cube to add it. Tap the tray to take one back."); sayFirst([q, String(n)]);
+  G.tag = "math.placevalue";
+  var bin = el("div", "c70-bin"), tray = el("div", "field c70-tray"), have = {t:0, o:0};
+  var addT = el("button", "c70-rodbtn", '<span class="c70-rod">'+new Array(11).join("<i></i>")+'</span><b>+10</b>'), addO = el("button", "c70-rodbtn", '<span class="c70-cube"></span><b>+1</b>');
+  addT.type = addO.type = "button"; addT.setAttribute("aria-label", "Add a ten"); addO.setAttribute("aria-label", "Add a one");
+  var lab = el("p", "c70-built", "0");
+  function paint(){ tray.innerHTML = ""; for(var i=0;i<have.t;i++){ var r = el("button", "c70-rod", new Array(11).join("<i></i>")); r.type = "button"; r.dataset.k = "t"; r.setAttribute("aria-label", "Take back a ten"); tray.appendChild(r); }
+    for(var j=0;j<have.o;j++){ var u = el("button", "c70-cube"); u.type = "button"; u.dataset.k = "o"; u.setAttribute("aria-label", "Take back a one"); tray.appendChild(u); }
+    var v = have.t*10 + have.o; lab.innerHTML = '<b>'+have.t+'</b> tens and <b>'+have.o+'</b> ones = <b>'+v+'</b>'; }
+  addT.addEventListener("click", function(){ if(G.locked || have.t>=9) return; have.t++; try{ sfx.tap(have.t); }catch(e){} paint(); });
+  addO.addEventListener("click", function(){ if(G.locked || have.o>=19) return; have.o++; try{ sfx.tap(have.o); }catch(e){} paint(); });
+  tray.addEventListener("click", function(e){ var b = e.target.closest("[data-k]"); if(!b || G.locked) return; have[b.dataset.k]--; paint(); });
+  bin.appendChild(addT); bin.appendChild(addO); area.appendChild(bin); area.appendChild(tray); area.appendChild(lab); paint();
+  var done = el("button", "btn btn-go c70-done", "Done!"); done.type = "button";
+  done.addEventListener("click", function(){ if(G.locked) return; var v = have.t*10 + have.o;
+    if(v===n){ answer(true, done); return; } answer(false, null);
+    setPrompt("That makes "+v+".", v<n ? "You need "+(n-v)+" more." : "That's "+(v-n)+" too many."); });
+  var dr = el("div", "c70-row"); dr.appendChild(done); area.appendChild(dr);
+}
+
+ENGINES.count = function(area, c){
+  var r = c.round, a = c.a;
+  if(a===1){ /* ages 2-3: rounds 1, 3, 5 feed Pip (1 to 5); rounds 2, 4 count the garden */
+    if(r%2===0) return feedPip(area, c, rand(1, Math.max(2, Math.round(2 + 3*c.t))));
+    G.tag = "math.count"; return OLD.apply(this, arguments);
+  }
+  if(a===2){ /* ages 4-5: feed Pip up to 10, ten frame, count the garden */
+    if(r===0 || r===3) return feedPip(area, c, rand(3, Math.round(5 + 5*c.t)));
+    if(r===1 || r===4) return tenFrame(area, c, rand(3, Math.round(6 + 4*c.t)));
+    G.tag = "math.count"; return OLD.apply(this, arguments);
+  }
+  /* ages 6-7: build numbers with tens and ones, or count bars of ten */
+  if(r%2===0) return buildTens(area, c);
+  G.tag = "math.placevalue"; return OLD.apply(this, arguments);
+};
+window.__v70 = {feedPip:feedPip, tenFrame:tenFrame, buildTens:buildTens};
+})();
+/* v70 end */
 
 })();
 </script>
