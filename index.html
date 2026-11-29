@@ -3591,6 +3591,38 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s84-tongue{position:absolute;height:6px;margin-top:-3px;border-radius:3px;background:#FF6F9A;transform-origin:0 50%;transition:transform .15s ease-out;pointer-events:none;z-index:3}
 @media (prefers-reduced-motion:reduce){.s84-fly{animation:none}.s84-tongue{transition:none}}
 /* v84 css end */
+
+
+
+/* v85 css start */
+/* ---------- v85: Size Safari (beds, line up, measure with blocks) ---------- */
+.s85-sz{display:grid;place-items:end center;width:100%;height:100%}
+.s85-sz svg{width:calc(100% * var(--s,1));height:calc(100% * var(--s,1))}
+.field.s85-room{display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,5vw,30px);min-height:0;padding:14px 8px;margin:0 auto;width:min(100%,520px);border-radius:24px;background:linear-gradient(#FFF1DC 0 70%,#E9C9A0 70%)}
+.s85-bed{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;border:0;padding:0;background:none;cursor:pointer}
+.s85-bed>svg{width:100%;display:block}
+.s85-big{width:clamp(140px,40vw,200px)}
+.s85-small{width:clamp(84px,24vw,120px)}
+.s85-on{position:absolute;left:18%;right:18%;bottom:36%;height:70%;display:block}
+.s85-bed.s72-over>svg{filter:drop-shadow(0 0 6px #FFC83A)}
+.s85-bed.s72-no{animation:s72no .4s}
+.s72-pc.s85-pc{padding:4px}
+.field.s85-line{display:flex;align-items:flex-end;justify-content:center;gap:clamp(3px,1.4vw,8px);min-height:0;padding:12px 4px;flex-wrap:nowrap}
+.s85-spot{flex:0 1 72px;min-width:0;aspect-ratio:1;border:3px dashed #9FB9BC;border-radius:14px;background:#fff;padding:3px;cursor:pointer;display:grid;place-items:center}
+.s85-spot i{font:900 20px/1 var(--display,system-ui);font-style:normal;color:#CFE3E0}
+.s85-spot.s72-in{border:3px solid #FFC83A;background:#FFF6C9}
+.s85-spot.s72-over{background:#FFF6C9}
+.s85-spot.s72-no{animation:s72no .4s}
+.s85-arrow{flex:none;font:800 11px/1 var(--body,system-ui);color:#4b6b70;writing-mode:vertical-rl;transform:rotate(180deg)}
+.field.s85-ruler{position:relative;display:block;min-height:0;padding:20px 12px 18px;margin:0 auto;width:min(100%,460px);border-radius:24px;background:#EAF6F2;--b:clamp(26px,8vw,40px)}
+.s85-worm{position:relative;width:calc(var(--b) * var(--u));height:calc(var(--b) * .8);border-radius:999px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.s85-eye{position:absolute;right:12%;top:22%;width:9px;height:9px;border-radius:50%;background:#173B40;box-shadow:0 0 0 3px #fff}
+.s85-blocks{display:flex;height:var(--b);margin-top:10px;border-left:3px solid #173B40}
+.s85-blk{flex:none;width:var(--b);height:var(--b);border-radius:4px;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6);animation:s72pop .25s both}
+.s85-n{position:absolute;right:12px;top:10px;min-width:42px;height:42px;border-radius:999px;display:grid;place-items:center;background:#FFC83A;font:900 22px/1 var(--display,system-ui);color:#173B40}
+.s85-small>svg{filter:hue-rotate(160deg)}
+.s85-ruler,.c70-row .btn{-webkit-user-select:none;user-select:none}
+/* v85 css end */
 </style>
 </head>
 <body>
@@ -21097,6 +21129,72 @@ ENGINES.flies = function(area, c){
 window.__v84 = {eat:eat, leave:leave};
 })();
 /* v84 end */
+/* v85 start */
+/* v85: Size Safari rebuilt (owner 2026-11-29, game upgrade P2).
+   Ages 2-3: Big and small beds: drag the big animal to the big bed and the little one to the little bed.
+   Ages 4-5: Line them up: drag animals into the line from smallest to biggest (or biggest to smallest).
+   Ages 6-7: Measure with blocks: lay blocks under a worm until they match, then tap Done (checked exactly);
+             other rounds line up five sizes. Ages 2-5 keep the old rounds in between. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.size || !window.__v70 || !window.__v72 || !window.__v74) return;
+var OLD = ENGINES.size.__orig || ENGINES.size, H = window.__v70, P = window.__v72, pic = window.__v74.pic;
+var AN = ["cow","pig","duck","cat","dog","sheep","lion","elephant","giraffe","rabbit","bear","penguin","frog","monkey"];
+function img(w, sc){ return '<span class="s85-sz" style="--s:'+sc+'">'+pic(w).replace("<svg", '<svg aria-hidden="true"')+'</span>'; }
+function animal(){ var l = AN.filter(function(w){ return pic(w) && w!==G.__s85; }); var w = pick(l); G.__s85 = w; return w; }
+var BED = '<svg viewBox="0 0 100 60" aria-hidden="true"><rect x="4" y="30" width="92" height="18" rx="6" fill="#8C5BD6"/><rect x="4" y="16" width="16" height="40" rx="5" fill="#9A6A44"/><rect x="80" y="24" width="16" height="32" rx="5" fill="#9A6A44"/><rect x="22" y="22" width="22" height="12" rx="6" fill="#fff"/><path d="M44 30 H80 V40 H44Z" fill="#FF8FC1"/></svg>';
+function beds(area, c){
+  var w = animal(); G.tag = "math.measure";
+  var q = "Put each "+w+" in its bed!"; setPrompt(q, "The big "+w+" needs the big bed. The little one needs the little bed."); H.sayFirst([q, "Tap the big "+w+"!"]);
+  var room = el("div", "field s85-room"), slots = [["big", 1, "Big bed"], ["small", .5, "Little bed"]].map(function(b){
+    var s = el("button", "s85-bed s85-"+b[0], BED+'<span class="s85-on"></span>'); s.type = "button"; s.__k = b[0]; s.dataset.k = b[0]; s.setAttribute("aria-label", b[2]); return s; });
+  shuffle(slots).forEach(function(s){ room.appendChild(s); });
+  var tray = el("div", "s72-tray"), pcs = shuffle([["big", 1], ["small", .55]]).map(function(x, i){ var p = el("button", "s72-pc s85-pc", img(w, x[1])); p.type = "button"; p.__k = x[0]; p.dataset.k = x[0]; p.setAttribute("aria-label", x[0]+" "+w); p.dataset.say = (x[0]==="big" ? "big" : "small|little")+" "+w; p.__sc = x[1]; tray.appendChild(p); return p; });
+  area.appendChild(room); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:room, hint:"Look at how big each one is.", wrong:function(a){ return "That "+w+" is too "+(a==="big" ? "big" : "little")+" for that bed!"; },
+    next:function(){ return "Now the other one!"; }, fill:function(s, p){ $(".s85-on", s).innerHTML = img(w, p.__sc); }, say:function(k){ return [k==="big" ? "big" : "small"]; }, pick:function(k){ return [k==="big" ? "big" : "small"]; },
+    done:function(){ room.classList.add("s72-yay"); }});
+}
+function lineUp(area, c){
+  var w = animal(), n = c.a===2 ? (c.t>.5 ? 4 : 3) : 5, up = c.a===2 ? (c.t<.6 || Math.random()<.5) : Math.random()<.5;
+  var scales = [.42, .56, .7, .85, 1].slice(5-n);
+  G.tag = "math.measure";
+  var q = up ? "Line them up: smallest to biggest!" : "Line them up: biggest to smallest!"; setPrompt(q, "Drag each "+w+" into the line, or tap it and then a spot."); H.sayFirst([q, up ? "Tap from smallest to biggest!" : "Tap from biggest to smallest!"]);
+  var order = up ? scales.slice() : scales.slice().reverse();
+  var line = el("div", "field s85-line"), slots = order.map(function(sc, i){ var s = el("button", "s85-spot", '<i>'+(i+1)+'</i>'); s.type = "button"; s.__k = String(sc); s.dataset.k = String(sc); s.setAttribute("aria-label", "Spot "+(i+1)); line.appendChild(s); return s; });
+  line.insertBefore(el("span", "s85-arrow", up ? "small" : "big"), line.firstChild); line.appendChild(el("span", "s85-arrow", up ? "big" : "small"));
+  var tray = el("div", "s72-tray"), pcs = shuffle(scales).map(function(sc, i){ var p = el("button", "s72-pc s85-pc", img(w, sc)); p.type = "button"; p.__k = String(sc); p.dataset.k = String(sc); p.__sc = sc; p.setAttribute("aria-label", w+" size "+(scales.indexOf(sc)+1)); p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(line); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:line, hint:"Compare two at a time. Which is bigger?", wrong:function(){ return "Not that spot. Compare the sizes!"; },
+    next:function(l){ return l===1 ? "One more!" : l+" more!"; }, fill:function(s, p){ s.innerHTML = img(w, p.__sc); }, say:function(){ return []; }, pick:function(){ return []; },
+    done:function(){ line.classList.add("s72-yay"); }});
+}
+var WORMC = ["#FF8FC1","#4DB35A","#FF9E3E","#8C5BD6","#3E9BDB"];
+function measure(area, c){
+  var u = rand(3, c.t>.5 ? 9 : 6), col = pick(WORMC), thing = pick(["worm","snake","caterpillar"]);
+  G.tag = "math.measure";
+  var q = "How many blocks long is the "+thing+"?"; setPrompt(q, "Add blocks under it until they reach the end. Then tap Done.");
+  H.sayFirst([q]);
+  var f = el("div", "field s85-ruler"), worm = el("div", "s85-worm"), blocks = el("div", "s85-blocks"), cnt = el("b", "s85-n", "0");
+  worm.style.setProperty("--u", u); worm.style.background = col; worm.innerHTML = '<i class="s85-eye"></i>';
+  f.appendChild(worm); f.appendChild(blocks); f.appendChild(cnt); area.appendChild(f);
+  var n = 0, row = el("div", "c70-row"), add = el("button", "btn btn-soft", "+ Block"), rem = el("button", "btn btn-soft", "− Block"), done = el("button", "btn btn-go c70-done", "Done!");
+  [add, rem, done].forEach(function(b){ b.type = "button"; row.appendChild(b); }); area.appendChild(row);
+  function show(){ cnt.textContent = n; blocks.innerHTML = ""; for(var i=0;i<n;i++){ var b = el("span", "s85-blk"); b.style.background = WORMC[i % WORMC.length]; blocks.appendChild(b); } }
+  add.addEventListener("click", function(){ if(G.locked || n>=12) return; n++; show(); try{ sfx.tap(n); }catch(e){} H.sayFirst([String(n)]); });
+  rem.addEventListener("click", function(){ if(G.locked || !n) return; n--; show(); });
+  done.addEventListener("click", function(){ if(G.locked) return; if(n===u){ answer(true, done); return; } answer(false, null);
+    setPrompt(n<u ? "Not long enough yet!" : "Too many blocks!", n<u ? "The blocks must reach the end of the "+thing+"." : "Take some blocks away."); });
+  window.__s85u = u;
+}
+ENGINES.size = function(area, c){
+  if(c.a===1){ if(c.round%2===0) return beds(area, c); }
+  else if(c.a===2){ if(c.round%2===0) return lineUp(area, c); }
+  else return c.round%2===0 ? measure(area, c) : lineUp(area, c);
+  G.tag = "math.measure"; return OLD.apply(this, arguments);
+};
+window.__v85 = {beds:beds, lineUp:lineUp, measure:measure};
+})();
+/* v85 end */
 
 })();
 </script>
