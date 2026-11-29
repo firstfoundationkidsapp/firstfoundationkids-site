@@ -3721,6 +3721,40 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s72-pc.s88-car svg{width:100%;height:auto;display:block}
 .s88-tag{font:900 clamp(16px,4.6vw,20px)/1 var(--display,system-ui);color:#173B40;white-space:nowrap}
 /* v88 css end */
+
+
+/* v89 css start */
+/* ---------- v89: Sight Words (label pictures, word net, build the sentence) ---------- */
+.field.s89-pics{display:flex;justify-content:center;gap:clamp(8px,3vw,20px);min-height:0;padding:10px 4px;flex-wrap:nowrap}
+.s89-pic{flex:0 1 150px;min-width:0;border:0;padding:8px 6px;border-radius:20px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.12);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px}
+.s89-art{display:block;width:clamp(64px,20vw,100px);height:clamp(64px,20vw,100px)}
+.s89-art svg{width:100%;height:100%}
+.s89-lab{display:grid;place-items:center;min-width:80%;height:40px;border:3px dashed #9FB9BC;border-radius:12px;font:900 clamp(18px,5vw,24px)/1 var(--display,system-ui);color:#CFE3E0}
+.s89-lab.s89-on{border:3px solid #FFC83A;background:#FFF6C9;color:#173B40;animation:s72pop .25s both}
+.s89-pic.s72-over{box-shadow:0 0 0 4px #FFC83A}
+.s89-pic.s72-no{animation:s72no .4s}
+.s72-pc.s89-card,.s72-pc.s89-tile{width:auto;min-width:clamp(70px,20vw,96px);height:clamp(52px,14vw,64px);padding:4px 14px;font:900 clamp(20px,5.6vw,28px)/1 var(--display,system-ui);color:#173B40;background:#FFF9E6;white-space:nowrap}
+.s72-pc.s89-tile{min-width:0;padding:4px 12px;font-size:clamp(18px,5vw,24px);height:clamp(46px,12vw,56px)}
+.field.s89-pond{position:relative;display:block;height:clamp(280px,72vw,340px);min-height:0;padding:0;margin:0 auto;width:min(100%,620px);border-radius:28px;overflow:hidden;background:radial-gradient(ellipse at 30% 20%,#BFEAF0,#7FCBD8 60%,#5BB3C5)}
+.s89-net{position:absolute;right:8px;bottom:6px;width:clamp(96px,26vw,130px);border:0;padding:0;background:none;z-index:1}
+.s89-net svg{width:100%;height:auto;display:block}
+.s89-net.s72-over svg{filter:drop-shadow(0 0 8px #FFC83A)}
+.s89-in{position:absolute;left:6%;right:40%;bottom:12%;display:flex;flex-wrap:wrap;justify-content:center;gap:2px;pointer-events:none}
+.s89-mini{font:900 11px/1 var(--display,system-ui);font-style:normal;color:#173B40;background:#fff;border-radius:8px;padding:2px 4px}
+.s89-bub{position:absolute;top:var(--y,10%);left:2%;z-index:2;border:0;padding:0;background:none;cursor:grab;animation:s89swim var(--d,8s) ease-in-out var(--dl,0s) infinite alternate}
+.s89-bub>span{display:grid;place-items:center;min-width:clamp(64px,18vw,86px);height:clamp(44px,12vw,54px);padding:0 14px;border-radius:999px;background:rgba(255,255,255,.94);box-shadow:inset 0 -4px 0 rgba(23,59,64,.1),0 4px 0 rgba(23,59,64,.15);font:900 clamp(20px,5.6vw,26px)/1 var(--display,system-ui);color:#173B40;animation:s89bob 2.2s ease-in-out infinite}
+.s89-bub.c70-hold,.s89-bub.s89-got{animation-play-state:paused;z-index:3}
+.s89-bub.s89-no>span{animation:s72no .4s;background:#FFE0E6}
+@keyframes s89swim{from{left:2%}to{left:calc(100% - clamp(190px,56vw,260px))}}
+@keyframes s89bob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.s89-bub,.s89-bub>span{animation:none}.s89-bub:nth-of-type(2n){left:30%}.s89-bub:nth-of-type(3n){left:50%}}
+.field.s89-line{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:0;padding:12px 6px}
+.s89-spot{min-width:clamp(56px,15vw,80px);height:clamp(46px,12vw,56px);padding:0 10px;border:3px dashed #9FB9BC;border-radius:14px;background:#fff;cursor:pointer;font:900 clamp(18px,5vw,24px)/1 var(--display,system-ui);color:#173B40;display:grid;place-items:center}
+.s89-spot i{font:900 16px/1 var(--display,system-ui);font-style:normal;color:#CFE3E0}
+.s89-spot.s72-in{border:3px solid #FFC83A;background:#FFF6C9;animation:s72pop .25s both}
+.s89-spot.s72-over{background:#FFF6C9}
+.s89-spot.s72-no{animation:s72no .4s}
+/* v89 css end */
 </style>
 </head>
 <body>
@@ -21563,6 +21597,94 @@ ENGINES.garage = function(area, c){
 window.__v88 = {play:play, build:build};
 })();
 /* v88 end */
+/* v89 start */
+/* v89: Sight Words rebuilt (owner 2026-11-29, game upgrade P2).
+   Ages 2-3: Label the pictures: drag each word card onto its picture.
+   Ages 4-5: Word net: words float on the pond; Pip says a word, catch it (tap or drag it into the net). 2-3 catches per round.
+   Ages 6-7: Build the sentence: drag the word tiles into order, starting with the capital letter.
+   Odd rounds keep the old rounds. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.sightwords || !window.__v70 || !window.__v72 || typeof SW_PP==="undefined" || typeof SW_SENT==="undefined") return;
+var OLD = ENGINES.sightwords.__orig || ENGINES.sightwords, H = window.__v70, P = window.__v72;
+function say1(w){ return w==="I" ? "I" : w.toLowerCase(); }
+function used(key, w, list){ var u = G["__s89"+key] = G["__s89"+key] || []; var l = list.filter(function(x){ return u.indexOf(x)<0; }); if(!l.length){ u.length = 0; l = list.slice(); } return l; }
+function mark(key, ws){ var u = G["__s89"+key] = G["__s89"+key] || []; ws.forEach(function(w){ u.push(w); }); }
+
+/* ---------- ages 2-3: label the pictures ---------- */
+function labels(area, c){
+  var pool = (typeof SW_PIC!=="undefined" ? SW_PIC : []).filter(function(x){ return x.svg; });
+  if(pool.length<3) return OLD.apply(this, arguments);
+  var n = c.t>.5 ? 3 : 2, ps = shuffle(used("lab", null, pool)).slice(0, n); mark("lab", ps);
+  G.tag = "read.sight";
+  var q = "Put each word on its picture!"; setPrompt(q, "Pip reads the word when you pick it up. Look at the first letter too."); H.sayFirst([q]);
+  var row = el("div", "field s89-pics"), slots = ps.map(function(x){ var s = el("button", "s89-pic", '<span class="s89-art">'+x.svg.replace("<svg", '<svg aria-hidden="true"')+'</span><span class="s89-lab">?</span>'); s.type = "button"; s.__k = x.w; s.dataset.k = x.w; s.setAttribute("aria-label", "Picture of a "+x.w); row.appendChild(s); return s; });
+  var tray = el("div", "s72-tray"), pcs = shuffle(ps.slice()).map(function(x, i){ var p = el("button", "s72-pc s89-card", x.w); p.type = "button"; p.__k = x.w; p.dataset.k = x.w; p.setAttribute("aria-label", "Word "+x.w); p.dataset.say = x.w; p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(row); area.appendChild(tray);
+  P.playSlots(area, slots, pcs, {box:row, hint:"Say the word slowly. Which picture is it?", wrong:function(k){ return "That word is not this picture. Try another!"; },
+    next:function(l){ return l===1 ? "One more!" : l+" more!"; }, fill:function(s, p){ var l = $(".s89-lab", s); l.textContent = p.__k; l.classList.add("s89-on"); },
+    say:function(k){ return [k]; }, pick:function(k){ return [k]; }, done:function(){ row.classList.add("s72-yay"); }});
+}
+
+/* ---------- ages 4-5: word net ---------- */
+var NET = '<svg viewBox="0 0 100 90" aria-hidden="true"><path d="M50 52 L92 6" stroke="#9A6A44" stroke-width="6" stroke-linecap="round"/><ellipse cx="34" cy="56" rx="30" ry="12" fill="none" stroke="#173B40" stroke-width="4"/><path d="M6 58 Q34 98 62 58" fill="rgba(255,255,255,.55)" stroke="#173B40" stroke-width="2.5"/><path d="M14 64 L30 84 M26 66 L40 86 M40 66 L50 82 M20 74 L50 70 M30 82 L46 78" stroke="#173B40" stroke-width="1.5" opacity=".5"/></svg>';
+function wordNet(area, c){
+  var n = c.t>.5 ? 5 : 4, ws = shuffle(used("net", null, SW_PP.filter(function(w){ return w.length>1 || w==="I"; }))).slice(0, n), hard = c.t>.55;
+  if(hard){ /* look-alike words make it harder */ var w0 = ws[0], like = (typeof swLike==="function" ? swLike(w0, SW_PP, n-1, true) : []); if(like.length===n-1) ws = [w0].concat(like); }
+  var asks = shuffle(ws.slice()).slice(0, c.t>.5 ? 3 : 2), ai = 0, got = 0, busy = false; mark("net", asks);
+  G.tag = "read.sight";
+  var pond = el("div", "field s89-pond"), net = el("button", "s89-net", NET+'<span class="s89-in"></span>'); net.type = "button"; net.setAttribute("aria-label", "Net");
+  pond.appendChild(net);
+  var lanes = shuffle([0,1,2,3,4].slice(0, n));
+  var bubs = ws.map(function(w, i){ var b = el("button", "s89-bub", '<span>'+w+'</span>'); b.type = "button"; b.__w = w; b.dataset.w = w; b.setAttribute("aria-label", "Word "+w);
+    b.style.setProperty("--y", (4 + lanes[i]*(76/Math.max(1, n-1)))+"%"); b.style.setProperty("--d", (7 + Math.random()*4).toFixed(1)+"s"); b.style.setProperty("--dl", (-Math.random()*8).toFixed(1)+"s");
+    pond.appendChild(b); return b; });
+  area.appendChild(pond);
+  var hear = el("div", "c70-row"), again = el("button", "btn btn-soft", "🔊 Hear it again"); again.type = "button"; hear.appendChild(again); area.appendChild(hear);
+  function show(){ var w = asks[ai];
+    if(hard){ setPrompt("Catch the word Pip says!", "Listen, then find it. Tap “Hear it again” to hear it and see it."); }
+    else setPrompt('Catch the word <span class="bigletter">'+w+'</span>!', "Tap it or drag it into the net.");
+    H.sayFirst(["Catch the word, "+say1(w)+"!", say1(w)]); }
+  again.addEventListener("click", function(){ if(G.locked) return; var w = asks[ai]; H.sayFirst([say1(w)]); if(hard) setPrompt('Catch the word <span class="bigletter">'+w+'</span>!', "Tap it or drag it into the net."); });
+  function grab(b){ if(G.locked || busy || b.disabled) return;
+    var w = asks[ai];
+    if(b.__w!==w){ b.classList.remove("s89-no"); void b.offsetWidth; b.classList.add("s89-no"); answer(false, null);
+      setPrompt((hard ? "That word is “"+b.__w+"”. " : "That says "+b.__w+". ")+"Catch “"+(hard ? "the word Pip says" : w)+"”!", "Look at the first letter."); H.sayFirst([say1(b.__w)]); return; }
+    busy = true; b.disabled = true; b.classList.add("s89-got");
+    H.flyTo(b, net, function(){ busy = false; b.remove(); $(".s89-in", net).appendChild(el("i", "s89-mini", w)); net.classList.remove("s73-plop"); void net.offsetWidth; net.classList.add("s73-plop"); try{ sfx.tap(got+1); }catch(e){} H.sayFirst([say1(w)]);
+      got++; if(got===asks.length){ pond.classList.add("s72-yay"); answer(true, net); } else { ai++; show(); } });
+  }
+  bubs.forEach(function(b){ P.piece(b, function(){ return [net]; }, function(){ grab(b); }, function(){ grab(b); }); });
+  show();
+  window.__s89 = {asks:asks, ai:function(){ return ai; }};
+}
+
+/* ---------- ages 6-7: build the sentence ---------- */
+function sentences(){
+  return SW_SENT.map(function(s){ return s[0].replace("___", s[1]); }).filter(function(t){ var w = t.split(" "); return w.length>=4 && w.length<=7 && w.filter(function(x, i){ return w.indexOf(x)===i; }).length===w.length; });
+}
+function build(area, c){
+  var all = sentences(); if(all.length<3) return OLD.apply(this, arguments);
+  var pool = all.filter(function(t){ return c.t>.5 ? t.split(" ").length>=5 : t.split(" ").length<=5; }); if(!pool.length) pool = all;
+  var s = pick(used("sent", null, pool)); mark("sent", [s]);
+  var words = s.split(" ");
+  G.tag = "read.sight";
+  var q = "Build the sentence!"; setPrompt(q, "Start with the word that has a capital letter. The word with the dot or question mark goes last."); H.sayFirst(c.t<.5 ? [s] : [q]);
+  var line = el("div", "field s89-line"), slots = words.map(function(w, i){ var sl = el("button", "s89-spot", '<i>'+(i+1)+'</i>'); sl.type = "button"; sl.__k = w; sl.dataset.k = w; sl.setAttribute("aria-label", "Word spot "+(i+1)); line.appendChild(sl); return sl; });
+  var tray = el("div", "s72-tray"), pcs = shuffle(words.slice()).map(function(w, i){ var p = el("button", "s72-pc s89-tile", w); p.type = "button"; p.__k = w; p.dataset.k = w; p.setAttribute("aria-label", "Word "+w.replace(/[.?!]$/, "")); p.dataset.say = w.replace(/[.?!]$/, "").toLowerCase(); p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(line); area.appendChild(tray);
+  if(c.t>=.5){ var hr = el("div", "c70-row"), hb = el("button", "btn btn-soft", "🔊 Read it to me"); hb.type = "button"; hb.addEventListener("click", function(){ if(!G.locked) H.sayFirst([s]); }); hr.appendChild(hb); area.appendChild(hr); }
+  P.playSlots(area, slots, pcs, {box:line, hint:"Read the words you have so far. What comes next?", wrong:function(){ return "That word doesn't go there. Read it from the start!"; },
+    next:function(l){ return l===1 ? "Last word!" : l+" words to go!"; }, fill:function(sl, p){ sl.textContent = p.__k; }, say:function(k){ return [k.replace(/[.?!]$/, "").toLowerCase()]; }, pick:function(k){ return [k.replace(/[.?!]$/, "").toLowerCase()]; },
+    done:function(){ line.classList.add("s72-yay"); setTimeout(function(){ H.sayFirst([s]); }, 300); }});
+  window.__s89 = {s:s};
+}
+ENGINES.sightwords = function(area, c){
+  if(c.a<=3 && c.round%2===0){ if(c.a===1) return labels.apply(this, arguments); if(c.a===2) return wordNet(area, c); return build.apply(this, arguments); }
+  return OLD.apply(this, arguments);
+};
+window.__v89 = {labels:labels, wordNet:wordNet, build:build, sentences:sentences};
+})();
+/* v89 end */
 
 })();
 </script>
