@@ -3935,6 +3935,36 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 .s74-bin.s94-home>svg{width:72%;height:auto;border-radius:14px}
 .s94-bins .s74-bin.s72-over,.s94-map .s74-bin.s72-over{box-shadow:inset 0 0 0 4px #FFC83A}
 /* v94 css end */
+
+
+
+/* v95 css start */
+/* ---------- v95: Fraction Pizza (make it whole, fair or not, top the pizza) ---------- */
+.field.s95-plate{display:grid;place-items:center;min-height:0;padding:10px}
+.s95-board{position:relative;width:clamp(200px,58vw,280px);aspect-ratio:1}
+.s95-board>svg,.s95-fill,.s95-fill svg{position:absolute;inset:0;width:100%;height:100%}
+.s95-fill{pointer-events:none}
+.s95-fill svg{animation:s72pop .25s both}
+.s95-slot{position:absolute;width:34%;height:34%;transform:translate(-50%,-50%);border:0;border-radius:50%;background:rgba(255,255,255,.01);cursor:pointer;padding:0}
+.s95-slot.s72-over{background:rgba(255,200,58,.35)}
+.s95-slot.s72-no{animation:s72no .4s}
+.s72-pc.s95-pz{padding:4px}
+.s72-pc.s95-pc{padding:6px;width:auto;min-width:64px;height:clamp(92px,26vw,120px)}
+.s72-pc.s95-pc svg{width:auto;height:100%}
+.s72-pc.s95-pz svg{width:100%;height:100%}
+.s74-bin.s95-box{flex:0 1 170px;min-height:150px;background:#FFF9EF}
+.s74-bin.s95-fair{background:linear-gradient(#EFFAEF,#D6F0D8)}
+.s74-bin.s95-unfair{background:linear-gradient(#FFF0F3,#FFD9E1)}
+.s95-bl{font:900 clamp(15px,4.4vw,19px)/1.1 var(--display,system-ui);text-align:center}
+.s95-bins .s74-bin.s72-over{box-shadow:inset 0 0 0 4px #FFC83A}
+.field.s95-top{display:grid;place-items:center;min-height:0;padding:10px}
+.s95-big{width:clamp(220px,62vw,300px);aspect-ratio:1}
+.s95-big svg{width:100%;height:100%;display:block;touch-action:manipulation}
+.s95-sl{cursor:pointer;outline:none}
+.s95-sl:hover path,.s95-sl:focus-visible path{fill:rgba(255,200,58,.35)}
+.s95-sl.on path{fill:#FFC23D}
+.s95-fr .frac{font-size:1.1em;vertical-align:middle}
+/* v95 css end */
 </style>
 </head>
 <body>
@@ -22376,6 +22406,100 @@ ENGINES.habitat = function(area, c){
 window.__v94 = {parade:parade, nameTags:nameTags, sizeLine:sizeLine, moms:moms, eggMilk:eggMilk, homesMap:homesMap, feed:feed};
 })();
 /* v94 end */
+/* v95 start */
+/* v95: Fraction Pizza rebuilt (owner 2026-11-29, game upgrade P2).
+   Ages 2-3: Make the pizza whole: drag the halves (or fourths) onto the plate. A piece of the wrong size won't fit.
+   Ages 4-5: Fair or not fair? Sort pizzas with equal slices and pizzas with unequal slices into two boxes.
+   Ages 6-7: Top the pizza: tap slices to add pepperoni until the pizza shows the fraction, then tap Done. Checked exactly.
+   Odd rounds keep the old rounds. Grades 1-3 keep their own rounds. Misses go through answer(false). */
+(function(){
+if(typeof ENGINES==="undefined" || !ENGINES.fractions || !window.__v70 || !window.__v72 || !window.__v74 || !window.__v74.sortInto || typeof frWord!=="function") return;
+var OLD = ENGINES.fractions.__orig || ENGINES.fractions, H = window.__v70, P = window.__v72, V = window.__v74;
+function pt(a, r){ var t = (a-90)*Math.PI/180; return [(50+r*Math.cos(t)).toFixed(2), (50+r*Math.sin(t)).toFixed(2)]; }
+function wedge(a0, a1, r){ var p0 = pt(a0, r), p1 = pt(a1, r); return 'M50 50L'+p0[0]+' '+p0[1]+'A'+r+' '+r+' 0 '+(a1-a0>180 ? 1 : 0)+' 1 '+p1[0]+' '+p1[1]+'z'; }
+var DOTS = function(a0, a1){ var m = (a0+a1)/2, s = ""; [[24, 0], [32, -0.22*(a1-a0)], [32, 0.22*(a1-a0)]].forEach(function(d, i){ if(i && a1-a0<50) return; var q = pt(m + d[1], d[0]); s += '<circle cx="'+q[0]+'" cy="'+q[1]+'" r="4.2" fill="#E2533F"/>'; }); return s; };
+/* a pizza cut at the given angles; top = slice indexes that get pepperoni */
+function pizza(angs, top, cls){
+  var h = '<svg viewBox="0 0 100 100" class="'+(cls||"")+'" aria-hidden="true"><circle cx="50" cy="50" r="46" fill="#D9934A"/><circle cx="50" cy="50" r="40" fill="#FFD66B"/>';
+  angs.forEach(function(a0, i){ var a1 = i+1<angs.length ? angs[i+1] : 360; if(top && top.indexOf(i)>=0) h += DOTS(a0, a1); });
+  if(angs.length>1) angs.forEach(function(a){ var e = pt(a, 46); h += '<path d="M50 50L'+e[0]+' '+e[1]+'" stroke="#8A5524" stroke-width="2.4"/>'; });
+  return h+'</svg>';
+}
+function even(n){ var a = []; for(var i=0;i<n;i++) a.push(360*i/n); return a; }
+var UNEVEN = [[0, 70, 215], [0, 100, 180], [0, 60, 200, 260], [0, 140, 220], [0, 40, 180], [0, 90, 135, 270], [0, 120, 160, 300]];
+
+/* ---------- ages 2-3: make the pizza whole ---------- */
+function sliceBox(a0, a1){ var ps = [[50, 50], pt(a0, 46), pt(a1, 46)].map(function(q){ return [+q[0], +q[1]]; });
+  [0, 90, 180, 270, 360].forEach(function(a){ if(a>a0 && a<a1){ var q = pt(a, 46); ps.push([+q[0], +q[1]]); } });
+  var x0 = Math.min.apply(null, ps.map(function(q){ return q[0]; })) - 2, y0 = Math.min.apply(null, ps.map(function(q){ return q[1]; })) - 2;
+  var x1 = Math.max.apply(null, ps.map(function(q){ return q[0]; })) + 2, y1 = Math.max.apply(null, ps.map(function(q){ return q[1]; })) + 2;
+  return x0.toFixed(1)+" "+y0.toFixed(1)+" "+(x1-x0).toFixed(1)+" "+(y1-y0).toFixed(1); }
+function sliceSVG(a0, a1){ return '<svg viewBox="'+sliceBox(a0, a1)+'" aria-hidden="true"><path d="'+wedge(a0, a1, 46)+'" fill="#D9934A"/><path d="'+wedge(a0, a1, 40)+'" fill="#FFD66B"/>'+DOTS(a0, a1)+'</svg>'; }
+function whole(area, c){
+  var n = c.t>.5 ? 4 : 2, k = n===2 ? "half" : "fourth", step = 360/n;
+  G.tag = "math.fractions";
+  var q = n===2 ? "Put the two halves together to make a whole pizza!" : "Put the four pieces together to make a whole pizza!";
+  setPrompt(q, "Drag each piece onto the plate."); H.sayFirst([q]);
+  var plate = el("div", "field s95-plate"), board = el("div", "s95-board"); board.innerHTML = '<svg viewBox="0 0 100 100" aria-hidden="true" class="s95-guide"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="46" fill="none" stroke="#9FB9BC" stroke-width="2" stroke-dasharray="5 4"/>'+even(n).map(function(a){ var e = pt(a, 46); return '<path d="M50 50L'+e[0]+' '+e[1]+'" stroke="#CFE3E0" stroke-width="2" stroke-dasharray="4 4"/>'; }).join("")+'</svg>';
+  var slots = even(n).map(function(a, i){ var s = el("button", "s95-slot"); s.type = "button"; s.__k = k; s.dataset.k = k; s.__a = a; s.setAttribute("aria-label", "Empty "+k+" "+(i+1));
+    var m = pt(a + step/2, n===2 ? 22 : 24); s.style.left = m[0]+"%"; s.style.top = m[1]+"%"; board.appendChild(s); return s; });
+  plate.appendChild(board); area.appendChild(plate);
+  var tray = el("div", "s72-tray"), list = even(n).map(function(a){ return {k:k, a0:a, a1:a+step}; });
+  if(c.t>.3) list.push(n===2 ? {k:"x", a0:0, a1:120, say:"a third"} : {k:"x", a0:0, a1:180, say:"a half"});
+  var pcs = shuffle(list).map(function(o, i){ var p = el("button", "s72-pc s95-pc", sliceSVG(o.a0, o.a1)); p.type = "button"; p.__k = o.k; p.dataset.k = o.k; p.__o = o; p.setAttribute("aria-label", o.k==="x" ? "a different size piece" : "one "+k); p.dataset.say = o.k==="x" ? o.say : k; p.style.animationDelay = (i*0.07)+"s"; tray.appendChild(p); return p; });
+  area.appendChild(tray);
+  var placed = 0;
+  P.playSlots(area, slots, pcs, {box:plate, hint:"Each piece must be the same size to make a whole.",
+    wrong:function(pk){ return pk==="x" ? "That piece is a different size. It won't fit!" : "Try another spot."; },
+    next:function(l){ return l===1 ? "One more piece!" : l+" more pieces!"; },
+    fill:function(s){ placed++; var hole = board.querySelector(".s95-fill") || el("div", "s95-fill"); if(!hole.parentNode) board.insertBefore(hole, board.firstChild.nextSibling);
+      hole.innerHTML += '<svg viewBox="0 0 100 100" aria-hidden="true"><path d="'+wedge(s.__a, s.__a+step, 46)+'" fill="#D9934A"/><path d="'+wedge(s.__a, s.__a+step, 40)+'" fill="#FFD66B"/>'+DOTS(s.__a, s.__a+step)+'</svg>'; s.style.visibility = "hidden"; },
+    say:function(){ return [placed===n ? "A whole pizza!" : k]; }, pick:function(kk){ return [kk==="x" ? "Hmm" : kk]; },
+    done:function(){ plate.classList.add("s72-yay"); }});
+}
+
+/* ---------- ages 4-5: fair or not fair ---------- */
+function fair(area, c){
+  var n = c.t>.5 ? 3 : 2, ev = shuffle([2, 3, 4, 6, 8].slice(0, c.t>.5 ? 5 : 3)).slice(0, n), un = shuffle(UNEVEN.slice()).slice(0, n), items = [];
+  ev.forEach(function(x, i){ var p = el("button", "s72-pc s95-pz", pizza(even(x), [])); p.type = "button"; p.__k = "fair"; p.dataset.k = "fair"; p.__w = x+" equal slices"; p.__mini = pizza(even(x), []); p.setAttribute("aria-label", p.__w); p.dataset.say = "equal"; items.push(p); });
+  un.forEach(function(a, i){ var p = el("button", "s72-pc s95-pz", pizza(a, [])); p.type = "button"; p.__k = "unfair"; p.dataset.k = "unfair"; p.__w = "slices that are not the same size"; p.__mini = pizza(a, []); p.setAttribute("aria-label", p.__w); p.dataset.say = "not equal"; items.push(p); });
+  G.tag = "math.fractions";
+  var q = "Fair or not fair?"; setPrompt(q, "Fair means every slice is the same size, so everyone gets the same."); H.sayFirst([q, "Are all the slices the same size?"]);
+  var row = el("div", "field s74-bins s95-bins");
+  var bins = [["fair", "Fair: same size", "#4DB35A"], ["unfair", "Not fair", "#E7466B"]].map(function(b){ var x = el("button", "s74-bin s95-box s95-"+b[0], '<b class="s95-bl" style="color:'+b[2]+'">'+b[1]+'</b><span class="s74-in"></span>'); x.type = "button"; x.__k = b[0]; x.dataset.k = b[0]; x.setAttribute("aria-label", b[1]); row.appendChild(x); return x; });
+  var tray = el("div", "s72-tray"); shuffle(items).forEach(function(p, i){ p.style.animationDelay = (i*0.06)+"s"; tray.appendChild(p); });
+  area.appendChild(row); area.appendChild(tray);
+  V.sortInto(bins, items, {box:row, hint:"Look at each slice. Are they all the same size?", wrong:function(p){ return p.__k==="fair" ? "Look again: all the slices are the same size. That's fair!" : "Look again: some slices are bigger. That's not fair!"; },
+    mini:function(p){ return p.__mini; }, say:function(p){ return [p.__k==="fair" ? "Fair!" : "Not fair!"]; }, next:function(l){ return l===1 ? "One more!" : l+" more!"; }, done:function(){ row.classList.add("s72-yay"); }});
+}
+
+/* ---------- ages 6-7: top the pizza ---------- */
+function topping(area, c){
+  var b = pick(c.t>.5 ? [3, 4, 6, 8] : [2, 3, 4]), a = rand(1, b-1), on = [];
+  G.tag = "math.fractions";
+  var q = "Put pepperoni on "+frWord(a, b)+" of the pizza!";
+  setPrompt('Put pepperoni on <span class="s95-fr">'+frHTML(a, b)+'</span> of the pizza!', "Tap slices to add or take off pepperoni. Then tap Done."); H.sayFirst([q]);
+  var f = el("div", "field s95-top"), wrap = el("div", "s95-big"); f.appendChild(wrap); area.appendChild(f);
+  function draw(){ var angs = even(b), h = '<svg viewBox="0 0 100 100" role="group" aria-label="Pizza with '+b+' slices"><circle cx="50" cy="50" r="46" fill="#D9934A"/><circle cx="50" cy="50" r="40" fill="#FFD66B"/>';
+    angs.forEach(function(a0, i){ var a1 = a0+360/b; h += '<g class="s95-sl'+(on.indexOf(i)>=0 ? " on" : "")+'" data-i="'+i+'" role="button" tabindex="0" aria-pressed="'+(on.indexOf(i)>=0)+'" aria-label="Slice '+(i+1)+'"><path d="'+wedge(a0, a1, 40)+'" fill="transparent"/>'+(on.indexOf(i)>=0 ? DOTS(a0, a1) : "")+'</g>'; });
+    angs.forEach(function(a0){ var e = pt(a0, 46); h += '<path d="M50 50L'+e[0]+' '+e[1]+'" stroke="#8A5524" stroke-width="2.4" pointer-events="none"/>'; });
+    wrap.innerHTML = h+'</svg>'; }
+  function tog(i){ if(G.locked) return; var j = on.indexOf(i); if(j>=0) on.splice(j, 1); else on.push(i); draw(); try{ sfx.tap(on.length); }catch(e){} H.sayFirst([String(on.length)]); }
+  wrap.addEventListener("click", function(e){ var g = e.target.closest(".s95-sl"); if(g) tog(+g.dataset.i); });
+  wrap.addEventListener("keydown", function(e){ if(e.key!=="Enter" && e.key!==" ") return; var g = e.target.closest(".s95-sl"); if(g){ e.preventDefault(); tog(+g.dataset.i); } });
+  draw();
+  var row = el("div", "c70-row"), done = el("button", "btn btn-go c70-done", "Done!"); done.type = "button"; row.appendChild(done); area.appendChild(row);
+  done.addEventListener("click", function(){ if(G.locked) return; if(on.length===a){ f.classList.add("s72-yay"); answer(true, done); return; } answer(false, null);
+    setPrompt(on.length ? "You topped "+on.length+" of "+b+" slices. That's "+frWord(on.length, b)+". We need "+frWord(a, b)+"." : "Tap some slices to add pepperoni!", "The bottom number is all the slices. The top number is how many get pepperoni."); });
+  window.__s95 = {a:a, b:b};
+}
+ENGINES.fractions = function(area, c){
+  if(c.a<=3 && c.round%2===0) return c.a===1 ? whole(area, c) : c.a===2 ? fair(area, c) : topping(area, c);
+  return OLD.apply(this, arguments);
+};
+window.__v95 = {whole:whole, fair:fair, topping:topping, pizza:pizza};
+})();
+/* v95 end */
 
 })();
 </script>
