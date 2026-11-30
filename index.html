@@ -26896,5 +26896,221 @@ html body.ffkgame header.top{position:relative!important;top:0!important}
 })();
 </script>
 
+
+<style>/* v118 start */
+/* v118: new home page (option C, owner 2026-11-30): 3D friends + 8 big buttons + age picker, Kingdom banner, popular games, one grown-up box */
+#v-home.h118on > .wrap > section.ef,#v-home.h118on .ai65,#v-home.h118on #bnHome,#v-home.h118on .feat,#v-home.h118on .favs,
+#v-home.h118on #efGrown,#v-home.h118on > .wrap > .hero,#v-home.h118on > .wrap > .trust,#v-home.h118on .ef-grown,#v-home.h118on > section.band{display:none!important}
+.h118{max-width:1180px;margin:6px auto 0}
+.h118-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start}
+.h118-stage{position:relative;height:420px;border-radius:30px;overflow:hidden;background:linear-gradient(#8FD0FF 0%,#C9ECFF 55%,#EFFFF1 100%);box-shadow:0 6px 0 rgba(23,59,64,.10)}
+.h118-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:pointer}
+.h118-fall{position:absolute;left:50%;bottom:30px;width:min(260px,62%);transform:translateX(-50%)}
+.h118-fall svg{width:100%;height:auto;display:block}
+.h118-stage.live .h118-fall{display:none}
+.h118-bub{position:absolute;left:16px;top:16px;z-index:2;max-width:min(330px,78%);background:#fff;border-radius:22px;padding:10px 16px;font:800 18px/1.2 var(--display,"Grandstander",system-ui);color:var(--ink,#173B40);box-shadow:0 5px 0 rgba(23,59,64,.12);pointer-events:none}
+.h118-bub::after{content:"";position:absolute;left:30px;bottom:-11px;border:11px solid transparent;border-top-color:#fff;border-bottom:0}
+.h118-bub.pop{animation:h118pop .35s ease}
+@keyframes h118pop{0%{transform:scale(.86)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.h118-right{display:flex;flex-direction:column;gap:12px;min-width:0}
+.h118-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.h118-top h2{margin:0;font:900 clamp(24px,2.6vw,32px)/1.1 var(--display,"Grandstander",system-ui);color:var(--ink,#173B40)}
+.h118-top .ef-find{margin:0}
+.h118-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.h118-tile{display:grid;justify-items:center;gap:6px;padding:14px 6px 12px;border-radius:22px;background:var(--tb);color:var(--ink,#173B40);text-decoration:none;font:800 16px/1.15 var(--display,"Grandstander",system-ui);box-shadow:0 5px 0 var(--ts);transition:transform .15s;text-align:center}
+.h118-tile:hover,.h118-tile:focus-visible{transform:translateY(-3px)}
+.h118-tile:active{transform:translateY(3px);box-shadow:0 2px 0 var(--ts)}
+.h118-tile i{font-style:normal;font-size:40px;line-height:1}
+.h118-age{background:rgba(255,255,255,.75);border-radius:20px;padding:10px 12px}
+.h118-age h3{margin:0 0 8px;font:800 15px/1.2 var(--display,"Grandstander",system-ui);color:var(--ink,#173B40)}
+.h118-age .ef-agerow{margin:0}
+.h118 .k117home{margin:18px 0 0}
+.h118-pop{margin-top:22px}
+.h118-ph{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px}
+.h118-ph h2{margin:0;font:900 26px/1.1 var(--display,"Grandstander",system-ui);color:var(--ink,#173B40)}
+.h118-ph a{font-weight:700;color:var(--sky,#3E9BDB);text-decoration:none;white-space:nowrap}
+.h118-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.h118-g{display:block;background:#fff;border-radius:18px;overflow:hidden;text-decoration:none;color:var(--ink,#173B40);box-shadow:0 4px 0 var(--pond-deep,#BFE6DF);transition:transform .15s}
+.h118-g:hover,.h118-g:focus-visible{transform:translateY(-3px) rotate(-.6deg)}
+.h118-g span{display:block;aspect-ratio:5/4;background:var(--bg)}
+.h118-g img{width:100%;height:100%;object-fit:cover;display:block}
+.h118-g b{display:block;padding:8px 10px 10px;font:700 14px/1.25 var(--body,"Lexend",system-ui)}
+.h118-grown{margin:22px 0 10px;background:#fff;border-radius:26px;padding:22px 24px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.h118-grown h1{margin:0 0 4px;font:900 clamp(22px,2.4vw,28px)/1.15 var(--display,"Grandstander",system-ui);color:var(--ink,#173B40)}
+.h118-grown h1 .hop{display:inline}
+.h118-grown .eyebrow{margin:0 0 6px}
+.h118-facts{list-style:none;padding:0;margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-size:15px}
+.h118-facts li{position:relative;padding-left:24px}
+.h118-facts li::before{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--leaf,#4DB35A);box-shadow:inset 0 0 0 4px #CFF0B5}
+.h118-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px}
+.h118-links a{color:var(--ink-soft,#4C6B6F);font-weight:600}
+.h118-prices{display:grid;gap:8px}
+.h118-prices div{display:flex;justify-content:space-between;align-items:center;border:2px solid var(--line,#CFE3E0);border-radius:14px;padding:8px 14px;font-weight:600;font-size:15px}
+.h118-prices div b{font:900 20px/1 var(--display,"Grandstander",system-ui);font-variant-numeric:tabular-nums}
+.h118-prices p{margin:0;display:flex;gap:10px;flex-wrap:wrap}
+.h118-prices p a{flex:1;text-align:center;justify-content:center}
+@media (max-width:980px){
+  .h118-hero{grid-template-columns:1fr}
+  .h118-stage{height:330px}
+  .h118-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .h118-stage{height:270px;border-radius:24px}
+  .h118-bub{font-size:15px;padding:8px 12px}
+  .h118-tiles{gap:8px}
+  .h118-tile{font-size:13px;padding:10px 2px;border-radius:18px}
+  .h118-tile i{font-size:30px}
+  .h118-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .h118-grown{grid-template-columns:1fr;padding:18px}
+  .h118-facts{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.h118-tile,.h118-g{transition:none}.h118-bub.pop{animation:none}}
+</style>
+<script>
+/* v118: new home page (option C, owner 2026-11-30): 3D friends + 8 big buttons + age picker, Kingdom banner, popular games, one grown-up box */
+(function(){
+var home = document.getElementById("v-home"), wrap = home && home.querySelector(".wrap");
+if(!wrap || home.querySelector(".h118")) return;
+function el(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html != null) e.innerHTML = html; return e; }
+var TILES = [
+  ["Games", "🎮", "#lessons", "Let's play games!", "#FFF1D2", "#F2BF55"],
+  ["Stories", "📖", "#books", "Story time!", "#EEE4FF", "#A98BE3"],
+  ["Bedtime", "🌙", "#books", "Bedtime stories. Sweet dreams!", "#DDE3FF", "#8A96E0", "night"],
+  ["Color", "🎨", "#colorbook", "Let's color!", "#FFE0EA", "#EE8BAA"],
+  ["Math", "🔢", "#world-count-2", "Let's do math!", "#E7F8DE", "#86C76B", 0, "count"],
+  ["Letters", "🔤", "#world-letters-2", "Letter Pond", "#DDF0FF", "#7DB9E8", 0, "letters"],
+  ["Music", "🎵", "#world-music-2", "Let's make music!", "#FFE6DA", "#F0A070", 0, "music"],
+  ["Kingdom", "🏰", "#kingdom", "Pip's Kingdom Adventure", "#F1E9FB", "#B48CF0"]
+];
+var sec = el("section", "h118"); sec.setAttribute("aria-labelledby", "h118T");
+var hero = el("div", "h118-hero");
+var stage = el("div", "h118-stage");
+stage.innerHTML = '<div class="h118-bub" aria-live="polite">Ribbit! What should we play?</div><div class="h118-fall" aria-hidden="true"><svg viewBox="0 0 120 100"><use href="#pip"/></svg></div>';
+var right = el("div", "h118-right");
+var top = el("div", "h118-top", '<h2 id="h118T">What do you want to play?</h2>');
+var find = wrap.querySelector(".ef-find"); if(find) top.appendChild(find);
+var tiles = el("div", "h118-tiles");
+TILES.forEach(function(t){
+  var a = el("a", "h118-tile", '<i aria-hidden="true">' + t[1] + '</i>' + t[0]);
+  a.href = t[2]; a.setAttribute("data-hsay", t[3]); a.style.setProperty("--tb", t[4]); a.style.setProperty("--ts", t[5]);
+  if(t[6]) a.setAttribute("data-bktab", t[6]); if(t[7]) a.setAttribute("data-efw", t[7]);
+  tiles.appendChild(a);
+});
+right.appendChild(top); right.appendChild(tiles);
+var ages = document.getElementById("efAgeRow");
+if(ages){ var ab = el("div", "h118-age", '<h3>How old are you?</h3>'); ab.appendChild(ages); right.appendChild(ab); }
+hero.appendChild(stage); hero.appendChild(right); sec.appendChild(hero);
+var kingAt = el("div", "h118-king"); sec.appendChild(kingAt);
+
+/* popular games (the 3D games kids pick most) */
+var C = window.__T3COVER || {};
+var POP = [["t3kart", "Letter Kart Rally", "#FFF3C4"], ["t3snake", "Hungry Snake ABC 123", "#E7F8D8"], ["t3dress", "Princess Dress-Up Closet", "#FCE6F4"],
+           ["t3pop", "Balloon Pop Party", "#F1E6FF"], ["t3shape", "Shape Buddies", "#E4F6D9"], ["t3bath", "Bubble Bath Ducks", "#DDF3FB"]].filter(function(g){ return C[g[0]]; });
+if(POP.length){
+  var pop = el("div", "h118-pop", '<div class="h118-ph"><h2>Popular games</h2><a href="#lessons">See all games</a></div>');
+  var row = el("div", "h118-row");
+  POP.forEach(function(g){ var a = el("a", "h118-g", '<span><img src="' + C[g[0]] + '" alt="" decoding="async" loading="lazy"></span><b>' + g[1] + '</b>');
+    a.href = "#world-" + g[0] + "-2"; a.setAttribute("data-hsay", g[1]); a.style.setProperty("--bg", g[2]); row.appendChild(a); });
+  pop.appendChild(row); sec.appendChild(pop);
+}
+
+/* one box for grown-ups (keeps the page's only h1) */
+var grown = el("div", "h118-grown");
+var left = el("div", "", '<p class="eyebrow">For grown-ups</p>');
+var h1 = wrap.querySelector(".hero h1"); if(h1) left.appendChild(h1); else left.appendChild(el("h1", "", "Little minds jump into big ideas."));
+left.insertAdjacentHTML("beforeend", '<ul class="h118-facts"><li>80+ learning games, ages 2 to Grade 4</li><li>Every question is read out loud</li><li>Pip\'s Path shows what they learned</li><li>Level 1 of every game is free</li></ul>' +
+  '<div class="h118-links"><a href="#parents">Progress and settings</a><a href="#printables">Printables</a><a href="#faq">Questions</a></div>');
+var right2 = el("div", "h118-prices", '<div>Monthly <b>$9.99</b></div><div>Yearly <b>$79.99</b></div><div>Family, up to 4 kids <b>$99.99</b></div>' +
+  '<p><a class="btn btn-go" href="#pricing">See plans</a><a class="btn btn-soft" href="#account">Sign in</a></p>');
+grown.appendChild(left); grown.appendChild(right2); sec.appendChild(grown);
+
+wrap.insertBefore(sec, wrap.firstChild);
+home.classList.add("h118on");
+/* the Kingdom banner (v117) can be made after this runs: move it under the big buttons whenever it shows up */
+function placeKing(){ var k = home.querySelector(".k117home"); if(k && k.parentNode !== kingAt){ kingAt.appendChild(k); } return !!k; }
+if(!placeKing() && window.MutationObserver){ var kmo = new MutationObserver(function(){ if(placeKing()) kmo.disconnect(); }); kmo.observe(home, {childList:true, subtree:true}); }
+
+/* ---------- the 3D stage: Pip, Ruby and Leo on a little island (one three.js via T3.load) ---------- */
+var bub = stage.querySelector(".h118-bub"), sayN = 0;
+function say(t){ bub.textContent = t; bub.classList.remove("pop"); void bub.offsetWidth; bub.classList.add("pop"); }
+var LINES = {pip:["Hi! I'm Pip. What do you want to do today?", "Let's play games!"], girl:["Story time!", "Let's color!"], boy:["Let's do math!", "Let's make music!"]};
+var T3 = window.__v53 && window.__v53.T3;
+var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var started = false, T = null, R = null, scene, cam, world, bob = [], chars = [], seen = false, raf = 0, clock, ray, v2;
+var FURL = "/assets/vendor/GLTFLoader-r128.js", FL = null;
+function loader(){ if(T.GLTFLoader) return Promise.resolve(); if(!FL) FL = new Promise(function(res, rej){ var s = document.createElement("script"); s.src = FURL; s.async = true;
+  s.onload = function(){ if(T.GLTFLoader) res(); else { FL = null; rej(); } }; s.onerror = function(){ FL = null; rej(); }; document.head.appendChild(s); }); return FL; }
+function lin(c){ return new T.Color(c).convertSRGBToLinear(); }
+function mat(c, r){ return new T.MeshStandardMaterial({color:lin(c), roughness:r == null ? .85 : r}); }
+function build(){
+  var small = innerWidth < 760;
+  try{ R = new T.WebGLRenderer({antialias:!small, alpha:true, powerPreference:"low-power"}); }catch(e){ return; }
+  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, small ? 1.35 : 1.6)); R.outputEncoding = T.sRGBEncoding;
+  R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap;
+  stage.insertBefore(R.domElement, stage.firstChild);
+  scene = new T.Scene(); cam = new T.PerspectiveCamera(36, 1, .1, 100);
+  scene.add(new T.HemisphereLight(0xffffff, 0x9fd39a, 1.05));
+  var sun = new T.DirectionalLight(0xffffff, .9); sun.position.set(3, 7, 5); sun.castShadow = true; sun.shadow.mapSize.set(small ? 512 : 1024, small ? 512 : 1024);
+  var sc = sun.shadow.camera; sc.left = -5; sc.right = 5; sc.top = 5; sc.bottom = -5; scene.add(sun);
+  world = new T.Group(); scene.add(world);
+  var isl = new T.Mesh(new T.CylinderGeometry(4.2, 3.6, .7, 48), mat(0x8ED36F)); isl.position.y = -.35; isl.receiveShadow = true; world.add(isl);
+  var dirt = new T.Mesh(new T.CylinderGeometry(3.6, 2.2, 1.1, 48), mat(0xC98A55)); dirt.position.y = -1.2; world.add(dirt);
+  var pond = new T.Mesh(new T.CircleGeometry(1, 40), mat(0x66C3EE, .3)); pond.rotation.x = -Math.PI/2; pond.position.set(0, .01, -1.35); pond.receiveShadow = true; world.add(pond);
+  for(var i=0;i<3;i++){ var pad = new T.Mesh(new T.CircleGeometry(.22, 20), mat(0x4DB35A)); pad.rotation.x = -Math.PI/2; pad.position.set(-.5 + i*.5, .02, -1.4 + (i%2)*.35); world.add(pad); }
+  [[-3.1, -1.4, 1.2], [3.0, -1.7, 1.35], [-2.4, -2.6, .95], [2.2, -2.8, .9]].forEach(function(t){ var g = new T.Group(), s = t[2];
+    var tr = new T.Mesh(new T.CylinderGeometry(.1*s, .14*s, .8*s, 10), mat(0x9A6A44)); tr.position.y = .4*s; tr.castShadow = true; g.add(tr);
+    var tp = new T.Mesh(new T.SphereGeometry(.55*s, 20, 16), mat(0x56C25E)); tp.position.y = 1.1*s; tp.castShadow = true; g.add(tp); g.position.set(t[0], 0, t[1]); world.add(g); });
+  [[0xFFC83A, "box", -2.6, 1.2], [0xE7466B, "ball", 2.7, 1.0], [0x3E9BDB, "box", 2.2, 2.0], [0x8C5BD6, "ball", -2.0, 2.2], [0xFF7F3F, "cone", -3.0, .2]].forEach(function(t, i){
+    var g = t[1] === "box" ? new T.BoxGeometry(.42, .42, .42) : t[1] === "ball" ? new T.SphereGeometry(.24, 24, 18) : new T.ConeGeometry(.24, .5, 20);
+    var m = new T.Mesh(g, mat(t[0], .45)); m.position.set(t[2], .25, t[3]); m.rotation.y = i; m.castShadow = true; world.add(m); bob.push(m); });
+  clock = new T.Clock(); ray = new T.Raycaster(); v2 = new T.Vector2();
+  stage.classList.add("live");
+  size(); if(window.ResizeObserver) new ResizeObserver(size).observe(stage); else addEventListener("resize", size);
+  R.domElement.addEventListener("pointerdown", tap);
+  wake();
+  loader().then(function(){
+    [["girl", -1.25, .6, .35], ["pip", 0, .2, 0], ["boy", 1.25, .6, -.35]].forEach(function(s){
+      new T.GLTFLoader().load("meshy/" + s[0] + ".glb", function(gl){
+        var m = gl.scene; m.traverse(function(o){ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; } });
+        m.position.set(s[1], 0, s[2]); m.rotation.y = s[3]; if(s[0] === "pip") m.scale.setScalar(1.15); world.add(m);
+        var mix = new T.AnimationMixer(m), clip = function(k){ return T.AnimationClip.findByName(gl.animations, k); };
+        var cut = function(k, a, z){ var c = clip(k); return c ? T.AnimationUtils.subclip(c, k + "_" + a, Math.round(a*30), Math.round(z*30), 30) : null; };
+        var A = {}, rest = cut("idle", 0, .55), wv = cut("wave", 0, 3.4), ch = cut("jump", 0, 2.4);
+        if(rest){ A.idle = mix.clipAction(rest); A.idle.setLoop(T.LoopPingPong, Infinity); A.idle.play(); }
+        if(wv) A.wave = mix.clipAction(wv); if(ch) A.cheer = mix.clipAction(ch);
+        chars.push({n:s[0], m:m, mix:mix, A:A, busy:0}); wake();
+      }, null, function(){});
+    });
+  }, function(){});
+}
+function act(c, k){ var a = c.A[k]; if(!a || c.busy > 0) return; a.reset(); a.setLoop(T.LoopOnce, 1); a.clampWhenFinished = true;
+  if(c.A.idle) c.A.idle.crossFadeTo(a, .25, false); a.play(); c.busy = a.getClip().duration; c.cur = a; wake(); }
+function size(){ if(!R) return; var w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return; R.setSize(w, h, false); cam.aspect = w/h;
+  var narrow = w/h < 1.15; cam.fov = narrow ? 40 : 36; cam.position.set(0, 2.3, narrow ? 10.2 : 7.6); cam.lookAt(0, .75, 0); cam.updateProjectionMatrix(); paint(); }
+function hit(e){ var b = R.domElement.getBoundingClientRect(); v2.set((e.clientX - b.left)/b.width*2 - 1, -(e.clientY - b.top)/b.height*2 + 1); ray.setFromCamera(v2, cam);
+  for(var i=0;i<chars.length;i++) if(ray.intersectObject(chars[i].m, true).length) return chars[i]; return null; }
+function tap(e){ var c = hit(e); if(!c) return; var L = LINES[c.n] || LINES.pip, t = L[(sayN++) % L.length];
+  stage.setAttribute("data-hsay", t); say(t); act(c, c.n === "pip" ? "cheer" : "wave"); }
+/* the shared voice speaks a tapped friend's line (it reads data-hsay on click) */
+stage.addEventListener("click", function(){ setTimeout(function(){ stage.removeAttribute("data-hsay"); }, 0); });
+function pipDo(k, t){ if(t) say(t); for(var i=0;i<chars.length;i++) if(chars[i].n === "pip") act(chars[i], k); }
+tiles.addEventListener("pointerenter", function(e){ var a = e.target.closest && e.target.closest(".h118-tile"); if(a) pipDo("wave"); }, true);
+tiles.addEventListener("click", function(e){ var a = e.target.closest(".h118-tile"); if(a) pipDo("cheer", a.getAttribute("data-hsay")); });
+function should(){ return seen && !document.hidden && stage.offsetParent !== null; }
+function frame(){ var dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime;
+  if(!reduce){ world.rotation.y = Math.sin(t*.25)*.12; bob.forEach(function(m, i){ m.position.y = .25 + Math.abs(Math.sin(t*1.6 + i))*.12; m.rotation.y += dt*.6; }); }
+  chars.forEach(function(c){ c.mix.update(dt); if(c.busy > 0){ c.busy -= dt; if(c.busy <= 0 && c.A.idle){ c.cur.crossFadeTo(c.A.idle.reset().play(), .35, false); } } });
+  R.render(scene, cam); }
+function paint(){ if(R && scene) R.render(scene, cam); }
+function loop(){ raf = 0; if(!should()) return; frame(); var busy = chars.some(function(c){ return c.busy > 0; }); if(!reduce || busy) raf = requestAnimationFrame(loop); }
+function wake(){ if(!raf && R) raf = requestAnimationFrame(loop); }
+document.addEventListener("visibilitychange", wake); addEventListener("hashchange", function(){ setTimeout(wake, 60); });
+function go(){ if(started || !T3) return; started = true; T3.load().then(function(three){ T = three; try{ build(); }catch(e){ if(window.console) console.warn("v118", e); } }, function(){}); }
+if("IntersectionObserver" in window) new IntersectionObserver(function(es){ seen = es[0].isIntersecting; if(seen){ go(); wake(); } }, {rootMargin:"120px"}).observe(stage);
+else { seen = true; go(); }
+window.__v118 = {say:say, pip:pipDo, chars:chars};
+})();
+/* v118 end */</script>
+
 </body>
 </html>
