@@ -27822,6 +27822,7 @@ window.__v118 = {say:say, pip:pipDo, chars:chars};
 
 
 
+
 <style>/* v118b start */
 /* v118b: home first screen in the style the owner picked (2026-12-06): big 3D Pip in a pastel rainbow sky, clear headline, 8 subject icons, PLAY FREE + EXPLORE FOR PARENTS. Hides v118's hero; keeps the rows below. */
 #v-home.h118bon .h118-hero{display:none!important}
@@ -28134,7 +28135,8 @@ function build(){
       holder.add(m);
       var mix = new T.AnimationMixer(m), clip = function(n){ return T.AnimationClip.findByName(gl.animations, n); };
       var cut = function(n, a, z){ var c = clip(n); return c ? T.AnimationUtils.subclip(c, n + "_" + a, Math.round(a*30), Math.round(z*30), 30) : null; };
-      var A = {}, rest = cut("idle", 0, .55), wv = cut("wave", 0, 3.4), jp = cut("jump", 0, 2.4);
+      /* the wave clip first leans far to the side (0 to 1.7 s); use only the friendly hand wave after it */
+      var A = {}, rest = cut("idle", 0, .55), wv = cut("wave", 1.72, 3.4), jp = cut("jump", 0, 2.4);
       if(rest){ A.idle = mix.clipAction(rest); A.idle.setLoop(T.LoopPingPong, Infinity); A.idle.play(); }
       if(wv) A.wave = mix.clipAction(wv); if(jp) A.jump = mix.clipAction(jp);
       P = {m:m, mix:mix, A:A, busy:0, next:null, cur:null};
@@ -28154,9 +28156,10 @@ function measure(m){ m.updateMatrixWorld(true); var lo = new T.Vector3(1e9, 1e9,
     for(var i=0;i<pos.count;i+=st){ v.fromBufferAttribute(pos, i); if(o.isSkinnedMesh && o.boneTransform) o.boneTransform(i, v); v.applyMatrix4(o.matrixWorld); lo.min(v); hi.max(v); } });
   return {h:hi.y - lo.y, minY:lo.y, cx:(lo.x + hi.x)/2, cz:(lo.z + hi.z)/2}; }
 function act(k, then, soft){ if(!P) return; var a = P.A[k]; if(!a){ if(then) act(then); return; } if(P.busy > 0){ if(!soft && !P.next) P.next = k; return; }
-  a.reset(); a.setLoop(T.LoopOnce, 1); a.clampWhenFinished = true;
+  var reps = k === "wave" ? 2 : 1; /* wave forward then back: about 3.4 s of waving */
+  a.reset(); a.setLoop(reps > 1 ? T.LoopPingPong : T.LoopOnce, reps); a.clampWhenFinished = true;
   var from = P.cur && P.cur !== a ? P.cur : P.A.idle; if(from && from !== a) from.crossFadeTo(a, .25, false); a.play();
-  P.busy = a.getClip().duration; P.cur = a; P.next = then || null; wake(); }
+  P.busy = a.getClip().duration*reps; P.cur = a; P.next = then || null; wake(); }
 function size(){ if(!R) return; var w = stage.clientWidth, h = stage.clientHeight; if(!w || !h) return; R.setSize(w, h, false); cam.aspect = w/h;
   var vf = 2*Math.tan(cam.fov*Math.PI/360), d = Math.max((cam.aspect > 1.05 ? 1.72 : 1.9)/vf, 1.35/(vf*cam.aspect));
   cam.position.set(0, .64 + d*.12, d); cam.lookAt(0, .56, 0); cam.updateProjectionMatrix();
