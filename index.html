@@ -22558,6 +22558,21 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 window.__v119 = {IDS:IDS, CLIENTS:CLIENTS, makeupOrder:makeupOrder, hairOrder:hairOrder, gownOrder:gownOrder, runwayQ:runwayQ, RP:RP};
 })();
 /* v120 end */
+/* v121 start */
+(function(){
+var GIRL2 = ["t3dress","t3tea","snowmagic","iceskate","bwear","bbows","bface"];
+function g2(){ try{ return !!(G && GIRL2.indexOf(G.id)>=0 && /^#play-/.test(location.hash)); }catch(e){ return false; } }
+var GONLY = 0;
+if(typeof vPacks==="function"){ var P0 = vPacks; vPacks = function(g){ var out = P0(g); try{ if(g && GIRL2.indexOf(g.id)>=0 && VP.man){ ["g_shared", "g_"+g.id+"-"+g.band].forEach(function(p){ if(VP.man.packs[p] && out.indexOf(p)<0) out.push(p); }); } }catch(e){} return out; }; }
+if(typeof vFindKey==="function"){ var F0 = vFindKey; vFindKey = function(k){
+  if(GONLY){ if(!VP.idx) return null; for(var p in VP.idx){ if(p.slice(0,2)!=="g_") continue; var e = VP.idx[p][k]; if(e && VP.buf[p]) return {b:VP.buf[p], s:Math.max(0, e[0]+(VP.off[p]||0)), d:e[1]}; } return null; }
+  return F0(k); }; }
+/* one voice per line: the girl voice when she has every piece of it, else the whole line in the guy voice */
+if(typeof vPlan==="function"){ var L0 = vPlan; vPlan = function(segs){
+  if(g2()){ var r = null; GONLY = 1; try{ r = L0(segs); }catch(e){ r = null; } GONLY = 0; if(r) return r; }
+  return L0(segs); }; }
+})();
+/* v121 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
