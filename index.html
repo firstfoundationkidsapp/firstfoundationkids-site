@@ -4942,6 +4942,84 @@ html.xmas .t3box.snbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 14%,
 @media (max-width:560px){.g119-stage3d{height:40vh;min-height:260px}.g119-a{min-width:76px;font-size:1.2rem}.g119-bar{grid-template-columns:58px 1fr 34px;font-size:.85rem}}
 @media (prefers-reduced-motion:reduce){.g119 *{animation:none!important}}
 /* v120 css end */
+
+/* v130 css start */
+/* ---------- v130: Pip's Busy Farm + Tractor Harvest (farm games) ---------- */
+.t3box.f130box{height:clamp(300px,52vw,430px);background:radial-gradient(60% 40% at 82% 12%,#FFF8D8 0%,rgba(255,248,216,0) 70%),linear-gradient(180deg,#9FDBFF 0%,#D6F0FF 46%,#A6DB8E 46.3%,#8BD16E 100%)}
+.t3box.f130box.f130drive{height:clamp(320px,58vw,440px)}
+@media (max-width:600px){.t3box.f130box{height:clamp(300px,86vw,400px)}.t3box.f130box.f130drive{height:clamp(360px,112vw,480px)}}
+.f130ov{position:absolute;inset:0;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:10px;padding:56px 10px 70px;z-index:2}
+/* flat yard (before or without 3D): picture buttons */
+.f130it{position:relative;width:clamp(74px,20vw,104px);height:clamp(74px,20vw,104px);border:3px solid #fff;border-radius:22px;background:rgba(255,255,255,.85);box-shadow:0 4px 0 rgba(23,59,64,.15);padding:8px;cursor:pointer;animation:s72pop .35s both;display:flex;align-items:center;justify-content:center}
+.f130it svg{width:100%;height:100%}
+.f130emo{font-size:clamp(40px,11vw,58px);line-height:1}
+.f130it.wrong{animation:s72no .4s}
+.f130it.right{border-color:#4DB35A}
+/* 3D on: the same buttons are invisible and ride on the 3D animals and goods */
+.f130on .f130ov{display:block;padding:0;pointer-events:none}
+.f130on .f130it{position:absolute;background:transparent;border:0;box-shadow:none;padding:0;border-radius:26px;pointer-events:auto;animation:none;opacity:1}
+.f130on .f130it>*{opacity:0}
+.f130on .f130it:focus-visible{outline:4px solid #FFC83A}
+.f130on .f130it.right{box-shadow:0 0 0 4px rgba(77,179,90,.75)}
+.f130on .f130it.wrong{animation:none}
+.f130ov.f130done .f130it{pointer-events:none}
+.f130hud{position:absolute;left:8px;top:8px;z-index:3;display:flex;align-items:center;gap:6px;flex-wrap:wrap;max-width:calc(100% - 130px);background:rgba(255,255,255,.92);border:3px solid #173B40;border-radius:16px;padding:5px 9px;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.f130card-h{font:900 14px/1 var(--display,system-ui);color:#7A3E16;text-transform:uppercase;letter-spacing:.04em}
+.f130need{display:inline-flex;align-items:center;gap:3px;padding:2px 6px;border-radius:10px;background:#FFF6E3}
+.f130need svg{width:26px;height:26px}
+.f130need b{font:900 17px/1 var(--display,system-ui);color:#173B40}
+.f130need.ok{background:#D9F5D5}
+.f130need.ok b{color:#2E8A3B}
+.f130yay{animation:s72pop .45s}
+.f130crate{position:absolute;right:8px;bottom:8px;z-index:3;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.92);border:3px solid #173B40;border-radius:16px;padding:4px 8px;max-width:calc(100% - 16px);box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.f130truck{display:block;width:62px;height:38px;flex:none}
+.f130truck svg{width:100%;height:100%}
+.f130load{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font:800 16px/1 var(--body,system-ui);color:#173B40}
+.f130load>b{font:900 22px/1 var(--display,system-ui);color:#E7466B}
+.f130chip{display:inline-flex;width:34px;height:34px;padding:2px;border:2px solid #CFE3E0;border-radius:10px;background:#fff}
+.f130chip svg{width:100%;height:100%}
+button.f130chip{cursor:pointer}
+button.f130chip:hover{border-color:#E7466B}
+.f130sum{display:inline-flex;align-items:center;gap:4px;font:900 20px/1 var(--display,system-ui);color:#173B40;margin-left:4px}
+.f130sum svg{width:22px;height:22px}
+.f130mkt .f130hud{flex-direction:row}
+.f130row{margin-top:12px}
+.f130flatstory{position:absolute;inset:50px 8px 8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;z-index:1}
+.f130fs{display:flex;flex-direction:column;align-items:center;width:clamp(64px,17vw,90px)}
+.f130fs>svg,.f130fs>.f130emo{width:100%;height:auto}
+.f130fs i{display:flex;gap:2px}
+.f130fs i svg{width:16px;height:18px}
+.f130on .f130flatstory,.f130on .f130flatrow{display:none}
+/* tractor */
+.f130lanes{display:none;position:absolute;inset:0;z-index:2;grid-template-columns:1fr 1.15fr 1fr}
+.f130on .f130lanes{display:grid}
+.f130lane{border:0;background:transparent;cursor:pointer;padding:0}
+.f130lane:focus-visible{outline:4px solid #FFC83A;outline-offset:-6px}
+.f130cnt{gap:4px;max-width:none}
+.f130slot{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:3px dashed #9CC79A;background:#F4FBF1;font-style:normal;font-size:20px}
+.f130slot.on{border-style:solid;border-color:#4DB35A;background:#fff;animation:s72pop .3s}
+.f130flatrow{position:absolute;inset:56px 8px 10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;z-index:2}
+.f130crop{width:clamp(86px,22vw,120px);height:clamp(96px,25vw,130px);border:3px solid #fff;border-radius:22px;background:rgba(255,255,255,.88);box-shadow:0 4px 0 rgba(23,59,64,.15);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;animation:s72pop .3s both}
+.f130crop .f130e{font-size:clamp(38px,10vw,54px);line-height:1}
+.f130crop b{font:900 clamp(17px,4.6vw,22px)/1 var(--display,system-ui);color:#173B40;background:#FFF6E3;border-radius:10px;padding:3px 8px}
+.f130crop.wrong{animation:s72no .4s}
+@media (prefers-reduced-motion:reduce){.f130it,.f130crop,.f130slot.on,.f130yay{animation:none}}
+.t3box.f130box.t3hasf .t3cv{width:100% !important}
+.f130box .t3friend{width:18% !important;height:70% !important}
+.f130home{margin:0 0 22px}
+.f130home-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:0 0 12px}
+.f130home-h h2{margin:0;font-size:clamp(22px,2.6vw,30px);color:var(--ink,#173B40)}
+.f130home-h p{margin:0;color:var(--ink-soft,#4b6b70);font-size:15px;flex-basis:100%}
+.f130home-b{background:#3E9A4A;color:#fff;font:900 13px/1 var(--body,system-ui);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 3px 0 rgba(23,59,64,.18)}
+.f130home-r{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.f130hg{display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--ink,#173B40);background:#fff;border-radius:22px;padding:10px;box-shadow:0 6px 0 rgba(23,59,64,.1),0 10px 24px -14px rgba(23,59,64,.4);transition:transform .15s}
+.f130hg:hover{transform:translateY(-3px)}
+.f130hg-a{display:block;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#DDF4D6}
+.f130hg-a img{width:100%;height:100%;object-fit:cover;display:block}
+.f130hg b{font:900 clamp(17px,2vw,21px)/1.15 var(--display,system-ui);padding:4px 4px 0}
+.f130hg small{font-size:14px;color:var(--ink-soft,#4b6b70);padding:0 4px 4px}
+@media (max-width:600px){.f130home-r{gap:10px}.f130hg{padding:7px;border-radius:18px}.f130hg small{font-size:12.5px}}
+/* v130 css end */
 </style>
 </head>
 <body>
@@ -22573,6 +22651,477 @@ if(typeof vPlan==="function"){ var L0 = vPlan; vPlan = function(segs){
   return L0(segs); }; }
 })();
 /* v121 end */
+/* v130 start */
+/* v130: Farm games (owner 2026-12-06: "make farm games"). Two NEW premium 3D games, original designs.
+   Pip's Busy Farm (id farmyard): a real 3D farm yard. Meshy cow, pig, sheep, hen, horse and goat walk around; eggs, milk and wool
+     pop up by the animals; tap them to load Pip's farm truck, then the truck drives to market.
+     Ages 2-3: find the animal (by name or by its sound) and collect N things (counting 1-5).
+     Ages 4-5: fill the truck order (2 or 3 kinds, exact counts, too many is a miss) and farm facts (who gives wool? who can we ride?).
+     Ages 6-7: market math: price board, load the truck to earn exactly N coins (running total hides on high levels), and
+               word problems in the yard (hens x eggs, legs of cows and hens).
+   Tractor Harvest (id tractor): drive Pip's tractor down the field rows (tap a side or a lane, or use the arrow keys) and pick up
+     only the right crops. Ages 2-3 crop names, 4-5 letters and numbers on pumpkins, 6-7 even/odd, skip counting and sums.
+   Every round also works without WebGL (flat picture buttons). 3D uses T3.load() (one three.js, see v63). Misses go through answer(false).
+   Installed with patchnew.py 130 farm130 (needs v53 T3; reads window.__v70 lazily). */
+(function(){
+if(typeof GAMES==="undefined" || typeof ENGINES==="undefined") return;
+var T3x = (typeof T3!=="undefined") ? T3 : (window.__v53 && window.__v53.T3);
+function H(){ return window.__v70 || {}; }
+function reduced(){ return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+/* the recorded guy voice: the first line that is fully recorded, else the first line (device voice) */
+function talk(a){ a = [].concat(a); try{ var hc = H().hasClip; if(hc) for(var i=0;i<a.length;i++) if(hc(a[i])){ say(a[i]); return; } }catch(e){} try{ say(a[0]); }catch(e){} }
+function cap(s){ s = String(s); return s.charAt(0).toUpperCase()+s.slice(1); }
+function V(b, s){ return '<svg viewBox="'+b+'" aria-hidden="true">'+s+'</svg>'; }
+function sx(k, n){ try{ sfx[k](n||0); }catch(e){} }
+function btn(cls, html, label, sayw){ var b = el("button", cls, html); b.type = "button"; if(label) b.setAttribute("aria-label", label); if(sayw) b.dataset.say = sayw; return b; }
+
+/* ===== farm animals ===== */
+var FA = {
+  cow:{snd:"moo", h:1.55, m:"meshy/animals/cow.glb", col:0xFFFFFF, sp:0x2B2B2B, legs:4, e:"🐄"},
+  pig:{snd:"oink", h:1.0, m:"meshy/animals/pig.glb", col:0xFFB3C6, legs:4, e:"🐖"},
+  sheep:{snd:"baa", h:1.3, m:"meshy/farm/sheep.glb", col:0xF7F2E8, legs:4, e:"🐑"},
+  chicken:{snd:"cluck", h:1.0, m:"meshy/farm/chicken.glb", col:0xFFFFFF, legs:2, e:"🐔"},
+  horse:{snd:"neigh", h:1.7, m:"meshy/farm/horse.glb", col:0xB06A3B, legs:4, e:"🐴"},
+  goat:{snd:"maa", h:1.3, m:"meshy/farm/goat.glb", col:0xE9E1D3, legs:4, e:"🐐"}
+};
+var ANS = Object.keys(FA);
+function aPic(n){ try{ if(typeof ANIMALS!=="undefined" && ANIMALS[n] && ANIMALS[n].svg) return ANIMALS[n].svg.replace("<svg", '<svg aria-hidden="true"'); }catch(e){} return '<span class="f130emo" aria-hidden="true">'+FA[n].e+'</span>'; }
+
+/* ===== farm goods (2D icons for the HUD and the no-3D yard) ===== */
+var GOOD = {
+  egg:{one:"egg", many:"eggs", from:"chicken", svg:V("0 0 60 70", '<ellipse cx="30" cy="38" rx="20" ry="26" fill="#FFF4E0" stroke="#173B40" stroke-width="3"/><ellipse cx="22" cy="28" rx="5" ry="8" fill="#fff"/>')},
+  milk:{one:"bottle of milk", many:"bottles of milk", from:"cow", svg:V("0 0 60 80", '<path d="M22 6 H38 V18 L46 30 V72 Q46 76 42 76 H18 Q14 76 14 72 V30 L22 18Z" fill="#fff" stroke="#173B40" stroke-width="3" stroke-linejoin="round"/><rect x="20" y="2" width="20" height="9" rx="3" fill="#3E8EE8" stroke="#173B40" stroke-width="3"/><rect x="14" y="42" width="32" height="16" fill="#9FD3FF"/>')},
+  wool:{one:"ball of wool", many:"balls of wool", from:"sheep", svg:V("0 0 70 64", '<g fill="#F7F2E8" stroke="#173B40" stroke-width="3"><circle cx="22" cy="36" r="14"/><circle cx="46" cy="36" r="14"/><circle cx="34" cy="24" r="14"/><circle cx="34" cy="44" r="14"/></g><path d="M26 30 Q34 36 42 30" stroke="#D8CFC0" stroke-width="3" fill="none"/>')}
+};
+var COIN = V("0 0 40 40", '<circle cx="20" cy="20" r="17" fill="#FFC83A" stroke="#B9851A" stroke-width="3"/><circle cx="20" cy="20" r="11" fill="none" stroke="#E0A526" stroke-width="2.5"/><path d="M15 13 Q20 9 25 13" stroke="#fff" stroke-width="2.5" fill="none" opacity=".8"/>');
+function gName(k, n){ return n===1 ? GOOD[k].one : GOOD[k].many; }
+
+/* ===== 3D: models, shared bits ===== */
+var TT = function(){ return T3x && T3x.T(); };
+var GLB = {}, GLL = null, GURL = "/assets/vendor/GLTFLoader-r128.js";
+function gltf(){ var T = TT(); if(T.GLTFLoader) return Promise.resolve();
+  if(!GLL) GLL = new Promise(function(res, rej){ var old = document.querySelector('script[src="'+GURL+'"]'), done = function(){ T.GLTFLoader ? res() : (GLL = null, rej()); };
+    if(old){ old.addEventListener("load", done); old.addEventListener("error", function(){ GLL = null; rej(); }); setTimeout(function(){ if(T.GLTFLoader) res(); }, 60); return; }
+    var s = document.createElement("script"); s.src = GURL; s.async = true; s.onload = done; s.onerror = function(){ GLL = null; rej(); }; document.head.appendChild(s); });
+  return GLL; }
+/* a model stood on the ground, centred, 1 unit tall (null if it can't load: a clay stand-in is used then) */
+function model(n){
+  if(!GLB[n]) GLB[n] = T3x.load().then(gltf).then(function(){ return new Promise(function(res){ var T = TT();
+    new T.GLTFLoader().load(FA[n].m, function(g){ var m = g.scene;
+      m.traverse(function(o){ if(o.isMesh){ o.castShadow = true; o.receiveShadow = false; if(o.geometry) o.geometry.userData.keep = 1; [].concat(o.material).forEach(function(mt){ mt.userData.keep = 1; if(mt.map){ mt.map.encoding = T.sRGBEncoding; mt.map.anisotropy = 4; } mt.roughness = Math.max(.55, mt.roughness||.6); mt.metalness = 0; }); } });
+      var b = new T.Box3().setFromObject(m), s = b.getSize(new T.Vector3()), k = 1/Math.max(s.y, .01); m.scale.multiplyScalar(k);
+      b.setFromObject(m); var c = b.getCenter(new T.Vector3()); m.position.x -= c.x; m.position.z -= c.z; m.position.y -= b.min.y;
+      var w = new T.Group(); w.add(m); res(w); }, undefined, function(){ res(null); }); }); }, function(){ return null; });
+  return GLB[n]; }
+function clay(n){ var g = T3x.grp(), S = T3x.S(), M = T3x.M, mt = T3x.mat(FA[n].col, {r:.7}), dk = T3x.mat(0x6B4A2B, {r:.7}), bird = n==="chicken";
+  g.add(M(S, mt, 0, bird ? .45 : .55, 0, bird ? .32 : .55, bird ? .32 : .36, bird ? .3 : .34));
+  g.add(M(S, mt, 0, bird ? .82 : .82, bird ? .18 : .5, bird ? .2 : .26));
+  if(bird) g.add(M(S, T3x.mat(0xE8434F), 0, 1.02, .16, .08, .1, .12)); else [-1, 1].forEach(function(a){ [-1, 1].forEach(function(b){ g.add(M(TT() && new (TT().CylinderGeometry)(.07, .07, .4, 10), dk, a*.28, .2, b*.2)); }); });
+  T3x.face(g, bird ? .86 : .86, bird ? .36 : .74, bird ? .4 : .5); var w = T3x.grp(); g.scale.setScalar(1/(bird ? 1.12 : 1.08)); w.add(g); return w; }
+function inst(n, src){ var g = src ? src.clone(true) : clay(n); var w = T3x.grp(); w.add(g); g.scale.multiplyScalar(FA[n].h*1.25); w.userData.an = n; return w; }
+/* 3D goods */
+function good3(k){ var T = TT(), g = T3x.grp(), M = T3x.M, S = T3x.S();
+  if(k==="egg"){ g.add(M(S, T3x.mat(0xF3D3A6, {r:.35}), 0, .27, 0, .2, .27, .2)); }
+  else if(k==="milk"){ g.add(M(new T.CylinderGeometry(.18, .2, .44, 20), T3x.mat(0xFFFFFF, {r:.25}), 0, .24, 0)); g.add(M(new T.CylinderGeometry(.1, .17, .14, 20), T3x.mat(0xFFFFFF, {r:.25}), 0, .52, 0)); g.add(M(new T.CylinderGeometry(.11, .11, .08, 16), T3x.mat(0x3E8EE8, {r:.4}), 0, .62, 0)); g.add(M(new T.CylinderGeometry(.205, .205, .14, 20), T3x.mat(0x9FD3FF, {r:.4}), 0, .26, 0)); }
+  else { var m = T3x.mat(0xF7F2E8, {r:.95}); [[0, .26, 0, .22], [.16, .2, .05, .16], [-.15, .22, .04, .17], [.02, .4, -.02, .15], [0, .2, .16, .15]].forEach(function(p){ g.add(M(S, m, p[0], p[1], p[2], p[3])); }); }
+  g.userData.good = k; return g; }
+function barn(){ var T = TT(), g = T3x.grp(), M = T3x.M, red = T3x.mat(0xD8483B, {r:.7}), wh = T3x.mat(0xFFFFFF, {r:.6}), rf = T3x.mat(0x7A2E27, {r:.7});
+  g.add(M(new T.BoxGeometry(2.8, 1.9, 2.2), red, 0, .95, 0));
+  var s = new T.Shape(); s.moveTo(-1.6, 0); s.lineTo(1.6, 0); s.lineTo(0, 1.25); s.closePath();
+  var r = M(new T.ExtrudeGeometry(s, {depth:2.5, bevelEnabled:false}), rf, 0, 1.9, -1.25); g.add(r);
+  var gab = M(new T.ExtrudeGeometry((function(){ var q = new T.Shape(); q.moveTo(-1.4, 0); q.lineTo(1.4, 0); q.lineTo(0, 1.1); q.closePath(); return q; })(), {depth:.05, bevelEnabled:false}), red, 0, 1.9, 1.08); g.add(gab);
+  g.add(M(new T.BoxGeometry(1.2, 1.3, .08), T3x.mat(0x9A2F25, {r:.7}), 0, .65, 1.12));
+  [[0, .65, 1.17, 1.2, .1], [0, 1.3, 1.17, 1.3, .1], [0, 0, 1.17, 1.3, .1]].forEach(function(p){ g.add(M(new T.BoxGeometry(p[3], p[4], .05), wh, p[0], p[1], p[2])); });
+  var d1 = M(new T.BoxGeometry(1.6, .09, .05), wh, 0, .65, 1.18); d1.rotation.z = .82; g.add(d1); var d2 = M(new T.BoxGeometry(1.6, .09, .05), wh, 0, .65, 1.18); d2.rotation.z = -.82; g.add(d2);
+  g.add(M(new T.BoxGeometry(.6, .5, .05), wh, 0, 2.35, 1.12)); g.add(M(new T.BoxGeometry(.48, .38, .06), T3x.mat(0xFFE08A, {r:.5}), 0, 2.35, 1.14));
+  return g; }
+function truck(){ var T = TT(), g = T3x.grp(), M = T3x.M, bl = T3x.mat(0x3E8EE8, {r:.35}), wd = T3x.mat(0xB57A43, {r:.8}), dk = T3x.mat(0x2B3236, {r:.7});
+  g.add(M(new T.BoxGeometry(2.4, .3, 1.3), dk, 0, .5, 0));
+  g.add(M(new T.BoxGeometry(1.0, .95, 1.25), bl, 1.15, 1.05, 0)); g.add(M(new T.BoxGeometry(.6, .5, 1.27), T3x.mat(0xBFE7FF, {r:.1}), 1.3, 1.25, 0));
+  g.add(M(new T.BoxGeometry(.55, .35, 1.25), bl, 1.85, .78, 0)); g.add(M(T3x.S(), T3x.mat(0xFFF6B0, {e:.4}), 2.13, .82, .42, .07, .1, .12)); g.add(M(T3x.S(), T3x.mat(0xFFF6B0, {e:.4}), 2.13, .82, -.42, .07, .1, .12));
+  g.add(M(new T.BoxGeometry(1.55, .12, 1.3), wd, -.3, .7, 0)); [[-.3, .95, .62, 1.55, .5, .06], [-.3, .95, -.62, 1.55, .5, .06], [-1.05, .95, 0, .06, .5, 1.3]].forEach(function(p){ g.add(M(new T.BoxGeometry(p[3], p[4], p[5]), wd, p[0], p[1], p[2])); });
+  var wh = []; [[1.3, .62], [1.3, -.62], [-.7, .62], [-.7, -.62]].forEach(function(p){ var w = M(new T.CylinderGeometry(.3, .3, .2, 22), dk, p[0], .3, p[1]); w.rotation.x = Math.PI/2; g.add(w); wh.push(w); });
+  g.userData.wheels = wh; g.userData.bed = new T.Vector3(-.3, .78, 0); return g; }
+function tree(g, x, z, k){ var T = TT(), t = T3x.grp(); t.add(T3x.M(new T.CylinderGeometry(.12, .16, .9, 10), T3x.mat(0x8A5A2B, {r:.8}), 0, .45, 0)); var lf = T3x.mat(0x3FA55A, {r:.8});
+  t.add(T3x.M(T3x.S(), lf, 0, 1.25, 0, .62)); t.add(T3x.M(T3x.S(), lf, .32, 1.05, .1, .42)); t.add(T3x.M(T3x.S(), lf, -.3, 1.08, .05, .44)); t.position.set(x, 0, z); t.scale.setScalar(k||1); g.add(t); return t; }
+function hay(g, x, z, r){ var T = TT(), h = T3x.M(new T.CylinderGeometry(.34, .34, .62, 18), T3x.mat(0xF2C95B, {r:.95}), x, .34, z); h.rotation.z = Math.PI/2; h.rotation.y = r||0; g.add(h); return h; }
+/* the farm yard: grass, a dirt yard inside a white fence, barn, trees, hay, a water trough */
+function yard(sc){ var T = TT(), g = T3x.grp(), M = T3x.M;
+  var gr = M(new T.CylinderGeometry(1, 1, .3, 56), T3x.mat(0x8BD16E, {r:.95}), 0, -.15, 0); gr.scale.set(10, 1, 6.6); gr.castShadow = false; g.add(gr);
+  var dt = M(new T.CylinderGeometry(1, 1, .04, 56), T3x.mat(0xE3C58E, {r:1}), 0, .02, .2); dt.scale.set(5.6, 1, 3.1); dt.castShadow = false; g.add(dt);
+  var fm = T3x.mat(0xFFFFFF, {r:.7});
+  for(var i=0;i<34;i++){ var a = i/34*Math.PI*2; if(Math.sin(a)>.55 && Math.abs(Math.cos(a))<.35) continue; var x = Math.cos(a)*6.2, z = .2+Math.sin(a)*3.6; g.add(M(new T.BoxGeometry(.12, .62, .12), fm, x, .31, z));
+    var a2 = (i+1)/34*Math.PI*2; if(Math.sin(a2)>.55 && Math.abs(Math.cos(a2))<.35) continue; var x2 = Math.cos(a2)*6.2, z2 = .2+Math.sin(a2)*3.6, L = Math.hypot(x2-x, z2-z), rl = M(new T.BoxGeometry(L, .08, .06), fm, (x+x2)/2, .45, (z+z2)/2); rl.rotation.y = -Math.atan2(z2-z, x2-x); g.add(rl); }
+  var b = barn(); b.position.set(-5.3, 0, -3.4); b.rotation.y = .35; g.add(b);
+  tree(g, 6.4, -4.2, 1.3); tree(g, 3.6, -5.0, 1.1); tree(g, -8.6, -1.2, 1.2); tree(g, 8.8, -1.6, 1.0); tree(g, -1.2, -5.4, 1.15);
+  hay(g, -3.1, -3.6, .2); hay(g, -2.4, -3.9, -.1); hay(g, -2.75, -3.4, 0).position.y = .9;
+  var tr = M(new T.BoxGeometry(1.4, .32, .5), T3x.mat(0x9A6237, {r:.8}), 2.6, .16, -2.6); g.add(tr); g.add(M(new T.BoxGeometry(1.26, .05, .36), T3x.mat(0x6EC6F0, {r:.2}), 2.6, .3, -2.6));
+  sc.add(g); return g; }
+
+/* ===== the 3D stage with tappable things on top: every item has {btn, obj, hh (height), wr (width per height)} ===== */
+function stage(area, cls, h){
+  var f = textField(area, ""); f.classList.add("t3field", "f130field");
+  var box = el("div", "t3box f130box "+(cls||"")); if(h) box.style.height = h; f.appendChild(box);
+  var ov = el("div", "f130ov"); box.appendChild(ov);
+  return {f:f, box:box, ov:ov, items:[], on:false};
+}
+function place(st){
+  var T = TT(), cam = T3x.LV.cam, cv = T3x.LV.cv; if(!cam || !cv) return;
+  var w = cv.clientWidth || st.box.clientWidth, h = cv.clientHeight || st.box.clientHeight, v = st.v || (st.v = new T.Vector3()), u = st.u || (st.u = new T.Vector3());
+  st.items.forEach(function(it){ if(!it.btn || !it.obj) return; if(it.gone || !it.obj.visible){ it.btn.style.display = "none"; return; } it.btn.style.display = "";
+    var p = it.obj.position, s = it.obj.scale.y; v.set(p.x, p.y, p.z).project(cam); u.set(p.x, p.y + it.hh*s, p.z).project(cam);
+    var x = (v.x*.5+.5)*w, yb = (-v.y*.5+.5)*h, yt = (-u.y*.5+.5)*h, ph = Math.max(it.min||52, (yb-yt)*1.15), pw = Math.max(it.min||52, ph*(it.wr||1));
+    it.btn.style.left = (x-pw/2)+"px"; it.btn.style.top = (yb - (yb-yt)*.5 - ph/2)+"px"; it.btn.style.width = pw+"px"; it.btn.style.height = ph+"px";
+    it.btn.style.zIndex = String(100 + Math.round(v.y*-50)); });
+}
+/* start the 3D scene when three.js and the models are ready; until then (or with no WebGL) the flat buttons are the game */
+function go3D(st, names, build){
+  if(!T3x || !T3x.gl()){ return; }
+  var me = G, rd = G && G.round;
+  T3x.load().then(function(){ return Promise.all(names.map(model)); }).then(function(ms){
+    if(!st.box.isConnected || G!==me || (G && G.round!==rd)) return;
+    var M = {}; names.forEach(function(n, i){ M[n] = ms[i]; });
+    var ok = T3x.live(st.box, function(sc, cam){ var api = build(sc, cam, M) || {}; var tk = api.tick; return {items:[], tick:function(t, rt){ if(tk) tk(t, rt); place(st); }}; });
+    if(ok){ st.on = true; st.box.classList.add("f130on"); var c = st.box.querySelector(".t3cv"); if(c) st.box.insertBefore(c, st.box.firstChild); }
+  }, function(){});
+}
+function aim(cam, wide, lookZ, hi){ var asp = cam.aspect || 1.6, tall = asp<1.05, w = tall ? wide*.73 : asp<1.4 ? wide*.8 : wide;
+  var d = (w*.5)/Math.tan(cam.fov*Math.PI/360)/asp; d = Math.max(d, 9); if(tall) d *= .86; cam.position.set(0, d*(tall ? .8 : hi||.68), d*(tall ? .6 : .74) + (lookZ||0)); cam.lookAt(0, .3, (lookZ||0) + (tall ? -1.3 : -.2)); cam.userData.asp = asp; }
+/* animals walk around the yard: each has a goal spot, walks there with a little hop, waits, picks another */
+var YX = 4.5, YZ = 2.4;
+function inYard(){ var a = Math.random()*Math.PI*2, r = Math.sqrt(Math.random()); return {x:Math.cos(a)*YX*r, z:.3 + Math.sin(a)*YZ*r}; }
+function walker(o, i, slow){ var d = o.userData; d.goal = inYard(); d.wait = Math.random()*2; d.sp = (slow ? .35 : .6)*(o.userData.an==="chicken" ? 1.25 : 1); d.i = i; d.face = o.rotation.y; }
+function walk(o, dt, t, others){ var d = o.userData; if(!d.goal) return; var p = o.position;
+  if(d.hold){ p.y = 0; return; }
+  if(d.wait>0){ d.wait -= dt; p.y = 0; o.children[0].rotation.z = Math.sin(t*2 + d.i)*.03; return; }
+  var dx = d.goal.x - p.x, dz = d.goal.z - p.z, L = Math.hypot(dx, dz);
+  if(L<.15){ d.goal = inYard(); d.wait = 1 + Math.random()*2.5; return; }
+  var vx = dx/L*d.sp*dt, vz = dz/L*d.sp*dt;
+  /* keep a little space between animals */
+  others.forEach(function(q){ if(q===o) return; var ex = p.x - q.position.x, ez = p.z - q.position.z, e = Math.hypot(ex, ez); if(e<1.5 && e>0){ vx += ex/e*.9*dt; vz += ez/e*.9*dt; } });
+  p.x += vx; p.z += vz; var want = Math.atan2(vx, vz), df = Math.atan2(Math.sin(want - d.face), Math.cos(want - d.face)); d.face += df*Math.min(1, dt*5); o.rotation.y = d.face;
+  p.y = Math.abs(Math.sin(t*7 + d.i))*.07; }
+
+/* ================= Pip's Busy Farm ================= */
+var FID = "farmyard";
+/* things on the ground: goods near the animal that makes them */
+function scatter(list, avoid){ var out = [], g = 0; list.forEach(function(k){ var p, ok = false; g = 0;
+  while(!ok && g++<60){ p = {x:(Math.random()*2-1)*4.6, z:.2 + (Math.random()*2-1)*2.5}; ok = (p.x*p.x)/(5.2*5.2) + ((p.z-.2)*(p.z-.2))/(2.9*2.9) < 1 && !(p.x>2.6 && p.z>1.0) && out.concat(avoid||[]).every(function(q){ return Math.hypot(q.x-p.x, q.z-p.z) > .85; }); }
+  out.push(p); }); return out; }
+function hud(st, html){ var h = el("div", "f130hud", html||""); st.box.appendChild(h); return h; }
+function crate(st){ var c = el("div", "f130crate", '<span class="f130truck" aria-hidden="true">'+V("0 0 90 54", '<rect x="4" y="14" width="50" height="24" rx="4" fill="#B57A43" stroke="#173B40" stroke-width="3"/><path d="M54 18 H72 L84 30 V40 H54Z" fill="#3E8EE8" stroke="#173B40" stroke-width="3" stroke-linejoin="round"/><path d="M60 22 H70 L77 30 H60Z" fill="#BFE7FF"/><circle cx="20" cy="42" r="8" fill="#2B3236" stroke="#173B40" stroke-width="2"/><circle cx="70" cy="42" r="8" fill="#2B3236" stroke="#173B40" stroke-width="2"/>')+'</span><span class="f130load"></span>'); st.box.appendChild(c); return c; }
+/* the yard scene: animals (some tappable), goods (tappable), the truck */
+function farmScene(st, o){
+  /* o: {animals:[names], tapA:fn(name, btn) or null, goods:[{k, x, z, btn}], slow, math:{...}} */
+  var names = o.animals.filter(function(n, i, a){ return a.indexOf(n)===i; });
+  go3D(st, names, function(sc, cam, MOD){
+    var T = TT(); yard(sc); cam.fov = 34; aim(cam, 15, .3);
+    var tk = truck(); tk.position.set(3.8, 0, 2.6); tk.rotation.y = -.62; sc.add(tk); st.truck = tk;
+    var an = [];
+    o.animals.forEach(function(n, i){ var m = inst(n, MOD[n]); var nA = o.animals.length, p = o.at && o.at[i] || {x:nA>1 ? -3.4 + i*(6.4/(nA-1)) : 0, z:(i%2 ? 1.1 : -.7) + (Math.random()-.5)*.4}; m.position.set(p.x, 0, p.z); m.rotation.y = (Math.random()-.5)*1.4; sc.add(m); an.push(m);
+      if(!o.still) walker(m, i, o.slow); else { m.userData.goal = null; m.rotation.y = o.face!=null ? o.face : .2; }
+      var it = st.items.filter(function(q){ return q.an===n && !q.obj; })[0]; if(it){ it.obj = m; it.hh = FA[n].h*1.2; it.wr = n==="horse" || n==="cow" ? 1.05 : .95; it.min = 64; } });
+    st.animals = an;
+    st.items.forEach(function(it){ if(!it.good || it.obj) return; var g = good3(it.good); g.position.set(it.x, 0, it.z); g.scale.setScalar(it.done ? .001 : 1.5); g.visible = !it.done; sc.add(g); it.obj = g; it.hh = it.good==="milk" ? .7 : .55; it.wr = 1; it.min = 54; g.userData.pop = performance.now()/1000 + Math.random()*.4; });
+    /* goods already loaded before 3D came: put them on the truck */
+    st.items.forEach(function(it){ if(it.good && it.done) toBed(st, it, true); });
+    var last = 0;
+    return {tick:function(t, rt){ var dt = Math.min(.05, rt - last || 0); last = rt;
+      an.forEach(function(m){ walk(m, dt, rt, an); var a = m.userData.act; if(a){ var k = rt - a.t; if(k<.7){ m.position.y += Math.sin(k/.7*Math.PI)*(a.ok ? .9 : .15); if(!a.ok) m.rotation.y = m.userData.face + Math.sin(k*40)*.2; } else m.userData.act = null; } });
+      st.items.forEach(function(it){ var g = it.obj; if(!g || !it.good) return;
+        if(it.fly){ var k = Math.min(1, (rt - it.fly.t)/.55), a = it.fly.a, b = it.fly.b; g.position.set(a.x + (b.x-a.x)*k, a.y + (b.y-a.y)*k + Math.sin(k*Math.PI)*2.2, a.z + (b.z-a.z)*k); g.rotation.y += .25; g.scale.setScalar(1.5 - .6*k);
+          if(k>=1){ it.fly = null; if(it.landed) it.landed(); } return; }
+        if(!it.done && !it.onBed){ var pk = Math.min(1, Math.max(0, rt - (g.userData.pt || (g.userData.pt = rt + Math.random()*.4)))/.35); g.scale.setScalar(1.5*(pk<1 ? Math.sin(pk*Math.PI*.5)*1.1 : 1)); g.position.y = Math.abs(Math.sin(rt*2.2 + it.x))*.08; } });
+      if(st.drive){ var k2 = rt - st.drive; tk.position.x = 3.8 + Math.max(0, k2)*k2*5; tk.userData.wheels.forEach(function(w){ w.rotation.y += .3; }); }
+      if(cam.userData.asp!==cam.aspect) aim(cam, 15, .3);
+      if(o.tick) o.tick(rt); }};
+  });
+}
+function bedSpot(st){ var n = st.bedN = (st.bedN||0) + 1, i = n-1, r = Math.floor(i/4)%3, c = i%4, y = Math.floor(i/12); return {x:-.85 + c*.36, y:.78 + y*.35, z:-.38 + r*.38}; }
+function toBed(st, it, now){ var T = TT(), tk = st.truck; if(!tk || !it.obj) return; var s = bedSpot(st); it.bed = s;
+  var w = new T.Vector3(s.x, s.y, s.z); tk.localToWorld(w);
+  if(now){ tk.attach ? tk.attach(it.obj) : tk.add(it.obj); it.obj.visible = true; it.obj.position.set(s.x, s.y, s.z); it.obj.scale.setScalar(.85); it.onBed = true; it.gone = true; return; }
+  it.fly = {t:(performance.now() - T3x.LV.t0)/1000, a:it.obj.position.clone(), b:w}; it.gone = true;
+  it.landed = function(){ tk.attach(it.obj); it.obj.position.set(s.x, s.y, s.z); it.obj.scale.setScalar(.85); it.onBed = true; };
+}
+function fromBed(st, it){ if(!it.obj) return; var T = TT(); if(it.onBed && st.truck){ var sc = T3x.LV.sc; sc.attach(it.obj); } it.onBed = false; it.gone = false; it.done = false; it.obj.position.set(it.x, 0, it.z); it.obj.scale.setScalar(1.5); it.obj.rotation.set(0, 0, 0); it.obj.visible = true; st.bedN = Math.max(0, (st.bedN||1)-1); }
+/* a good button: works flat (picture in the yard) and over the 3D good */
+function goodBtn(st, k, i, onTap){ var b = btn("f130it f130good", GOOD[k].svg, GOOD[k].one, GOOD[k].one); b.style.animationDelay = (i*.05)+"s";
+  var it = {btn:b, good:k}; b.addEventListener("click", function(){ if(G.locked || it.done) return; onTap(it); }); st.ov.appendChild(b); st.items.push(it); return it; }
+function animalBtn(st, n, i, onTap){ var b = btn("f130it f130an", aPic(n), n, n); b.dataset.k = n; b.style.animationDelay = (i*.07)+"s"; var it = {btn:b, an:n};
+  b.addEventListener("click", function(){ onTap(it); }); st.ov.appendChild(b); st.items.push(it); return it; }
+function jump(st, n, ok){ (st.animals||[]).forEach(function(m){ if(m.userData.an===n) m.userData.act = {ok:ok, t:(performance.now() - T3x.LV.t0)/1000}; }); }
+function load(st, it, crateEl, after){ it.done = true; sx("tap", st.got||0);
+  if(st.on && it.obj){ toBed(st, it, false); it.btn.style.display = "none"; setTimeout(after, reduced() ? 0 : 560); }
+  else { var f = H().flyTo; if(f) f(it.btn, crateEl, function(){ it.btn.style.visibility = "hidden"; after(); }); else { it.btn.style.visibility = "hidden"; after(); } } }
+function chips(el0, list){ el0.innerHTML = list.map(function(k){ return '<i class="f130chip">'+GOOD[k].svg+'</i>'; }).join(""); }
+
+/* --- ages 2-3: find the animal --- */
+function findA(area, c){
+  var k = c.t<.3 ? 2 : c.t<.65 ? 3 : 4, opts = shuffle(ANS.slice()).slice(0, k), t = pick(opts), bySound = c.t>.4 && Math.random()<.5;
+  G.tag = "science.animals";
+  var q = bySound ? "Who says "+FA[t].snd+"?" : "Where is the "+t+"?";
+  setPrompt(bySound ? cap(FA[t].snd)+"! "+esc(q) : esc(q), "Tap the "+(bySound ? "animal that says "+FA[t].snd : t)+" in the farm yard."); talk([bySound ? cap(FA[t].snd)+"! "+q : q, q]);
+  var st = stage(area, "f130yard");
+  opts.forEach(function(n, i){ animalBtn(st, n, i, function(it){ if(G.locked) return; var ok = n===t; jump(st, n, ok);
+    if(ok){ st.ov.classList.add("f130done"); answer(true, it.btn); } else { answer(false, it.btn); } }); });
+  farmScene(st, {animals:opts, slow:true});
+  window.__f130 = {mode:"find", t:t, st:st};
+}
+/* --- ages 2-3: collect N of one thing --- */
+function collect(area, c){
+  var n = Math.max(1, Math.min(5, Math.round(1 + c.t*3.4 + (Math.random()*1.4 - .5)))), k = pick(["egg","milk","wool"]);
+  G.tag = "math.count";
+  var q = "Collect "+n+" "+gName(k, n)+"!"; setPrompt(esc(q), "Tap each one to put it in Pip's truck. Count as you go!"); talk([q]);
+  var st = stage(area, "f130yard"), cr = crate(st), ld = $(".f130load", cr), got = 0, pos = scatter(new Array(n).join(",").split(","));
+  ld.innerHTML = '<b>0</b> of '+n;
+  pos.forEach(function(p, i){ var it = goodBtn(st, k, i, function(it){ got++; var me = got; load(st, it, cr, function(){ ld.innerHTML = '<b>'+me+'</b> of '+n; talk([String(me)]);
+      if(me===n){ st.drive = (performance.now() - T3x.LV.t0)/1000 + .3; answer(true, null, function(){ return 900; }); } }); }); it.x = p.x; it.z = p.z; });
+  var an = [GOOD[k].from].concat(shuffle(ANS.filter(function(a){ return a!==GOOD[k].from; })).slice(0, 2));
+  farmScene(st, {animals:an, slow:true});
+  window.__f130 = {mode:"collect", n:n, k:k, st:st};
+}
+/* --- ages 4-5: fill the order --- */
+function order(area, c){
+  var kinds = shuffle(["egg","milk","wool"]).slice(0, c.t<.4 ? 2 : 3), need = {}, mx = c.t<.3 ? 3 : c.t<.7 ? 4 : 5;
+  kinds.forEach(function(k){ need[k] = rand(1, mx); });
+  var extra = c.t>.5 ? shuffle(["egg","milk","wool"].filter(function(k){ return kinds.indexOf(k)<0; })).slice(0, 1) : [];
+  G.tag = "math.count";
+  var spoken = "Fill the order! "+kinds.map(function(k){ return need[k]+" "+gName(k, need[k])+"."; }).join(" ");
+  setPrompt("Fill the order!", "Load exactly what the order card says. Not too many!"); talk([spoken]);
+  var st = stage(area, "f130yard"), cr = crate(st), ld = $(".f130load", cr), got = {}, card = hud(st, ""), all = [];
+  kinds.forEach(function(k){ got[k] = 0; });
+  function drawCard(){ card.innerHTML = '<b class="f130card-h">Order</b>'+kinds.map(function(k){ var ok = got[k]===need[k]; return '<span class="f130need'+(ok ? " ok" : "")+'">'+GOOD[k].svg+'<b>'+got[k]+'/'+need[k]+'</b></span>'; }).join(""); }
+  drawCard(); ld.textContent = "";
+  kinds.forEach(function(k){ for(var i=0;i<need[k] + rand(1, 2);i++) all.push(k); }); extra.forEach(function(k){ for(var i=0;i<2;i++) all.push(k); });
+  all = shuffle(all); var pos = scatter(all);
+  all.forEach(function(k, i){ var it = goodBtn(st, k, i, function(it){
+      if(!(k in need)){ answer(false, it.btn); setPrompt("No "+GOOD[k].many+" on this order!", "Look at the order card."); talk(["No "+GOOD[k].many+" on this order!"]); return; }
+      if(got[k]>=need[k]){ answer(false, it.btn); setPrompt("We have enough "+GOOD[k].many+"!", "Look at the order card."); talk(["We have enough "+GOOD[k].many+"!"]); return; }
+      got[k]++; var me = got[k]; drawCard(); load(st, it, cr, function(){ talk([me+" "+gName(k, me)+"."]); if(kinds.every(function(q){ return got[q]===need[q]; })){ card.classList.add("f130yay"); st.drive = (performance.now() - (T3x && T3x.LV.t0 || 0))/1000 + .3; answer(true, null, function(){ return 900; }); } }); });
+    it.x = pos[i].x; it.z = pos[i].z; });
+  var an = kinds.concat(extra).map(function(k){ return GOOD[k].from; }); an = an.concat(shuffle(["pig","horse","goat"]).slice(0, 4 - an.length > 0 ? 4 - an.length : 1));
+  farmScene(st, {animals:an});
+  window.__f130 = {mode:"order", need:need, got:got, st:st};
+}
+/* --- ages 4-5: farm facts --- */
+var FACT = [
+  {q:"Who gives us milk?", a:"cow", why:"Cows give us milk."},
+  {q:"Who gives us wool?", a:"sheep", why:"Sheep give us wool."},
+  {q:"Who lays eggs?", a:"chicken", why:"Hens lay eggs."},
+  {q:"Which animal can we ride?", a:"horse", why:"We can ride a horse."},
+  {q:"Who rolls in the mud to keep cool?", a:"pig", why:"Pigs roll in mud to keep cool."},
+  {q:"Who has a beard and loves to climb?", a:"goat", why:"Goats have beards and love to climb."},
+  {q:"Who has two legs and feathers?", a:"chicken", why:"Hens have two legs and feathers."},
+  {q:"Who says neigh?", a:"horse", why:"Horses say neigh."},
+  {q:"Who has a curly tail?", a:"pig", why:"Pigs have curly tails."},
+  {q:"Who has a woolly coat?", a:"sheep", why:"Sheep have woolly coats."}
+];
+function facts(area, c){
+  var f = scFresh("f130fact", FACT), k = c.t<.4 ? 3 : 4, opts = shuffle([f.a].concat(shuffle(ANS.filter(function(a){ return a!==f.a; })).slice(0, k-1)));
+  G.tag = "science.animals";
+  setPrompt(esc(f.q), "Tap the right animal in the farm yard."); talk([f.q]);
+  var st = stage(area, "f130yard");
+  opts.forEach(function(n, i){ animalBtn(st, n, i, function(it){ if(G.locked) return; var ok = n===f.a; jump(st, n, ok);
+    if(ok){ setPrompt(esc(f.why)); answer(true, it.btn); } else answer(false, it.btn); }); });
+  farmScene(st, {animals:opts});
+  window.__f130 = {mode:"facts", t:f.a, st:st};
+}
+/* --- ages 6-7: market math: earn exactly N coins --- */
+function sell(area, c){
+  var price = c.t<.35 ? {egg:1, milk:2, wool:3} : c.t<.7 ? {egg:2, milk:3, wool:5} : {egg:2, milk:4, wool:5}, hide = c.t>=.7, kinds = ["egg","milk","wool"];
+  var stock = []; kinds.forEach(function(k){ for(var i=0;i<(c.t<.35 ? 3 : 4);i++) stock.push(k); });
+  var pickN = rand(2, c.t<.35 ? 3 : 5), sub = shuffle(stock.slice()).slice(0, pickN), goal = sub.reduce(function(s, k){ return s + price[k]; }, 0);
+  G.tag = "math.money";
+  var q = "Earn "+goal+" coins! Load the truck.";
+  setPrompt(esc(q), hide ? "Add the prices in your head, then tap Done. Tap a thing in the truck to take it out." : "Use the price board. Tap a thing in the truck to take it out. Then tap Done."); talk([q]);
+  var st = stage(area, "f130yard f130mkt"), cr = crate(st), ld = $(".f130load", cr), board = hud(st, '<b class="f130card-h">Prices</b>'+kinds.map(function(k){ return '<span class="f130need">'+GOOD[k].svg+'<b>'+price[k]+'</b>'+COIN+'</span>'; }).join("")), inT = [];
+  function total(){ return inT.reduce(function(s, it){ return s + price[it.good]; }, 0); }
+  function draw(){ ld.innerHTML = ""; inT.forEach(function(it){ var b = btn("f130chip f130out", GOOD[it.good].svg, "Take out the "+GOOD[it.good].one); b.addEventListener("click", function(){ if(G.locked) return; inT.splice(inT.indexOf(it), 1); fromBed(st, it); it.btn.style.visibility = ""; it.btn.style.display = ""; it.btn.style.transform = ""; it.btn.style.opacity = ""; draw(); sx("tap", 1); }); ld.appendChild(b); });
+    ld.appendChild(el("b", "f130sum", hide ? (inT.length ? inT.length+" in" : "") : COIN+" "+total())); }
+  draw();
+  var pos = scatter(stock);
+  shuffle(stock).forEach(function(k, i){ var it = goodBtn(st, k, i, function(it){ if(inT.length>=12) return; inT.push(it); load(st, it, cr, function(){ draw(); }); }); it.x = pos[i].x; it.z = pos[i].z; });
+  var r = el("div", "c70-row f130row"), done = btn("btn btn-go c70-done", "Done!", "Done"); r.appendChild(done); area.appendChild(r);
+  done.addEventListener("click", function(){ if(G.locked) return; var s = total();
+    if(s===goal){ st.drive = (performance.now() - (T3x && T3x.LV.t0 || 0))/1000 + .2; ld.classList.add("f130yay"); answer(true, done, function(){ return 900; }); return; }
+    answer(false, null); var m = s<goal ? "Not enough coins yet. Add more." : "Too many coins! Take something out."; setPrompt(m, "The truck has "+s+" coins. You need "+goal+"."); talk([m]); });
+  farmScene(st, {animals:["chicken","cow","sheep"]});
+  window.__f130 = {mode:"sell", goal:goal, price:price, total:total, st:st};
+}
+/* --- ages 6-7: word problems in the yard --- */
+function story(area, c){
+  var st = stage(area, "f130yard"), kind = c.t>.45 && Math.random()<.5 ? "legs" : "eggs", ans, q, at = [], an = [];
+  G.tag = "math.multiply";
+  if(kind==="eggs"){ var h = rand(2, c.t<.4 ? 3 : 5), e = rand(c.t<.4 ? 1 : 2, c.t<.4 ? 2 : 4); ans = h*e; q = [h+" hens.", "Each hen laid "+e+" "+(e===1 ? "egg." : "eggs."), "How many eggs in all?"];
+    for(var i=0;i<h;i++){ an.push("chicken"); at.push({x:-3.6 + i*(7.2/Math.max(1, h-1||1)), z:.4}); }
+    if(h===1) at[0].x = 0;
+    var gp = []; at.forEach(function(p){ for(var j=0;j<e;j++) gp.push({k:"egg", x:p.x - .45 + (e>1 ? j*(.9/(e-1)) : .45), z:p.z + .85}); });
+    gp.forEach(function(p, i){ var it = {good:"egg", x:p.x, z:p.z, btn:null}; st.items.push(it); });
+  } else { var cw = rand(1, 3), hn = rand(1, 4); ans = cw*4 + hn*2; q = [cw+" "+(cw===1 ? "cow" : "cows")+" and "+hn+" "+(hn===1 ? "hen." : "hens."), "How many legs in all?"];
+    for(var i2=0;i2<cw;i2++){ an.push("cow"); at.push({x:-3.8 + i2*1.9, z:.0}); } for(var j2=0;j2<hn;j2++){ an.push("chicken"); at.push({x:1.0 + j2*1.1, z:.8}); } }
+  setPrompt(esc(q.join(" ")), kind==="eggs" ? "Count the eggs in groups." : "Cows have 4 legs. Hens have 2 legs."); talk([q.join(" ")]);
+  /* flat picture of the story when there is no 3D */
+  var flat = el("div", "f130flatstory", an.map(function(n){ return '<span class="f130fs">'+aPic(n)+(kind==="eggs" ? '<i>'+new Array(+q[1].match(/\d+/)[0]+1).join(GOOD.egg.svg)+'</i>' : '')+'</span>'; }).join("")); st.box.appendChild(flat);
+  farmScene(st, {animals:an, at:at, still:true, face:.25});
+  var o = [ans], g = 0; while(o.length<3 && g++<50){ var v = ans + pick([-4,-2,-1,1,2,3,4]); if(v>0 && o.indexOf(v)<0) o.push(v); }
+  numChoices(area, ans, o);
+  window.__f130 = {mode:"story", ans:ans, st:st};
+}
+ENGINES[FID] = function(area, c){
+  if(c.a===1) return c.round%2===0 ? findA(area, c) : collect(area, c);
+  if(c.a===2) return c.round%2===0 ? order(area, c) : facts(area, c);
+  return c.round%2===0 ? sell(area, c) : story(area, c);
+};
+
+/* ================= Tractor Harvest ================= */
+var TID = "tractor", LANE = [-1.7, 0, 1.7];
+var CROP = {
+  pumpkin:{n:"pumpkin", many:"pumpkins", e:"🎃"}, carrot:{n:"carrot", many:"carrots", e:"🥕"}, corn:{n:"corn", many:"corn", e:"🌽"},
+  cabbage:{n:"cabbage", many:"cabbages", e:"🥬"}, tomato:{n:"tomato", many:"tomatoes", e:"🍅"}, strawberry:{n:"strawberry", many:"strawberries", e:"🍓"}
+};
+function crop3(k, col){ var T = TT(), g = T3x.grp(), M = T3x.M, S = T3x.S();
+  if(k==="pumpkin"){ var m = T3x.mat(col || 0xFF8A2A, {r:.55}); for(var i=0;i<6;i++){ var a = i/6*Math.PI*2; g.add(M(S, m, Math.cos(a)*.22, .4, Math.sin(a)*.22, .32, .36, .32)); } g.add(M(S, m, 0, .42, 0, .42, .38, .42)); g.add(M(new T.CylinderGeometry(.05, .07, .22, 8), T3x.mat(0x4E7D2A), 0, .86, 0)); }
+  else if(k==="carrot"){ var c = M(new T.ConeGeometry(.2, .75, 14), T3x.mat(0xFF8A2A, {r:.6}), 0, .45, 0); c.rotation.x = Math.PI; g.add(c); var lf = T3x.mat(0x4DB35A); [-1, 0, 1].forEach(function(s){ var l = M(new T.ConeGeometry(.06, .4, 6), lf, s*.07, 1.0, 0); l.rotation.z = s*.35; g.add(l); }); }
+  else if(k==="corn"){ g.add(M(new T.CylinderGeometry(.16, .13, .7, 14), T3x.mat(0xFFCF3A, {r:.5}), 0, .5, 0)); g.add(M(S, T3x.mat(0xFFCF3A, {r:.5}), 0, .85, 0, .16)); var hk = T3x.mat(0x6CC24A); [-1, 1].forEach(function(s){ var l = M(new T.ConeGeometry(.12, .8, 6), hk, s*.14, .45, 0); l.rotation.z = -s*.25; g.add(l); }); }
+  else if(k==="cabbage"){ var cm = T3x.mat(0x7CCB5A, {r:.7}); g.add(M(S, cm, 0, .36, 0, .38)); g.add(M(S, T3x.mat(0x5AAE44, {r:.7}), .2, .3, .1, .26)); g.add(M(S, T3x.mat(0x5AAE44, {r:.7}), -.2, .3, .1, .26)); g.add(M(S, T3x.mat(0xA8E08A, {r:.7}), 0, .48, .05, .22)); }
+  else if(k==="tomato"){ g.add(M(S, T3x.mat(0xE8434F, {r:.3}), 0, .34, 0, .34, .3, .34)); g.add(M(new T.ConeGeometry(.16, .08, 5), T3x.mat(0x3E9A4A), 0, .66, 0)); }
+  else { var sb = T3x.mat(0xE8434F, {r:.35}), sd = T3x.mat(0xFFE08A, {r:.5}); g.add(M(S, sb, 0, .4, 0, .3, .38, .3)); for(var j=0;j<8;j++){ var aa = j/8*Math.PI*2; g.add(M(S, sd, Math.cos(aa)*.27, .38 + (j%2 ? .1 : -.08), Math.sin(aa)*.27, .03)); } g.add(M(new T.ConeGeometry(.22, .1, 6), T3x.mat(0x3E9A4A), 0, .78, 0)); }
+  return g; }
+function labelSprite(txt){ var T = TT(), c = document.createElement("canvas"); c.width = 256; c.height = 128; var x = c.getContext("2d");
+  x.fillStyle = "rgba(255,255,255,.95)"; x.strokeStyle = "#173B40"; x.lineWidth = 8; var w = Math.min(244, 60 + txt.length*44), l = 128 - w/2; x.beginPath(); if(x.roundRect) x.roundRect(l, 10, w, 108, 30); else x.rect(l, 10, w, 108); x.fill(); x.stroke();
+  x.font = "900 "+(txt.length>3 ? 66 : 84)+"px Grandstander, 'Comic Sans MS', sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillStyle = "#173B40"; x.fillText(txt, 128, 68);
+  var t = new T.CanvasTexture(c); var s = new T.Sprite(new T.SpriteMaterial({map:t, depthTest:false, transparent:true})); s.scale.set(1.1, .55, 1); s.renderOrder = 5; return s; }
+function tractor3(){ var T = TT(), g = T3x.grp(), M = T3x.M, rd = T3x.mat(0xE8434F, {r:.4}), dk = T3x.mat(0x2B3236, {r:.75}), yl = T3x.mat(0xFFCF3A, {r:.4});
+  g.add(M(new T.BoxGeometry(.9, .55, 1.5), rd, 0, .75, -.1)); g.add(M(new T.BoxGeometry(.95, .9, .8), rd, 0, 1.35, .35)); g.add(M(new T.BoxGeometry(.85, .5, .82), T3x.mat(0xBFE7FF, {r:.1}), 0, 1.5, .35));
+  g.add(M(new T.BoxGeometry(1.05, .08, .95), rd, 0, 1.84, .35)); g.add(M(new T.CylinderGeometry(.06, .06, .5, 10), dk, .25, 1.25, -.7));
+  var wh = []; [[.62, .55, .4, .55, .38], [-.62, .55, .4, .55, .38], [.55, .32, -.7, .32, .22], [-.55, .32, -.7, .32, .22]].forEach(function(p){ var w = M(new T.CylinderGeometry(p[3], p[3], p[4], 22), dk, p[0], p[1], p[2]); w.rotation.z = Math.PI/2; g.add(w); wh.push(w);
+    var hub = M(new T.CylinderGeometry(p[3]*.45, p[3]*.45, p[4]+.02, 16), yl, p[0], p[1], p[2]); hub.rotation.z = Math.PI/2; g.add(hub); });
+  /* a little trailer behind for the crops */
+  var tr = T3x.grp(); tr.add(M(new T.BoxGeometry(1.1, .12, 1.0), T3x.mat(0xB57A43, {r:.8}), 0, .55, 0)); [[.55, 0], [-.55, 0]].forEach(function(p){ tr.add(M(new T.BoxGeometry(.06, .35, 1.0), T3x.mat(0xB57A43, {r:.8}), p[0], .75, 0)); });
+  tr.add(M(new T.BoxGeometry(1.1, .35, .06), T3x.mat(0xB57A43, {r:.8}), 0, .75, .5)); [-1, 1].forEach(function(s){ var w = M(new T.CylinderGeometry(.22, .22, .14, 16), dk, s*.6, .25, 0); w.rotation.z = Math.PI/2; tr.add(w); wh.push(w); }); tr.position.set(0, 0, 1.45); g.add(tr);
+  g.userData.wheels = wh; g.userData.tr = tr; return g; }
+/* what to pick in this round: a target test, labels and a spoken goal */
+function plan(c){
+  var b = c.a, t = c.t, P = {need:b===1 ? (t<.4 ? 3 : 4) : t<.5 ? 4 : 5};
+  if(b===1){ var keys = Object.keys(CROP), want = pick(keys), pool = shuffle(keys.filter(function(k){ return k!==want; })).slice(0, t<.4 ? 1 : 2);
+    P.q = "Pick up the "+CROP[want].many+"!"; P.small = "Steer to the "+CROP[want].many+". Tap a side of the field, or use the arrow keys."; P.tag = "science.plants";
+    P.icon = CROP[want].e; P.make = function(ok){ return {k:ok ? want : pick(pool), ok:ok}; }; return P; }
+  if(b===2){ if(Math.random()<.5){ var L = "ABCDEFGHIJKLMNOPRSTW".split(""), w2 = pick(L), lower = t>.5 && Math.random()<.5;
+      P.q = "Pick up the letter "+w2+"!"; P.tag = "reading.letters"; P.small = "Steer to the pumpkins with "+(lower ? w2+" or "+w2.toLowerCase() : w2)+" on them.";
+      P.make = function(ok){ var s = ok ? w2 : pick(L.filter(function(x){ return x!==w2; })); return {k:"pumpkin", ok:ok, lab:lower && Math.random()<.5 ? s.toLowerCase() : s, say:s}; }; return P; }
+    var mx = t<.4 ? 10 : 20, n = rand(1, mx); P.q = "Pick up the number "+n+"!"; P.tag = "math.numbers"; P.small = "Steer to the pumpkins with "+n+" on them.";
+    P.make = function(ok){ var v = n; if(!ok){ var g = 0; while(v===n && g++<20) v = rand(Math.max(1, n-5), Math.min(mx, n+5)); if(v===n) v = n===1 ? 2 : n-1; } return {k:"pumpkin", ok:ok, lab:String(v), say:String(v)}; }; return P; }
+  var r = Math.random(), mx3 = t<.4 ? 20 : 50;
+  if(r<.34){ var even = Math.random()<.5; P.q = "Pick up the "+(even ? "even" : "odd")+" numbers!"; P.tag = "math.evenodd"; P.small = even ? "Even numbers end in 0, 2, 4, 6 or 8." : "Odd numbers end in 1, 3, 5, 7 or 9.";
+    P.make = function(ok){ var v = rand(1, mx3); if((v%2===0)!==(even===ok)) v += (v<mx3 ? 1 : -1); return {k:"pumpkin", ok:ok, lab:String(v), say:String(v)}; }; return P; }
+  if(r<.67){ var by = pick(t<.4 ? [2, 5, 10] : [2, 5, 10, 3]); P.q = "Pick up the numbers you say when you count by "+by+"!"; P.tag = "math.skipcount"; P.small = "Count by "+by+": "+[1,2,3,4].map(function(i){ return i*by; }).join(", ")+" and so on.";
+    P.make = function(ok){ var v = by*rand(1, Math.floor(mx3/by)); if(!ok){ v = rand(1, mx3); if(v%by===0) v += 1; } return {k:"pumpkin", ok:ok, lab:String(v), say:String(v)}; }; return P; }
+  var sum = rand(t<.4 ? 6 : 10, t<.4 ? 10 : 15); P.q = "Pick up the pumpkins that make "+sum+"!"; P.tag = "math.add"; P.small = "Add the two numbers on the pumpkin.";
+  P.make = function(ok){ var a = rand(1, sum-1), bb = sum - a; if(!ok){ bb += pick([-2,-1,1,2]); if(bb<0) bb = 1; } return {k:"pumpkin", ok:ok, lab:a+"+"+bb, say:a+" plus "+bb, cheer:String(sum)}; }; return P;
+}
+function drive(area, c){
+  var P = plan(c), got = 0, missed = 0, slow = c.a===1 ? 2.6 : c.a===2 ? 3.2 : 3.4, speed = slow + c.t*1.4;
+  G.tag = P.tag;
+  setPrompt(esc(P.q), esc(P.small)); talk([P.q]);
+  var st = stage(area, "f130field3 f130farm"), cnt = el("div", "f130hud f130cnt", ""), lane = 1;
+  function drawCnt(){ var s = ""; for(var i=0;i<P.need;i++) s += '<i class="f130slot'+(i<got ? " on" : "")+'">'+(i<got ? (P.icon || "🎃") : "")+'</i>'; cnt.innerHTML = s; }
+  st.box.appendChild(cnt);
+  /* lanes: tap a column to steer there (the whole field is three big buttons) */
+  var lanesEl = el("div", "f130lanes"); ["Left","Middle","Right"].forEach(function(nm, i){ var b = btn("f130lane", "", nm+" row"); b.addEventListener("click", function(){ if(G.locked) return; steer(i); }); lanesEl.appendChild(b); }); st.box.appendChild(lanesEl);
+  /* the crops coming down the field: made in rows; at least one right one in every two rows */
+  var rows = [], since = 0;
+  function newRow(z){ var n = c.a===1 ? (Math.random()<.5 ? 1 : 2) : rand(1, 3), ls = shuffle([0, 1, 2]).slice(0, n), needOk = since>=1, row = [];
+    ls.forEach(function(l, i){ var ok = needOk && i===0 ? true : Math.random()<.45; var it = P.make(ok); it.lane = l; it.z = z; row.push(it); });
+    since = row.some(function(x){ return x.ok; }) ? 0 : since + 1; rows.push(row); return row; }
+  for(var i=0;i<5;i++) newRow(-6 - i*5);
+  drawCnt();
+  /* flat mode (no 3D): the next crops are big buttons; pick the right ones */
+  var flat = el("div", "f130flatrow"); st.box.appendChild(flat);
+  function flatDraw(){ flat.innerHTML = ""; var list = rows.slice(0, 2).reduce(function(a, r){ return a.concat(r); }, []).slice(0, 4);
+    list.forEach(function(it){ var b = btn("f130crop", '<span class="f130e">'+CROP[it.k].e+'</span>'+(it.lab ? '<b>'+esc(it.lab)+'</b>' : ''), it.say || CROP[it.k].n, it.say || CROP[it.k].n);
+      b.addEventListener("click", function(){ if(G.locked) return; hitCrop(it, b); }); flat.appendChild(b); }); }
+  flatDraw();
+  function hitCrop(it, b){ rows.forEach(function(r){ var i = r.indexOf(it); if(i>=0) r.splice(i, 1); }); rows = rows.filter(function(r){ return r.length; }); while(rows.length<5) newRow((rows.length ? rows[rows.length-1][0].z : -6) - 5);
+    if(it.ok){ got++; drawCnt(); sx("tap", got); talk([it.cheer || it.say || CROP[it.k].n]); if(got>=P.need){ st.done = true; answer(true, b||null, function(){ return 700; }); } else if(!st.on) flatDraw(); }
+    else { missed++; if(b){ answer(false, b); } else { sx("soft"); if(missed>=3) G.first = false; if(!st.said || Date.now() - st.said > 4000){ st.said = Date.now(); talk(["Oops! Not that one."]); } } if(!st.on) flatDraw(); } }
+  var TRK = null;
+  function steer(i){ lane = Math.max(0, Math.min(2, i)); sx("tap", lane+1); }
+  var key = function(e){ if(!G || G.id!==TID || G.locked) return; if(e.key==="ArrowLeft"){ steer(lane-1); e.preventDefault(); } else if(e.key==="ArrowRight"){ steer(lane+1); e.preventDefault(); } };
+  document.addEventListener("keydown", key); onCleanup(function(){ document.removeEventListener("keydown", key); });
+  /* swipe left / right also steers */
+  var sx0 = null; st.box.addEventListener("pointerdown", function(e){ sx0 = e.clientX; }); st.box.addEventListener("pointerup", function(e){ if(sx0!=null && Math.abs(e.clientX - sx0)>40){ steer(lane + (e.clientX>sx0 ? 1 : -1)); } sx0 = null; });
+  go3D(st, [], function(sc, cam){
+    var T = TT(), M = T3x.M;
+    cam.fov = 40; var asp = (st.box.clientWidth||600)/(st.box.clientHeight||320); cam.aspect = asp; cam.updateProjectionMatrix(); var back = Math.max(8.6, 5.6/asp*1.7 + 5.2); cam.position.set(0, 5.6, back); cam.lookAt(0, 0, -2.2);
+    var gr = M(new T.PlaneGeometry(40, 80), T3x.mat(0x8BD16E, {r:1}), 0, 0, -20); gr.rotation.x = -Math.PI/2; gr.castShadow = false; sc.add(gr);
+    var dirt = T3x.mat(0xC9955E, {r:1}), dirt2 = T3x.mat(0xB27F4C, {r:1});
+    LANE.forEach(function(x){ var s = M(new T.PlaneGeometry(1.25, 80), dirt, x, .01, -20); s.rotation.x = -Math.PI/2; s.castShadow = false; sc.add(s); });
+    /* furrow stripes and side decorations that scroll toward us */
+    var deco = [];
+    for(var i=0;i<16;i++){ var z = 6 - i*2.4; LANE.forEach(function(x){ var f = M(new T.BoxGeometry(1.2, .03, .18), dirt2, x, .02, z); f.castShadow = false; sc.add(f); deco.push(f); });
+      if(i%2===0){ [-3.4, 3.4].forEach(function(x){ var b = M(T3x.S(), T3x.mat(0x4DB35A, {r:.8}), x + (Math.random()-.5)*.6, .35, z, .5, .38, .5); sc.add(b); deco.push(b); }); }
+      if(i%4===1){ [-5.2, 5.4].forEach(function(x){ var t = T3x.grp(); tree(t, 0, 0, 1.1 + Math.random()*.4); t.position.set(x, 0, z); sc.add(t); deco.push(t); }); } }
+    var bn = barn(); bn.position.set(-6.5, 0, -30); bn.rotation.y = .5; sc.add(bn);
+    var tk = tractor3(); tk.position.set(LANE[lane], 0, 2.3); sc.add(tk); TRK = tk;
+    var made = {}, last = 0, hop = 0;
+    function mesh(it){ if(made[it.id]) return made[it.id]; var g = T3x.grp(), cm = crop3(it.k); cm.scale.setScalar(1.35); g.add(cm); if(it.lab){ var s = labelSprite(it.lab); s.position.set(0, 1.75, 0); g.add(s); } sc.add(g); made[it.id] = g; return g; }
+    var idn = 0; rows.forEach(function(r){ r.forEach(function(it){ it.id = ++idn; }); });
+    var nr = newRow; newRow = function(z){ var r = nr(z); r.forEach(function(it){ it.id = ++idn; }); return r; };
+    var tr = tk.userData.tr, load = [];
+    return {tick:function(t, rt){ var dt = Math.min(.05, rt - last || 0); last = rt;
+      var sp = st.done ? speed*1.6 : (G && G.locked ? 0 : speed);
+      deco.forEach(function(d){ d.position.z += sp*dt; if(d.position.z>8) d.position.z -= 38.4; });
+      /* tractor slides to its row, bobs, wheels spin */
+      tk.position.x += (LANE[lane] - tk.position.x)*Math.min(1, dt*8); tk.rotation.z = (LANE[lane] - tk.position.x)*.08; tk.position.y = Math.abs(Math.sin(rt*9))*.03;
+      tk.userData.wheels.forEach(function(w){ w.rotation.x += sp*dt*2; });
+      if(hop>0){ hop -= dt; tk.position.y += Math.sin((1 - hop/.5)*Math.PI)*.4; }
+      rows.forEach(function(r){ r.forEach(function(it){ it.z += sp*dt; var g = mesh(it); g.position.set(LANE[it.lane], 0, it.z); g.rotation.y = Math.sin(rt*2 + it.id)*.15; }); });
+      /* the crop right at the tractor */
+      rows.slice().forEach(function(r){ r.slice().forEach(function(it){ if(it.z>1.6 && it.z<2.9 && it.lane===lane && Math.abs(tk.position.x - LANE[lane])<.5){ var g = made[it.id];
+            if(it.ok){ sc.remove(g); var p = crop3(it.k); p.scale.setScalar(.55); p.position.set((load.length%3 - 1)*.3, .62 + Math.floor(load.length/3)*.25, (Math.floor(load.length/3)%2 ? .2 : -.2)); tr.add(p); load.push(p); hop = .5; T3x.confetti(new T.Vector3(LANE[lane], 1.6, 2.3), 18); }
+            else { sc.remove(g); hop = .25; tk.rotation.y = .3; setTimeout(function(){ if(TRK) TRK.rotation.y = 0; }, 300); }
+            delete made[it.id]; hitCrop(it, null); }
+          else if(it.z>7){ var g2 = made[it.id]; if(g2) sc.remove(g2); delete made[it.id]; var i2 = r.indexOf(it); if(i2>=0) r.splice(i2, 1); } }); });
+      rows = rows.filter(function(r){ return r.length; });
+      while(rows.length<5) newRow((rows.length ? Math.min.apply(null, rows[rows.length-1].map(function(x){ return x.z; })) : -6) - 5);
+      if(st.done) tk.position.z -= dt*3; }};
+  });
+  st.box.classList.add("f130drive");
+  window.__f130 = {mode:"drive", P:P, steer:steer, got:function(){ return got; }, rows:function(){ return rows; }, st:st, hit:function(ok){ var it = null; rows.forEach(function(r){ r.forEach(function(x){ if(!it && x.ok===ok) it = x; }); }); if(it) hitCrop(it, null); }};
+}
+ENGINES[TID] = function(area, c){ return drive(area, c); };
+
+/* ===== cards ===== */
+var ART1 = '<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#CFF0FF"/><path d="M0 70 H150 V120 H0Z" fill="#8BD16E"/><ellipse cx="78" cy="92" rx="62" ry="20" fill="#E3C58E"/>'+
+  '<g transform="translate(10 30)"><rect x="0" y="18" width="40" height="30" fill="#D8483B" stroke="#173B40" stroke-width="2.5"/><path d="M-4 20 L20 2 L44 20Z" fill="#7A2E27" stroke="#173B40" stroke-width="2.5" stroke-linejoin="round"/><rect x="12" y="28" width="16" height="20" fill="#9A2F25" stroke="#fff" stroke-width="2"/><path d="M12 28 L28 48 M28 28 L12 48" stroke="#fff" stroke-width="2"/></g>'+
+  '<g transform="translate(96 66)"><rect x="0" y="8" width="30" height="14" rx="3" fill="#B57A43" stroke="#173B40" stroke-width="2.5"/><path d="M30 10 H42 L50 18 V24 H30Z" fill="#3E8EE8" stroke="#173B40" stroke-width="2.5" stroke-linejoin="round"/><circle cx="10" cy="25" r="5" fill="#2B3236"/><circle cx="42" cy="25" r="5" fill="#2B3236"/><ellipse cx="10" cy="6" rx="4" ry="5" fill="#FFF4E0" stroke="#173B40" stroke-width="1.5"/><circle cx="19" cy="5" r="5" fill="#F7F2E8" stroke="#173B40" stroke-width="1.5"/></g>'+
+  '<g transform="translate(56 60) scale(.42)">'+(function(){ try{ return ANIMALS.cow.svg.replace(/^<svg[^>]*>|<\/svg>$/g, ""); }catch(e){ return ""; } })()+'</g><g transform="translate(58 92)"><ellipse cx="6" cy="6" rx="5" ry="6.5" fill="#FFF4E0" stroke="#173B40" stroke-width="1.5"/><ellipse cx="18" cy="8" rx="5" ry="6.5" fill="#FFF4E0" stroke="#173B40" stroke-width="1.5"/></g></svg>';
+var ART2 = '<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#CFF0FF"/><path d="M0 52 H150 V120 H0Z" fill="#8BD16E"/><path d="M52 52 L20 120 H54 L66 52Z M70 52 L66 120 H86 L80 52Z M86 52 L98 120 H132 L100 52Z" fill="#C9955E"/>'+
+  '<g transform="translate(55 70)"><rect x="4" y="10" width="30" height="16" rx="3" fill="#E8434F" stroke="#173B40" stroke-width="2.5"/><rect x="14" y="-4" width="18" height="16" rx="2" fill="#E8434F" stroke="#173B40" stroke-width="2.5"/><rect x="17" y="-1" width="12" height="9" fill="#BFE7FF"/><circle cx="10" cy="30" r="9" fill="#2B3236" stroke="#FFCF3A" stroke-width="3"/><circle cx="32" cy="32" r="6" fill="#2B3236" stroke="#FFCF3A" stroke-width="2.5"/></g>'+
+  '<text x="30" y="70" font-size="20">🎃</text><text x="108" y="64" font-size="16">🥕</text><text x="76" y="58" font-size="14">🌽</text><text x="100" y="100" font-size="22">🎃</text></svg>';
+GAMES.push({id:FID, name:"Pip's Busy Farm", skill:"Counting, farm animals and money", area:"Numbers", age:"2–7", bg:"#DDF4D6", color:"#3E9A4A", tag:"math.count",
+  about:"A real 3D farm yard! Find the cow, the pig and their friends, collect eggs, milk and wool, fill truck orders and sell at the market for exactly the right coins.", art:ART1});
+GAMES.push({id:TID, name:"Tractor Harvest", skill:"Crops, letters, numbers and math", area:"Numbers", age:"2–7", bg:"#E6F7D9", color:"#E8434F", tag:"math.numbers",
+  about:"Drive Pip's red tractor down the field rows and pick up only the right crops: pumpkins, carrots, letters, numbers, even and odd, skip counting and sums.", art:ART2});
+if(typeof AGE_TXT!=="undefined"){ AGE_TXT[FID] = ["Find the farm animals and collect eggs, milk and wool", "Fill truck orders and learn what each animal gives us", "Sell at the market for exact coins and solve farm stories"];
+  AGE_TXT[TID] = ["Steer the tractor to the right vegetables", "Pick up pumpkins with the right letter or number", "Even and odd, skip counting and sums on the pumpkins"]; }
+if(typeof MUSIC_OF!=="undefined"){ MUSIC_OF[FID] = "nature"; MUSIC_OF[TID] = "nature"; }
+/* home page: a "Farm games" row right under the big buttons / Kingdom banner (v118 home), else above the popular games */
+function homeRow(){ var home = document.getElementById("v-home"); if(!home) return false;
+  var at = home.querySelector(".h118-pop") || home.querySelector(".h118-grown"); if(!at && !home.querySelector(".h118")) at = home.querySelector(".v54new") || home.querySelector(".ef-hi"); if(!at) return false;
+  var have = document.querySelector(".f130home"); if(have){ if(have.nextSibling!==at) at.parentNode.insertBefore(have, at); return true; }
+  var sec = el("section", "f130home", '<div class="f130home-h"><span class="f130home-b">New</span><h2>Farm games</h2><p>Feed the animals, fill Pip\'s truck with eggs, milk and wool, and drive the red tractor through the fields!</p></div><div class="f130home-r">'+
+    [[FID, "Pip's Busy Farm", "Animals, counting and market money", "assets/farm/farmyard.webp"], [TID, "Tractor Harvest", "Drive and pick the right crops", "assets/farm/tractor.webp"]].map(function(g){
+      return '<a class="f130hg" href="#world-'+g[0]+'-2" data-hsay="'+g[1].replace(/'/g, "&#39;")+'"><span class="f130hg-a"><img src="'+g[3]+'" alt="" decoding="async" loading="lazy"></span><b>'+g[1]+'</b><small>'+g[2]+'</small></a>'; }).join("")+'</div>');
+  at.parentNode.insertBefore(sec, at); return true; }
+[0, 700, 2000, 4500, 8000].forEach(function(t){ setTimeout(homeRow, t); });
+window.addEventListener("hashchange", function(){ if(/^#?(home)?$/.test(location.hash)) setTimeout(homeRow, 50); });
+/* load the 3D farm animals early when a farm game's page opens */
+window.addEventListener("hashchange", function(){ if(/#(world|play)-(farmyard)/.test(location.hash) && T3x && T3x.gl()) T3x.load().then(function(){ ANS.forEach(function(n){ model(n); }); }, function(){}); });
+window.__v130 = {G:function(){ return G; }, FA:FA, GOOD:GOOD, CROP:CROP, plan:plan, model:model, FACT:FACT};
+})();
+/* v130 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
