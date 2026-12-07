@@ -22636,6 +22636,21 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 window.__v119 = {IDS:IDS, CLIENTS:CLIENTS, makeupOrder:makeupOrder, hairOrder:hairOrder, gownOrder:gownOrder, runwayQ:runwayQ, RP:RP};
 })();
 /* v120 end */
+/* v121 start */
+(function(){
+var GIRL2 = ["t3dress","t3tea","snowmagic","iceskate","bwear","bbows","bface"];
+function g2(){ try{ return !!(G && GIRL2.indexOf(G.id)>=0 && /^#play-/.test(location.hash)); }catch(e){ return false; } }
+var GONLY = 0;
+if(typeof vPacks==="function"){ var P0 = vPacks; vPacks = function(g){ var out = P0(g); try{ if(g && GIRL2.indexOf(g.id)>=0 && VP.man){ ["g_shared", "g_"+g.id+"-"+g.band].forEach(function(p){ if(VP.man.packs[p] && out.indexOf(p)<0) out.push(p); }); } }catch(e){} return out; }; }
+if(typeof vFindKey==="function"){ var F0 = vFindKey; vFindKey = function(k){
+  if(GONLY){ if(!VP.idx) return null; for(var p in VP.idx){ if(p.slice(0,2)!=="g_") continue; var e = VP.idx[p][k]; if(e && VP.buf[p]) return {b:VP.buf[p], s:Math.max(0, e[0]+(VP.off[p]||0)), d:e[1]}; } return null; }
+  return F0(k); }; }
+/* one voice per line: the girl voice when she has every piece of it, else the whole line in the guy voice */
+if(typeof vPlan==="function"){ var L0 = vPlan; vPlan = function(segs){
+  if(g2()){ var r = null; GONLY = 1; try{ r = L0(segs); }catch(e){ r = null; } GONLY = 0; if(r) return r; }
+  return L0(segs); }; }
+})();
+/* v121 end */
 /* v130 start */
 /* v130: Farm games (owner 2026-12-06: "make farm games"). Two NEW premium 3D games, original designs.
    Pip's Busy Farm (id farmyard): a real 3D farm yard. Meshy cow, pig, sheep, hen, horse and goat walk around; eggs, milk and wool
@@ -28756,5 +28771,124 @@ window.__v118b = {say:say, act:act, state:function(){ return {live:stage.classLi
 })();
 /* v118b end */</script>
 
+<!-- v119 start -->
+<style id="v119css">
+/* v119 tablet app layout: only when html.tab (touch tablet, set by v119 JS) */
+html.tab{-webkit-text-size-adjust:100%}
+html.tab body{touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+html.tab a,html.tab button{-webkit-touch-callout:none}
+/* header: big touch links; kid links live in the bottom tab bar */
+html.tab header.top nav.links a{font-size:17px;padding:10px 14px;min-height:48px;display:inline-flex;align-items:center}
+html.tab header.top nav.links a.efkid{display:none}
+html.tab .hsearch{width:52px;height:52px}
+html.tab .iconbtn{min-width:52px;min-height:52px}
+html.tab .btn{min-height:54px}
+html.tab .btn-sm{min-height:52px;font-size:17px;padding-inline:20px}
+/* bottom app tab bar (phones already have it; tablets get a bigger centred one) */
+html.tab .eftab{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:50%;transform:translateX(-50%);width:min(680px,calc(100% - 32px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:30px;box-shadow:0 12px 34px -8px rgba(23,59,64,.45),0 4px 0 rgba(23,59,64,.08);padding:8px 6px}
+html.tab .eftab a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-decoration:none;color:var(--ink);font:800 16px var(--body);padding:6px 0;border-radius:22px;min-height:70px}
+html.tab .eftab a .e{font-size:32px;line-height:1;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+html.tab .eftab a.on{background:var(--pond)}
+html.tab .eftab a.on .e{transform:translateY(-3px) scale(1.15)}
+html.tab body.efbar{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+html.tab body.efbar .toast{bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+html.tab body.efbar.efplay .eftab,html.tab.tplay .eftab{display:none}
+html.tab.tplay body.efbar{padding-bottom:env(safe-area-inset-bottom,0px)}
+/* slim app footer: no big website link columns */
+html.tab footer .fcols{display:none}
+html.tab footer .fbottom{flex-wrap:wrap;gap:10px 22px;justify-content:center;text-align:center;border-top:0;padding-top:6px}
+html.tab footer .fbottom span+span{display:none}
+html.tab footer .v119legal{display:flex;gap:22px;flex-wrap:wrap;justify-content:center}
+html.tab footer .v119legal a{display:inline-flex;align-items:center;min-height:48px;font-weight:700}
+footer .v119legal{display:none}
+html.tab.tplay footer{display:none}
+/* home (v118): roomy tiles, 3 + 3 age buttons */
+html.tab .h118-tiles{gap:14px}
+html.tab .h118-tile{min-height:128px;align-content:center;font-size:19px;border-radius:26px;padding:16px 6px}
+html.tab .h118-tile svg,html.tab .h118-tile img{transform:scale(1.15)}
+html.tab .ef-agerow{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+html.tab .ef-age{min-height:92px;justify-content:center;padding:12px 8px}
+html.tab .ef-age b{font-size:20px}
+html.tab .ef-age span{font-size:14px}
+html.tab .h118-g{border-radius:24px}
+html.tab-p .h118-hero{grid-template-columns:1fr}
+html.tab-p .h118-stage{height:min(400px,34vh)}
+html.tab-p .h118-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+html.tab-l .h118-hero{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);align-items:stretch}
+html.tab-l .h118-stage{height:100%;min-height:440px}
+html.tab-l .h118-row{grid-template-columns:repeat(6,minmax(0,1fr))}
+/* chips and filters */
+html.tab .aichips button,html.tab .aichips a,html.tab #filters button,html.tab #filters a{min-height:50px;font-size:17px}
+/* games: full screen, no website header, everything in one view */
+html.tab.tplay header.top{display:none}
+html.tab.tplay #v-play>.wrap{max-width:none;padding:calc(10px + env(safe-area-inset-top,0px)) 20px calc(10px + env(safe-area-inset-bottom,0px)) !important;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+html.tab.tplay .gametop{flex-wrap:nowrap;gap:10px;padding-block:0 10px}
+html.tab.tplay .gametop h1{font-size:clamp(20px,2.4vw,28px);flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;order:0}
+html.tab.tplay .gametop>*{flex-shrink:0}
+html.tab.tplay .gametop .round-dots{margin-left:auto}
+html.tab.tplay #v-play .board{flex:1 1 auto;margin:0}
+html.tab.tplay .gamenav{padding-top:12px;margin:0}
+html.tab.tplay .gamenav .btn{min-height:60px;font-size:19px;padding-inline:24px}
+html.tab-p.tplay .gametop{flex-wrap:wrap}
+html.tab-p.tplay .gametop h1{flex-basis:calc(100% - 70px);order:-1}
+html.tab-p.tplay .gametop #backLink{order:-2}
+/* Kingdom map cards: 5 in a row in landscape, 3 in portrait */
+html.tab-l .k117-path{grid-template-columns:repeat(5,minmax(0,1fr))}
+html.tab-p .k117-path{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* modals: big buttons */
+html.tab .modalcard .btn{min-height:60px;font-size:19px}
+/* Pip voice button: sit above the tab bar; in games keep it clear of the Next level button */
+html.tab .v54dock{bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+html.tab.tplay .v54dock{bottom:max(14px,env(safe-area-inset-bottom,0px))}
+html.tab.tplay .gamenav{padding-right:72px}
+/* tall portrait screens: game in the middle of the board, not stuck at the top */
+html.tab-p.tplay #v-play .board{display:flex;flex-direction:column}
+html.tab-p.tplay #v-play #area{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;padding-bottom:90px}
+</style>
+<script>
+/* v119: tablet app mode. Adds html.tab (+ tab-p / tab-l) on touch tablets, html.tplay on game screens.
+   Test on a computer with ?tablet=1 (and ?tablet=0 to turn it off). */
+(function(){
+  var de = document.documentElement, force = null;
+  try{
+    var m = /[?&]tablet=([01])/.exec(location.search);
+    if(m) sessionStorage.setItem("ffk-tablet", m[1]);
+    var s = sessionStorage.getItem("ffk-tablet"); if(s==="1") force = true; else if(s==="0") force = false;
+  }catch(e){}
+  function isTab(){
+    if(force!==null) return force && innerWidth>=700;
+    var ua = navigator.userAgent || "", mtp = navigator.maxTouchPoints || 0;
+    var ipad = /iPad/.test(ua) || (/Macintosh/.test(ua) && mtp>1);
+    var coarse = false; try{ coarse = matchMedia("(pointer:coarse)").matches; }catch(e){}
+    var touch = coarse || mtp>0 || ("ontouchstart" in window);
+    var sw = Math.min(screen.width, screen.height), lw = Math.max(screen.width, screen.height);
+    var tabletScreen = ipad || (touch && sw>=600 && lw<=1600 && !/Windows NT|CrOS|X11/.test(ua) || (touch && /Android/.test(ua) && !/Mobile/.test(ua)));
+    return tabletScreen && innerWidth>=700;
+  }
+  function sync(){
+    var t = isTab(), land = innerWidth>innerHeight;
+    de.classList.toggle("tab", t);
+    de.classList.toggle("tab-l", t && land);
+    de.classList.toggle("tab-p", t && !land);
+    var h = (location.hash||"").replace("#","");
+    de.classList.toggle("tplay", h.indexOf("play-")===0);
+    try{ if(typeof APP_MODE!=="undefined" && APP_MODE) de.classList.add("tapp"); }catch(e){}
+  }
+  function legal(){
+    var fb = document.querySelector("footer .fbottom");
+    if(fb && !fb.querySelector(".v119legal")){
+      var d = document.createElement("span"); d.className = "v119legal";
+      d.innerHTML = '<a href="#parents">Grown-ups</a><a href="#account">My account</a><a href="#contact">Contact</a><a href="#terms">Terms</a><a href="#privacy">Privacy</a>';
+      fb.insertBefore(d, fb.firstChild);
+    }
+  }
+  sync(); legal();
+  addEventListener("hashchange", sync);
+  addEventListener("resize", sync);
+  addEventListener("orientationchange", function(){ setTimeout(sync, 200); });
+  window.__vtab = {sync:sync};
+})();
+</script>
+<!-- v119 end -->
 </body>
 </html>
