@@ -21549,7 +21549,7 @@ function scene(o){ /* full 800x500 ice palace scene: lumi in it */
   s += '<path d="M60 360l26 -60 26 60z M90 330l20 -46 20 46z" fill="#E6F6FF" stroke="#fff" stroke-width="2"/>';
   if(!o.noSnow) [[120,60],[260,120],[480,70],[720,40],[380,200],[40,220]].forEach(function(p, i){ s += '<g class="lumi-snow" style="animation-delay:'+(-i*1.3)+'s">'+flake(p[0], p[1], 8+(i%3)*3, "#fff", 2)+'</g>'; });
   s += (o.extra || "");
-  if(!o.noLumi) s += '<g class="'+(o.cls||"")+'"><g transform="translate('+x+' '+y+') scale('+scl+')">'+lumi(o)+'</g></g>';
+  if(!o.noLumi) s += '<g class="'+(o.cls||"")+'"><g transform="translate('+x+' '+y+') scale('+scl+')">'+(window.__lumiPic ? window.__lumiPic(o) : lumi(o))+'</g></g>';
   return s + (o.over || "") + '</svg>'; }
 window.__lumi = {lumi:lumi, scene:scene, flake:flake, spark:spark, GOWN:GOWN, SKIN:SKIN, HAIR:HAIR};
 })();
@@ -22696,6 +22696,128 @@ function tiaraSvg(k){ return ico(tiara(k), "134 44 132 74"); }
 function bowSvg(col){ return ico(bows("waves", [col]), "118 104 48 28"); }
 window.__glam = {gemSvg:gemSvg, earSvg:earSvg, neckSvg:neckSvg, tiaraSvg:tiaraSvg, bowSvg:bowSvg, portrait:portrait, doll:doll, gem:gem, sparkle:sparkle, shade:shade, SKIN:SKIN, HAIR:HAIR, EYE:EYE, COL:COL, c:c, SIL:SIL};
 })();
+/* v132 start */
+/* v132 picture girls: owner 2026-12-08 wanted the girl games to look like polished illustrated fashion-game art.
+   Original illustrated princesses (assets/girls/*.webp, made for us) replace the drawn portrait, fashion doll and Lumi.
+   Makeup, hair color, bows, streaks, tiaras, jewels and gown colors are layered on top of the pictures.
+   Overrides window.__glam.portrait / doll and window.__lumi.lumi, and sets window.__lumiPic for Lumi scenes. */
+(function(){
+var A = window.__glam, LU = window.__lumi; if(!A) return;
+var B = "/assets/girls/", Q = "?v132", N = 0;
+var M = {"a":{"eL":[342,585],"eR":[520,580],"ew":46,"lips":[432,697],"lw":110,"brow":515,"chin":770,"lum":[0.079,0.744],"nat":"brown","ty":318},
+  "b":{"eL":[328,518],"eR":[530,518],"ew":48,"lips":[432,640],"lw":115,"brow":430,"chin":700,"lum":[0.04,0.651],"nat":"black","ty":292},
+  "c":{"eL":[321,500],"eR":[541,500],"ew":55,"lips":[425,645],"lw":115,"brow":455,"chin":760,"lum":[0.023,0.567],"nat":"black","ty":300},
+  "d":{"eL":[312,535],"eR":[537,535],"ew":50,"lips":[432,685],"lw":130,"brow":455,"chin":750,"lum":[0.174,0.732],"nat":"red","ty":335},
+  "w1":{"top":208,"waist":655,"wl":329,"wr":438,"sL":95,"sR":671,"sB":1169,"hem":1164,"hx":384,"hy":330,"neck":[384,512],"hand":[[190,764],[580,764]]},
+  "w2":{"top":170,"waist":685,"wl":308,"wr":459,"sL":63,"sR":704,"sB":1200,"hem":1195,"hx":384,"hy":330,"neck":[384,545],"hand":[[172,790],[612,790]]},
+  "lumi":{"top":180,"bot":1261,"L":36,"R":727}};
+var HAIRC = {blonde:["#F6D27E","#B98A30","#FFF2C8"], gold:["#F0BC4A","#A87418","#FFE6A0"], brown:["#8C5634","#3E2210","#D09A6A"], black:["#2E2636","#0C080F","#6A5C7C"],
+  red:["#D0562E","#7A240C","#F7A272"], pink:["#F28CC0","#A8457A","#FFD8EC"], lilac:["#BC9CEC","#6E4FB0","#EEE4FF"], blue:["#6EB8EE","#2A6AA8","#D6F0FF"], silver:["#DCDAEA","#8E8AAE","#FFFFFF"]};
+function c(k){ return A.c ? A.c(k) : k; }
+function hx(h){ h = String(h).replace("#",""); return [parseInt(h.substr(0,2),16)/255, parseInt(h.substr(2,2),16)/255, parseInt(h.substr(4,2),16)/255]; }
+function img(href, w, h, extra){ return '<image href="'+B+href+Q+'" x="0" y="0" width="'+w+'" height="'+h+'" preserveAspectRatio="none"'+(extra||"")+'/>'; }
+/* which picture fits this princess */
+function pickPor(o){ if(o.pic && M[o.pic]) return o.pic; if((o.skin||0)>=3) return "b"; if(o.style==="bun") return "d"; if(o.style==="straight") return "c"; return "a"; }
+/* luminance -> new hair color, keeping the picture's shine and shadows */
+function tintFilter(id, k, col){ var P = HAIRC[col] || HAIRC.brown, lo = M[k].lum[0], hi = M[k].lum[1], d = hx(P[1]), m = hx(P[0]), l = hx(P[2]), T = [[],[],[]];
+  for(var i=0;i<=16;i++){ var t = i/16, u = Math.max(0, Math.min(1, (t-lo)/(hi-lo))), a, b2, f;
+    if(u<.55){ a = d; b2 = m; f = u/.55; } else { a = m; b2 = l; f = (u-.55)/.45; }
+    for(var ch=0; ch<3; ch++) T[ch].push((a[ch]+(b2[ch]-a[ch])*f).toFixed(3)); }
+  return '<filter id="'+id+'" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".3 .59 .11 0 0 .3 .59 .11 0 0 .3 .59 .11 0 0 0 0 0 1 0"/><feComponentTransfer><feFuncR type="table" tableValues="'+T[0].join(" ")+'"/><feFuncG type="table" tableValues="'+T[1].join(" ")+'"/><feFuncB type="table" tableValues="'+T[2].join(" ")+'"/></feComponentTransfer></filter>'; }
+function bow(x, y, s, col){ col = c(col); var lo = A.shade(col, -.3), hi = A.shade(col, .45);
+  return '<g class="g119-bow"><path d="M'+x+' '+y+'C'+(x-s*.6)+' '+(y-s*.9)+' '+(x-s*1.5)+' '+(y-s*.7)+' '+(x-s*1.3)+' '+y+'C'+(x-s*1.5)+' '+(y+s*.7)+' '+(x-s*.6)+' '+(y+s*.9)+' '+x+' '+y+'Z" fill="'+col+'" stroke="'+lo+'" stroke-width="'+(s*.08)+'"/>'+
+    '<path d="M'+x+' '+y+'C'+(x+s*.6)+' '+(y-s*.9)+' '+(x+s*1.5)+' '+(y-s*.7)+' '+(x+s*1.3)+' '+y+'C'+(x+s*1.5)+' '+(y+s*.7)+' '+(x+s*.6)+' '+(y+s*.9)+' '+x+' '+y+'Z" fill="'+col+'" stroke="'+lo+'" stroke-width="'+(s*.08)+'"/>'+
+    '<path d="M'+(x-s*.2)+' '+(y+s*.2)+'L'+(x-s*.7)+' '+(y+s*1.3)+'M'+(x+s*.2)+' '+(y+s*.2)+'L'+(x+s*.7)+' '+(y+s*1.3)+'" stroke="'+col+'" stroke-width="'+(s*.3)+'" stroke-linecap="round"/>'+
+    '<ellipse cx="'+(x-s*.75)+'" cy="'+(y-s*.25)+'" rx="'+(s*.3)+'" ry="'+(s*.15)+'" fill="'+hi+'" opacity=".8"/><circle cx="'+x+'" cy="'+y+'" r="'+(s*.28)+'" fill="'+A.shade(col,.15)+'" stroke="'+lo+'" stroke-width="'+(s*.08)+'"/></g>'; }
+function nested(svg, x, y, w, h){ return svg.replace('<svg ', '<svg x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" '); }
+
+/* ---------- portrait (makeup studio + hair salon + game icons) ---------- */
+function portrait(o){
+  o = o || {}; var k = pickPor(o), m = M[k], id = "g132p"+(++N), W = 864, H = 1184;
+  var eL = m.eL, eR = m.eR, ew = m.ew, d = eR[0]-eL[0], cx = (eL[0]+eR[0])/2, ly = m.lips[1], lx = m.lips[0], lw = m.lw;
+  var defs = '<filter id="'+id+'b1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="'+(ew*.12)+'"/></filter><filter id="'+id+'b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="'+(ew*.32)+'"/></filter><filter id="'+id+'b0" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>';
+  var hairCol = o.hair && o.hair!==m.nat && HAIRC[o.hair] ? o.hair : null;
+  if(hairCol) defs += tintFilter(id+"t", k, hairCol);
+  var s = '<svg class="g119-por g132-por'+(o.cls ? " "+o.cls : "")+'" viewBox="0 0 '+W+' '+H+'" role="img" aria-label="princess"><defs>'+defs+'</defs>'+img("por_"+k+".webp", W, H);
+  if(hairCol) s += img("por_"+k+"_hair.webp", W, H, ' filter="url(#'+id+'t)"');
+  var mul = ' style="mix-blend-mode:multiply"';
+  if(o.dirty) [[-1,.1],[1,-.2]].forEach(function(q){ s += '<ellipse cx="'+(cx+q[0]*d*.62)+'" cy="'+(ly+q[1]*ew)+'" rx="'+(ew*.32)+'" ry="'+(ew*.22)+'" fill="#B08A68" opacity=".45" filter="url(#'+id+'b1)"/>'; });
+  /* eyeshadow on both lids */
+  if(o.shadow){ var sc = c(o.shadow); [eL, eR].forEach(function(e, i){ var sd = i ? 1 : -1, x0 = e[0]-sd*ew*1.15, x1 = e[0]+sd*ew*.95, y0 = e[1]-ew*.25;
+      s += '<path d="M'+x0+' '+y0+'Q'+e[0]+' '+(e[1]-ew*1.75)+' '+x1+' '+(y0+ew*.05)+'Q'+e[0]+' '+(e[1]-ew*.95)+' '+x0+' '+y0+'Z" fill="'+sc+'" opacity=".72" filter="url(#'+id+'b1)"'+mul+'/>'; });
+    if(o.glitter) [eL, eR].forEach(function(e){ for(var g=0; g<6; g++){ var gx = e[0]+(g-2.5)*ew*.32, gy = e[1]-ew*(1.05+.18*(g%2)); s += A.sparkle(gx.toFixed(1), gy.toFixed(1), ew*.11, "#fff"); } }); }
+  /* liner + lashes */
+  var ink = "#24141E";
+  [eL, eR].forEach(function(e, i){ var sd = i ? 1 : -1, ox = e[0]+sd*ew*1.02, oy = e[1]-ew*.12;
+    if(o.liner==="wing") s += '<path d="M'+(ox-sd*ew*.35)+' '+(oy-ew*.38)+'Q'+(ox+sd*ew*.15)+' '+(oy-ew*.3)+' '+(ox+sd*ew*.48)+' '+(oy-ew*.62)+'Q'+(ox+sd*ew*.2)+' '+(oy-ew*.05)+' '+(ox-sd*ew*.1)+' '+(oy+ew*.05)+'Z" fill="'+ink+'"/>';
+    var nL = o.lashes===2 ? 5 : o.lashes===1 ? 3 : 0, Ll = o.lashes===2 ? .62 : .45;
+    for(var j=0;j<nL;j++){ var t = j/(Math.max(1,nL-1)), bx = e[0]+sd*ew*(.35+.62*t), by = e[1]-ew*(.86-.55*t*t), tx = bx+sd*ew*Ll*(.4+.6*t), ty = by-ew*Ll*(1-.45*t);
+      s += '<path d="M'+bx.toFixed(1)+' '+by.toFixed(1)+'Q'+(bx+sd*ew*.05).toFixed(1)+' '+(ty+ew*.05).toFixed(1)+' '+tx.toFixed(1)+' '+ty.toFixed(1)+'" stroke="'+ink+'" stroke-width="'+(ew*.075).toFixed(1)+'" fill="none" stroke-linecap="round"/>'; } });
+  /* blush */
+  var blc = o.blush ? c(o.blush) : null;
+  if(blc) [eL, eR].forEach(function(e, i){ var sd = i ? 1 : -1; s += '<ellipse cx="'+(e[0]+sd*ew*.3)+'" cy="'+(e[1]+ew*1.32)+'" rx="'+(ew*.85)+'" ry="'+(ew*.5)+'" fill="'+blc+'" opacity=".42" filter="url(#'+id+'b2)"'+mul+'/>'; });
+  /* lips */
+  if(o.lips){ var lc = c(o.lips); s += '<ellipse cx="'+lx+'" cy="'+(ly+lw*.02)+'" rx="'+(lw*.36)+'" ry="'+(lw*.1)+'" fill="'+lc+'" opacity=".78" filter="url(#'+id+'b0)"'+mul+'/>'; }
+  if(o.gloss) s += '<ellipse cx="'+(lx+lw*.08)+'" cy="'+(ly+lw*.07)+'" rx="'+(lw*.12)+'" ry="'+(lw*.03)+'" fill="#fff" opacity=".85" filter="url(#'+id+'b0)"/>';
+  /* face gems on the cheeks */
+  var GS = [[-1,.0,1.0],[1,.0,1.0],[-1,.45,1.35],[1,.45,1.35],[-1,-.3,1.5],[1,-.3,1.5],[-1,.2,1.75],[1,.2,1.75],[-1,.75,1.1],[1,.75,1.1],[-1,-.45,1.15],[1,-.45,1.15],[-1,.6,1.85],[1,.6,1.85]];
+  (o.gems||[]).forEach(function(g, i){ var p = GS[i % 14], e = p[0]<0 ? eL : eR; s += '<g class="g119-gem">'+A.gem(g.k||"star", g.c||"pink", ew*.2, +(e[0]+p[0]*ew*(.55+p[1])).toFixed(1), +(e[1]+ew*p[2]).toFixed(1))+'</g>'; });
+  /* hair streaks + bows (salon) */
+  if(o.streak){ var stc = c(o.streak); [-1, 1].forEach(function(sd){ var x0 = cx+sd*d*.95, y0 = m.brow-ew*.4;
+      s += '<path d="M'+x0+' '+y0+'C'+(x0+sd*ew*.9)+' '+(y0+ew*2.5)+' '+(x0+sd*ew*.2)+' '+(y0+ew*4.5)+' '+(x0+sd*ew*1.1)+' '+(y0+ew*6.5)+'" stroke="'+stc+'" stroke-width="'+(ew*.42)+'" fill="none" stroke-linecap="round" opacity=".72" filter="url(#'+id+'b0)"/>'+
+        '<path d="M'+x0+' '+y0+'C'+(x0+sd*ew*.9)+' '+(y0+ew*2.5)+' '+(x0+sd*ew*.2)+' '+(y0+ew*4.5)+' '+(x0+sd*ew*1.1)+' '+(y0+ew*6.5)+'" stroke="#fff" stroke-width="'+(ew*.08)+'" fill="none" stroke-linecap="round" opacity=".5" transform="translate('+(-sd*ew*.08)+' 0)"/>'; }); }
+  var BA = [-48, 48, -24, 24, -70, 70];
+  (o.bows||[]).slice(0, 6).forEach(function(bc, i){ var a = BA[i]*Math.PI/180, R1 = d*1.12, R2 = (m.brow-m.ty)+ew*1.6; s += bow(+(cx+R1*Math.sin(a)).toFixed(1), +(m.brow+ew*.4-R2*Math.cos(a)).toFixed(1), ew*.42, bc); });
+  /* jewels */
+  if(o.earrings){ var ex = d*.74, ey = ly+ew*.1, es = ew*1.1; s += nested(A.earSvg(o.earrings), cx-ex-es*.38, ey-es*.25, es*.8, es*1.05) + nested(A.earSvg(o.earrings), cx+ex-es*.42, ey-es*.25, es*.8, es*1.05); }
+  if(o.necklace){ var nw = d*1.35; s += nested(A.neckSvg(o.necklace), cx-nw/2, m.chin+ew*.35, nw, nw*70/120); }
+  if(o.tiara){ var tw = d*1.15; s += nested(A.tiaraSvg(o.tiara), cx-tw/2, m.ty-tw*74/132*.75, tw, tw*74/132); }
+  if(o.foam){ for(var f=0; f<16; f++){ var fa = (-80+f*11)*Math.PI/180, fr = d*(1.0+.18*(f%3)), fx = cx+fr*Math.sin(fa), fy = m.brow-ew*.2-fr*.85*Math.cos(fa); s += '<circle cx="'+fx.toFixed(1)+'" cy="'+fy.toFixed(1)+'" r="'+(ew*(.55+.25*(f%3))).toFixed(1)+'" fill="#fff" stroke="#BEE6FF" stroke-width="4" opacity=".93"/>'; } }
+  return s + '</svg>';
+}
+
+/* ---------- fashion doll (gown designer + game card) ---------- */
+function doll(o){
+  o = o || {}; var k = (o.skin||0)>=3 ? "w2" : "w1", m = M[k], id = "g132d"+(++N), W = 768, H = 1344, n = o.panels || 4, cols = o.colors || [];
+  var base = c(o.bodice || cols[0] || "pink"), mul = ' style="mix-blend-mode:multiply"';
+  var defs = ['skirt','bodice','shoes'].map(function(x){ return '<mask id="'+id+x+'" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'">'+img("doll_"+k+"_"+x+".webp", W, H)+'</mask>'; }).join("");
+  if(o.pattern){ var P = '<pattern id="'+id+'pt" width="54" height="54" patternUnits="userSpaceOnUse">';
+    if(o.pattern==="stars") P += A.sparkle(27, 27, 13, "#fff"); else if(o.pattern==="hearts") P += A.gem("heart", "#fff", 10, 27, 27);
+    else if(o.pattern==="dots") P += '<circle cx="27" cy="27" r="8" fill="#fff"/>'; else P += '<g fill="#fff"><circle cx="27" cy="18" r="7"/><circle cx="36" cy="27" r="7"/><circle cx="27" cy="36" r="7"/><circle cx="18" cy="27" r="7"/></g><circle cx="27" cy="27" r="5" fill="#FFD84A"/>';
+    defs += P + '</pattern>'; }
+  var s = '<svg class="g119-doll g132-doll'+(o.cls ? " "+o.cls : "")+'" viewBox="40 '+(m.top-60)+' 688 '+(m.sB-m.top+130)+'" role="img" aria-label="princess in a gown"><defs>'+defs+'</defs>'+img("doll_"+k+"_cut.webp", W, H);
+  s += '<rect width="'+W+'" height="'+H+'" fill="'+base+'" mask="url(#'+id+'bodice)" opacity=".92"'+mul+'/>';
+  /* skirt panels: wedges from the waist to the hem, shown only on the skirt */
+  var y0 = m.waist-40, y1 = m.sB+60, wx0 = m.wl-30, wx1 = m.wr+30, hx0 = m.sL-120, hx1 = m.sR+120, P2 = [];
+  for(var i=0;i<n;i++){ var t0 = i/n, t1 = (i+1)/n; P2.push('M'+(wx0+(wx1-wx0)*t0).toFixed(1)+' '+y0+'L'+(wx0+(wx1-wx0)*t1).toFixed(1)+' '+y0+'L'+(hx0+(hx1-hx0)*t1).toFixed(1)+' '+y1+'L'+(hx0+(hx1-hx0)*t0).toFixed(1)+' '+y1+'Z'); }
+  s += '<g mask="url(#'+id+'skirt)">';
+  P2.forEach(function(dd, i){ if(cols[i]) s += '<path d="'+dd+'" fill="'+c(cols[i])+'" opacity=".95"'+mul+'/>'; });
+  if(o.pattern) s += '<rect width="'+W+'" height="'+H+'" fill="url(#'+id+'pt)" opacity=".6"/>';
+  for(i=1;i<n;i++){ var t = i/n; s += '<path d="M'+(wx0+(wx1-wx0)*t).toFixed(1)+' '+y0+'L'+(hx0+(hx1-hx0)*t).toFixed(1)+' '+y1+'" stroke="'+(cols[i]||cols[i-1] ? "rgba(255,255,255,.75)" : "#C9BEDA")+'" stroke-width="4" stroke-dasharray="14 12" fill="none"/>'; }
+  s += '</g>';
+  P2.forEach(function(dd, i){ s += '<path class="g119-pan" data-p="'+i+'" d="'+dd+'" fill="#fff" fill-opacity=".001"/>'; });
+  if(o.shoes) s += '<rect width="'+W+'" height="'+H+'" fill="'+c(o.shoes)+'" mask="url(#'+id+'shoes)"'+mul+'/>';
+  if(o.necklace) s += nested(A.neckSvg("pearls"), m.neck[0]-55, m.neck[1]-6, 110, 64);
+  if(o.crown) s += nested(A.tiaraSvg(o.crown==="silver" ? "silver" : "gold"), m.hx-70, m.top-34, 140, 78);
+  if(o.wand){ var h = m.hand[1]; s += '<path d="M'+h[0]+' '+h[1]+'L'+(h[0]+70)+' '+(h[1]-140)+'" stroke="#E0B23C" stroke-width="9" stroke-linecap="round"/>'+A.gem("star", "#FFD84A", 30, h[0]+74, h[1]-150); }
+  if(o.bag){ var g = m.hand[0]; s += '<path d="M'+(g[0]-26)+' '+(g[1]+6)+'q26 -46 52 0" stroke="#C9A04A" stroke-width="6" fill="none"/><rect x="'+(g[0]-38)+'" y="'+(g[1]+4)+'" width="76" height="56" rx="16" fill="'+c(o.bag)+'" stroke="'+A.shade(c(o.bag), -.25)+'" stroke-width="3"/>'+A.gem("heart", "#fff", 10, g[0], g[1]+32); }
+  return s + '</svg>';
+}
+
+/* ---------- Princess Lumi as a picture (feet at 0,0, about 300 tall) ---------- */
+var HUE = {ice:0, lilac:52, rose:128, mint:-62, gold:188};
+function lumiPic(o){ o = o || {}; var m = M.lumi, id = "g132l"+(++N), sc = 300/(m.bot-m.top), h = HUE[o.gown] || 0, W = 768, H = 1344;
+  var s = '<g class="lumi lumi-pic" transform="translate('+(-384*sc).toFixed(1)+' '+(-m.bot*sc).toFixed(1)+') scale('+sc.toFixed(4)+')">'+img("lumi_cut.webp", W, H);
+  if(h) s += '<defs><filter id="'+id+'h" color-interpolation-filters="sRGB"><feColorMatrix type="hueRotate" values="'+h+'"/>'+(o.gown==="gold" ? '<feColorMatrix type="saturate" values="1.3"/>' : '')+'</filter><mask id="'+id+'m" maskUnits="userSpaceOnUse" x="0" y="0" width="'+W+'" height="'+H+'">'+img("lumi_gown.webp", W, H)+'</mask></defs><g mask="url(#'+id+'m)">'+img("lumi_cut.webp", W, H, ' filter="url(#'+id+'h)"')+'</g>';
+  return s + '</g>'; }
+
+A.portrait = portrait; A.doll = doll; A.picGirls = 1;
+if(LU){ LU.lumi = lumiPic; }
+window.__lumiPic = lumiPic;
+/* warm the picture cache so the first look is instant */
+setTimeout(function(){ try{ ["por_a.webp","doll_w1_cut.webp","lumi_cut.webp"].forEach(function(f){ var i = new Image(); i.src = B+f+Q; }); }catch(e){} }, 4000);
+})();
+/* v132 end */
 
 /* v120 (files named 119): Princess Beauty Studio (owner 2026-12-06: "make a lot of pretty princess games ... makeup games ... use this kind of stuff").
    Four glam princess games, all original art (art119.js) + Meshy 3D princesses (meshy/princesses/*.glb):
@@ -22845,7 +22967,8 @@ var HCOL = ["blonde","brown","black","red","pink","lilac","blue","silver"], STRE
 function styleName(v){ for(var i=0;i<STYLES.length;i++) if(STYLES[i].v===v) return STYLES[i].name; return v; }
 function hairOrder(b, who){
   var it = [], st = pick(STYLES.filter(function(s){ return s.v!==who.style; }));
-  it.push({k:"style", v:st.v, icon:st.ic, html:"Style: <b>"+st.name+"</b>", say:"A "+st.name+" please!"});
+  if(A.picGirls){ var tq = pick(TIA); it.push({k:"tiara", v:tq.v, icon:"👑", html:"Tiara: <b>"+tq.name+"</b>", say:"A "+tq.name+" please!"}); } /* v132 */
+  else it.push({k:"style", v:st.v, icon:st.ic, html:"Style: <b>"+st.name+"</b>", say:"A "+st.name+" please!"});
   if(b>=2){ var hc = pick(HCOL.filter(function(h){ return h!==who.hair; })); it.push({k:"hair", v:hc, icon:"🎨", html:"Hair color: <b>"+hc+"</b>"+(b===2 ? " "+sw(A.HAIR[hc][0]) : ""), say:""}); }
   if(b>=3 && b!==4){ var sc = pick(STREAK); it.push({k:"streak", v:sc, icon:"🌈", html:"Streaks: <b>"+colText(sc, b, 0).t+"</b>", say:""}); }
   if(b===1){ var n = rnd(1, 3); it.push({k:"bows", n:n, icon:"🎀", html:"Bows: <b>"+n+"</b> "+Array(n+1).join("🎀"), say:n===1 ? "And one pretty bow!" : "And "+n+" pretty bows!"}); }
@@ -22854,7 +22977,7 @@ function hairOrder(b, who){
     it.push({k:"pattern", v:pat, icon:"🎀", html:"Bows in this pattern: <b>"+shown.join(", ")+", …</b> ("+pat.length+" bows)", say:""}); }
   return it; }
 function hairFails(L, items){ var f = []; items.forEach(function(it, i){ var ok = true;
-  if(it.k==="style") ok = L.style===it.v; else if(it.k==="hair") ok = L.hair===it.v; else if(it.k==="streak") ok = L.streak===it.v;
+  if(it.k==="style") ok = L.style===it.v; else if(it.k==="tiara") ok = L.tiara===it.v; else if(it.k==="hair") ok = L.hair===it.v; else if(it.k==="streak") ok = L.streak===it.v;
   else if(it.k==="bows") ok = L.bows.length===it.n && (!it.c || L.bows.every(function(x){ return x===it.c; }));
   else if(it.k==="pattern") ok = L.bows.join()===it.v.join();
   if(!ok) f.push(i); }); return f; }
@@ -22882,13 +23005,13 @@ ENGINES.glamhair = function(area, c){
       u.addEventListener("click", function(){ if(u.disabled) return; u.disabled = true; u.classList.add("pop"); snd("pop", i % 6); left--; if(!left){ setTimeout(function(){ if(lay.parentNode) lay.parentNode.removeChild(lay); done(); }, 300); } }); lay.appendChild(u); })(i); } }
   function styleTools(){ var box = mk("div", "g119-tw"); tools.appendChild(box);
     tabs(box, [
-      {icon:"💇‍♀️", name:"Style", fill:function(t){ swatches(t, STYLES.map(function(s){ return {v:s.v, html:'<span class="g119-em">'+s.ic+'</span>', name:s.name}; }), L.style, function(v){ L.style = v; draw(); talk(cap(styleName(v))+"!"); }, function(v){ return styleName(v); }); }},
+    ].concat(A.picGirls ? [] : [      {icon:"💇‍♀️", name:"Style", fill:function(t){ swatches(t, STYLES.map(function(s){ return {v:s.v, html:'<span class="g119-em">'+s.ic+'</span>', name:s.name}; }), L.style, function(v){ L.style = v; draw(); talk(cap(styleName(v))+"!"); }, function(v){ return styleName(v); }); }}]).concat([
       {icon:"🎨", name:"Color", fill:function(t){ swatches(t, HCOL.map(function(h){ return {v:h, html:sw(A.HAIR[h][0]), name:h}; }), L.hair, function(v){ L.hair = v; draw(); talk(cap(v)+"!"); }, function(v){ return v+" hair"; }); }},
       {icon:"🌈", name:"Streaks", fill:function(t){ swatches(t, [{v:"", html:"🚫", name:"none"}].concat(STREAK.map(function(s){ return {v:s, name:s}; })), L.streak||"", function(v){ L.streak = v; draw(); if(v) talk(cap(v)+"!"); }, function(v){ return (v||"no")+" streaks"; }); }},
       {icon:"🎀", name:"Bows", fill:function(t){ BOWC.forEach(function(bc){ var bb = btn(A.bowSvg(bc)+'<small>'+bc+'</small>', bc+" bow", "g119-s"); bb.addEventListener("click", function(){ if(G.locked) return; if(L.bows.length>=6){ talk("No more room!"); return; } L.bows.push(bc); draw(); snd("pop", L.bows.length); talk(cap(bc)+"!"); }); t.appendChild(bb); });
         var u = btn("↩️<small>take one off</small>", "take one bow off", "g119-s g119-x"); u.addEventListener("click", function(){ L.bows.pop(); draw(); snd("tap", 1); }); t.appendChild(u); }},
       {icon:"👑", name:"Tiara", fill:function(t){ swatches(t, [{v:"", html:"🚫", name:"none"}].concat(TIA.map(function(e){ return {v:e.v, html:A.tiaraSvg(e.v), name:e.name}; })), L.tiara||"", function(v){ L.tiara = v; draw(); if(v) talk("A tiara for a princess!"); }, function(v){ return (v||"no")+" tiara"; }); }}
-    ]);
+    ]));
     doneBtn(box, "All done!", function(bt){ var f = hairFails(L, items); if(!f.length){ markCard(card, []); finishOK(mirror, who, bt); } else finishBad(card, f, bt); }); }
   stepBar(); doStep();
   window.__g119 = {L:L, items:items, fails:function(){ return hairFails(L, items); }, skipWash:function(){ L.foam = 0; L.dirty = 0; stage = 3; stepBar(); draw(); doStep(); }, draw:draw};
@@ -22900,7 +23023,7 @@ var PATS = [{v:"", name:"plain"},{v:"stars", name:"stars"},{v:"hearts", name:"he
 var FR = {1:"1 whole", "1/2":"½", "1/3":"⅓", "2/3":"⅔", "1/4":"¼", "3/4":"¾", "1/8":"⅛", "3/8":"⅜", "5/8":"⅝", "1/6":"⅙", "5/6":"⅚", "2/4":"2/4", "4/8":"4/8", "2/8":"2/8", "6/8":"6/8", "2/6":"2/6", "4/6":"4/6", "3/6":"3/6"};
 function gownOrder(b){
   var it = [], sil = pick(SILS), panels = b<=2 ? 2 : b===3 ? 4 : b===4 ? 4 : b===5 ? pick([6,8]) : pick([6,8]);
-  it.push({k:"sil", v:sil.v, icon:sil.ic, html:"Gown: <b>"+sil.name+"</b>", say:"A "+sil.name+" please!"});
+  if(!A.picGirls) it.push({k:"sil", v:sil.v, icon:sil.ic, html:"Gown: <b>"+sil.name+"</b>", say:"A "+sil.name+" please!"});
   var c1 = pick(GCOLS.filter(function(x){ return x!=="white"; })), c2 = pick(GCOLS.filter(function(x){ return x!==c1 && x!=="white"; })), need = {};
   if(b===1){ need[c1] = 2; it.push({k:"cols", need:need, icon:"🎨", html:"Color: <b>all "+c1+"</b> "+sw(c1), say:"Make it all "+c1+"!"}); }
   else if(b===2){ need[c1] = 1; need[c2] = 1; it.push({k:"cols", need:need, icon:"🎨", html:"<b>Half "+c1+"</b> "+sw(c1)+" and <b>half "+c2+"</b> "+sw(c2), say:"Half "+c1+" and half "+c2+"!"}); }
@@ -22935,13 +23058,13 @@ ENGINES.glamgown = function(area, c){
     {icon:"🎨", name:"Colors", fill:function(t){ swatches(t, GCOLS, cur, function(v){ cur = v; talk(cap(v)+"!"); }, function(v){ return v; });
       var fa = btn("🪣<small>color all</small>", "color every part", "g119-s g119-x"); fa.addEventListener("click", function(){ for(var i=0;i<L.panels;i++) L.colors[i] = cur; draw(); snd("yay"); }); t.appendChild(fa);
       t.appendChild(mk("p", "g119-hint", "Pick a color, then tap a part of the skirt.")); }},
-    {icon:"👗", name:"Shape", fill:function(t){ swatches(t, SILS.map(function(s){ return {v:s.v, html:'<span class="g119-em">'+s.ic+'</span>', name:s.name}; }), L.sil, function(v){ L.sil = v; draw(); talk(cap(SILS.filter(function(s){ return s.v===v; })[0].name)+"!"); }, function(v){ return v; }); }},
+  ].concat(A.picGirls ? [] : [    {icon:"👗", name:"Shape", fill:function(t){ swatches(t, SILS.map(function(s){ return {v:s.v, html:'<span class="g119-em">'+s.ic+'</span>', name:s.name}; }), L.sil, function(v){ L.sil = v; draw(); talk(cap(SILS.filter(function(s){ return s.v===v; })[0].name)+"!"); }, function(v){ return v; }); }}]).concat([
     {icon:"⭐", name:"Pattern", fill:function(t){ swatches(t, PATS.map(function(p){ return {v:p.v, html:'<span class="g119-em">'+({"":"⬜",stars:"✨",hearts:"💗",dots:"⚪",flowers:"🌼"})[p.v]+'</span>', name:p.name}; }), L.pattern, function(v){ L.pattern = v; draw(); talk(cap(PATS.filter(function(p){ return p.v===v; })[0].name)+"!"); }, function(v){ return (v||"plain")+" pattern"; }); }},
     {icon:"👑", name:"Extras", fill:function(t){ t.appendChild(mk("b", "g119-sub", "Crown")); swatches(t, [{v:"", html:"🚫", name:"none"},{v:"gold", html:"👑", name:"gold"},{v:"silver", html:A.tiaraSvg("silver"), name:"silver"}], L.crown, function(v){ L.crown = v; draw(); if(v) talk("A crown for a princess!"); }, function(v){ return (v||"no")+" crown"; });
       t.appendChild(mk("b", "g119-sub", "Sleeves")); swatches(t, [{v:"puff", html:"🫧", name:"puff"},{v:"off", html:"💫", name:"off shoulder"},{v:"long", html:"🧚", name:"long"},{v:"none", html:"🚫", name:"none"}], L.sleeves, function(v){ L.sleeves = v; draw(); }, function(v){ return v+" sleeves"; });
       t.appendChild(mk("b", "g119-sub", "Shoes")); swatches(t, ["pink","gold","silver","blue","white"], L.shoes, function(v){ L.shoes = v; draw(); }, function(v){ return v+" shoes"; });
       ["wand","necklace","bag"].forEach(function(x){ var e = btn(({wand:"🪄",necklace:"📿",bag:"👛"})[x]+'<small>'+x+'</small>', x, "g119-s g119-x"); e.addEventListener("click", function(){ L[x] = L[x] ? "" : (x==="bag" ? "pink" : 1); draw(); snd("tap", 4); }); t.appendChild(e); }); }}
-  ]);
+  ]));
   doneBtn(w, "Show the gown!", function(bt){ var f = gownFails(L, items); if(!f.length){ markCard(card, []); stage.classList.add("g119-twirl"); finishOK(stage, who, bt, pick(["I love my gown!","It's the prettiest gown ever!","Perfect for the royal ball!"])); } else finishBad(card, f, bt); });
   window.__g119 = {L:L, items:items, fails:function(){ return gownFails(L, items); }, draw:draw, setCur:function(v){ cur = v; }};
 };
