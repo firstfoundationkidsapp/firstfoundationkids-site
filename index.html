@@ -5040,6 +5040,9 @@ button.f130chip:hover{border-color:#E7466B}
 .f130hg b{font:900 clamp(17px,2vw,21px)/1.15 var(--display,system-ui);padding:4px 4px 0}
 .f130hg small{font-size:14px;color:var(--ink-soft,#4b6b70);padding:0 4px 4px}
 @media (max-width:600px){.f130home-r{gap:10px}.f130hg{padding:7px;border-radius:18px}.f130hg small{font-size:12.5px}}
+/* v132: level theme banner in Tractor Harvest */
+.f130theme{position:absolute;left:50%;top:54px;transform:translateX(-50%);z-index:4;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.94);border:3px solid #173B40;font:900 16px/1.2 var(--display,system-ui);color:#173B40;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 0 rgba(23,59,64,.18);transition:opacity .6s;pointer-events:none;animation:k117pop .5s cubic-bezier(.3,1.6,.5,1)}
+.f130theme.f130gone{opacity:0}
 /* v130 css end */
 </style>
 </head>
@@ -23271,6 +23274,64 @@ function plan(c){
   var sum = rand(t<.4 ? 6 : 10, t<.4 ? 10 : 15); P.q = "Pick up the pumpkins that make "+sum+"!"; P.tag = "math.add"; P.small = "Add the two numbers on the pumpkin.";
   P.make = function(ok){ var a = rand(1, sum-1), bb = sum - a; if(!ok){ bb += pick([-2,-1,1,2]); if(bb<0) bb = 1; } return {k:"pumpkin", ok:ok, lab:a+"+"+bb, say:a+" plus "+bb, cheer:String(sum)}; }; return P;
 }
+/* v132 (owner 2026-12-08: "next level feel like same"): Tractor Harvest levels change as you go: every 5 levels a new
+   season / time of day with its own sky, light and weather (spring morning, sunflower summer, autumn harvest, sunset, rain, night
+   with headlights), plus rocks (level 6+) and mud puddles (level 11+) to steer around. */
+var TTH = [
+  {n:"Spring morning", e:"🌷", top:0x8ECDF7, hor:0xE6F6FF, gr:0x8BD16E, fx:"petals", dim:1},
+  {n:"Sunflower summer", e:"🌻", top:0x4FA8F0, hor:0xD9F2FF, gr:0x9AD660, fx:"", dim:1.08, side:"sunflower"},
+  {n:"Autumn harvest", e:"🍂", top:0x86BDE6, hor:0xF6E6C8, gr:0xB6C467, fx:"leaves", dim:.95, leaf:[0xF08A2A, 0xE0532F, 0xF2C14B], side:"hay"},
+  {n:"Sunset drive", e:"🌅", top:0x5866C2, hor:0xFFB07A, gr:0x8FB466, fx:"sparkle", dim:.8, sunc:0xFFB37A, disc:1},
+  {n:"Rainy day", e:"🌧️", top:0x8090A8, hor:0xC8D1DB, gr:0x6BA95A, fx:"rain", dim:.68},
+  {n:"Night harvest", e:"🌙", top:0x0E1640, hor:0x34477F, gr:0x3D6A49, fx:"fireflies", dim:.42, night:1}];
+function tTheme(lv){ return TTH[Math.max(0, Math.min(5, Math.floor(((lv||1)-1)/5)))]; }
+function tDome(T, th){ var m = new T.Mesh(new T.SphereGeometry(80, 24, 12), new T.ShaderMaterial({side:T.BackSide, depthWrite:false, fog:false,
+    uniforms:{a:{value:new T.Color(th.top)}, b:{value:new T.Color(th.hor)}},
+    vertexShader:"varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader:"uniform vec3 a; uniform vec3 b; varying vec3 vP; void main(){ float h = clamp(vP.y * 1.6 + 0.05, 0.0, 1.0); gl_FragColor = vec4(mix(b, a, pow(h, 0.8)), 1.0); }"}));
+  m.renderOrder = -10; m.frustumCulled = false; return m; }
+function tDot(T){ var c = document.createElement("canvas"); c.width = c.height = 64; var x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.45, "rgba(255,255,255,.8)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); }
+/* sky, light, weather and side decorations for this level's theme; returns a tick(dt, t, sp) */
+function tScene(sc, cam, th, tk, deco){ var T = TT(), M = T3x.M, i;
+  var dome = tDome(T, th); sc.add(dome);
+  sc.fog = new T.Fog(new T.Color(th.hor).convertSRGBToLinear(), 22, 62);
+  sc.children.forEach(function(o){ if(o.isLight){ o.intensity *= th.dim; if(th.sunc && o.isDirectionalLight) o.color.set(th.sunc); if(th.night && o.isHemisphereLight) o.color.set(0x8FA4FF); } });
+  if(th.disc || th.night){ var c = document.createElement("canvas"); c.width = c.height = 128; var x = c.getContext("2d"), g = x.createRadialGradient(64, 64, 4, 64, 64, 64);
+    if(th.night){ g.addColorStop(0, "#FFFDF0"); g.addColorStop(.35, "#FFF6D8"); g.addColorStop(.42, "rgba(200,210,255,.35)"); g.addColorStop(1, "rgba(200,210,255,0)"); }
+    else { g.addColorStop(0, "#FFF6C8"); g.addColorStop(.3, "#FFB86E"); g.addColorStop(.45, "rgba(255,140,90,.4)"); g.addColorStop(1, "rgba(255,140,90,0)"); }
+    x.fillStyle = g; x.fillRect(0, 0, 128, 128); var sp = new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(c), fog:false, depthWrite:false, transparent:true})); sp.scale.set(th.night ? 9 : 16, th.night ? 9 : 16, 1); sp.position.set(th.night ? 9 : -6, th.night ? 13 : 5, -55); sp.renderOrder = -9; sc.add(sp); }
+  if(th.night){ var n = 220, pp = new Float32Array(n*3); for(i=0;i<n;i++){ var a = Math.random()*Math.PI*2, e = Math.random()*1.2 + .15; pp[i*3] = Math.cos(a)*Math.cos(e)*75; pp[i*3+1] = Math.sin(e)*75; pp[i*3+2] = Math.sin(a)*Math.cos(e)*75 - 10; }
+    var sg = new T.BufferGeometry(); sg.setAttribute("position", new T.BufferAttribute(pp, 3)); var stars = new T.Points(sg, new T.PointsMaterial({color:0xFFFFFF, size:2, sizeAttenuation:false, fog:false, depthWrite:false})); stars.renderOrder = -8; sc.add(stars);
+    /* headlights on the tractor */
+    var hl = T3x.mat(0xFFF6C8, {r:.2, e:1.5}); [-.3, .3].forEach(function(x2){ var b = M(T3x.S(), hl, x2, 1.0, -.88, .1); tk.add(b); });
+    var spot = new T.SpotLight(0xFFF1C8, 2.2, 22, .55, .6, 1); spot.position.set(0, 1.4, -.6); spot.target.position.set(0, 0, -10); tk.add(spot); tk.add(spot.target);
+    for(i=0;i<5;i++){ [-2.7, 2.7].forEach(function(x3){ var lp = T3x.grp(); lp.add(M(new T.CylinderGeometry(.05, .05, 1.4, 8), T3x.mat(0x6B4A2B, {r:.8}), 0, .7, 0)); lp.add(M(T3x.S(), T3x.mat(0xFFD36B, {r:.3, e:1.4}), 0, 1.45, 0, .14)); lp.position.set(x3, 0, 6 - i*7.7); sc.add(lp); deco.push(lp); }); } }
+  /* side decorations */
+  if(th.side==="sunflower"){ for(i=0;i<12;i++){ [-4.3, 4.3].forEach(function(x4){ var f = T3x.grp(); f.add(M(new T.CylinderGeometry(.04, .05, 1.6, 6), T3x.mat(0x4DA33E, {r:.8}), 0, .8, 0)); var hd = M(new T.CylinderGeometry(.32, .32, .08, 14), T3x.mat(0xFFC21E, {r:.6}), 0, 1.65, .05); hd.rotation.x = Math.PI/2.4; f.add(hd); f.add(M(T3x.S(), T3x.mat(0x6B3F1E, {r:.8}), 0, 1.66, .1, .16, .16, .06));
+      f.position.set(x4 + (Math.random()-.5)*.5, 0, 6 - i*3.2); sc.add(f); deco.push(f); }); } }
+  if(th.side==="hay"){ for(i=0;i<6;i++){ var x5 = (i%2 ? -1 : 1)*(4.6 + Math.random()*.6), hb = M(new T.CylinderGeometry(.55, .55, .9, 18), T3x.mat(0xE9C46A, {r:.9}), x5, .55, 6 - i*6.4); hb.rotation.z = Math.PI/2; sc.add(hb); deco.push(hb);
+      var pk2 = T3x.grp(); var pm = T3x.mat(0xFF8A2A, {r:.55}); for(var k=0;k<5;k++){ var a2 = k/5*Math.PI*2; pk2.add(M(T3x.S(), pm, Math.cos(a2)*.14, .22, Math.sin(a2)*.14, .2, .22, .2)); } pk2.position.set(-x5*.98, 0, 3 - i*6.4); sc.add(pk2); deco.push(pk2); } }
+  if(th.leaf){ var lf1 = T3x.mat(0x3FA55A, {r:.8}), lf2 = T3x.mat(0x4DB35A, {r:.8}); deco.forEach(function(d){ d.traverse && d.traverse(function(o){ if(o.isMesh && (o.material===lf1 || o.material===lf2)) o.material = T3x.mat(th.leaf[Math.floor(Math.random()*th.leaf.length)], {r:.8}); }); }); }
+  /* weather */
+  var W = null, wk = th.fx, n2 = wk==="rain" ? 360 : wk==="fireflies" ? 70 : wk ? 90 : 0;
+  if(n2){ var pos = new Float32Array(n2*3), sd = new Float32Array(n2); for(i=0;i<n2;i++){ pos[i*3] = (Math.random()*2-1)*10; pos[i*3+1] = Math.random()*8; pos[i*3+2] = 6 - Math.random()*34; sd[i] = Math.random()*6; }
+    var wg = new T.BufferGeometry(); wg.setAttribute("position", new T.BufferAttribute(pos, 3));
+    var o2 = {rain:[0xCFE3FF, .09, .75, false], petals:[0xFFB3D1, .22, .95, false], leaves:[0xF08A2A, .26, .95, false], sparkle:[0xFFD58A, .2, .9, true], fireflies:[0xE2FF7A, .38, 1, true]}[wk];
+    W = new T.Points(wg, new T.PointsMaterial({color:o2[0], size:o2[1], map:tDot(T), transparent:true, opacity:o2[2], depthWrite:false, blending:o2[3] ? T.AdditiveBlending : T.NormalBlending})); W.frustumCulled = false; sc.add(W); W.userData.sd = sd; }
+  if(wk==="rain"){ /* puddles that ripple on the grass */ for(i=0;i<6;i++){ var pd = M(new T.CircleGeometry(.6 + Math.random()*.5, 24), T3x.mat(0x7FA4C8, {r:.05, m:.2, op:.8}), (i%2 ? -1 : 1)*(3.4 + Math.random()), .02, 6 - i*6); pd.rotation.x = -Math.PI/2; pd.castShadow = false; sc.add(pd); deco.push(pd); } }
+  return function(dt, t, sp){ dome.position.copy(cam.position); if(!W) return; var a = W.geometry.attributes.position.array, sd2 = W.userData.sd;
+    for(var j=0;j<n2;j++){ var q = j*3;
+      if(wk==="rain"){ a[q+1] -= 14*dt; if(a[q+1] < 0) a[q+1] += 8; }
+      else if(wk==="fireflies"){ a[q] += Math.sin(t*.8 + sd2[j])*.5*dt; a[q+1] = .8 + Math.sin(t*.9 + sd2[j])*.7 + sd2[j]*.25; }
+      else if(wk==="leaves" || wk==="petals"){ a[q+1] -= .7*dt; a[q] += Math.sin(t*1.5 + sd2[j])*.8*dt; if(a[q+1] < 0) a[q+1] += 8; }
+      else { a[q+1] += .3*dt; if(a[q+1] > 8) a[q+1] -= 8; }
+      a[q+2] += sp*dt; if(a[q+2] > 7) a[q+2] -= 34; }
+    W.geometry.attributes.position.needsUpdate = true; if(wk==="fireflies") W.material.opacity = .65 + Math.sin(t*3)*.35; }; }
+/* rocks and mud in the rows (level 6+ rocks, 11+ mud): steer around them */
+function tBlock(k){ var T = TT(), g = T3x.grp(), M = T3x.M;
+  if(k==="rock"){ var rm = T3x.mat(0x9AA3AA, {r:.9}), rm2 = T3x.mat(0x7F8A92, {r:.9}); g.add(M(new T.DodecahedronGeometry(.42, 0), rm, 0, .32, 0)); g.add(M(new T.DodecahedronGeometry(.26, 0), rm2, .38, .2, .12)); g.add(M(new T.DodecahedronGeometry(.22, 0), rm2, -.34, .18, -.1)); }
+  else { var mud = M(new T.CircleGeometry(.62, 22), T3x.mat(0x6B4426, {r:.35, m:.1}), 0, .03, 0); mud.rotation.x = -Math.PI/2; mud.castShadow = false; g.add(mud); [[.25, .1], [-.2, -.2], [.05, .25]].forEach(function(p){ var b = M(T3x.S(), T3x.mat(0x7A4E2C, {r:.4}), p[0], .05, p[1], .1, .05, .1); g.add(b); }); }
+  return g; }
 function drive(area, c){
   var P = plan(c), got = 0, missed = 0, slow = c.a===1 ? 2.6 : c.a===2 ? 3.2 : 3.4, speed = slow + c.t*1.4;
   G.tag = P.tag;
@@ -23305,7 +23366,8 @@ function drive(area, c){
   go3D(st, [], function(sc, cam){
     var T = TT(), M = T3x.M;
     cam.fov = 40; var asp = (st.box.clientWidth||600)/(st.box.clientHeight||320); cam.aspect = asp; cam.updateProjectionMatrix(); var back = Math.max(8.6, 5.6/asp*1.7 + 5.2); cam.position.set(0, 5.6, back); cam.lookAt(0, 0, -2.2);
-    var gr = M(new T.PlaneGeometry(40, 80), T3x.mat(0x8BD16E, {r:1}), 0, 0, -20); gr.rotation.x = -Math.PI/2; gr.castShadow = false; sc.add(gr);
+    var TH = tTheme(G && G.level), LVL = (G && G.level) || 1;
+    var gr = M(new T.PlaneGeometry(80, 120), T3x.mat(TH.gr, {r:1}), 0, 0, -30); gr.rotation.x = -Math.PI/2; gr.castShadow = false; sc.add(gr);
     var dirt = T3x.mat(0xC9955E, {r:1}), dirt2 = T3x.mat(0xB27F4C, {r:1});
     LANE.forEach(function(x){ var s = M(new T.PlaneGeometry(1.25, 80), dirt, x, .01, -20); s.rotation.x = -Math.PI/2; s.castShadow = false; sc.add(s); });
     /* furrow stripes and side decorations that scroll toward us */
@@ -23315,13 +23377,24 @@ function drive(area, c){
       if(i%4===1){ [-5.2, 5.4].forEach(function(x){ var t = T3x.grp(); tree(t, 0, 0, 1.1 + Math.random()*.4); t.position.set(x, 0, z); sc.add(t); deco.push(t); }); } }
     var bn = barn(); bn.position.set(-6.5, 0, -30); bn.rotation.y = .5; sc.add(bn);
     var tk = tractor3(); tk.position.set(LANE[lane], 0, 2.3); sc.add(tk); TRK = tk;
+    var thTick = tScene(sc, cam, TH, tk, deco), slowT = 0, blocks = [], said = {};
+    var ban = el("div", "f130theme", TH.e+" Level "+LVL+" · "+TH.n+(LVL>=11 ? " · watch for rocks and mud!" : LVL>=6 ? " · watch for rocks!" : "")); st.box.appendChild(ban); setTimeout(function(){ ban.classList.add("f130gone"); }, 3200);
+    function addBlock(z){ if(LVL < 6) return; var k = LVL >= 11 && Math.random()<.45 ? "mud" : "rock", g = tBlock(k), l = Math.floor(Math.random()*3); g.position.set(LANE[l], 0, z); sc.add(g); blocks.push({k:k, g:g, lane:l, z:z}); }
+    for(var bi=0; bi<3; bi++) addBlock(-8.5 - bi*(LVL>=21 ? 7 : 10));
     var made = {}, last = 0, hop = 0;
     function mesh(it){ if(made[it.id]) return made[it.id]; var g = T3x.grp(), cm = crop3(it.k); cm.scale.setScalar(1.35); g.add(cm); if(it.lab){ var s = labelSprite(it.lab); s.position.set(0, 1.75, 0); g.add(s); } sc.add(g); made[it.id] = g; return g; }
     var idn = 0; rows.forEach(function(r){ r.forEach(function(it){ it.id = ++idn; }); });
     var nr = newRow; newRow = function(z){ var r = nr(z); r.forEach(function(it){ it.id = ++idn; }); return r; };
     var tr = tk.userData.tr, load = [];
     return {tick:function(t, rt){ var dt = Math.min(.05, rt - last || 0); last = rt;
-      var sp = st.done ? speed*1.6 : (G && G.locked ? 0 : speed);
+      var sp = st.done ? speed*1.6 : (G && G.locked ? 0 : speed); if(slowT > 0){ slowT -= dt; sp *= .35; tk.rotation.y = Math.sin(rt*30)*.08*Math.min(1, slowT*2); }
+      thTick(dt, rt, sp);
+      blocks.forEach(function(b){ b.z += sp*dt; b.g.position.z = b.z;
+        if(!b.hit && b.z > 1.5 && b.z < 2.9 && Math.abs(tk.position.x - LANE[b.lane]) < .8){ b.hit = true; slowT = b.k==="mud" ? .9 : .6; sx("soft"); hop = .3;
+          if(T3x.confetti) try{ T3x.confetti(new T.Vector3(tk.position.x, .6, 2.3), 8); }catch(e){}
+          if(!said[b.k]){ said[b.k] = 1; talk([b.k==="mud" ? "Splash! Sticky mud! Steer around it." : "Bump! Steer around the rocks!"]); } } });
+      blocks = blocks.filter(function(b){ if(b.z > 8){ sc.remove(b.g); return false; } return true; });
+      while(LVL >= 6 && blocks.length < 3){ var lastZ = blocks.length ? Math.min.apply(null, blocks.map(function(b){ return b.z; })) : -6; addBlock(lastZ - (LVL>=21 ? 7 : 10)); }
       deco.forEach(function(d){ d.position.z += sp*dt; if(d.position.z>8) d.position.z -= 38.4; });
       /* tractor slides to its row, bobs, wheels spin */
       tk.position.x += (LANE[lane] - tk.position.x)*Math.min(1, dt*8); tk.rotation.z = (LANE[lane] - tk.position.x)*.08; tk.position.y = Math.abs(Math.sin(rt*9))*.03;
