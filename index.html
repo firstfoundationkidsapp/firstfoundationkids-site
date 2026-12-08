@@ -2781,6 +2781,7 @@ html.xmas .t3box.cp55box{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 52
 .cp55flatrow span{display:flex;flex-direction:column;align-items:center;font-weight:800;color:#173B40}
 .cp55flatrow b{font-size:48px}
 /* ---------- v54: Letter Kart Rally + Princess Dress-Up Closet ---------- */
+.kban{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:4;padding:7px 15px;border-radius:999px;background:rgba(255,255,255,.94);border:3px solid #173B40;font:900 15px/1.2 var(--display,system-ui);color:#173B40;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 0 rgba(23,59,64,.18);transition:opacity .6s;pointer-events:none}.kban.kgone{opacity:0} /* v133 */
 .t3box.kbox{height:clamp(260px,50vw,420px);background:linear-gradient(180deg,#9FDBFF 0%,#D6F0FF 46%,#8FD177 46.3%,#7CC466 100%)}
 html.xmas .t3box.kbox{background:linear-gradient(180deg,#BFD9F2 0%,#E4F0FA 46%,#F2F7FB 46.3%,#E3EEF7 100%)}
 .kpick{position:absolute;top:8px;left:8px;z-index:3;display:flex;gap:6px;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 6px;box-shadow:0 3px 0 rgba(23,59,64,.12)}
@@ -17523,28 +17524,76 @@ function race(area, opts, ti, extra){
   if(T3.ready()) go3(); else T3.load().then(go3, function(){ box.classList.add("kflat"); });
   return row;
 }
+/* v133 kart themes */
+/* owner 2026-12-08: "when u go in next level feel like same": every 5 levels a new track with its own sky, light, weather and scenery */
+var KTH = [
+  {n:"Flower Meadow", e:"🌼", top:0x8ECDF7, hor:0xD6F0FF, gr:0x8FD177, road:0x6D7A80, curb:0xE8434F, dec:"meadow", fx:"petals", dim:1},
+  {n:"Canyon Desert", e:"🌵", top:0x5FA8EE, hor:0xFBE3C0, gr:0xE8B97A, road:0x9A7A5A, curb:0xFF8A2A, dec:"desert", fx:"", dim:1.05},
+  {n:"Snowy Pass", e:"❄️", top:0x93AED6, hor:0xEEF4FB, gr:0xF2F7FB, road:0x7D8A94, curb:0x3E8EE8, dec:"snow", fx:"snow", dim:.85},
+  {n:"Sunset Beach", e:"🌅", top:0x5866C2, hor:0xFFB07A, gr:0xF3D9A0, road:0x8A7F7A, curb:0xFFCF3A, dec:"beach", fx:"sparkle", dim:.8, sunc:0xFFB37A},
+  {n:"Candy Land", e:"🍭", top:0xF29BD2, hor:0xFFE6F4, gr:0xFFC7E6, road:0xB088D8, curb:0xFF5FA8, dec:"candy", fx:"petals", dim:1},
+  {n:"Starry Night Race", e:"🌙", top:0x0E1640, hor:0x3B3F8F, gr:0x2F4D5E, road:0x3A3F55, curb:0x29E3FF, dec:"night", fx:"fireflies", dim:.45, night:1}];
+function kTheme(){ var lv = (G && G.level) || 1; return KTH[Math.max(0, Math.min(5, Math.floor((lv-1)/5)))]; }
+function kDot(T){ var c = document.createElement("canvas"); c.width = c.height = 64; var x = c.getContext("2d"), g = x.createRadialGradient(32, 32, 0, 32, 32, 32); g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.45, "rgba(255,255,255,.8)"); g.addColorStop(1, "rgba(255,255,255,0)"); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new T.CanvasTexture(c); }
+function kDecor(T, th, world, roadW, kart){ var M = T3.M, S = T3.S(), i, side = function(i){ return i%2 ? 1 : -1; };
+  if(th.dec==="desert"){ for(i=0;i<14;i++){ var cx = side(i)*(roadW/2 + 2 + Math.random()*5), ct = T3.grp(), cm = T3.mat(0x4E9A4A, {r:.7}); ct.add(M(new T.CylinderGeometry(.28, .3, 2.2, 12), cm, 0, 1.1, 0)); [-1, 1].forEach(function(s){ ct.add(M(new T.CylinderGeometry(.16, .16, .8, 10), cm, s*.45, 1.3 + Math.random()*.4, 0)); ct.add(M(new T.CylinderGeometry(.16, .16, .5, 10), cm, s*.3, 1.15, 0).rotateZ(Math.PI/2)); });
+      ct.position.set(cx, 0, 4 - i*4.4); world.add(ct); }
+    for(i=0;i<8;i++){ var me = T3.M(new T.BoxGeometry(4 + Math.random()*4, 3 + Math.random()*4, 4), T3.mat(i%2 ? 0xC9643B : 0xD9804A, {r:.9}), side(i)*(roadW/2 + 12 + Math.random()*8), 2, -i*8); world.add(me); } }
+  else if(th.dec==="snow"){ for(i=0;i<16;i++) world.add(tree(T, side(i)*(roadW/2 + 2.2 + Math.random()*5), 4 - i*4 - Math.random()*2, true));
+    for(i=0;i<4;i++){ var sm = T3.grp(), w = T3.mat(0xFFFFFF, {r:.6}); sm.add(M(S, w, 0, .5, 0, .5)); sm.add(M(S, w, 0, 1.15, 0, .34)); sm.add(M(new T.ConeGeometry(.06, .3, 8), T3.mat(0xFF8A2A), 0, 1.15, .4).rotateX(Math.PI/2)); sm.position.set(side(i+1)*(roadW/2 + 1.4), 0, -i*16); world.add(sm); } }
+  else if(th.dec==="beach"){ for(i=0;i<14;i++){ var pm = T3.grp(), seg = T3.mat(0xB88A5A, {r:.8}), lf = T3.mat(0x3FA34E, {r:.6}); for(var k=0;k<5;k++) pm.add(M(new T.CylinderGeometry(.14, .16, .5, 8), seg, k*.06, .25 + k*.48, 0));
+      for(var j=0;j<6;j++){ var b = j/6*Math.PI*2, l = M(S, lf, .3 + Math.cos(b)*.6, 2.5, Math.sin(b)*.6, .75, .08, .25); l.rotation.y = -b; pm.add(l); } pm.position.set(side(i)*(roadW/2 + 2 + Math.random()*3), 0, 4 - i*4.4); world.add(pm); }
+    var sea = new T.Mesh(new T.PlaneGeometry(60, 160), T3.mat(0x3FB6E0, {r:.12, m:.1})); sea.rotation.x = -Math.PI/2; sea.position.set(-(roadW/2 + 38), .01, -40); sea.parent = null; return {sea:sea}; }
+  else if(th.dec==="candy"){ for(i=0;i<16;i++){ var lp = T3.grp(), cc = pick([0xFF5FA8, 0x7FD8FF, 0xFFCF3A, 0x9B5BD6, 0x6EE7A0]); lp.add(M(new T.CylinderGeometry(.06, .06, 2, 8), T3.mat(0xFFFFFF, {r:.4}), 0, 1, 0)); var dk = M(new T.CylinderGeometry(.6, .6, .16, 24), T3.mat(cc, {r:.3}), 0, 2.3, 0); dk.rotation.x = Math.PI/2; lp.add(dk);
+      lp.add(M(new T.TorusGeometry(.35, .06, 8, 20), T3.mat(0xFFFFFF, {r:.3}), 0, 2.3, .09)); lp.position.set(side(i)*(roadW/2 + 2 + Math.random()*4), 0, 4 - i*4); world.add(lp);
+      var gd = M(new T.SphereGeometry(.45, 16, 10, 0, Math.PI*2, 0, Math.PI/2), T3.mat(pick([0xFF5FA8, 0x6EE7A0, 0xFFCF3A, 0x7FD8FF]), {r:.2}), -side(i)*(roadW/2 + 1.2 + Math.random()*2), 0, 2 - i*4); world.add(gd); } }
+  else if(th.dec==="night"){ for(i=0;i<10;i++){ [-1, 1].forEach(function(s){ var lm = T3.grp(); lm.add(M(new T.CylinderGeometry(.07, .09, 3, 8), T3.mat(0x5A6478, {r:.5, m:.4}), 0, 1.5, 0)); lm.add(M(S, T3.mat(0xFFE08A, {r:.3, e:1.4}), 0, 3.05, 0, .22)); lm.position.set(s*(roadW/2 + 1.1), 0, 4 - i*6.4); world.add(lm); }); }
+    for(i=0;i<12;i++){ var bd = T3.M(new T.BoxGeometry(3, 4 + Math.random()*8, 3), T3.mat(pick([0x2A3360, 0x323D72, 0x252C55]), {r:.8}), side(i)*(roadW/2 + 8 + Math.random()*6), 3, 2 - i*5.3); world.add(bd);
+      for(var wv=0; wv<3; wv++){ var wn = T3.M(new T.BoxGeometry(.4, .5, .05), T3.mat(pick([0xFFE08A, 0x7FD8FF, 0xFF8FC1]), {r:.3, e:1.2}), bd.position.x + (Math.random()-.5)*2, 1.5 + Math.random()*5, bd.position.z + 1.52); wn.castShadow = false; world.add(wn); } }
+    [-.42, .42].forEach(function(x){ var sp = new T.SpotLight(0xFFF1C8, 2, 26, .5, .6, 1); sp.position.set(x, .8, -1.5); sp.target.position.set(x, 0, -14); kart.add(sp); kart.add(sp.target); }); }
+  return {}; }
+function kSky(T, sc, th){ var dome = new T.Mesh(new T.SphereGeometry(85, 24, 12), new T.ShaderMaterial({side:T.BackSide, depthWrite:false, fog:false,
+    uniforms:{a:{value:new T.Color(th.top)}, b:{value:new T.Color(th.hor)}},
+    vertexShader:"varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader:"uniform vec3 a; uniform vec3 b; varying vec3 vP; void main(){ float h = clamp(vP.y * 1.6 + 0.04, 0.0, 1.0); gl_FragColor = vec4(mix(b, a, pow(h, 0.8)), 1.0); }"}));
+  dome.renderOrder = -10; dome.frustumCulled = false; sc.add(dome);
+  sc.children.forEach(function(o){ if(o.isLight){ o.intensity *= th.dim; if(th.sunc && o.isDirectionalLight) o.color.set(th.sunc); if(th.night && o.isHemisphereLight) o.color.set(0x8FA4FF); } });
+  if(th.night){ var n = 220, pp = new Float32Array(n*3); for(var i=0;i<n;i++){ var a = Math.random()*Math.PI*2, e = Math.random()*1.2 + .12; pp[i*3] = Math.cos(a)*Math.cos(e)*80; pp[i*3+1] = Math.sin(e)*80; pp[i*3+2] = Math.sin(a)*Math.cos(e)*80; }
+    var g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(pp, 3)); var st = new T.Points(g, new T.PointsMaterial({color:0xFFFFFF, size:2, sizeAttenuation:false, fog:false, depthWrite:false})); st.renderOrder = -8; dome.add(st); }
+  var W = null, wk = th.fx, n2 = wk==="snow" ? 300 : wk ? 80 : 0;
+  if(n2){ var pos = new Float32Array(n2*3), sd = new Float32Array(n2); for(var j=0;j<n2;j++){ pos[j*3] = (Math.random()*2-1)*12; pos[j*3+1] = Math.random()*8; pos[j*3+2] = 8 - Math.random()*40; sd[j] = Math.random()*6; }
+    var wg = new T.BufferGeometry(); wg.setAttribute("position", new T.BufferAttribute(pos, 3));
+    var o = {snow:[0xFFFFFF, .22, .95, false], petals:[th.dec==="candy" ? 0xFFFFFF : 0xFFB3D1, .2, .9, false], sparkle:[0xFFD58A, .2, .9, true], fireflies:[0xBFF4FF, .3, 1, true]}[wk];
+    W = new T.Points(wg, new T.PointsMaterial({color:o[0], size:o[1], map:kDot(T), transparent:true, opacity:o[2], depthWrite:false, blending:o[3] ? T.AdditiveBlending : T.NormalBlending})); W.frustumCulled = false; sc.add(W); W.userData.sd = sd; }
+  return function(dt, sp, now, cam){ dome.position.copy(cam.position); if(!W) return; var a = W.geometry.attributes.position.array, s = W.userData.sd;
+    for(var q=0;q<n2;q++){ var k = q*3; if(wk==="snow" || wk==="petals"){ a[k+1] -= (wk==="snow" ? 1.4 : .7)*dt; a[k] += Math.sin(now*1.4 + s[q])*.4*dt; if(a[k+1] < 0) a[k+1] += 8; } else { a[k+1] += .3*dt; if(a[k+1] > 8) a[k+1] -= 8; } a[k+2] += sp*dt; if(a[k+2] > 9) a[k+2] -= 40; }
+    W.geometry.attributes.position.needsUpdate = true; }; }
 function scene(T, sc, cam, opts, ti, extra, K, dv, box, row){
   var k = opts.length, lw = k>3 ? 2.5 : 2.9, roadW = lw*k + 1.6, xm = document.documentElement.classList.contains("xmas");
-  sc.fog = new T.Fog(xm ? 0xE4F0FA : 0xD6F0FF, 26, 62);
-  var grass = new T.Mesh(new T.PlaneGeometry(90, 140), T3.mat(xm ? 0xF2F7FB : 0x8FD177, {r:.95})); grass.rotation.x = -Math.PI/2; grass.position.set(0, -.02, -40); grass.receiveShadow = true; sc.add(grass);
-  var road = new T.Mesh(new T.PlaneGeometry(roadW, 140), T3.mat(0x6D7A80, {r:.9})); road.rotation.x = -Math.PI/2; road.position.set(0, 0, -40); road.receiveShadow = true; sc.add(road);
+  var TH = kTheme(); if(TH.dec!=="meadow") xm = false;
+  sc.fog = new T.Fog(new T.Color(xm ? 0xE4F0FA : TH.hor).convertSRGBToLinear(), 26, 66);
+  var KX = kSky(T, sc, TH);
+  if(G && G.round===0){ var ban = el("div", "kban", TH.e+" Level "+G.level+" · "+TH.n); box.appendChild(ban); setTimeout(function(){ ban.classList.add("kgone"); }, 3000); }
+  var grass = new T.Mesh(new T.PlaneGeometry(90, 140), T3.mat(xm ? 0xF2F7FB : TH.gr, {r:.95})); grass.rotation.x = -Math.PI/2; grass.position.set(0, -.02, -40); grass.receiveShadow = true; sc.add(grass);
+  var road = new T.Mesh(new T.PlaneGeometry(roadW, 140), T3.mat(TH.road, {r:.9})); road.rotation.x = -Math.PI/2; road.position.set(0, 0, -40); road.receiveShadow = true; sc.add(road);
   /* things that scroll past: lane dashes, striped curbs, trees, flowers */
   var world = T3.grp(); sc.add(world); var SPAN = 64;
   for(var z=6; z>-SPAN+6; z-=4){
     for(var l=1;l<k;l++){ var d = T3.M(new T.BoxGeometry(.14, .02, 1.6), T3.mat(0xffffff, {r:.6}), (l-k/2)*lw, .02, z); d.castShadow = false; world.add(d); }
-    [-1, 1].forEach(function(s, j){ var cb = T3.M(new T.BoxGeometry(.5, .16, 2), T3.mat((z/4|0)%2 ? 0xE8434F : 0xffffff, {r:.5}), s*(roadW/2+.25), .08, z); world.add(cb); });
+    [-1, 1].forEach(function(s, j){ var cb = T3.M(new T.BoxGeometry(.5, .16, 2), T3.mat((z/4|0)%2 ? TH.curb : 0xffffff, TH.night ? {r:.5, e:.6} : {r:.5}), s*(roadW/2+.25), .08, z); world.add(cb); });
   }
-  for(var t=0;t<16;t++){ var s2 = t%2 ? 1 : -1; world.add(tree(T, s2*(roadW/2 + 2.2 + Math.random()*5), 4 - t*4 - Math.random()*2, xm)); }
-  for(var fl=0;fl<26;fl++){ var s3 = fl%2 ? 1 : -1; world.add(flower(T, s3*(roadW/2 + .9 + Math.random()*1.4), 6 - fl*2.4)); }
+  if(TH.dec==="meadow" || xm){ for(var t=0;t<16;t++){ var s2 = t%2 ? 1 : -1; world.add(tree(T, s2*(roadW/2 + 2.2 + Math.random()*5), 4 - t*4 - Math.random()*2, xm)); } }
+  for(var fl=0;fl<(TH.dec==="meadow" ? 26 : 0);fl++){ var s3 = fl%2 ? 1 : -1; world.add(flower(T, s3*(roadW/2 + .9 + Math.random()*1.4), 6 - fl*2.4)); }
   if(xm){ for(var p=0;p<5;p++){ var pr = T3.grp(), pc = pick([0xE8434F, 0x4DB35A, 0x3E8EE8, 0xFFCF3A]); pr.add(T3.M(new T.BoxGeometry(.7, .6, .7), T3.mat(pc, {r:.4}), 0, .3, 0)); pr.add(T3.M(new T.BoxGeometry(.74, .1, .14), T3.mat(0xFFFFFF), 0, .6, 0)); pr.position.set((p%2 ? 1 : -1)*(roadW/2+1.4), 0, -p*12 - 4); world.add(pr); } }
   /* the gates */
   var gates = T3.grp(); sc.add(gates); var items = [];
+  var kartRef = T3.grp(), KD = kDecor(T, TH, world, roadW, kartRef); if(KD.sea) sc.add(KD.sea);
   opts.forEach(function(o, i){ var g = gate(T, (i-(k-1)/2)*lw, lw-.1, GATE_COLS[i%GATE_COLS.length], signTex(T, o.show, {ring:"#"+("00000"+GATE_COLS[i%GATE_COLS.length].toString(16)).slice(-6)}), i); gates.add(g); items.push(g); });
   if(extra){ var bb = T3.grp(), tex = signTex(T, extra.word || "", {emo:extra.emo, w:512, h:384, fs:extra.word ? 96 : null, ring:"#FFCF3A"}), pl = new T.Mesh(new T.PlaneGeometry(3.2, 2.4), new T.MeshStandardMaterial({map:tex, roughness:.5}));
     pl.position.set(0, 5.2, .1); bb.add(pl); bb.add(T3.M(new T.BoxGeometry(3.4, 2.6, .16), T3.mat(0xFFCF3A, {r:.4}), 0, 5.2, 0)); bb.add(T3.M(new T.CylinderGeometry(.1, .1, 1, 8), T3.mat(0x9AA5AB), 0, 3.6, 0)); gates.add(bb); }
   var GZ = -9.5, START = -46; gates.position.z = START;
   /* the kart and its driver */
-  var kart = kartModel(T, dv.kart); sc.add(kart); var drv = null, holder = T3.grp(); holder.position.set(0, .55, .3); holder.rotation.y = Math.PI; kart.add(holder);
+  var kart = kartModel(T, dv.kart); sc.add(kart); kart.add(kartRef); var drv = null, holder = T3.grp(); holder.position.set(0, .55, .3); holder.rotation.y = Math.PI; kart.add(holder);
   var head = T3.grp(); head.add(T3.M(T3.S(), T3.mat(0x4DB35A, {r:.4}), 0, .5, 0, .42)); holder.add(head); /* stand-in until the 3D driver arrives */
   K.swap = function(d){ kart.children.forEach(function(c){ if(c.material && c.material===T3.mat(dv.kart, {r:.35})) c.material = T3.mat(d.kart, {r:.35}); }); dv = d; place(d.id); };
   var place = function(id){ getDriver(T, id).then(function(d){ if(!kart.parent) return; if(drv && drv.m.parent) holder.remove(drv.m); head.visible = false; drv = d; d.m.position.set(0, id==="pip" ? .02 : .08, 0); d.m.rotation.set(0, 0, 0); d.m.scale.setScalar(id==="pip" ? 1.0 : .9); holder.add(d.m); if(G && G.round===0 && !K.waved){ K.waved = 1; act(d, "wave", 2600); } }, function(){}); };
@@ -17575,7 +17624,7 @@ function scene(T, sc, cam, opts, ti, extra, K, dv, box, row){
       if(st.ph==="wait" && !K.busy) st.tx = k%2 || K.lane!==((k-1)/2|0) ? (K.lane-(k-1)/2)*lw*.92 : 0;
       var dx = st.tx - kart.position.x; kart.position.x += dx*Math.min(1, dt*5); kart.rotation.y = -dx*.18; kart.rotation.z = dx*.04;
       kart.position.y = Math.abs(Math.sin(now*(speed>1 ? 22 : 9)))*(speed>1 ? .03 : .015) + (st.ph==="bonk" && now-st.t0<.5 ? Math.sin((now-st.t0)*20)*.06 : 0);
-      kart.children.forEach(function(c){ if(c.userData.wheel) c.rotation.x += speed*dt*2.6; });
+      kart.children.forEach(function(c){ if(c.userData.wheel) c.rotation.x += speed*dt*2.6; }); KX(dt, speed, now, cam);
       if(st.ph==="bonk" && now - st.t0 < .5){ var gb = items[Math.round(st.tx/lw + (k-1)/2)]; if(gb) gb.rotation.z = Math.sin((now-st.t0)*30)*.06*(1-(now-st.t0)/.5); } else items.forEach(function(g){ g.rotation.z = 0; });
       items.forEach(function(g, i){ g.userData.sign.position.y = 2.05 + Math.sin(now*2 + i)*.05; });
       if(drv && !still) drv.mix.update(dt);
