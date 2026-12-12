@@ -6974,6 +6974,262 @@ button.f130chip:hover{border-color:#E7466B}
 .s6-opt.pnl svg{width:clamp(110px,15vw,160px);height:auto;border-radius:10px}
 @media (max-width:640px){.s6-tray{padding-left:6px;max-width:96%}.s6-sci{width:70vw}.s6-screen{width:44vw}}
 /* v156 css end */
+
+/* v157 css start */
+/* v157 Penny's Measuring Expedition */
+.q-size.q-env-floe .q-sky{background:linear-gradient(#9FDDF7,#E8F8FF)}
+.q-size.q-env-floe .q-ground{background:linear-gradient(#F4FBFF,#CFE9F7)}
+.q-size.q-env-village .q-sky{background:linear-gradient(#B9C9E8,#EEF3FB)}
+.q-size.q-env-village .q-ground{background:linear-gradient(#FFFFFF,#DCE8F2)}
+.q-size.q-env-lights .q-sky{background:linear-gradient(#0F1B3D,#24386B)}
+.q-size.q-env-lights .q-ground{background:linear-gradient(#E3EEF8,#B9D0E3)}
+.q-size .q-ground{position:absolute;left:0;right:0;bottom:0;height:30%}
+.q-size .q-far i,.q-size .q-decor i{position:absolute;display:block}
+.z7-berg{bottom:29%;width:120px;height:70px;background:linear-gradient(90deg,#fff 55%,#D6ECF8 55%);clip-path:polygon(0 100%,20% 30%,40% 50%,62% 0,100% 100%);pointer-events:auto}
+.z7-berg.a{left:4%}.z7-berg.b{right:6%;transform:scale(.7);transform-origin:bottom}
+.z7-sun{right:20%;top:7%;width:48px;height:48px;border-radius:50%;background:#FFE27A;box-shadow:0 0 24px 8px rgba(255,226,122,.5);pointer-events:auto}
+.z7-crack{left:10%;right:10%;bottom:12%;height:3px;background:repeating-linear-gradient(90deg,#9CC9E6 0 30px,transparent 30px 60px);opacity:.6}
+.z7-igl{bottom:29%;width:90px;height:46px;border-radius:46px 46px 0 0;background:#fff;box-shadow:inset 0 -3px 0 #9CC9E6;pointer-events:auto}
+.z7-igl.a{left:5%}.z7-igl.b{right:7%;transform:scale(.75);transform-origin:bottom}
+.z7-flake{width:8px;height:8px;border-radius:50%;background:#fff;animation:z7fall 6s linear infinite}
+.z7-flake.a{left:30%;top:0}.z7-flake.b{left:70%;top:0;animation-delay:3s}
+@keyframes z7fall{to{transform:translateY(260px)}}
+.z7-aurora{left:5%;right:5%;top:4%;height:34%;background:radial-gradient(ellipse 40% 50% at 35% 50%,rgba(92,242,176,.4),transparent 70%),radial-gradient(ellipse 35% 45% at 65% 45%,rgba(140,91,214,.35),transparent 70%);border-radius:50%;animation:z7wave 8s ease-in-out infinite alternate;will-change:transform;pointer-events:auto}
+@keyframes z7wave{to{transform:skewX(-12deg) translateX(20px)}}
+.z7-star{width:4px;height:4px;background:#fff;border-radius:50%}
+.z7-star.a{left:20%;top:12%}.z7-star.b{left:62%;top:8%}.z7-star.c{right:12%;top:24%}
+
+.z7-it{border:0;background:none;padding:0;cursor:pointer;touch-action:none;font:800 14px/1.1 var(--display);color:#173B40}
+.z7-it svg{display:block}
+.q-no{animation:q-wig .35s 2}
+.z7-yay{animation:q-bop .5s}
+/* pick rows */
+.z7-row{position:absolute;left:50%;bottom:31%;transform:translateX(-50%);width:max-content;max-width:94%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,3vw,40px);z-index:5}
+.z7-row.base:after{content:"";position:absolute;left:-12px;right:-12px;bottom:-4px;height:6px;border-radius:3px;background:#7FB8D9}
+.z7-row.z7-line{gap:4px}
+.z7-opt{padding:6px;border-radius:16px;transition:gap .4s}
+.z7-opt:hover{background:rgba(255,255,255,.4)}
+.z7-opt.got{box-shadow:0 0 0 5px #4DB35A;background:rgba(255,255,255,.6)}
+.z7-col{position:absolute;left:8%;top:5%;display:flex;flex-direction:column;align-items:flex-start;gap:10px;z-index:5;padding:10px 14px;background:rgba(255,255,255,.75);border-radius:18px;border-left:6px solid #7FB8D9}
+.z7-opt.bar{padding:6px 8px;background:#fff;box-shadow:0 3px 0 rgba(23,59,64,.15)}
+/* line up */
+.z7-line-up{position:absolute;left:50%;top:5%;transform:translateX(-50%);display:flex;gap:8px;align-items:flex-end;z-index:4}
+.z7-slot{min-width:clamp(70px,9vw,96px);min-height:clamp(90px,12vw,120px);border:3px dashed #7FB8D9;border-radius:16px;background:rgba(255,255,255,.85);display:grid;place-items:end center;padding:16px 4px 6px;position:relative}
+.z7-slot i{position:absolute;top:3px;left:0;right:0;text-align:center;font:800 11px/1 var(--display);color:#3E6A85;font-style:normal}
+.z7-slot.full{border-style:solid;border-color:#4DB35A}
+.z7-slot.q-open{box-shadow:0 0 0 4px #FFC83A}
+.z7-tray{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:88%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px;padding:6px 10px 6px 70px;z-index:6}
+.z7-card{padding:6px;background:#fff;border-radius:14px;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.z7-card.z7-in{background:none;box-shadow:none;padding:0}
+/* measure */
+.z7-meas{position:absolute;left:50%;top:8%;transform:translateX(-50%);padding:18px 20px 14px;background:rgba(255,255,255,.88);border-radius:20px;box-shadow:0 5px 0 rgba(23,59,64,.12);z-index:4;display:flex;flex-direction:column;gap:6px}
+.z7-meas.z7-glow{box-shadow:0 0 0 5px #FFC83A}
+.z7-obj{line-height:0}
+.z7-units{display:flex;gap:4px;position:relative;min-height:34px}
+.z7-cube{display:inline-block;width:30px;height:30px;border-radius:6px;background:linear-gradient(135deg,#E6F7FF,#9CD8F5);border:2px solid #6FB3D9;animation:z7pop .3s backwards}
+.z7-cube.on{background:#FFC83A;border-color:#C9930E}
+.z7-cube.xtra{border-style:dashed}
+@keyframes z7pop{from{transform:scale(.3);opacity:0}}
+.z7-meas.ruler .z7-units{height:40px;background:#FFE893;border:2px solid #C9930E;border-radius:4px}
+.z7-tick{position:absolute;top:0;height:14px;border-left:2px solid #173B40}
+.z7-tick b{position:absolute;top:16px;left:-6px;font:800 12px/1 var(--display)}
+/* scale */
+.z7-scale{position:absolute;left:50%;top:20%;transform:translateX(-50%);width:min(64vw,440px);height:46%;z-index:4}
+.z7-post{position:absolute;left:50%;top:22%;bottom:0;width:14px;margin-left:-7px;background:#8C5A3C;border-radius:6px}
+.z7-post:after{content:"";position:absolute;left:-30px;right:-30px;bottom:0;height:12px;border-radius:6px;background:#8C5A3C}
+.z7-beam{position:absolute;left:2%;right:2%;top:22%;height:10px;background:#5A3E2A;border-radius:5px;transition:transform .6s cubic-bezier(.3,1.4,.6,1);z-index:2}
+.z7-scale.tl .z7-beam{transform:rotate(-9deg)}.z7-scale.tr .z7-beam{transform:rotate(9deg)}
+.z7-pan{position:absolute;top:10px;width:38%;min-height:30px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:2px;padding-bottom:6px;border-bottom:8px solid #FFC83A;border-radius:0 0 40px 40px;transform:translateY(-100%);transition:transform .6s}
+.z7-pan.l{left:-4%}.z7-pan.r{right:-4%}
+.z7-scale.tl .z7-pan,.z7-scale.tr .z7-pan{transform:translateY(-100%) rotate(0)}
+.z7-scale.tl .z7-pan.l{transform:translateY(-100%) rotate(9deg)}.z7-scale.tl .z7-pan.r{transform:translateY(-100%) rotate(9deg)}
+.z7-scale.tr .z7-pan.l{transform:translateY(-100%) rotate(-9deg)}.z7-scale.tr .z7-pan.r{transform:translateY(-100%) rotate(-9deg)}
+.z7-pk{border-radius:14px;padding:2px}
+.z7-pk.got{box-shadow:0 0 0 5px #4DB35A}
+.z7-pk.still{pointer-events:none}
+.z7-pan .z7-cube.in{width:26px;height:26px;cursor:pointer}
+.z7-scale.lv .z7-beam{box-shadow:0 0 0 4px #4DB35A}
+.z7-count{position:absolute;right:6%;bottom:6%;min-width:44px;padding:6px 10px;border-radius:14px;background:#fff;font:900 22px/1 var(--display);text-align:center;box-shadow:0 3px 0 rgba(23,59,64,.15)}
+.z7-cubes{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:10px 16px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.18);z-index:6}
+.z7-cubes .z7-cube{width:24px;height:24px}
+.z7-cubes b{margin-left:6px;font-size:16px}
+/* pour */
+.z7-pour{position:absolute;left:50%;top:6%;transform:translateX(-50%);display:flex;align-items:flex-end;gap:30px;z-index:4}
+.z7-cups{display:flex;flex-wrap:wrap;max-width:260px;gap:8px}
+.z7-cup{position:relative;width:34px;height:40px;border:3px solid #7FB8D9;border-top:0;border-radius:0 0 10px 10px;background:rgba(255,255,255,.7);transition:transform .5s}
+.z7-cup span{position:absolute;left:0;right:0;bottom:0;height:80%;background:#5FB6E0;border-radius:0 0 7px 7px;transition:height .5s}
+.z7-cup.tip{transform:rotate(-40deg) translateY(-6px)}.z7-cup.tip span{height:0}
+.z7-jug{position:relative;width:110px;height:150px;border:5px solid #7FB8D9;border-top:0;border-radius:0 0 26px 26px;background:rgba(255,255,255,.7);overflow:hidden}
+.z7-water{position:absolute;left:0;right:0;bottom:0;height:0;background:linear-gradient(#7FCCF0,#3E9BDB);transition:height .7s}
+.z7-jug.full{box-shadow:0 0 0 5px #4DB35A}
+/* fit */
+.z7-toy{position:absolute;left:50%;top:4%;transform:translateX(-50%);padding:8px;background:rgba(255,255,255,.85);border-radius:18px;z-index:4;box-shadow:0 4px 0 rgba(23,59,64,.12)}
+.z7-row.boxes{bottom:auto;top:46%;align-items:flex-end}
+.z7-box{display:grid;place-items:end center;border:4px solid #C9A06A;border-top:4px dashed #C9A06A;background:linear-gradient(#F2DDB5,#E3C48F);border-radius:4px}
+@media (max-width:640px){.z7-tray{padding-left:6px;max-width:96%}.z7-scale{width:86vw}.z7-col{left:3%}}
+/* v157 css end */
+
+/* v158 css start */
+/* v158 Hazel's Berry Market */
+.q-berries.q-env-bush .q-sky{background:linear-gradient(#BDE6FF,#F0FAFF)}
+.q-berries.q-env-bush .q-ground{background:linear-gradient(#86CF6E,#5FB050)}
+.q-berries.q-env-market .q-sky{background:linear-gradient(#FFE1C2,#FFF6EA)}
+.q-berries.q-env-market .q-ground{background:linear-gradient(#E3C48F,#C9A06A)}
+.q-berries.q-env-fair .q-sky{background:linear-gradient(#FFC9A8,#FFE9D9)}
+.q-berries.q-env-fair .q-ground{background:linear-gradient(#9BD27E,#6FB55A)}
+.q-berries .q-ground{position:absolute;left:0;right:0;bottom:0;height:30%}
+.q-berries .q-far i,.q-berries .q-decor i{position:absolute;display:block}
+.b8-bsh{bottom:29%;width:110px;height:60px;border-radius:55px 55px 12px 12px;background:radial-gradient(circle at 30% 40%,#E7466B 0 5px,transparent 6px),radial-gradient(circle at 62% 30%,#4A5FC1 0 5px,transparent 6px),radial-gradient(circle at 76% 60%,#E7466B 0 5px,transparent 6px),#3F8F3A;pointer-events:auto}
+.b8-bsh.a{left:4%}.b8-bsh.b{right:6%;transform:scale(.8);transform-origin:bottom}
+.b8-sun{right:18%;top:6%;width:50px;height:50px;border-radius:50%;background:#FFD54A;box-shadow:0 0 26px 8px rgba(255,213,74,.5);pointer-events:auto}
+.b8-path{left:40%;right:40%;bottom:0;height:30%;background:#E3C48F;clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);opacity:.6}
+.b8-tent{bottom:29%;width:120px;height:80px;background:repeating-linear-gradient(90deg,#E7466B 0 16px,#fff 16px 32px);clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);pointer-events:auto}
+.b8-tent.a{left:3%}.b8-tent.b{right:5%;transform:scale(.8);transform-origin:bottom}
+.b8-flags{left:0;right:0;top:3%;height:20px;background:linear-gradient(135deg,#FFC83A 25%,transparent 25%) 0 0/24px 20px,linear-gradient(225deg,#3E9BDB 25%,transparent 25%) 12px 0/24px 20px}
+.b8-wheel{left:4%;bottom:29%;width:120px;height:120px;border-radius:50%;border:8px solid #8C5BD6;background:repeating-conic-gradient(#FFC83A 0 15deg,#fff 15deg 30deg);pointer-events:auto;animation:b8spin 20s linear infinite}
+@keyframes b8spin{to{transform:rotate(360deg)}}
+
+.b8-it{border:0;background:none;padding:0;cursor:pointer;touch-action:none;font:800 14px/1.1 var(--display);color:#173B40}
+.b8-it svg{display:block}
+.q-no{animation:q-wig .35s 2}
+.b8-yay{animation:q-bop .5s}
+.b8-b{display:inline-block;width:32px;height:32px;animation:b8in .35s backwards}
+.b8-b svg{width:100%;height:100%}
+@keyframes b8in{from{transform:scale(.2);opacity:0}}
+/* baskets */
+.b8-row{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:max-content;max-width:94%;display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,36px);z-index:5}
+.b8-row.low{top:56%}
+.b8-bk{position:relative;display:flex;flex-direction:column;align-items:center;width:clamp(130px,19vw,190px);padding:10px 8px 0;border-radius:18px}
+.b8-bk:not(.still):hover{background:rgba(255,255,255,.35)}
+.b8-bk.got{box-shadow:0 0 0 5px #4DB35A;background:rgba(255,255,255,.5)}
+.b8-bk.still{pointer-events:none}
+.b8-pile{display:flex;flex-wrap:wrap-reverse;justify-content:center;align-content:flex-start;gap:2px;min-height:60px;width:100%;padding:0 8px}
+.b8-pile.lots .b8-b{width:22px;height:22px}
+.b8-weave{display:block;width:100%;height:46px;margin-top:-6px;border-radius:4px 4px 30px 30px;background:repeating-linear-gradient(90deg,#C9A06A 0 10px,#B88A54 10px 20px),#C9A06A;box-shadow:inset 0 6px 0 #8C5A3C}
+.b8-num{display:block;font:900 clamp(38px,6vw,56px)/1 var(--display);color:#173B40;padding:6px 0}
+.b8-bk.num .b8-pile{min-height:0}
+.b8-b.add{cursor:pointer;pointer-events:auto}
+.b8-bk.mine{pointer-events:auto}
+.b8-cnt{position:absolute;left:50%;top:52%;transform:translateX(-50%);display:flex;gap:clamp(90px,14vw,170px);z-index:5}
+.b8-cnt b{min-width:48px;padding:4px 10px;border-radius:12px;background:#fff;font:900 24px/1 var(--display);text-align:center;box-shadow:0 3px 0 rgba(23,59,64,.15)}
+.b8-bush{position:absolute;right:8%;bottom:6%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;width:110px;height:84px;border-radius:50px 50px 16px 16px;background:#3F8F3A;box-shadow:0 5px 0 #2F6B2B;z-index:6}
+.b8-bush b{width:100%;text-align:center;color:#fff;font-size:18px}
+.b8-gap{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:4px dashed #C9A06A;background:#fff;font:900 34px/1 var(--display);color:#8C5A3C}
+.b8-gap.got{border-style:solid;border-color:#4DB35A;color:#173B40}
+.b8-opt{min-width:clamp(80px,11vw,120px);padding:12px 16px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.b8-opt b{font-size:clamp(18px,2.4vw,24px)}
+.b8-opt.sym b{font-size:clamp(34px,5vw,48px)}
+.b8-opt.got{box-shadow:0 0 0 5px #4DB35A}
+/* pairs */
+.b8-pairs{position:absolute;left:50%;top:6%;transform:translateX(-50%);padding:14px 18px;border-radius:20px;background:rgba(255,255,255,.88);box-shadow:0 5px 0 rgba(23,59,64,.12);z-index:4;display:flex;flex-direction:column;gap:8px}
+.b8-prow{display:flex;gap:4px}
+.b8-prow .b8-b{width:clamp(22px,3.4vw,34px);height:clamp(22px,3.4vw,34px)}
+.b8-b.gap{border:2px dashed #C9A06A;border-radius:50%}
+.b8-b.xtra.on{outline:3px solid #FFC83A;border-radius:50%}
+.b8-pairs.b8-glow{box-shadow:0 0 0 5px #FFC83A}
+/* line up + tray */
+.b8-line{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:flex;gap:8px;align-items:flex-end;z-index:4}
+.b8-slot{min-width:clamp(86px,11vw,120px);min-height:clamp(90px,12vw,120px);border:3px dashed #C9A06A;border-radius:16px;background:rgba(255,255,255,.85);display:grid;place-items:end center;padding:16px 4px 6px;position:relative}
+.b8-slot i{position:absolute;top:3px;left:0;right:0;text-align:center;font:800 11px/1 var(--display);color:#8C5A3C;font-style:normal}
+.b8-slot.full{border-style:solid;border-color:#4DB35A}
+.b8-slot.q-open,.b8-stall.q-open,.b8-plate.q-open{box-shadow:0 0 0 4px #FFC83A}
+.b8-tray{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:88%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px;padding:6px 10px 6px 70px;z-index:6}
+.b8-card{display:flex;flex-direction:column;align-items:center;width:clamp(80px,10vw,110px);padding:6px 4px 0;background:#fff;border-radius:14px;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.b8-card .b8-pile{min-height:30px;padding:0 2px}
+.b8-card .b8-b{width:16px;height:16px}
+.b8-card .b8-weave{height:20px}
+.b8-card .b8-num{font-size:28px;padding:2px 0}
+.b8-card.one{width:auto;padding:6px;border-radius:50%}
+.b8-card.one svg{width:34px;height:34px}
+.b8-card.b8-in{box-shadow:none;background:none}
+.b8-card.one.b8-in svg{width:24px;height:24px}
+/* stalls */
+.b8-stalls{position:absolute;left:6%;right:6%;top:3%;display:flex;gap:16px;justify-content:center;z-index:4}
+.b8-stall{position:relative;flex:1;max-width:260px;min-height:150px;border:4px solid #C9A06A;border-radius:6px 6px 18px 18px;padding:34px 6px 6px;background:rgba(255,248,225,.95);display:flex;flex-direction:column}
+.b8-awn{position:absolute;left:-4px;right:-4px;top:-4px;height:28px;background:repeating-linear-gradient(90deg,#E7466B 0 18px,#fff 18px 36px);border-radius:6px 6px 0 0}
+.b8-sl{text-align:center;font:800 17px/1.1 var(--display)}
+.b8-sin{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-start;flex:1;padding-top:6px}
+.b8-sin .b8-card{width:64px}
+/* guess */
+.b8-bowl{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:min(46vw,340px);height:44%;border-radius:20px 20px 50% 50%/20px 20px 40% 40%;background:#fff;box-shadow:inset 0 -14px 0 #E3C48F,0 5px 0 rgba(23,59,64,.15);z-index:4;overflow:hidden}
+.b8-heap{position:absolute;inset:6% 6% 16%}
+.b8-heap .b8-b{position:absolute;width:22px;height:22px}
+.b8-heap.dim{filter:blur(3px);opacity:.6;transition:1s}
+/* share */
+.b8-bowls{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:flex;gap:16px;z-index:4}
+.b8-plate{width:clamp(110px,15vw,150px);min-height:clamp(110px,15vw,150px);border-radius:50%;background:radial-gradient(circle,#fff 0 58%,#E3EEF5 60%);border:4px solid #C9D9E3;display:flex;flex-direction:column;align-items:center;padding-top:12px}
+.b8-plate b{font-size:14px}
+.b8-pin{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;max-width:80%}
+@media (max-width:640px){.b8-tray{padding-left:6px;max-width:96%}.b8-bowl{width:80vw}}
+/* v158 css end */
+
+/* v159 css start */
+/* v159 Rocco's Dice Carnival */
+.q-dice.q-env-booth .q-sky{background:linear-gradient(#FFD6E2,#FFF2F6)}
+.q-dice.q-env-booth .q-ground{background:linear-gradient(#F0C987,#D9A95E)}
+.q-dice.q-env-alley .q-sky{background:linear-gradient(#C9B8FF,#F0EBFF)}
+.q-dice.q-env-alley .q-ground{background:linear-gradient(#E3C48F,#C9A06A)}
+.q-dice.q-env-top .q-sky{background:linear-gradient(#2A2F6B,#5B4FA8)}
+.q-dice.q-env-top .q-ground{background:linear-gradient(#C9306B,#9E2152)}
+.q-dice .q-ground{position:absolute;left:0;right:0;bottom:0;height:30%}
+.q-dice .q-far i,.q-dice .q-decor i{position:absolute;display:block}
+.d9-booth{left:4%;bottom:29%;width:110px;height:100px;background:linear-gradient(#E7466B 0 24%,#FFF3C4 24%);border-radius:8px 8px 0 0;box-shadow:inset 0 -30px 0 #C9A06A;pointer-events:auto}
+.d9-bal{width:34px;height:42px;border-radius:50%;pointer-events:auto;animation:d9bob 3s ease-in-out infinite}
+.d9-bal:after{content:"";position:absolute;left:16px;top:42px;width:2px;height:40px;background:#777}
+.d9-bal.a{right:16%;top:10%;background:#3E9BDB}.d9-bal.b{right:9%;top:18%;background:#FFC83A;animation-delay:1s}
+@keyframes d9bob{50%{transform:translateY(-10px)}}
+.d9-lights{left:0;right:0;top:2%;height:14px;background:radial-gradient(circle,#FFF27A 0 4px,transparent 5px) 0 0/28px 14px}
+.d9-stand{bottom:29%;width:100px;height:80px;background:repeating-linear-gradient(90deg,#3E9BDB 0 14px,#fff 14px 28px);clip-path:polygon(0 30%,50% 0,100% 30%,100% 100%,0 100%);pointer-events:auto}
+.d9-stand.a{left:3%}.d9-stand.b{right:5%}
+.d9-target{right:22%;top:5%;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle,#E7466B 0 20%,#fff 21% 40%,#E7466B 41% 60%,#fff 61% 80%,#E7466B 81%);pointer-events:auto}
+.d9-tent{left:4%;bottom:29%;width:150px;height:110px;background:repeating-linear-gradient(90deg,#E7466B 0 18px,#FFF3C4 18px 36px);clip-path:polygon(50% 0,100% 40%,100% 100%,0 100%,0 40%);pointer-events:auto}
+
+.d9-it{border:0;background:none;padding:0;cursor:pointer;touch-action:none;font:800 14px/1.1 var(--display);color:#173B40}
+.d9-it svg{display:block}
+.q-no{animation:q-wig .35s 2}
+.d9-die{display:inline-block;width:clamp(56px,7.6vw,76px);height:clamp(56px,7.6vw,76px)}
+.d9-die svg{width:100%;height:100%;filter:drop-shadow(0 4px 0 rgba(23,59,64,.18))}
+.d9-die.big{width:clamp(80px,11vw,112px);height:clamp(80px,11vw,112px)}
+.d9-die.huge{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:clamp(110px,15vw,150px);height:clamp(110px,15vw,150px);z-index:5}
+.d9-die.huge.spin svg{animation:d9spin .22s linear infinite}
+@keyframes d9spin{to{transform:rotate(90deg)}}
+.d9-die.got,.d9-dom.got{outline:5px solid #4DB35A;outline-offset:4px;border-radius:16px}
+.d9-die.pickd.sel{outline:5px solid #FFC83A;outline-offset:3px;border-radius:14px;transform:translateY(-6px)}
+.d9-die.cup{display:grid;place-items:center}
+.d9-cup{display:block;width:86%;height:90%;background:linear-gradient(#E7466B,#B8264D);clip-path:polygon(18% 0,82% 0,100% 100%,0 100%);border-radius:6px}
+.d9-row{position:absolute;left:50%;top:8%;transform:translateX(-50%);width:max-content;max-width:94%;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:clamp(10px,2vw,24px);z-index:5}
+.d9-row.low{top:48%}.d9-row.top{top:3%}
+.d9-row.hide{visibility:hidden}
+.d9-row.d9-glow{filter:drop-shadow(0 0 10px #FFC83A)}
+.d9-plus{font:900 clamp(30px,4vw,44px)/1 var(--display);color:#173B40}
+.q-env-top .d9-plus{color:#fff}
+.d9-opt{display:grid;place-items:center;min-width:clamp(76px,10vw,104px);min-height:clamp(76px,10vw,104px);padding:8px;background:#fff;border-radius:18px;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.d9-opt b{font-size:clamp(34px,5vw,48px)}
+.d9-opt.got{box-shadow:0 0 0 5px #4DB35A}
+.d9-stars{display:flex;flex-wrap:wrap;width:72px;justify-content:center;gap:2px}
+.d9-stars i{font-style:normal;color:#FFC83A;font-size:20px;text-shadow:0 1px 0 #C9930E}
+.d9-fing{display:flex;gap:3px;align-items:flex-end;height:50px}
+.d9-fing i{display:block;width:9px;height:40px;border-radius:5px 5px 2px 2px;background:#F2C9A0;box-shadow:inset 0 -6px 0 #E0AE82}
+.d9-flash{position:absolute;left:50%;top:6%;transform:translateX(-50%);display:flex;gap:20px;z-index:5;transition:opacity .3s}
+.d9-flash.hide{opacity:0}
+.d9-flash.d9-glow{opacity:1;filter:drop-shadow(0 0 10px #FFC83A)}
+/* race board */
+.d9-board{position:absolute;left:50%;top:26%;transform:translateX(-50%);width:min(90%,720px);display:flex;flex-wrap:wrap;justify-content:center;gap:6px;z-index:4}
+.d9-sq{position:relative;width:clamp(42px,6vw,58px);height:clamp(42px,6vw,58px);border-radius:12px;background:#fff;box-shadow:0 3px 0 rgba(23,59,64,.18);display:grid;place-items:center}
+.d9-sq:nth-child(odd){background:#FFF3C4}
+.d9-sq b{font-size:13px;color:#8C5A3C;position:absolute;top:3px;left:5px}
+.d9-sq.fin{background:repeating-conic-gradient(#173B40 0 25%,#fff 0 50%) 0 0/14px 14px}
+.d9-sq.hop{box-shadow:0 0 0 4px #FFC83A}
+.d9-sq.got{box-shadow:0 0 0 4px #4DB35A}
+.d9-tok{width:60%;height:60%;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FF8FB1,#E7466B);box-shadow:0 3px 0 #9E2152}
+/* make + dominoes */
+.d9-goal{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:110px;height:110px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,#FFF3C4 0 60%,#FFC83A 61%);box-shadow:0 5px 0 rgba(23,59,64,.15);z-index:5}
+.d9-goal b{font:900 52px/1 var(--display)}
+.d9-goal.got{box-shadow:0 0 0 6px #4DB35A}
+.d9-dom{width:clamp(52px,7vw,72px)}
+.d9-dom svg{width:100%;height:auto;filter:drop-shadow(0 4px 0 rgba(23,59,64,.18))}
+@media (max-width:640px){.d9-board{width:96%}}
+/* v159 css end */
 </style>
 </head>
 <body>
@@ -35499,6 +35755,729 @@ Q.reg("shadow", {bands:[1,2,3], pal:"coco", plan:{1:P1, 2:P2, 3:P3},
 /* desc */ try{ var gdD = typeof gameById==="function" && gameById("shadow"); if(gdD) gdD.about = "Coco's Shadow Theatre: put pictures on their shadows, hunt shadows with a flashlight in the dark, fix broken shadow puzzles, play shadow memory and learn where shadows fall when the sun moves."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.shadow){ ["Match shadows, flashlight hunt, shadow puzzles","Lookalikes, shadow memory, where the sun shines","Flipped and turned shadows, long and short shadows"].forEach(function(t, i){ AGE_TXT.shadow[i] = t; }); } }catch(e){}
 })();
 /* v156 end */
+/* v157 start */
+/* v157: Size Safari as "Penny's Measuring Expedition" (owner 2026-12-12, every game its own identity). Ages 2-3, 4-5, 6-7.
+   Penny the penguin measures everything at the South Pole. Chapters: Ice Floe (levels 1-10), Snow Village (11-20),
+   Northern Lights (21-30). Mechanics: pick the bigger / taller / longer / smaller one, line things up by size, measure with
+   fish-cubes, read a ruler, which is heavier on the see-saw scale, balance the scale with cubes, pour cups into a jug,
+   which box will it fit in, find two the same length, and how much longer. Mistakes teach: Penny lines things up side by side. */
+(function(){
+var Q = window.__q140; if(!Q || !ENGINES.size) return;
+function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
+function thing(cls, html, label){ var b = el("button", "z7-it "+cls, html); b.type = "button"; if(label!=null){ b.setAttribute("aria-label", String(label)); } return b; }
+function missOnce(){ if(G.qs.keep.m157===G.round) return; G.qs.keep.m157 = G.round; Q.miss(null); }
+function bubble(t){ Q.mood("think"); Q.talk(t); }
+function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
+function fresh(key, list, n){ var u = G.qs.keep["f157"+key] = G.qs.keep["f157"+key] || []; var l = list.filter(function(x){ return u.indexOf(x)<0; }); if(l.length<n){ u.length = 0; l = list.slice(); } var out = shuffle(l).slice(0, n); out.forEach(function(x){ u.push(x); }); return out; }
+function spread(n, lo, hi, gap){ var step = (hi-lo)/Math.max(1, n-1), j = Math.max(0, (step-gap)/2), out = []; for(var i=0;i<n;i++) out.push(Math.round(lo + i*step + (n>1 ? rand(-j, j) : 0))); return shuffle(out); }
+var INK = "#173B40";
+/* things: [svg body in 64x64, width/height ratio] */
+var T = {
+  penguin:['<ellipse cx="32" cy="38" rx="17" ry="23" fill="#2A3F48"/><ellipse cx="32" cy="42" rx="11" ry="17" fill="#fff"/><circle cx="27" cy="25" r="2.4" fill="#fff"/><circle cx="37" cy="25" r="2.4" fill="#fff"/><circle cx="27" cy="25.5" r="1.2" fill="'+INK+'"/><circle cx="37" cy="25.5" r="1.2" fill="'+INK+'"/><path d="M29 30l3 4 3-4z" fill="#FF9A3D"/><ellipse cx="25" cy="61" rx="5" ry="2.5" fill="#FF9A3D"/><ellipse cx="39" cy="61" rx="5" ry="2.5" fill="#FF9A3D"/>', .7],
+  snowball:['<circle cx="32" cy="34" r="26" fill="#fff" stroke="#9CC9E6" stroke-width="3"/><circle cx="24" cy="26" r="5" fill="#E6F4FC"/>', 1],
+  igloo:['<path d="M4 58a28 28 0 0 1 56 0z" fill="#F4FAFF" stroke="#9CC9E6" stroke-width="2.5"/><path d="M8 46h48M14 36h36M22 27h20M18 46v12M32 36v10M44 46v12M26 27v9M38 27v9" stroke="#9CC9E6" stroke-width="2"/><path d="M24 58v-8a8 8 0 0 1 16 0v8z" fill="#3E5A6B"/>', 1.4],
+  fish:['<ellipse cx="28" cy="32" rx="20" ry="12" fill="#3E9BDB" stroke="'+INK+'" stroke-width="2"/><path d="M46 32l14-10v20z" fill="#3E9BDB" stroke="'+INK+'" stroke-width="2"/><circle cx="18" cy="29" r="2.6" fill="'+INK+'"/>', 1.5],
+  seal:['<path d="M8 52q4-22 24-26 8-12 18-6 6 6 0 12-6 4-8 14z" fill="#8FA3B0" stroke="'+INK+'" stroke-width="2"/><circle cx="46" cy="22" r="2" fill="'+INK+'"/><path d="M4 56q10-6 18-2l-6 6z" fill="#8FA3B0" stroke="'+INK+'" stroke-width="2"/>', 1.2],
+  tree:['<polygon points="32,4 54,50 10,50" fill="#2F8F5A"/><polygon points="32,4 44,28 20,28" fill="#3FA86C"/><rect x="28" y="50" width="8" height="12" fill="#8C5A3C"/><circle cx="26" cy="36" r="2" fill="#fff"/><circle cx="40" cy="42" r="2" fill="#fff"/>', .8],
+  icicle:['<path d="M22 4h20l-10 58z" fill="#BFE8FF" stroke="#7FB8D9" stroke-width="2"/>', .45],
+  snowman:['<circle cx="32" cy="46" r="15" fill="#fff" stroke="#9CC9E6" stroke-width="2"/><circle cx="32" cy="22" r="11" fill="#fff" stroke="#9CC9E6" stroke-width="2"/><circle cx="28" cy="20" r="1.6" fill="'+INK+'"/><circle cx="36" cy="20" r="1.6" fill="'+INK+'"/><path d="M32 23l7 2-7 1z" fill="#FF8A3D"/><rect x="24" y="6" width="16" height="6" fill="#2A3F48"/>', .7],
+  bear:['<circle cx="18" cy="16" r="7" fill="#F4F1EA" stroke="#B8B0A0" stroke-width="2"/><circle cx="46" cy="16" r="7" fill="#F4F1EA" stroke="#B8B0A0" stroke-width="2"/><circle cx="32" cy="30" r="18" fill="#F4F1EA" stroke="#B8B0A0" stroke-width="2"/><circle cx="26" cy="27" r="2" fill="'+INK+'"/><circle cx="38" cy="27" r="2" fill="'+INK+'"/><ellipse cx="32" cy="36" rx="5" ry="3.5" fill="'+INK+'"/><ellipse cx="32" cy="54" rx="16" ry="9" fill="#F4F1EA" stroke="#B8B0A0" stroke-width="2"/>', 1]};
+var NAMES = {penguin:"penguin", snowball:"snowball", igloo:"igloo", fish:"fish", seal:"seal", tree:"tree", icicle:"icicle", snowman:"snowman", bear:"polar bear"};
+function art(k, h){ var t = T[k]; return '<svg viewBox="0 0 64 64" aria-hidden="true" style="height:'+h+'px;width:'+Math.round(h*Math.max(1, t[1]))+'px" preserveAspectRatio="xMidYMax meet">'+t[0]+'</svg>'; }
+var LONG = {scarf:"#E7466B", stick:"#8C5A3C", ribbon:"#8C5BD6", rope:"#C9A06A", sled:"#3E9BDB"};
+function bar(k, len, u){ var c = LONG[k], w = len*u, s = k==="scarf" ? '<rect x="0" y="4" width="100" height="16" rx="4" fill="'+c+'"/><path d="M12 4v16M28 4v16M44 4v16M60 4v16M76 4v16M92 4v16" stroke="#fff" stroke-width="4"/>' : k==="stick" ? '<rect x="0" y="8" width="100" height="9" rx="4" fill="'+c+'"/><path d="M30 8l6-6M70 8l5-6" stroke="'+c+'" stroke-width="3"/>' : k==="sled" ? '<rect x="2" y="4" width="96" height="9" rx="3" fill="'+c+'"/><path d="M0 20h98q4 0 2-6" stroke="#455A64" stroke-width="3" fill="none"/>' : k==="rope" ? '<path d="M0 12q6-8 12 0t12 0 12 0 12 0 12 0 12 0 12 0 12 0 4 0" stroke="'+c+'" stroke-width="7" fill="none"/>' : '<rect x="0" y="6" width="100" height="12" rx="6" fill="'+c+'"/>';
+  return '<svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true" style="width:'+w+'px;height:24px">'+s+'</svg>'; }
+var DIM = {big:["bigger", "biggest"], small:["smaller", "smallest"], tall:["taller", "tallest"], short:["shorter", "shortest"], long:["longer", "longest"]};
+function word(dim, n){ return n>2 ? DIM[dim][1] : DIM[dim][0]; }
+
+/* ---------- 1. which is bigger / taller / longer? ---------- */
+function pickM(sc, s){
+  var dim = s.a[0] || "big", n = +s.a[1] || 2, gap = G.band===1 ? 30 : G.band===2 ? 18 : 10, list = [], ans;
+  var q = n>2 ? "Which one is the "+word(dim, n)+"?" : "Which one is "+word(dim, n)+"?", row = el("div", "z7-row base"); sc.el.appendChild(row);
+  if(dim==="long"){ var k = pick(Object.keys(LONG)), u = G.band===3 ? 20 : 24, L = shuffle([3,4,5,6,7,8,9,10]).slice(0, n); ans = L.indexOf(Math.max.apply(null, L)); row.className = "z7-col";
+    L.forEach(function(len, i){ var b = thing("z7-opt bar", bar(k, len, u), "a "+k); b.style.marginLeft = G.band===3 ? rand(0, 40)+"px" : "0"; row.appendChild(b); list.push(b); }); q = "Which "+k+" is the longest?"; if(n===2) q = "Which "+k+" is longer?"; }
+  else { var kk = fresh("pk", dim==="tall" || dim==="short" ? ["penguin","tree","icicle","snowman"] : ["snowball","igloo","fish","seal","bear","penguin"], 1)[0], hs = [];
+    hs = spread(n, 60, n>2 ? 170 : 150, gap);
+    var want = dim==="small" || dim==="short" ? Math.min.apply(null, hs) : Math.max.apply(null, hs); ans = hs.indexOf(want);
+    hs.forEach(function(h, i){ var b = thing("z7-opt", art(kk, h), NAMES[kk]); row.appendChild(b); list.push(b); });
+    q = n>2 ? "Which "+NAMES[kk]+" is the "+word(dim, n)+"?" : "Which "+NAMES[kk]+" is "+word(dim, n)+"?"; }
+  G.qs.pick = ans; Q.ask(q, dim==="tall" || dim==="short" ? "Look at the tops. They all stand on the same ice." : dim==="long" ? "Look at where each one ends." : "Compare them side by side.", q);
+  list.forEach(function(b, i){ b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===ans){ b.classList.add("got"); return Q.win(b, 500); } missOnce(); no(b); row.classList.add("z7-line"); later(function(){ row.classList.remove("z7-line"); }, 1600); bubble("Let's line them up and look again. Find the "+word(dim, n)+" one."); }); });
+  Q.hints("Put your finger on the top of each one.", function(){ return [list[ans]]; });
+}
+/* ---------- 2. line them up ---------- */
+function orderM(sc, s){
+  var n = +s.a[0] || 3, down = s.a[1]==="down", k = fresh("or", ["snowball","penguin","igloo","fish","snowman","tree"], 1)[0], hs = [];
+  hs = spread(n, 40, 40 + Math.max(60, (n-1)*(G.band===3 ? 12 : 18)), G.band===3 ? 9 : 14);
+  var order = hs.slice().sort(function(a, b){ return down ? b-a : a-b; });
+  var q = down ? "Line up the "+NAMES[k]+"s from biggest to smallest!" : "Line up the "+NAMES[k]+"s from smallest to biggest!"; Q.ask(q, "Drag each one into the next spot.", q);
+  var line = el("div", "z7-line-up"); sc.el.appendChild(line);
+  var slots = order.map(function(h, i){ var d = el("div", "z7-slot", '<i>'+(i===0 ? (down ? "biggest" : "smallest") : i===n-1 ? (down ? "smallest" : "biggest") : "")+'</i>'); d.dataset.k = String(h); line.appendChild(d); Q.target(d); return d; });
+  var tr = el("div", "z7-tray"); sc.el.appendChild(tr); var left = n;
+  shuffle(hs.slice()).forEach(function(h){ var c = thing("z7-card", art(k, Math.round(h*0.62)), NAMES[k]); c.dataset.k = String(h); tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }); }, drop:function(t){ if(t.dataset.k!==c.dataset.k){ missOnce(); var i = slots.indexOf(t); bubble("Spot "+(i+1)+" needs the "+(i===0 ? (down ? "biggest" : "smallest") : "next "+(down ? "smaller" : "bigger"))+" one."); return false; }
+      c.__off = true; c.style.transform = ""; t.appendChild(c); c.classList.add("z7-in"); t.classList.add("full"); left--; if(!left) later(function(){ line.classList.add("z7-yay"); Q.win(line, 500); }, 300); return true; }}); });
+  Q.hints(down ? "Find the biggest first." : "Find the smallest first.", function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }).slice(0, 1); });
+}
+/* ---------- 3. measure with fish-cubes / ruler ---------- */
+function measureM(sc, s){
+  var max = +s.a[0] || 5, ruler = s.a[1]==="ruler", k = pick(Object.keys(LONG)), len = rand(2, max), u = Math.min(ruler ? 36 : 44, Math.floor(Math.min(window.innerWidth*0.8, 760)/(max+1)));
+  G.qs.measure = len;
+  var q = ruler ? "Read the ruler. How many centimeters long is the "+k+"?" : "How many ice cubes long is the "+k+"?"; Q.ask(q, ruler ? "Start at 0. Where does the "+k+" end?" : "Count the cubes under it, one by one.", q);
+  var box = el("div", "z7-meas"+(ruler ? " ruler" : "")); sc.el.appendChild(box);
+  var obj = el("div", "z7-obj", bar(k, len, u)); box.appendChild(obj);
+  var row = el("div", "z7-units"); box.appendChild(row);
+  if(ruler){ for(var i=0;i<=max+1;i++){ var t = el("i", "z7-tick", '<b>'+i+'</b>'); t.style.left = (i*u)+"px"; row.appendChild(t); } row.style.width = ((max+1)*u)+"px"; }
+  else for(var j=0;j<len;j++){ var c = el("i", "z7-cube"); c.style.width = c.style.height = (u-4)+"px"; c.style.animationDelay = j*0.08+"s"; row.appendChild(c); }
+  var me = G; Q.stones(sc, Q.opts(len, 3, 1, max+2), len, {teach:function(){ if(ruler){ box.classList.add("z7-glow"); return; } var cs = row.children, i = 0; (function nx(){ if(G!==me || i>=cs.length) return; cs[i].classList.add("on"); say(String(i+1)); i++; setTimeout(nx, 600); })(); }});
+  Q.hints(ruler ? "The end of the "+k+" lines up with a number." : "Touch each cube as you count.", function(){ return [row]; });
+}
+/* ---------- 4. heavier on the scale ---------- */
+var WEIGHT = {snowball:1, fish:2, penguin:4, seal:7, bear:10, snowman:5, icicle:1};
+function scaleM(sc, s){
+  var which = s.a[0] || "heavy", ks = shuffle(Object.keys(WEIGHT)), a = ks[0], b = ks.filter(function(x){ return WEIGHT[x]!==WEIGHT[a]; })[0];
+  if(G.band===3 && Math.random()<.5){ var big = WEIGHT[a]>WEIGHT[b] ? a : b, sm = big===a ? b : a; if(T[sm] && T[big]){ a = sm; b = big; } }
+  var heavyLeft = WEIGHT[a]>WEIGHT[b], ans = which==="light" ? (heavyLeft ? 1 : 0) : (heavyLeft ? 0 : 1); G.qs.scale = ans;
+  var q = which==="light" ? "Look at Penny's scale. Which one is lighter?" : "Look at Penny's scale. Which one is heavier?"; Q.ask(q, "The heavier side goes down. The lighter side goes up.", q);
+  var sz = function(k){ return G.band===3 ? (k===a ? 96 : 60) : 76; };
+  var sw = el("div", "z7-scale "+(heavyLeft ? "tl" : "tr"), '<div class="z7-beam"><div class="z7-pan l"></div><div class="z7-pan r"></div></div><div class="z7-post"></div>'); sc.el.appendChild(sw);
+  var pans = [$(".z7-pan.l", sw), $(".z7-pan.r", sw)], ks2 = [a, b];
+  ks2.forEach(function(k, i){ var d = thing("z7-pk", art(k, sz(k)), NAMES[k]); pans[i].appendChild(d);
+    d.addEventListener("click", function(){ if(!G || G.locked) return; say(NAMES[k]); if(i===ans){ d.classList.add("got"); Q.talk(i===0 ? (which==="light" ? "Its side went up, so it's lighter." : "Its side went down, so it's heavier.") : (which==="light" ? "Its side went up, so it's lighter." : "Its side went down, so it's heavier.")); return Q.win(d, 900); }
+      missOnce(); no(d); bubble(G.band===3 ? "Big doesn't always mean heavy! Look which side went down." : "Look which side went down. Down means heavier."); }); });
+  Q.hints("Which side is lower?", function(){ return [pans[ans]]; });
+}
+/* ---------- 5. balance the scale with cubes ---------- */
+function weighM(sc, s){
+  var max = +s.a[0] || 5, ks = Object.keys(WEIGHT).filter(function(k){ return WEIGHT[k]<=max && WEIGHT[k]>=2; }), k = fresh("we", ks.length ? ks : ["fish"], 1)[0], w = WEIGHT[k] + (G.band===3 ? rand(0, 2) : 0); G.qs.weigh = w;
+  var q = "How many cubes weigh the same as the "+NAMES[k]+"? Add cubes until the scale is level!"; Q.ask(q, "Tap the cube box to add one. Tap a cube on the scale to take it off.", q);
+  var sw = el("div", "z7-scale tl", '<div class="z7-beam"><div class="z7-pan l"></div><div class="z7-pan r"></div></div><div class="z7-post"></div>'); sc.el.appendChild(sw);
+  $(".z7-pan.l", sw).appendChild(el("div", "z7-pk still", art(k, 80)));
+  var pr = $(".z7-pan.r", sw), n = 0, done = false, cnt = el("div", "z7-count", "0"); sw.appendChild(cnt);
+  function upd(){ sw.className = "z7-scale "+(n<w ? "tl" : n>w ? "tr" : "lv"); cnt.textContent = String(n);
+    if(n===w && !done){ done = true; Q.talk("Level! The "+NAMES[k]+" weighs "+w+" cubes."); later(function(){ Q.win(sw, 600); }, 500); }
+    else if(n>w && !done) bubble("Too many! That side went down. Take one off."); }
+  var add = thing("z7-cubes", '<i class="z7-cube"></i><i class="z7-cube"></i><i class="z7-cube"></i><b>+1 cube</b>', "add a cube"); sc.el.appendChild(add);
+  add.addEventListener("click", function(){ if(!G || G.locked || done) return; if(n>=12) return; n++; var c = thing("z7-cube in", "", "a cube"); pr.appendChild(c); say(String(n)); c.addEventListener("click", function(e){ e.stopPropagation(); if(done) return; c.remove(); n--; upd(); }); upd(); });
+  Q.hints("Add one cube at a time and watch the scale.", function(){ return [add]; });
+}
+/* ---------- 6. pour cups into the jug ---------- */
+function pourM(sc, s){
+  var max = +s.a[0] || 4, n = rand(2, max); G.qs.pour = n;
+  var q = "Penny pours cups of water into the jug. How many cups fill it?"; Q.ask(q, "Count each cup as it pours.", q);
+  var box = el("div", "z7-pour"), jug = el("div", "z7-jug", '<span class="z7-water"></span>'), cups = el("div", "z7-cups"); box.appendChild(cups); box.appendChild(jug); sc.el.appendChild(box);
+  for(var i=0;i<n;i++) cups.appendChild(el("i", "z7-cup", '<span></span>'));
+  var me = G, i2 = 0;
+  (function nx(){ if(G!==me) return; if(i2>=n){ jug.classList.add("full"); var row = Q.stones(sc, Q.opts(n, 3, 1, max+2), n, {teach:function(){ say(n+" cups"); }}); return; } var c = cups.children[i2]; c.classList.add("tip"); $(".z7-water", jug).style.height = Math.round((i2+1)/n*100)+"%"; i2++; later(nx, 900); })();
+  Q.hints("Count the empty cups.", function(){ return [cups]; });
+}
+/* ---------- 7. which box does it fit in? ---------- */
+function fitM(sc, s){
+  var k = +s.a[0] || 3, toy = fresh("fi", ["penguin","snowman","seal","fish","bear"], 1)[0], th = G.band===1 ? 70 : 76, sizes = [], ans;
+  var good = th + (G.band===3 ? rand(6, 12) : rand(14, 24)); sizes.push(good); spread(k-1, th-44, th-(G.band===3 ? 8 : 14), 7).forEach(function(z){ sizes.push(z); });
+  if(G.band===3){ sizes.push(good + rand(30, 46)); }
+  var big = G.band===3; sizes = shuffle(sizes); ans = sizes.indexOf(good); G.qs.fit = ans;
+  var q = big ? "Which box fits the "+NAMES[toy]+" best, not too small and not too big?" : "Which box will the "+NAMES[toy]+" fit in?"; Q.ask(q, "The box must be bigger than the "+NAMES[toy]+".", q);
+  var top = el("div", "z7-toy", art(toy, th)); sc.el.appendChild(top);
+  var row = el("div", "z7-row boxes"); sc.el.appendChild(row);
+  var nodes = sizes.map(function(z, i){ var b = thing("z7-opt box", '<span class="z7-box" style="width:'+z+'px;height:'+z+'px"></span>', "a box"); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===ans){ b.classList.add("got"); $(".z7-box", b).innerHTML = art(toy, Math.round(z*0.82)); return Q.win(b, 700); } missOnce(); no(b); bubble(z<th ? "Too small! The "+NAMES[toy]+" is taller than that box." : "It fits, but there's a lot of empty space. Find a snugger box."); }); return b; });
+  Q.hints("Compare each box with the "+NAMES[toy]+".", function(){ return [nodes[ans]]; });
+}
+/* ---------- 8. find two the same length ---------- */
+function sameM(sc, s){
+  var n = +s.a[0] || 4, k = pick(Object.keys(LONG)), u = 26, L = shuffle([2,3,4,5,6,7,8,9]).slice(0, n-1), twin = pick(L), list = shuffle(L.concat([twin])), left = 2;
+  var q = "Two "+k+"s are exactly the same length. Find them!"; Q.ask(q, "Look where each one starts and ends.", q);
+  var row = el("div", "z7-col"); sc.el.appendChild(row);
+  var nodes = list.map(function(len){ var b = thing("z7-opt bar", bar(k, len, u), "a "+k); b.dataset.ok = len===twin ? "1" : ""; row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked || b.classList.contains("got")) return; if(b.dataset.ok){ b.classList.add("got"); left--; if(!left){ Q.talk("Same length!"); later(function(){ Q.win(row, 400); }, 300); } return; } missOnce(); no(b); bubble("That one is "+(len>twin ? "longer" : "shorter")+". Look at the ends."); }); return b; });
+  Q.hints("Find one, then look for its match.", function(){ return nodes.filter(function(b){ return b.dataset.ok && !b.classList.contains("got"); }).slice(0, 1); });
+}
+/* ---------- 9. how much longer? ---------- */
+function diffM(sc, s){
+  var max = +s.a[0] || 10, a = rand(3, max), b = rand(1, a-1), k1 = "scarf", k2 = pick(["stick","ribbon","rope"]), u = Math.min(40, Math.floor(Math.min(window.innerWidth*0.8, 760)/(max+1))); G.qs.diff = a-b;
+  var q = "The "+k1+" is "+a+" cubes long. The "+k2+" is "+b+" cubes long. How much longer is the "+k1+"?"; Q.ask(q, "Count the cubes that stick out past the "+k2+".", q);
+  var box = el("div", "z7-meas two"); sc.el.appendChild(box);
+  box.appendChild(el("div", "z7-obj", bar(k1, a, u))); box.appendChild(el("div", "z7-obj", bar(k2, b, u)));
+  var row = el("div", "z7-units"); for(var j=0;j<a;j++){ var c = el("i", "z7-cube"+(j>=b ? " xtra" : "")); c.style.width = c.style.height = (u-4)+"px"; row.appendChild(c); } box.appendChild(row);
+  var me = G; Q.stones(sc, Q.opts(a-b, 3, 1, max), a-b, {teach:function(){ box.classList.add("z7-glow"); var cs = [].slice.call(row.querySelectorAll(".xtra")), i = 0; (function nx(){ if(G!==me || i>=cs.length) return; cs[i].classList.add("on"); say(String(i+1)); i++; setTimeout(nx, 600); })(); }});
+  Q.hints(a+" take away "+b+".", function(){ return [row]; });
+}
+
+var P1 = [
+ ["Ice Floe","Big or small?","pick:big:2 pick:big:2 pick:small:2 pick:big:2 pick:small:2"],
+ ["Tall Penguins","Tall or short?","pick:tall:2 pick:tall:2 pick:short:2 pick:tall:2 pick:short:2"],
+ ["Long Scarves","Which is longer?","pick:long:2 pick:long:2 pick:long:2 pick:long:2 pick:long:2"],
+ ["Line Up","Small to big","order:3 order:3 order:3 order:3 order:3"],
+ ["Penny's Scale","Which is heavier?","scale scale scale scale scale"],
+ ["Box It","Which box fits?","fit:2 fit:2 fit:2 fit:2 fit:2"],
+ ["Ice Cubes","Measure with cubes","measure:4 measure:4 measure:4 measure:4 measure:4"],
+ ["Three Friends","The biggest","pick:big:3 pick:tall:3 pick:small:3 pick:big:3 pick:tall:3"],
+ ["Pour It","Cups and a jug","pour:3 pour:3 pour:3 pour:3 pour:3"],
+ ["Ice Floe Mission","Big Mission","pick:big:3 order:3 scale fit:2 measure:4"],
+ ["Snow Village","Three of them","pick:long:3 pick:small:3 pick:short:3 pick:big:3 pick:long:3"],
+ ["Line Up","Four in a row","order:4 order:4 order:4 order:4 order:4"],
+ ["Penny's Scale","Lighter or heavier?","scale scale:light scale scale:light scale"],
+ ["Ice Cubes","Up to 5 cubes","measure:5 measure:5 measure:5 measure:5 measure:5"],
+ ["Box It","Three boxes","fit:3 fit:3 fit:3 fit:3 fit:3"],
+ ["Same Length","Find the pair","same:3 same:3 same:3 same:3 same:3"],
+ ["Pour It","How many cups?","pour:4 pour:4 pour:4 pour:4 pour:4"],
+ ["Biggest to Smallest","Line up backwards","order:3:down order:3:down order:3:down order:3:down order:3:down"],
+ ["Village Mix","Mixed","fit:3 same:3 measure:5 scale order:4"],
+ ["Snow Village Mission","Big Mission","order:4 measure:5 pour:4 same:3 pick:long:3"],
+ ["Northern Lights","Four to compare","pick:big:4 pick:tall:4 pick:long:4 pick:small:4 pick:short:4"],
+ ["Balance It","Add cubes","weigh:4 weigh:4 weigh:4 weigh:4 weigh:4"],
+ ["Same Length","Four ribbons","same:4 same:4 same:4 same:4 same:4"],
+ ["Line Up","Four backwards","order:4:down order:4:down order:4:down order:4:down order:4:down"],
+ ["Ice Cubes","Up to 6 cubes","measure:6 measure:6 measure:6 measure:6 measure:6"],
+ ["Penny's Scale","Light or heavy","scale:light scale scale:light scale scale:light"],
+ ["Box It","Find the fit","fit:3 fit:3 fit:3 fit:3 fit:3"],
+ ["Balance It","Level the scale","weigh:5 weigh:5 weigh:5 weigh:5 weigh:5"],
+ ["Lights Mix","Mixed","pour:4 same:4 pick:long:4 order:4 weigh:4"],
+ ["Grand Expedition","Big Mission: everything!","order:4:down measure:6 weigh:5 fit:3 pick:tall:4"]];
+var P2 = [
+ ["Ice Floe","The biggest","pick:big:3 pick:small:3 pick:tall:3 pick:short:3 pick:long:3"],
+ ["Line Up","Four in a row","order:4 order:4 order:4 order:4 order:4"],
+ ["Ice Cubes","Measure with cubes","measure:8 measure:8 measure:8 measure:8 measure:8"],
+ ["Penny's Scale","Heavier or lighter?","scale scale:light scale scale:light scale"],
+ ["Balance It","Add cubes","weigh:5 weigh:5 weigh:5 weigh:5 weigh:5"],
+ ["Box It","Which box fits?","fit:3 fit:3 fit:3 fit:3 fit:3"],
+ ["Same Length","Find the pair","same:4 same:4 same:4 same:4 same:4"],
+ ["Pour It","How many cups?","pour:5 pour:5 pour:5 pour:5 pour:5"],
+ ["Line Up","Biggest first","order:4:down order:4:down order:4:down order:4:down order:4:down"],
+ ["Ice Floe Mission","Big Mission","measure:8 weigh:5 fit:3 order:4 same:4"],
+ ["Snow Village","Close sizes","pick:big:4 pick:tall:4 pick:long:4 pick:small:4 pick:short:4"],
+ ["How Much Longer?","Compare two","diff:6 diff:6 diff:6 diff:6 diff:6"],
+ ["Ice Cubes","Up to 10","measure:10 measure:10 measure:10 measure:10 measure:10"],
+ ["Balance It","Heavier things","weigh:7 weigh:7 weigh:7 weigh:7 weigh:7"],
+ ["Line Up","Five in a row","order:5 order:5 order:5 order:5 order:5"],
+ ["Same Length","Five ribbons","same:5 same:5 same:5 same:5 same:5"],
+ ["Box It","Four boxes","fit:4 fit:4 fit:4 fit:4 fit:4"],
+ ["Pour It","Big jug","pour:6 pour:6 pour:6 pour:6 pour:6"],
+ ["Village Mix","Mixed","diff:6 scale:light measure:10 order:5 fit:4"],
+ ["Snow Village Mission","Big Mission","diff:6 weigh:7 same:5 order:5:down pour:6"],
+ ["Northern Lights","First ruler","measure:8:ruler measure:8:ruler measure:8:ruler measure:8:ruler measure:8:ruler"],
+ ["How Much Longer?","Up to 10","diff:10 diff:10 diff:10 diff:10 diff:10"],
+ ["Line Up","Five backwards","order:5:down order:5:down order:5:down order:5:down order:5:down"],
+ ["Balance It","Level it","weigh:10 weigh:10 weigh:10 weigh:10 weigh:10"],
+ ["Same Length","Six ribbons","same:6 same:6 same:6 same:6 same:6"],
+ ["Penny's Scale","Tricky scales","scale:light scale scale:light scale scale:light"],
+ ["Box It","Snug fit","fit:4 fit:4 fit:4 fit:4 fit:4"],
+ ["Ruler","Read the ruler","measure:10:ruler measure:10:ruler measure:10:ruler measure:10:ruler measure:10:ruler"],
+ ["Lights Mix","Mixed","diff:10 weigh:10 same:6 measure:10:ruler order:5"],
+ ["Grand Expedition","Big Mission: everything!","measure:10:ruler diff:10 weigh:10 order:5:down fit:4"]];
+var P3 = [
+ ["Ice Floe","Close sizes","pick:big:4 pick:tall:4 pick:long:4 pick:small:4 pick:short:4"],
+ ["Ruler","Read the ruler","measure:10:ruler measure:10:ruler measure:10:ruler measure:10:ruler measure:10:ruler"],
+ ["Penny's Scale","Big but light?","scale scale:light scale scale:light scale"],
+ ["How Much Longer?","Compare two","diff:10 diff:10 diff:10 diff:10 diff:10"],
+ ["Balance It","Mystery weights","weigh:8 weigh:8 weigh:8 weigh:8 weigh:8"],
+ ["Line Up","Five close sizes","order:5 order:5 order:5 order:5 order:5"],
+ ["Box It","Best fit","fit:3 fit:3 fit:3 fit:3 fit:3"],
+ ["Same Length","Six ribbons","same:6 same:6 same:6 same:6 same:6"],
+ ["Pour It","Count the cups","pour:8 pour:8 pour:8 pour:8 pour:8"],
+ ["Ice Floe Mission","Big Mission","measure:10:ruler diff:10 weigh:8 fit:3 order:5"],
+ ["Snow Village","Ruler to 12","measure:12:ruler measure:12:ruler measure:12:ruler measure:12:ruler measure:12:ruler"],
+ ["How Much Longer?","Up to 12","diff:12 diff:12 diff:12 diff:12 diff:12"],
+ ["Balance It","Heavy loads","weigh:10 weigh:10 weigh:10 weigh:10 weigh:10"],
+ ["Line Up","Six in a row","order:6 order:6 order:6 order:6 order:6"],
+ ["Penny's Scale","Tricky scales","scale:light scale scale:light scale:light scale"],
+ ["Box It","Four boxes","fit:4 fit:4 fit:4 fit:4 fit:4"],
+ ["Same Length","Seven ribbons","same:7 same:7 same:7 same:7 same:7"],
+ ["Line Up","Six backwards","order:6:down order:6:down order:6:down order:6:down order:6:down"],
+ ["Village Mix","Mixed","diff:12 weigh:10 measure:12:ruler fit:4 same:7"],
+ ["Snow Village Mission","Big Mission","order:6:down diff:12 weigh:10 pour:8 measure:12:ruler"],
+ ["Northern Lights","Ruler to 15","measure:15:ruler measure:15:ruler measure:15:ruler measure:15:ruler measure:15:ruler"],
+ ["How Much Longer?","Up to 15","diff:15 diff:15 diff:15 diff:15 diff:15"],
+ ["Balance It","Level it","weigh:12 weigh:12 weigh:12 weigh:12 weigh:12"],
+ ["Line Up","Six close sizes","order:6 order:6:down order:6 order:6:down order:6"],
+ ["Same Length","Eight ribbons","same:8 same:8 same:8 same:8 same:8"],
+ ["Box It","Best fit","fit:4 fit:4 fit:4 fit:4 fit:4"],
+ ["Pour It","Big jug","pour:10 pour:10 pour:10 pour:10 pour:10"],
+ ["Penny's Scale","Light or heavy","scale:light scale:light scale scale scale:light"],
+ ["Lights Mix","Mixed","measure:15:ruler diff:15 weigh:12 same:8 order:6"],
+ ["Grand Expedition","Big Mission: everything!","diff:15 measure:15:ruler weigh:12 order:6:down fit:4"]];
+
+Q.reg("size", {bands:[1,2,3], pal:"penny", plan:{1:P1, 2:P2, 3:P3},
+  tag:function(s){ return s.m==="scale" || s.m==="weigh" ? "math.weight" : s.m==="pour" ? "math.capacity" : "math.measure"; },
+  env:[{id:"floe", name:"Ice Floe", icon:"🐧", far:'<i class="z7-berg a q-tapme"></i><i class="z7-berg b q-tapme"></i><i class="z7-sun q-tapme"></i>', decor:'<i class="z7-crack"></i>'},
+       {id:"village", name:"Snow Village", icon:"⛄", far:'<i class="z7-igl a q-tapme"></i><i class="z7-igl b q-tapme"></i><i class="z7-flake a"></i><i class="z7-flake b"></i>', decor:'<i class="z7-crack"></i>'},
+       {id:"lights", name:"Northern Lights", icon:"🌌", far:'<i class="z7-aurora q-tapme"></i><i class="z7-star a"></i><i class="z7-star b"></i><i class="z7-star c"></i>', decor:'<i class="z7-crack"></i>'}],
+  unlocks:[{at:3, name:"a measuring tape", x:90, y:40, svg:'<svg viewBox="0 0 64 64"><circle cx="26" cy="32" r="18" fill="#FFC83A" stroke="#C9930E" stroke-width="3"/><circle cx="26" cy="32" r="5" fill="#C9930E"/><rect x="40" y="40" width="22" height="9" fill="#FFE893" stroke="#C9930E" stroke-width="2"/></svg>'},
+           {at:6, name:"a warm scarf", x:84, y:30, svg:'<svg viewBox="0 0 64 64"><path d="M10 18h44v12H10z" fill="#E7466B"/><path d="M36 30h12v26H36z" fill="#E7466B"/><path d="M18 18v12M28 18v12M38 36h10M38 46h10" stroke="#fff" stroke-width="3"/></svg>'},
+           {at:10, name:"a little scale", x:94, y:42, svg:'<svg viewBox="0 0 64 64"><rect x="30" y="16" width="4" height="40" fill="#8C5A3C"/><rect x="8" y="16" width="48" height="4" fill="#8C5A3C"/><path d="M6 30a8 4 0 0 0 16 0zM42 30a8 4 0 0 0 16 0z" fill="#FFC83A"/><rect x="20" y="54" width="24" height="5" fill="#8C5A3C"/></svg>'},
+           {at:15, name:"an aurora jar", x:88, y:36, svg:'<svg viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="8" rx="3" fill="#8C5BD6"/><rect x="12" y="14" width="40" height="44" rx="10" fill="#1D2550"/><path d="M16 40q8-14 16-4t16-6" stroke="#5CF2B0" stroke-width="5" fill="none"/></svg>'}],
+  hide:[[6, 24], [92, 22], [74, 8], [30, 6], [94, 52], [3, 50]],
+  mech:{pick:pickM, order:orderM, measure:measureM, scale:scaleM, weigh:weighM, pour:pourM, fit:fitM, same:sameM, diff:diffM}});
+/* desc */ try{ var gdD = typeof gameById==="function" && gameById("size"); if(gdD) gdD.about = "Penny's Measuring Expedition: compare big and small, tall and long, line things up, measure with cubes and rulers, weigh on a balance scale and find the box that fits."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.size){ ["Big, tall, long, line up and the scale","Measure with cubes, balance, how much longer","Read a ruler, weigh and compare lengths"].forEach(function(t, i){ AGE_TXT.size[i] = t; }); } }catch(e){}
+})();
+/* v157 end */
+/* v158 start */
+/* v158: Berry Baskets as "Hazel's Berry Market" (owner 2026-12-12, every game its own identity). Ages 2-3, 4-5, 6-7.
+   Hazel the hedgehog (a new pond pal) runs a berry market. Chapters: Berry Bushes (levels 1-10), Market Day (11-20),
+   Harvest Fair (21-30). Mechanics: which basket has more (or fewer), pair the berries up to see how many more, make two
+   baskets the same, line baskets up from fewest to most, more or less than a number, guess about how many, share berries
+   fairly, and the <, = , > signs with numbers up to 100. Mistakes teach: Hazel pairs berries one to one. */
+(function(){
+var Q = window.__q140; if(!Q || !ENGINES.berries) return;
+if(typeof PAL_ART!=="undefined" && !PAL_ART.hazel) PAL_ART.hazel = function(){ var sp = ""; for(var i=0;i<11;i++){ var a = (-170 + i*16)*Math.PI/180, x = 50 + 34*Math.cos(a), y = 60 + 34*Math.sin(a), x2 = 50 + 46*Math.cos(a), y2 = 60 + 46*Math.sin(a); sp += '<path d="M'+(x-5*Math.sin(a)).toFixed(1)+' '+(y+5*Math.cos(a)).toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'L'+(x+5*Math.sin(a)).toFixed(1)+' '+(y-5*Math.cos(a)).toFixed(1)+'z" fill="#7A5236"/>'; }
+  return '<svg viewBox="0 0 100 110" overflow="visible" aria-hidden="true"><ellipse cx="50" cy="106" rx="30" ry="4" fill="rgba(0,0,0,.12)"/><g class="pal-b">'+sp+'<ellipse cx="50" cy="66" rx="34" ry="30" fill="#8C6145"/>'+
+    '<ellipse cx="38" cy="103" rx="9" ry="4.5" fill="#5A3E2A"/><ellipse cx="62" cy="103" rx="9" ry="4.5" fill="#5A3E2A"/>'+
+    '<g class="pal-arm pal-l"><ellipse cx="25" cy="80" rx="7" ry="12" fill="#E8C9A0" transform="rotate(24 25 80)"/></g><g class="pal-arm pal-r"><ellipse cx="75" cy="80" rx="7" ry="12" fill="#E8C9A0" transform="rotate(-24 75 80)"/></g>'+
+    '<ellipse cx="50" cy="82" rx="22" ry="20" fill="#F2DCC0"/><ellipse cx="50" cy="52" rx="21" ry="18" fill="#F2DCC0"/>'+
+    '<circle cx="42" cy="49" r="4.6" fill="#173B40"/><circle cx="58" cy="49" r="4.6" fill="#173B40"/><circle cx="43.6" cy="47.4" r="1.6" fill="#fff"/><circle cx="59.6" cy="47.4" r="1.6" fill="#fff"/>'+
+    '<ellipse cx="50" cy="58" rx="4.4" ry="3.2" fill="#3A2A20"/><path d="M45 63q5 4 10 0" stroke="#173B40" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="35" cy="58" r="4" fill="#FF9FB7" opacity=".6"/><circle cx="65" cy="58" r="4" fill="#FF9FB7" opacity=".6"/>'+
+    '<path d="M40 26q4-6 8-1M52 25q4-6 8 0" stroke="#E7466B" stroke-width="0" fill="none"/><circle cx="64" cy="30" r="6" fill="#E7466B"/><path d="M64 24l2-5" stroke="#4DB35A" stroke-width="2.5"/></g></svg>'; };
+function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
+function thing(cls, html, label){ var b = el("button", "b8-it "+cls, html); b.type = "button"; if(label!=null){ b.setAttribute("aria-label", String(label)); } return b; }
+function missOnce(){ if(G.qs.keep.m158===G.round) return; G.qs.keep.m158 = G.round; Q.miss(null); }
+function bubble(t){ Q.mood("think"); Q.talk(t); }
+function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
+var BER = {
+  strawberry:'<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 30C6 24 4 14 8 10q8-3 16 0c4 4 2 14-8 20z" fill="#E7466B"/><path d="M9 9q3-5 7-2 4-3 7 2-7 3-14 0z" fill="#4DB35A"/><g fill="#FFE893"><circle cx="12" cy="15" r="1"/><circle cx="19" cy="14" r="1"/><circle cx="16" cy="20" r="1"/><circle cx="12" cy="22" r="1"/><circle cx="20" cy="21" r="1"/></g></svg>',
+  blueberry:'<svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="17" r="12" fill="#4A5FC1"/><circle cx="12" cy="13" r="3" fill="#7C8FE0"/><path d="M13 7l3 3 3-3" stroke="#2A3880" stroke-width="2" fill="none"/></svg>',
+  raspberry:'<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#C9306B"><circle cx="12" cy="14" r="5"/><circle cx="20" cy="14" r="5"/><circle cx="16" cy="21" r="5"/><circle cx="10" cy="21" r="4"/><circle cx="22" cy="21" r="4"/><circle cx="16" cy="26" r="4"/></g><path d="M12 8q4-4 8 0" stroke="#4DB35A" stroke-width="3" fill="none"/></svg>'};
+var BN = Object.keys(BER);
+function berries(n, k){ var o = ""; for(var i=0;i<n;i++) o += '<i class="b8-b">'+BER[k]+'</i>'; return o; }
+function basket(n, k, num){ return '<span class="b8-pile'+(n>10 ? " lots" : "")+'">'+(num ? '<b class="b8-num">'+n+'</b>' : berries(n, k))+'</span><span class="b8-weave"></span>'; }
+function apart(lo, hi, gap){ for(var g=0; g<200; g++){ var a = rand(lo, hi), b = rand(lo, hi); if(Math.abs(a-b)>=gap) return [a, b]; } return [lo, hi]; }
+
+/* ---------- 1. which basket has more / fewer? ---------- */
+function moreM(sc, s){
+  var max = +s.a[0] || 6, fewer = s.a.indexOf("fewer")>=0, num = s.a.indexOf("num")>=0, k = pick(BN), n = s.a.indexOf("3")>=0 ? 3 : 2;
+  var gap = G.band===1 ? Math.max(2, Math.round(max/3)) : 1, vs = [];
+  if(n===2) vs = apart(1, max, gap); else { while(vs.length<3){ var v = rand(Math.round(max/4), max); if(vs.indexOf(v)<0) vs.push(v); } }
+  var want = fewer ? Math.min.apply(null, vs) : Math.max.apply(null, vs), at = vs.indexOf(want); G.qs.more = at;
+  var q = num ? (fewer ? "Which number is the smallest?" : "Which number is the biggest?") : (fewer ? "Which basket has fewer berries?" : "Which basket has more berries?"); Q.ask(q, num ? "Look at the tens first, then the ones." : "Count, or line the berries up.", q);
+  var row = el("div", "b8-row"); sc.el.appendChild(row);
+  var nodes = vs.map(function(v, i){ var b = thing("b8-bk"+(num ? " num" : ""), basket(v, k, num), v+" berries"); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===at){ b.classList.add("got"); Q.talk(num ? String(v)+(fewer ? " is the smallest." : " is the biggest.") : "This basket has "+v+". That's "+(fewer ? "fewer!" : "more!")); return Q.win(b, 700); }
+      missOnce(); no(b); bubble(num ? v+" is "+(v>want ? "bigger" : "smaller")+" than "+want+"." : "That basket has "+v+" berries. The other has "+want+"."); }); return b; });
+  Q.hints(num ? "Which number comes later when you count?" : "Pair them up: one berry from each basket.", function(){ return [nodes[at]]; });
+}
+/* ---------- 2. pair them up: how many more? ---------- */
+function pairM(sc, s){
+  var max = +s.a[0] || 8, ab = apart(2, max, 1), a = Math.max(ab[0], ab[1]), b = Math.min(ab[0], ab[1]), k1 = "strawberry", k2 = "blueberry"; G.qs.pair = a-b;
+  var q = "Hazel paired the berries up. How many more strawberries than blueberries?"; Q.ask(q, "Count the strawberries with no partner.", q);
+  var box = el("div", "b8-pairs"); sc.el.appendChild(box);
+  var r1 = el("div", "b8-prow"), r2 = el("div", "b8-prow"); box.appendChild(r1); box.appendChild(r2);
+  for(var i=0;i<a;i++){ var x = el("i", "b8-b"+(i>=b ? " xtra" : ""), BER[k1]); x.style.animationDelay = i*0.05+"s"; r1.appendChild(x); }
+  for(var j=0;j<a;j++){ var y = el("i", "b8-b"+(j>=b ? " gap" : ""), j<b ? BER[k2] : ""); r2.appendChild(y); }
+  var me = G; Q.stones(sc, Q.opts(a-b, 3, 1, max), a-b, {teach:function(){ box.classList.add("b8-glow"); var xs = [].slice.call(r1.querySelectorAll(".xtra")), i2 = 0; (function nx(){ if(G!==me || i2>=xs.length) return; xs[i2].classList.add("on"); say(String(i2+1)); i2++; setTimeout(nx, 600); })(); }});
+  Q.hints("Look at the end of the rows.", function(){ return [r1]; });
+}
+/* ---------- 3. make them the same ---------- */
+function sameM(sc, s){
+  var max = +s.a[0] || 5, ab = apart(1, max, 1), a = Math.max(ab[0], ab[1]), b = Math.min(ab[0], ab[1]), k = pick(BN), n = b, done = false; G.qs.same = a-b;
+  var q = "Make the baskets the same! Add berries to the small basket."; Q.ask(q, "Tap the bush to add a berry. Tap a berry to put it back.", q);
+  var row = el("div", "b8-row"); sc.el.appendChild(row);
+  var A1 = el("div", "b8-bk still", basket(a, k)), B1 = el("div", "b8-bk still mine", basket(b, k)); row.appendChild(A1); row.appendChild(B1);
+  var cnt = el("div", "b8-cnt", '<b>'+a+'</b><b class="me">'+b+'</b>'); sc.el.appendChild(cnt);
+  var bush = thing("b8-bush", '<span class="b8-leaf"></span>'+berries(3, k)+'<b>+1</b>', "berry bush"); sc.el.appendChild(bush);
+  function upd(){ $(".me", cnt).textContent = String(n); if(n===a && !done){ done = true; B1.classList.add("got"); A1.classList.add("got"); Q.talk("Same! "+a+" and "+a+"."); later(function(){ Q.win(row, 500); }, 400); } else if(n>a) bubble("Oops, now this basket has more. Tap a berry to put it back."); }
+  bush.addEventListener("click", function(){ if(!G || G.locked || done || n>=max+6) return; n++; var x = el("i", "b8-b add", BER[k]); $(".b8-pile", B1).appendChild(x); say(String(n));
+    x.addEventListener("click", function(e){ e.stopPropagation(); if(done) return; x.remove(); n--; upd(); }); upd(); });
+  B1.style.pointerEvents = "auto";
+  Q.hints("Count both baskets. How many more does the small one need?", function(){ return [bush]; });
+}
+/* ---------- 4. fewest to most ---------- */
+function orderM(sc, s){
+  var n = +s.a[0] || 3, max = +s.a[1] || 8, num = s.a[2]==="num", k = pick(BN), vs = [];
+  while(vs.length<n){ var v = rand(1, max); if(vs.indexOf(v)<0) vs.push(v); }
+  var ord = vs.slice().sort(function(a, b){ return a-b; });
+  var q = num ? "Put the numbers in order, smallest to biggest!" : "Line up the baskets from fewest to most berries!"; Q.ask(q, "Find the smallest first.", q);
+  var line = el("div", "b8-line"); sc.el.appendChild(line);
+  var slots = ord.map(function(v, i){ var d = el("div", "b8-slot", '<i>'+(i===0 ? (num ? "smallest" : "fewest") : i===n-1 ? (num ? "biggest" : "most") : "")+'</i>'); d.dataset.k = String(v); line.appendChild(d); Q.target(d); return d; });
+  var tr = el("div", "b8-tray"); sc.el.appendChild(tr); var left = n;
+  shuffle(vs.slice()).forEach(function(v){ var c = thing("b8-card"+(num ? " num" : ""), basket(v, k, num), v+" berries"); c.dataset.k = String(v); tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }); }, drop:function(t){ if(t.dataset.k!==c.dataset.k){ missOnce(); bubble(v+" doesn't go there. Spot "+(slots.indexOf(t)+1)+" needs "+(slots.indexOf(t)===0 ? "the smallest." : "the next one up.")); return false; }
+      c.__off = true; c.style.transform = ""; t.appendChild(c); c.classList.add("b8-in"); t.classList.add("full"); say(String(v)); left--; if(!left) later(function(){ line.classList.add("b8-yay"); Q.win(line, 500); }, 300); return true; }}); });
+  Q.hints("Count each basket. Which has the fewest?", function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }).slice(0, 1); });
+}
+/* ---------- 5. more or less than a number ---------- */
+function sortM(sc, s){
+  var t = +s.a[0] || 5, n = +s.a[1] || 4, num = t>=10, k = pick(BN), vs = [];
+  var lo = num ? Math.max(1, t-15) : 1, hi = num ? t+15 : t*2; while(vs.length<n){ var v = rand(lo, hi); if(v!==t && vs.indexOf(v)<0 && vs.filter(function(x){ return (x<t)===(v<t); }).length<Math.ceil(n/2)) vs.push(v); }
+  var q = "Hazel's two stalls: less than "+t+" and more than "+t+". Sort the baskets!"; Q.ask(q, "Is it smaller or bigger than "+t+"?", q);
+  var row = el("div", "b8-stalls"); sc.el.appendChild(row);
+  var bs = [["lo", "less than "+t], ["hi", "more than "+t]].map(function(b){ var d = el("div", "b8-stall", '<div class="b8-awn"></div><div class="b8-sl">'+b[1]+'</div><div class="b8-sin"></div>'); d.dataset.k = b[0]; row.appendChild(d); Q.target(d); return d; });
+  var tr = el("div", "b8-tray"); sc.el.appendChild(tr); var left = n;
+  shuffle(vs).forEach(function(v){ var c = thing("b8-card"+(num ? " num" : ""), basket(v, k, num), String(v)); c.dataset.k = v<t ? "lo" : "hi"; tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return bs; }, drop:function(d){ if(d.dataset.k!==c.dataset.k){ missOnce(); bubble(v+" is "+(v<t ? "less" : "more")+" than "+t+"."); return false; }
+      c.__off = true; c.style.transform = ""; $(".b8-sin", d).appendChild(c); c.classList.add("b8-in"); say(String(v)); left--; if(!left) later(function(){ Q.win(row, 500); }, 300); return true; }}); });
+  Q.hints("Count to "+t+". Do you pass the number on the way?", function(){ return [tr.firstChild]; }, function(){ return tr.firstChild; }, function(){ var c = tr.firstChild; return c && bs.filter(function(b){ return b.dataset.k===c.dataset.k; })[0]; });
+}
+/* ---------- 6. about how many? ---------- */
+function guessM(sc, s){
+  var max = +s.a[0] || 20, opts = max<=20 ? [5, 10, 20] : max<=50 ? [10, 30, 50] : [20, 50, 100], tgt = pick(opts), n = Math.max(2, tgt + rand(-Math.round(tgt*0.15), Math.round(tgt*0.15))), k = pick(BN), at = opts.indexOf(tgt); G.qs.guess = at;
+  var q = "Quick! About how many berries are in Hazel's big bowl?"; Q.ask(q, "Don't count them all. Is it a little or a lot?", q);
+  var bowl = el("div", "b8-bowl"); sc.el.appendChild(bowl); var pile = el("div", "b8-heap"); bowl.appendChild(pile);
+  for(var i=0;i<n;i++){ var x = el("i", "b8-b", BER[k]); x.style.left = rand(4, 88)+"%"; x.style.top = rand(4, 80)+"%"; pile.appendChild(x); }
+  var row = el("div", "b8-row low"); sc.el.appendChild(row);
+  var nodes = opts.map(function(o, i){ var b = thing("b8-opt", '<b>about '+o+'</b>', "about "+o); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===at){ b.classList.add("got"); Q.talk("There are "+n+". About "+tgt+" was a great guess!"); return Q.win(b, 1100); } missOnce(); no(b); bubble(o<tgt ? "That's too few. There are lots more." : "That's too many. There are fewer than that."); }); return b; });
+  later(function(){ pile.classList.add("dim"); }, max<=20 ? 6000 : 4000);
+  Q.hints("Picture "+opts[0]+" berries. Is the bowl a lot more than that?", function(){ return [nodes[at]]; });
+}
+/* ---------- 7. share fairly ---------- */
+function shareM(sc, s){
+  var k = +s.a[0] || 2, each = rand(2, +s.a[1] || 3), tot = k*each, kind = pick(BN), left = tot; G.qs.share = k;
+  var q = "Share "+tot+" berries fairly between "+k+" friends. Everyone gets the same!"; Q.ask(q, "Give one to each friend, then go around again.", q);
+  var row = el("div", "b8-bowls"); sc.el.appendChild(row);
+  var FR = ["Hazel","Pip","Dot","Max"], bs = [];
+  for(var i=0;i<k;i++){ var d = el("div", "b8-plate", '<b>'+FR[i]+'</b><div class="b8-pin"></div>'); d.dataset.k = String(i); d.__n = 0; row.appendChild(d); Q.target(d); bs.push(d); }
+  var tr = el("div", "b8-tray"); sc.el.appendChild(tr);
+  for(var j=0;j<tot;j++){ (function(){ var c = thing("b8-card one", BER[kind], kind); tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return bs; }, drop:function(d){ if(d.__n>=each){ missOnce(); bubble(d.firstChild.textContent+" already has "+each+". Fair means everyone gets the same."); return false; }
+      c.__off = true; c.style.transform = ""; $(".b8-pin", d).appendChild(c); c.classList.add("b8-in"); d.__n++; left--; say(String(d.__n)); if(!left) later(function(){ Q.talk("Fair! Everyone has "+each+"."); Q.win(row, 700); }, 300); return true; }}); })(); }
+  Q.hints("Give one to each friend, then go around again.", function(){ return [tr.firstChild]; }, function(){ return tr.firstChild; }, function(){ var m = bs.slice().sort(function(a, b){ return a.__n-b.__n; })[0]; return m; });
+}
+/* ---------- 8. <, =, > ---------- */
+function symM(sc, s){
+  var max = +s.a[0] || 20, pics = max<=10, a = rand(1, max), b = Math.random()<.2 ? a : rand(1, max), sym = a<b ? "<" : a>b ? ">" : "=", SY = ["<","=",">"], at = SY.indexOf(sym), k = pick(BN); G.qs.sym = at;
+  var q = "Which sign goes between the baskets?"; Q.ask(q, "The open side faces the bigger number. Equal means the same.", q);
+  var row = el("div", "b8-row"); sc.el.appendChild(row);
+  var A1 = el("div", "b8-bk still"+(pics ? "" : " num"), basket(a, k, !pics)), mid = el("div", "b8-gap", "?"), B1 = el("div", "b8-bk still"+(pics ? "" : " num"), basket(b, k, !pics)); row.appendChild(A1); row.appendChild(mid); row.appendChild(B1);
+  var opts = el("div", "b8-row low"); sc.el.appendChild(opts);
+  var WORDS = {"<":"is less than", "=":"is equal to", ">":"is greater than"};
+  var nodes = SY.map(function(x, i){ var bt = thing("b8-opt sym", '<b>'+esc(x)+'</b>', WORDS[x]); opts.appendChild(bt);
+    bt.addEventListener("click", function(){ if(!G || G.locked) return; if(i===at){ bt.classList.add("got"); mid.textContent = x; mid.classList.add("got"); Q.talk(a+" "+WORDS[x]+" "+b+"."); return Q.win(mid, 900); } missOnce(); no(bt); bubble(a+" "+WORDS[sym]+" "+b+". "+(sym==="=" ? "They are the same." : "The open side faces the bigger number.")); }); return bt; });
+  Q.hints("Which side is bigger?", function(){ return [nodes[at]]; });
+}
+
+var P1 = [
+ ["Berry Bushes","Which has more?","more:5 more:5 more:5 more:5 more:5"],
+ ["Fewer","Which has fewer?","more:5:fewer more:5:fewer more:5:fewer more:5:fewer more:5:fewer"],
+ ["Make Them Same","Add berries","same:4 same:4 same:4 same:4 same:4"],
+ ["More Berries","Up to 8","more:8 more:8:fewer more:8 more:8:fewer more:8"],
+ ["Line Up","Fewest to most","order:3:6 order:3:6 order:3:6 order:3:6 order:3:6"],
+ ["Pair Them Up","How many more?","pair:5 pair:5 pair:5 pair:5 pair:5"],
+ ["Fair Share","Share with a friend","share:2:2 share:2:2 share:2:3 share:2:2 share:2:3"],
+ ["Make Them Same","Up to 6","same:6 same:6 same:6 same:6 same:6"],
+ ["About How Many?","A little or a lot","guess:20 guess:20 guess:20 guess:20 guess:20"],
+ ["Bush Mission","Big Mission","more:8 same:5 order:3:6 pair:5 share:2:3"],
+ ["Market Day","Up to 10","more:10 more:10:fewer more:10 more:10:fewer more:10"],
+ ["Line Up","Four baskets","order:4:8 order:4:8 order:4:8 order:4:8 order:4:8"],
+ ["Pair Them Up","Up to 8","pair:8 pair:8 pair:8 pair:8 pair:8"],
+ ["Two Stalls","More or less than 5","sort:5:4 sort:5:4 sort:5:4 sort:5:4 sort:5:4"],
+ ["Fair Share","Three friends","share:3:2 share:3:2 share:3:2 share:3:2 share:3:2"],
+ ["Make Them Same","Up to 8","same:8 same:8 same:8 same:8 same:8"],
+ ["Close Call","Close amounts","more:10 more:10:fewer more:10 more:10 more:10:fewer"],
+ ["About How Many?","Guess it","guess:20 guess:20 guess:20 guess:20 guess:20"],
+ ["Market Mix","Mixed","sort:5:4 pair:8 order:4:8 same:8 share:3:2"],
+ ["Market Mission","Big Mission","more:10 pair:8 sort:5:4 share:3:2 order:4:8"],
+ ["Harvest Fair","Two stalls","sort:5:6 sort:5:6 sort:5:6 sort:5:6 sort:5:6"],
+ ["Line Up","Four to 10","order:4:10 order:4:10 order:4:10 order:4:10 order:4:10"],
+ ["Pair Them Up","Up to 10","pair:10 pair:10 pair:10 pair:10 pair:10"],
+ ["Fair Share","Share them all","share:2:4 share:3:3 share:2:4 share:3:3 share:2:5"],
+ ["Make Them Same","Up to 10","same:10 same:10 same:10 same:10 same:10"],
+ ["Signs","Bigger or same","sym:10 sym:10 sym:10 sym:10 sym:10"],
+ ["About How Many?","Quick looks","guess:20 guess:20 guess:20 guess:20 guess:20"],
+ ["Fair Mix","Mixed","sym:10 pair:10 same:10 order:4:10 sort:5:6"],
+ ["Fair Mix","Tricky","share:3:3 more:10:fewer pair:10 guess:20 sym:10"],
+ ["Grand Fair","Big Mission: everything!","order:4:10 pair:10 share:3:3 same:10 sym:10"]];
+var P2 = [
+ ["Berry Bushes","Close amounts","more:10 more:10:fewer more:10 more:10:fewer more:10"],
+ ["Pair Them Up","How many more?","pair:10 pair:10 pair:10 pair:10 pair:10"],
+ ["Make Them Same","Up to 10","same:10 same:10 same:10 same:10 same:10"],
+ ["Line Up","Four baskets","order:4:12 order:4:12 order:4:12 order:4:12 order:4:12"],
+ ["Two Stalls","Less or more than 5","sort:5:6 sort:5:6 sort:5:6 sort:5:6 sort:5:6"],
+ ["Fair Share","Three friends","share:3:3 share:3:3 share:3:3 share:3:3 share:3:3"],
+ ["Signs","<, = and >","sym:10 sym:10 sym:10 sym:10 sym:10"],
+ ["About How Many?","Guess it","guess:20 guess:20 guess:20 guess:20 guess:20"],
+ ["Teen Berries","Up to 15","more:15 more:15:fewer more:15 more:15:fewer more:15"],
+ ["Bush Mission","Big Mission","pair:10 same:10 sym:10 share:3:3 order:4:12"],
+ ["Market Day","Up to 20","more:20 more:20:fewer more:20 more:20:fewer more:20"],
+ ["Pair Them Up","Up to 15","pair:15 pair:15 pair:15 pair:15 pair:15"],
+ ["Two Stalls","Less or more than 10","sort:10:6 sort:10:6 sort:10:6 sort:10:6 sort:10:6"],
+ ["Line Up","Five baskets","order:5:15 order:5:15 order:5:15 order:5:15 order:5:15"],
+ ["Fair Share","Four friends","share:4:3 share:4:3 share:4:3 share:4:3 share:4:3"],
+ ["Signs","Up to 20","sym:20 sym:20 sym:20 sym:20 sym:20"],
+ ["Make Them Same","Up to 15","same:15 same:15 same:15 same:15 same:15"],
+ ["About How Many?","Bigger bowls","guess:50 guess:50 guess:50 guess:50 guess:50"],
+ ["Market Mix","Mixed","more:20:num sort:10:6 pair:15 share:4:3 sym:20"],
+ ["Market Mission","Big Mission","order:5:15 sym:20 same:15 guess:50 pair:15"],
+ ["Harvest Fair","Numbers to 20","more:20:num more:20:fewer:num more:20:num more:20:num more:20:fewer:num"],
+ ["Line Up","Numbers to 20","order:5:20:num order:5:20:num order:5:20:num order:5:20:num order:5:20:num"],
+ ["Signs","Numbers to 20","sym:20 sym:20 sym:20 sym:20 sym:20"],
+ ["Two Stalls","Around 10","sort:10:8 sort:10:8 sort:10:8 sort:10:8 sort:10:8"],
+ ["Fair Share","Bigger shares","share:2:6 share:3:4 share:4:3 share:2:6 share:3:4"],
+ ["Pair Them Up","Up to 20","pair:20 pair:20 pair:20 pair:20 pair:20"],
+ ["About How Many?","Quick looks","guess:50 guess:50 guess:50 guess:50 guess:50"],
+ ["Fair Mix","Mixed","sym:20 order:5:20:num share:3:4 pair:20 sort:10:8"],
+ ["Fair Mix","Tricky","more:20:fewer:num guess:50 same:15 sym:20 pair:20"],
+ ["Grand Fair","Big Mission: everything!","order:5:20:num sym:20 share:4:3 pair:20 more:20:num"]];
+var P3 = [
+ ["Berry Bushes","Numbers to 50","more:50:num more:50:fewer:num more:50:num more:50:num more:50:fewer:num"],
+ ["Signs","To 50","sym:50 sym:50 sym:50 sym:50 sym:50"],
+ ["Pair Them Up","How many more?","pair:20 pair:20 pair:20 pair:20 pair:20"],
+ ["Line Up","Numbers to 50","order:5:50:num order:5:50:num order:5:50:num order:5:50:num order:5:50:num"],
+ ["Two Stalls","More or less than 20","sort:20:6 sort:20:6 sort:20:6 sort:20:6 sort:20:6"],
+ ["Fair Share","Share it out","share:3:5 share:4:4 share:3:5 share:4:4 share:3:5"],
+ ["About How Many?","Big bowls","guess:50 guess:50 guess:50 guess:50 guess:50"],
+ ["Make Them Same","Up to 20","same:20 same:20 same:20 same:20 same:20"],
+ ["Three Baskets","Biggest of three","more:50:num:3 more:50:num:3 more:50:num:3 more:50:num:3 more:50:num:3"],
+ ["Bush Mission","Big Mission","sym:50 order:5:50:num pair:20 share:4:4 guess:50"],
+ ["Market Day","Numbers to 100","more:100:num more:100:fewer:num more:100:num more:100:fewer:num more:100:num"],
+ ["Signs","To 100","sym:100 sym:100 sym:100 sym:100 sym:100"],
+ ["Two Stalls","Around 50","sort:50:6 sort:50:6 sort:50:6 sort:50:6 sort:50:6"],
+ ["Line Up","Numbers to 100","order:6:100:num order:6:100:num order:6:100:num order:6:100:num order:6:100:num"],
+ ["About How Many?","Huge bowls","guess:100 guess:100 guess:100 guess:100 guess:100"],
+ ["Fair Share","Four friends","share:4:5 share:4:5 share:4:5 share:4:5 share:4:5"],
+ ["Pair Them Up","Up to 20","pair:20 pair:20 pair:20 pair:20 pair:20"],
+ ["Signs","Tricky ones","sym:100 sym:100 sym:100 sym:100 sym:100"],
+ ["Market Mix","Mixed","sort:50:6 order:6:100:num share:4:5 sym:100 guess:100"],
+ ["Market Mission","Big Mission","more:100:num sym:100 order:6:100:num pair:20 share:4:5"],
+ ["Harvest Fair","Two stalls","sort:50:8 sort:50:8 sort:50:8 sort:50:8 sort:50:8"],
+ ["Line Up","Six numbers","order:6:100:num order:6:100:num order:6:100:num order:6:100:num order:6:100:num"],
+ ["Signs","To 100","sym:100 sym:100 sym:100 sym:100 sym:100"],
+ ["Fair Share","Big shares","share:3:6 share:4:5 share:3:6 share:4:5 share:3:6"],
+ ["About How Many?","Quick looks","guess:100 guess:100 guess:100 guess:100 guess:100"],
+ ["Make Them Same","Up to 20","same:20 same:20 same:20 same:20 same:20"],
+ ["Three Baskets","Smallest of three","more:100:fewer:num:3 more:100:num:3 more:100:fewer:num:3 more:100:num:3 more:100:fewer:num:3"],
+ ["Fair Mix","Mixed","sym:100 pair:20 order:6:100:num share:4:5 sort:50:8"],
+ ["Fair Mix","Tricky","guess:100 more:100:fewer:num same:20 sym:100 order:6:100:num"],
+ ["Grand Fair","Big Mission: everything!","order:6:100:num sym:100 share:4:5 pair:20 guess:100"]];
+
+Q.reg("berries", {bands:[1,2,3], pal:"hazel", plan:{1:P1, 2:P2, 3:P3},
+  tag:function(s){ return s.m==="share" ? "math.share" : s.m==="guess" ? "math.estimate" : "math.compare"; },
+  env:[{id:"bush", name:"Berry Bushes", icon:"🍓", far:'<i class="b8-bsh a q-tapme"></i><i class="b8-bsh b q-tapme"></i><i class="b8-sun q-tapme"></i>', decor:'<i class="b8-path"></i>'},
+       {id:"market", name:"Market Day", icon:"🧺", far:'<i class="b8-tent a q-tapme"></i><i class="b8-tent b q-tapme"></i><i class="b8-flags"></i>', decor:'<i class="b8-path"></i>'},
+       {id:"fair", name:"Harvest Fair", icon:"🎡", far:'<i class="b8-wheel q-tapme"></i><i class="b8-flags"></i><i class="b8-sun q-tapme"></i>', decor:'<i class="b8-path"></i>'}],
+  unlocks:[{at:3, name:"a berry basket", x:90, y:40, svg:'<svg viewBox="0 0 64 64"><path d="M8 28h48l-6 28H14z" fill="#C9A06A"/><path d="M14 28q18-26 36 0" stroke="#8C5A3C" stroke-width="4" fill="none"/><circle cx="24" cy="26" r="6" fill="#E7466B"/><circle cx="36" cy="24" r="6" fill="#4A5FC1"/><circle cx="44" cy="27" r="5" fill="#C9306B"/></svg>'},
+           {at:6, name:"a market sign", x:84, y:30, svg:'<svg viewBox="0 0 64 64"><rect x="8" y="12" width="48" height="28" rx="6" fill="#FFF3C4" stroke="#C9A06A" stroke-width="3"/><path d="M20 40v18M44 40v18" stroke="#8C5A3C" stroke-width="4"/><text x="32" y="32" font-size="14" text-anchor="middle" font-weight="900" fill="#E7466B">&lt; &gt;</text></svg>'},
+           {at:10, name:"a pie", x:94, y:42, svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="40" rx="26" ry="12" fill="#C9930E"/><ellipse cx="32" cy="36" rx="24" ry="10" fill="#E7466B"/><path d="M12 36h40M20 30l24 12M44 30l-24 12" stroke="#E5B36A" stroke-width="3"/></svg>'},
+           {at:15, name:"a blue ribbon", x:88, y:36, svg:'<svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="16" fill="#3E9BDB"/><circle cx="32" cy="24" r="9" fill="#FFC83A"/><path d="M24 36l-6 22 10-6 4 8 2-22zM40 36l6 22-10-6-4 8-2-22z" fill="#3E9BDB"/></svg>'}],
+  hide:[[6, 24], [92, 22], [74, 8], [30, 6], [94, 52], [3, 50]],
+  mech:{more:moreM, pair:pairM, same:sameM, order:orderM, sort:sortM, guess:guessM, share:shareM, sym:symM}});
+/* desc */ try{ var gdD = typeof gameById==="function" && gameById("berries"); if(gdD) gdD.about = "Hazel's Berry Market: which basket has more, pair berries up, make baskets the same, share fairly between friends, guess about how many and use the <, = and > signs."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.berries){ ["More or fewer, make them the same, share fairly","How many more, more or less than 10, the signs","Compare numbers to 100, <, =, >, estimate"].forEach(function(t, i){ AGE_TXT.berries[i] = t; }); } }catch(e){}
+})();
+/* v158 end */
+/* v159 start */
+/* v159: Dot Dice as "Rocco's Dice Carnival" (owner 2026-12-12, every game its own identity). Ages 2-3, 4-5, 6-7.
+   Rocco the raccoon (a new pond pal) runs a dice carnival. Chapters: Ticket Booth (levels 1-10), Game Alley (11-20),
+   Big Top (21-30). Mechanics: flash dots (see how many without counting), roll and match, which die shows more,
+   add two or three dice, the race board (hop your token), make a number with two dice, domino totals and the missing die.
+   Mistakes teach: Rocco counts the dots with you, or hops the spaces one by one. */
+(function(){
+var Q = window.__q140; if(!Q || !ENGINES.dice) return;
+if(typeof PAL_ART!=="undefined" && !PAL_ART.rocco) PAL_ART.rocco = function(){
+  return '<svg viewBox="0 0 100 110" overflow="visible" aria-hidden="true"><ellipse cx="50" cy="106" rx="28" ry="4" fill="rgba(0,0,0,.12)"/><g class="pal-b">'+
+    '<g class="pal-tail"><path d="M70 92q26-4 24-30" stroke="#8E96A0" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M88 78l9 2M91 68l9-1" stroke="#3F474F" stroke-width="6" stroke-linecap="round"/></g>'+
+    '<ellipse cx="38" cy="103" rx="9" ry="4.5" fill="#3F474F"/><ellipse cx="62" cy="103" rx="9" ry="4.5" fill="#3F474F"/>'+
+    '<g class="pal-arm pal-l"><ellipse cx="25" cy="78" rx="7.5" ry="13" fill="#8E96A0" transform="rotate(24 25 78)"/></g><g class="pal-arm pal-r"><ellipse cx="75" cy="78" rx="7.5" ry="13" fill="#8E96A0" transform="rotate(-24 75 78)"/></g>'+
+    '<ellipse cx="50" cy="81" rx="25" ry="23" fill="#A3ABB5"/><ellipse cx="50" cy="87" rx="15" ry="13" fill="#E9ECEF"/>'+
+    '<path d="M30 26l-6-14 16 8zM70 26l6-14-16 8z" fill="#8E96A0"/><ellipse cx="50" cy="42" rx="24" ry="20" fill="#A3ABB5"/>'+
+    '<path d="M28 42q10-10 22-2 12-8 22 2-4 9-12 8-6-5-10-1-4-4-10 1-8 1-12-8z" fill="#2F363D"/>'+
+    '<circle cx="41" cy="42" r="4.6" fill="#fff"/><circle cx="59" cy="42" r="4.6" fill="#fff"/><circle cx="41.6" cy="42.6" r="2.6" fill="#173B40"/><circle cx="59.6" cy="42.6" r="2.6" fill="#173B40"/>'+
+    '<ellipse cx="50" cy="52" rx="10" ry="7" fill="#E9ECEF"/><ellipse cx="50" cy="50" rx="3.6" ry="2.6" fill="#173B40"/><path d="M45.5 55q4.5 3.4 9 0" stroke="#173B40" stroke-width="2" fill="none" stroke-linecap="round"/>'+
+    '<path d="M36 22l14-8 14 8-6 4H42z" fill="#E7466B"/><circle cx="50" cy="13" r="3" fill="#FFC83A"/></g></svg>'; };
+function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
+function thing(cls, html, label){ var b = el("button", "d9-it "+cls, html); b.type = "button"; if(label!=null){ b.setAttribute("aria-label", String(label)); } return b; }
+function missOnce(){ if(G.qs.keep.m159===G.round) return; G.qs.keep.m159 = G.round; Q.miss(null); }
+function bubble(t){ Q.mood("think"); Q.talk(t); }
+function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
+var PIPS = {1:[[2,2]], 2:[[1,1],[3,3]], 3:[[1,1],[2,2],[3,3]], 4:[[1,1],[3,1],[1,3],[3,3]], 5:[[1,1],[3,1],[2,2],[1,3],[3,3]], 6:[[1,1],[3,1],[1,2],[3,2],[1,3],[3,3]]};
+var DC = ["#FFFFFF","#FFE1E8","#E1F0FF","#FFF4C8","#E6F8E1"];
+function die(n, col, pip){ var o = '<svg viewBox="0 0 64 64" aria-hidden="true"><rect x="3" y="3" width="58" height="58" rx="12" fill="'+(col||"#fff")+'" stroke="#173B40" stroke-width="3"/>'; (PIPS[n]||[]).forEach(function(p){ o += '<circle cx="'+(p[0]*16)+'" cy="'+(p[1]*16)+'" r="5.6" fill="'+(pip||"#173B40")+'"/>'; }); return o+'</svg>'; }
+function dom(a, b){ var o = '<svg viewBox="0 0 64 120" aria-hidden="true"><rect x="3" y="3" width="58" height="114" rx="10" fill="#fff" stroke="#173B40" stroke-width="3"/><path d="M10 60h44" stroke="#173B40" stroke-width="3"/>'; (PIPS[a]||[]).forEach(function(p){ o += '<circle cx="'+(p[0]*16)+'" cy="'+(p[1]*14+2)+'" r="5" fill="#173B40"/>'; }); (PIPS[b]||[]).forEach(function(p){ o += '<circle cx="'+(p[0]*16)+'" cy="'+(60+p[1]*14)+'" r="5" fill="#173B40"/>'; }); return o+'</svg>'; }
+
+/* ---------- 1. flash dots ---------- */
+function flashM(sc, s){
+  var max = Math.min(6, +s.a[0] || 3), n = rand(1, max), two = s.a[1]==="two", m = two ? rand(1, 6) : 0, tot = n + m, show = G.band===1 ? 2600 : G.band===2 ? 1600 : 1000; G.qs.flash = tot;
+  var q = two ? "Quick look! How many dots on both dice?" : "Quick look! How many dots?"; Q.ask(q, "Try to see the dots without counting one by one.", q);
+  var box = el("div", "d9-flash"); sc.el.appendChild(box); var d1 = el("div", "d9-die big", die(n, pick(DC))); box.appendChild(d1); if(two) box.appendChild(el("div", "d9-die big", die(m, pick(DC))));
+  var me = G; later(function(){ box.classList.add("hide"); Q.stones(sc, Q.opts(tot, 3, 1, two ? 12 : 6), tot, {teach:function(){ box.classList.remove("hide"); box.classList.add("d9-glow"); }}); }, show);
+  Q.hints("Picture the dot pattern. Dice dots always sit in the same places.", function(){ return [box]; });
+}
+/* ---------- 2. roll and match ---------- */
+function rollM(sc, s){
+  var k = +s.a[0] || 3, mode = s.a[1] || "num", n = rand(1, 6), opts = [n]; while(opts.length<k){ var v = rand(1, 6); if(opts.indexOf(v)<0) opts.push(v); } opts = shuffle(opts); var at = opts.indexOf(n); G.qs.roll = at;
+  var q = "Tap Rocco's big die to roll it!"; Q.ask(q, "Then find the card that matches.", q);
+  var big = thing("d9-die huge d9-roll", die(rand(1, 6), "#fff"), "roll the die"); sc.el.appendChild(big);
+  var row = el("div", "d9-row low hide"); sc.el.appendChild(row); var rolled = false, me = G;
+  var nodes = opts.map(function(v, i){ var b = thing("d9-opt", mode==="num" ? '<b>'+v+'</b>' : mode==="fing" ? '<span class="d9-fing">'+Array(v+1).join('<i></i>')+'</span>' : '<span class="d9-stars">'+Array(v+1).join('<i>★</i>')+'</span>', String(v)); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked || !rolled) return; say(String(v)); if(i===at){ b.classList.add("got"); return Q.win(b, 600); } missOnce(); no(b); bubble("That's "+v+". Count the dots on the die again."); }); return b; });
+  big.addEventListener("click", function(){ if(rolled || !G || G.locked) return; rolled = true; big.classList.add("spin"); try{ sfx.tap(2); }catch(e){} var t = 0;
+    (function sh(){ if(G!==me) return; if(t<6){ big.innerHTML = die(rand(1, 6), "#fff"); t++; later(sh, 110); return; } big.innerHTML = die(n, "#fff"); big.classList.remove("spin"); row.classList.remove("hide"); Q.ask("You rolled! Which card matches the die?", mode==="num" ? "Count the dots, then find the number." : "Count the dots, then find the same amount.", "Which card matches the die?"); })(); });
+  Q.hints("Tap the big die first.", function(){ return rolled ? [nodes[at]] : [big]; });
+}
+/* ---------- 3. which die shows more? ---------- */
+function moreM(sc, s){
+  var fewer = s.a[0]==="less", a = rand(1, 6), b = rand(1, 6); while(Math.abs(a-b)<(G.band===1 ? 2 : 1)){ a = rand(1, 6); b = rand(1, 6); }
+  var at = fewer ? (a<b ? 0 : 1) : (a>b ? 0 : 1); G.qs.more = at;
+  var q = fewer ? "Which die shows fewer dots?" : "Which die shows more dots?"; Q.ask(q, "Compare the dots.", q);
+  var row = el("div", "d9-row"); sc.el.appendChild(row);
+  var nodes = [a, b].map(function(v, i){ var d = thing("d9-die big", die(v, pick(DC)), v+" dots"); row.appendChild(d);
+    d.addEventListener("click", function(){ if(!G || G.locked) return; say(String(v)); if(i===at){ d.classList.add("got"); return Q.win(d, 600); } missOnce(); no(d); bubble("This one has "+v+". The other has "+(i ? a : b)+"."); }); return d; });
+  Q.hints("Count each die.", function(){ return [nodes[at]]; });
+}
+/* ---------- 4. add the dice ---------- */
+function addM(sc, s){
+  var k = +s.a[0] || 2, max = +s.a[1] || 6, vs = []; for(var i=0;i<k;i++) vs.push(rand(1, Math.min(6, max))); var tot = vs.reduce(function(a, b){ return a+b; }, 0); G.qs.add = tot;
+  var q = k===3 ? "Three dice! How many dots in all?" : "How many dots on both dice?"; Q.ask(q, G.band>1 ? "Start with the biggest die and count on." : "Count all the dots.", q);
+  var row = el("div", "d9-row"); sc.el.appendChild(row);
+  vs.forEach(function(v, i){ if(i) row.appendChild(el("b", "d9-plus", "+")); row.appendChild(el("div", "d9-die big", die(v, DC[i % DC.length]))); });
+  var me = G; Q.stones(sc, Q.opts(tot, 3, 2, k*6), tot, {teach:function(){ var big = Math.max.apply(null, vs), rest = tot - big; say(big+" and "+rest+" more makes "+tot); row.classList.add("d9-glow"); }});
+  Q.hints("Say the biggest number, then count on with the other dots.", function(){ return [row]; });
+}
+/* ---------- 5. race board ---------- */
+function raceM(sc, s){
+  var len = +s.a[0] || 10, two = s.a[1]==="two", pos = rand(0, Math.max(0, len-(two ? 13 : 7))), r1 = rand(1, 6), r2 = two ? rand(1, 6) : 0, mv = r1 + r2, tgt = Math.min(len-1, pos + mv); mv = tgt - pos;
+  if(two && mv!==r1+r2){ r2 = Math.max(0, mv - r1); if(r2===0){ r1 = mv; } }
+  G.qs.race = tgt;
+  var q = "Rocco rolled "+(two ? r1+" and "+r2 : r1)+"! Tap the square where his token lands."; Q.ask(q, "Hop one square for each dot. Don't count the square you're on.", q);
+  var dice = el("div", "d9-row top"); sc.el.appendChild(dice); dice.appendChild(el("div", "d9-die", die(r1, "#fff"))); if(two && r2) dice.appendChild(el("div", "d9-die", die(r2, "#FFE1E8")));
+  var board = el("div", "d9-board"); sc.el.appendChild(board);
+  var sqs = []; for(var i=0;i<len;i++){ var q2 = thing("d9-sq"+(i===len-1 ? " fin" : ""), '<b>'+(i+1)+'</b>'+(i===pos ? '<span class="d9-tok"></span>' : ''), "square "+(i+1)); board.appendChild(q2); sqs.push(q2);
+    (function(i, q2){ q2.addEventListener("click", function(){ if(!G || G.locked) return; if(i===tgt){ var t = $(".d9-tok", board); if(t) t.remove(); q2.insertAdjacentHTML("beforeend", '<span class="d9-tok"></span>'); q2.classList.add("got"); return Q.win(q2, 600); }
+      missOnce(); no(q2); var me = G, j = pos, h = 0; bubble(i===pos+mv+1 ? "One too many! Don't count the square you start on." : "Let's hop together."); (function hop(){ if(G!==me || h>=mv) return; j++; h++; if(sqs[j]){ sqs[j].classList.add("hop"); say(String(h)); (function(x){ setTimeout(function(){ x.classList.remove("hop"); }, 500); })(sqs[j]); } setTimeout(hop, 550); })(); }); })(i, q2); }
+  Q.hints("Put your finger on the token and hop.", function(){ return [sqs[tgt]]; });
+}
+/* ---------- 6. make a number with two dice ---------- */
+function makeM(sc, s){
+  var t = rand(+s.a[0] || 4, Math.min(12, +s.a[1] || 8)), a = rand(Math.max(1, t-6), Math.min(6, t-1)), b = t - a, faces = [a, b], picked = [];
+  while(faces.length<6){ var v = rand(1, 6); faces.push(v); }
+  faces = shuffle(faces); G.qs.make = (function(){ for(var i=0;i<faces.length;i++) for(var j=i+1;j<faces.length;j++) if(faces[i]+faces[j]===t) return [i, j]; return [0, 1]; })();
+  var q = "Pick two dice that make "+t+" in all!"; Q.ask(q, "Pick one die, then think: how many more do I need?", q);
+  var goal = el("div", "d9-goal", '<b>'+t+'</b>'); sc.el.appendChild(goal);
+  var row = el("div", "d9-row low"); sc.el.appendChild(row);
+  var nodes = faces.map(function(v, i){ var d = thing("d9-die pickd", die(v, DC[i % DC.length]), v+" dots"); row.appendChild(d);
+    d.addEventListener("click", function(){ if(!G || G.locked || d.classList.contains("sel")) return; say(String(v)); d.classList.add("sel"); picked.push(i);
+      if(picked.length===2){ var s2 = faces[picked[0]] + faces[picked[1]]; if(s2===t){ goal.classList.add("got"); Q.talk(faces[picked[0]]+" and "+faces[picked[1]]+" make "+t+"!"); return Q.win(goal, 800); }
+        missOnce(); var f0 = faces[picked[0]]; bubble(f0+" and "+faces[picked[1]]+" make "+s2+". "+(f0<t && t-f0<=6 ? f0+" needs "+(t-f0)+" more to make "+t+"." : "Try a different pair.")); var pk = picked.slice(); picked = []; setTimeout(function(){ pk.forEach(function(x){ nodes[x].classList.remove("sel"); }); }, 900); } }); return d; });
+  Q.hints("Pick one die. How many more to make "+t+"?", function(){ return [nodes[G.qs.make[0]], nodes[G.qs.make[1]]]; });
+}
+/* ---------- 7. domino totals ---------- */
+function domM(sc, s){
+  var k = +s.a[0] || 3, t = rand(3, Math.min(12, +s.a[1] || 8)), opts = [], used = {};
+  var a = rand(Math.max(0, t-6), Math.min(6, t)), right = [a, t-a]; opts.push(right); used[t] = 1;
+  while(opts.length<k){ var x = rand(0, 6), y = rand(0, 6); if(!used[x+y]){ used[x+y] = 1; opts.push([x, y]); } }
+  opts = shuffle(opts); var at = opts.indexOf(right); G.qs.dom = at;
+  var q = "Which domino has "+t+" dots in all?"; Q.ask(q, "Add the top and the bottom.", q);
+  var row = el("div", "d9-row"); sc.el.appendChild(row);
+  var nodes = opts.map(function(o, i){ var d = thing("d9-dom", dom(o[0], o[1]), o[0]+" and "+o[1]); row.appendChild(d);
+    d.addEventListener("click", function(){ if(!G || G.locked) return; if(i===at){ d.classList.add("got"); Q.talk(o[0]+" and "+o[1]+" make "+t+"."); return Q.win(d, 700); } missOnce(); no(d); bubble(o[0]+" and "+o[1]+" make "+(o[0]+o[1])+", not "+t+"."); }); return d; });
+  Q.hints("Add the two halves of each domino.", function(){ return [nodes[at]]; });
+}
+/* ---------- 8. the missing die ---------- */
+function missM(sc, s){
+  var a = rand(1, 6), b = rand(1, 6), t = a + b; G.qs.miss = b;
+  var q = "Rocco's two dice make "+t+". One shows "+a+". What's on the hidden die?"; Q.ask(q, "Count on from "+a+" to "+t+".", q);
+  var row = el("div", "d9-row"); sc.el.appendChild(row);
+  row.appendChild(el("div", "d9-die big", die(a, "#fff"))); row.appendChild(el("b", "d9-plus", "+")); var cup = el("div", "d9-die big cup", '<span class="d9-cup"></span>'); row.appendChild(cup); row.appendChild(el("b", "d9-plus", "= "+t));
+  var me = G; Q.stones(sc, Q.opts(b, 3, 1, 6), b, {teach:function(){ var i = a; (function nx(){ if(G!==me || i>=t) return; i++; say(String(i)); setTimeout(nx, 600); })(); }, win:function(x){ cup.innerHTML = die(b, "#FFE1E8"); cup.classList.remove("cup"); Q.win(x); }});
+  Q.hints("Start at "+a+" and count up to "+t+" on your fingers.", function(){ return [cup]; });
+}
+
+var P1 = [
+ ["Ticket Booth","Quick look","flash:3 flash:3 flash:3 flash:3 flash:3"],
+ ["Roll It","Roll and match","roll:2:stars roll:2:stars roll:2:stars roll:2:stars roll:2:stars"],
+ ["More Dots","Which has more?","more more more more more"],
+ ["Quick Look","Up to 4","flash:4 flash:4 flash:4 flash:4 flash:4"],
+ ["Roll It","Match the number","roll:3:num roll:3:num roll:3:num roll:3:num roll:3:num"],
+ ["Fewer Dots","Which has fewer?","more:less more:less more:less more:less more:less"],
+ ["Race Board","Hop the spaces","race:8 race:8 race:8 race:8 race:8"],
+ ["Quick Look","Up to 5","flash:5 flash:5 flash:5 flash:5 flash:5"],
+ ["Two Dice","Count them all","add:2:3 add:2:3 add:2:3 add:2:3 add:2:3"],
+ ["Booth Mission","Big Mission","flash:4 roll:3:num more race:8 add:2:3"],
+ ["Game Alley","Up to 6","flash:6 flash:6 flash:6 flash:6 flash:6"],
+ ["Roll It","Finger cards","roll:3:fing roll:3:fing roll:3:fing roll:3:fing roll:3:fing"],
+ ["Race Board","Longer track","race:10 race:10 race:10 race:10 race:10"],
+ ["Two Dice","Up to 8","add:2:4 add:2:4 add:2:4 add:2:4 add:2:4"],
+ ["Dominoes","Count the domino","dom:2:6 dom:2:6 dom:2:6 dom:2:6 dom:2:6"],
+ ["More or Fewer","Close ones","more more:less more more:less more"],
+ ["Roll It","Four cards","roll:4:num roll:4:num roll:4:num roll:4:num roll:4:num"],
+ ["Quick Look","Fast!","flash:6 flash:6 flash:6 flash:6 flash:6"],
+ ["Alley Mix","Mixed","race:10 dom:2:6 add:2:4 roll:4:num flash:6"],
+ ["Alley Mission","Big Mission","add:2:4 race:10 dom:2:6 flash:6 more:less"],
+ ["Big Top","Two dice","add:2:6 add:2:6 add:2:6 add:2:6 add:2:6"],
+ ["Race Board","Twelve squares","race:12 race:12 race:12 race:12 race:12"],
+ ["Dominoes","Three dominoes","dom:3:8 dom:3:8 dom:3:8 dom:3:8 dom:3:8"],
+ ["Make It","Make a number","make:3:6 make:3:6 make:3:6 make:3:6 make:3:6"],
+ ["Quick Look","Two dice","flash:3:two flash:3:two flash:3:two flash:3:two flash:3:two"],
+ ["Roll It","Match fast","roll:4:fing roll:4:stars roll:4:num roll:4:fing roll:4:num"],
+ ["Two Dice","Count on","add:2:6 add:2:6 add:2:6 add:2:6 add:2:6"],
+ ["Big Top Mix","Mixed","make:3:6 dom:3:8 race:12 add:2:6 flash:3:two"],
+ ["Big Top Mix","Tricky","race:12 make:3:6 more:less dom:3:8 roll:4:num"],
+ ["Grand Carnival","Big Mission: everything!","add:2:6 race:12 make:3:6 dom:3:8 flash:6"]];
+var P2 = [
+ ["Ticket Booth","Quick look","flash:6 flash:6 flash:6 flash:6 flash:6"],
+ ["Two Dice","Add them","add:2:6 add:2:6 add:2:6 add:2:6 add:2:6"],
+ ["Race Board","Hop the spaces","race:12 race:12 race:12 race:12 race:12"],
+ ["Dominoes","Domino totals","dom:3:8 dom:3:8 dom:3:8 dom:3:8 dom:3:8"],
+ ["Make It","Make a number","make:4:8 make:4:8 make:4:8 make:4:8 make:4:8"],
+ ["Quick Look","Two dice","flash:6:two flash:6:two flash:6:two flash:6:two flash:6:two"],
+ ["Roll It","Match the number","roll:4:num roll:4:num roll:4:num roll:4:num roll:4:num"],
+ ["Race Board","Two dice","race:16:two race:16:two race:16:two race:16:two race:16:two"],
+ ["Two Dice","Count on","add:2:6 add:2:6 add:2:6 add:2:6 add:2:6"],
+ ["Booth Mission","Big Mission","add:2:6 race:12 dom:3:8 make:4:8 flash:6:two"],
+ ["Game Alley","Three dice","add:3:4 add:3:4 add:3:4 add:3:4 add:3:4"],
+ ["Dominoes","Up to 10","dom:3:10 dom:3:10 dom:3:10 dom:3:10 dom:3:10"],
+ ["Make It","Up to 10","make:5:10 make:5:10 make:5:10 make:5:10 make:5:10"],
+ ["Hidden Die","What's under the cup?","miss miss miss miss miss"],
+ ["Race Board","Long track","race:20:two race:20:two race:20:two race:20:two race:20:two"],
+ ["Quick Look","Fast pairs","flash:6:two flash:6:two flash:6:two flash:6:two flash:6:two"],
+ ["Three Dice","Add three","add:3:6 add:3:6 add:3:6 add:3:6 add:3:6"],
+ ["Dominoes","Four dominoes","dom:4:12 dom:4:12 dom:4:12 dom:4:12 dom:4:12"],
+ ["Alley Mix","Mixed","miss make:5:10 race:20:two add:3:6 dom:4:12"],
+ ["Alley Mission","Big Mission","add:3:6 miss race:20:two make:5:10 flash:6:two"],
+ ["Big Top","Make 12","make:6:12 make:6:12 make:6:12 make:6:12 make:6:12"],
+ ["Hidden Die","Count on","miss miss miss miss miss"],
+ ["Three Dice","Big totals","add:3:6 add:3:6 add:3:6 add:3:6 add:3:6"],
+ ["Race Board","Race to the end","race:20:two race:20:two race:20:two race:20:two race:20:two"],
+ ["Dominoes","Tricky dominoes","dom:4:12 dom:4:12 dom:4:12 dom:4:12 dom:4:12"],
+ ["Quick Look","Super fast","flash:6:two flash:6:two flash:6:two flash:6:two flash:6:two"],
+ ["Make It","Any pair","make:4:12 make:4:12 make:4:12 make:4:12 make:4:12"],
+ ["Big Top Mix","Mixed","miss add:3:6 dom:4:12 make:6:12 race:20:two"],
+ ["Big Top Mix","Tricky","flash:6:two miss make:4:12 add:3:6 dom:4:12"],
+ ["Grand Carnival","Big Mission: everything!","add:3:6 miss race:20:two make:6:12 dom:4:12"]];
+var P3 = [
+ ["Ticket Booth","Quick pairs","flash:6:two flash:6:two flash:6:two flash:6:two flash:6:two"],
+ ["Three Dice","Add three","add:3:6 add:3:6 add:3:6 add:3:6 add:3:6"],
+ ["Hidden Die","What's under the cup?","miss miss miss miss miss"],
+ ["Make It","Make 12","make:6:12 make:6:12 make:6:12 make:6:12 make:6:12"],
+ ["Race Board","Two dice","race:20:two race:20:two race:20:two race:20:two race:20:two"],
+ ["Dominoes","Four dominoes","dom:4:12 dom:4:12 dom:4:12 dom:4:12 dom:4:12"],
+ ["Four Dice","Add four","add:4:6 add:4:6 add:4:6 add:4:6 add:4:6"],
+ ["Hidden Die","Fast","miss miss miss miss miss"],
+ ["Make It","Any pair","make:4:12 make:4:12 make:4:12 make:4:12 make:4:12"],
+ ["Booth Mission","Big Mission","add:4:6 miss make:6:12 dom:4:12 race:20:two"],
+ ["Game Alley","Super quick look","flash:6:two flash:6:two flash:6:two flash:6:two flash:6:two"],
+ ["Race Board","Long track","race:24:two race:24:two race:24:two race:24:two race:24:two"],
+ ["Four Dice","Make tens","add:4:6 add:4:6 add:4:6 add:4:6 add:4:6"],
+ ["Dominoes","Five dominoes","dom:5:12 dom:5:12 dom:5:12 dom:5:12 dom:5:12"],
+ ["Hidden Die","Count on or back","miss miss miss miss miss"],
+ ["Make It","Big targets","make:7:12 make:7:12 make:7:12 make:7:12 make:7:12"],
+ ["Three Dice","Fast adding","add:3:6 add:3:6 add:3:6 add:3:6 add:3:6"],
+ ["Race Board","Race on","race:24:two race:24:two race:24:two race:24:two race:24:two"],
+ ["Alley Mix","Mixed","add:4:6 dom:5:12 miss make:7:12 race:24:two"],
+ ["Alley Mission","Big Mission","flash:6:two add:4:6 miss dom:5:12 make:7:12"],
+ ["Big Top","Five dice","add:5:6 add:5:6 add:5:6 add:5:6 add:5:6"],
+ ["Hidden Die","Lightning","miss miss miss miss miss"],
+ ["Dominoes","Tricky dominoes","dom:5:12 dom:5:12 dom:5:12 dom:5:12 dom:5:12"],
+ ["Make It","Pairs to 12","make:8:12 make:8:12 make:8:12 make:8:12 make:8:12"],
+ ["Race Board","Big race","race:30:two race:30:two race:30:two race:30:two race:30:two"],
+ ["Four Dice","Add four","add:4:6 add:4:6 add:4:6 add:4:6 add:4:6"],
+ ["Quick Look","Flash pairs","flash:6:two flash:6:two flash:6:two flash:6:two flash:6:two"],
+ ["Big Top Mix","Mixed","add:5:6 miss make:8:12 dom:5:12 race:30:two"],
+ ["Big Top Mix","Tricky","race:30:two add:4:6 dom:5:12 miss make:8:12"],
+ ["Grand Carnival","Big Mission: everything!","add:5:6 miss make:8:12 dom:5:12 race:30:two"]];
+
+Q.reg("dice", {bands:[1,2,3], pal:"rocco", plan:{1:P1, 2:P2, 3:P3},
+  tag:function(s){ return s.m==="flash" ? "math.subitize" : s.m==="add" || s.m==="make" || s.m==="dom" || s.m==="miss" ? "math.add" : "math.count"; },
+  env:[{id:"booth", name:"Ticket Booth", icon:"🎟️", far:'<i class="d9-booth q-tapme"></i><i class="d9-bal a q-tapme"></i><i class="d9-bal b q-tapme"></i>', decor:'<i class="d9-lights"></i>'},
+       {id:"alley", name:"Game Alley", icon:"🎯", far:'<i class="d9-stand a q-tapme"></i><i class="d9-stand b q-tapme"></i><i class="d9-target q-tapme"></i>', decor:'<i class="d9-lights"></i>'},
+       {id:"top", name:"Big Top", icon:"🎪", far:'<i class="d9-tent q-tapme"></i><i class="d9-bal a q-tapme"></i><i class="d9-bal b q-tapme"></i>', decor:'<i class="d9-lights"></i>'}],
+  unlocks:[{at:3, name:"a carnival ticket", x:90, y:40, svg:'<svg viewBox="0 0 64 64"><path d="M6 18h52v10a5 5 0 0 0 0 8v10H6V36a5 5 0 0 0 0-8z" fill="#FFC83A"/><path d="M18 18v28" stroke="#fff" stroke-dasharray="3 3" stroke-width="2"/><circle cx="38" cy="32" r="7" fill="#E7466B"/></svg>'},
+           {at:6, name:"a lucky die", x:84, y:30, svg:'<svg viewBox="0 0 64 64"><rect x="8" y="8" width="48" height="48" rx="10" fill="#E7466B" stroke="#173B40" stroke-width="3"/><circle cx="20" cy="20" r="5" fill="#fff"/><circle cx="32" cy="32" r="5" fill="#fff"/><circle cx="44" cy="44" r="5" fill="#fff"/></svg>'},
+           {at:10, name:"a balloon", x:94, y:42, svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="24" rx="16" ry="20" fill="#8C5BD6"/><path d="M32 44l-3 4h6zM32 48q-6 8 0 14" stroke="#555" stroke-width="2" fill="none"/></svg>'},
+           {at:15, name:"a prize bear", x:88, y:36, svg:'<svg viewBox="0 0 64 64"><circle cx="18" cy="16" r="7" fill="#C98A5A"/><circle cx="46" cy="16" r="7" fill="#C98A5A"/><circle cx="32" cy="28" r="16" fill="#C98A5A"/><ellipse cx="32" cy="50" rx="16" ry="12" fill="#C98A5A"/><circle cx="26" cy="26" r="2" fill="#173B40"/><circle cx="38" cy="26" r="2" fill="#173B40"/><ellipse cx="32" cy="33" rx="5" ry="3.5" fill="#F2DCC0"/><path d="M26 44l6 4 6-4" stroke="#E7466B" stroke-width="4" fill="none"/></svg>'}],
+  hide:[[6, 24], [92, 22], [74, 8], [30, 6], [94, 52], [3, 50]],
+  mech:{flash:flashM, roll:rollM, more:moreM, add:addM, race:raceM, make:makeM, dom:domM, miss:missM}});
+/* desc */ try{ var gdD = typeof gameById==="function" && gameById("dice"); if(gdD) gdD.about = "Rocco's Dice Carnival: see dots in a flash, roll and match, hop the race board, add two to five dice, make a number with two dice, total dominoes and find the hidden die."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.dice){ ["Quick looks, roll and match, hop the race board","Add two and three dice, dominoes, the hidden die","Add up to five dice, make 12, fast flash pairs"].forEach(function(t, i){ AGE_TXT.dice[i] = t; }); } }catch(e){}
+})();
+/* v159 end */
 
 })();
 </script>
