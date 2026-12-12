@@ -6672,6 +6672,308 @@ button.f130chip:hover{border-color:#E7466B}
 @keyframes l0bob{50%{transform:translateY(-8px)}}
 @media (max-width:640px){.s2-tray{padding-left:6px;max-width:96%}.s2-grid{left:2%;right:2%;top:30%}.s2-guide{left:2%}}
 /* v152 css end */
+
+/* v154 css start */
+/* v154 Rory's Shape Safari */
+.q-shapes.q-env-grass .q-sky{background:linear-gradient(#FFE6A8,#FFF6DD)}
+.q-shapes.q-env-grass .q-ground{background:linear-gradient(#D9C36A,#BFA24A)}
+.q-shapes.q-env-jungle .q-sky{background:linear-gradient(#A8E0C0,#E3F7EA)}
+.q-shapes.q-env-jungle .q-ground{background:linear-gradient(#6DB56A,#4E9A4B)}
+.q-shapes.q-env-desert .q-sky{background:linear-gradient(#FFCFA0,#FFEBD6)}
+.q-shapes.q-env-desert .q-ground{background:linear-gradient(#F0C987,#D9A95E)}
+.q-shapes .q-ground{position:absolute;left:0;right:0;bottom:0;height:30%}
+.q-shapes .q-far i,.q-shapes .q-decor i{position:absolute;display:block}
+.h4-acacia{bottom:30%;width:12px;height:70px;background:#8C5A3C;pointer-events:auto}
+.h4-acacia:before{content:"";position:absolute;left:-46px;top:-18px;width:104px;height:26px;border-radius:50%;background:#7A9A3A}
+.h4-acacia.a{left:8%}.h4-acacia.b{right:10%;transform:scale(.8);transform-origin:bottom}
+.h4-sun{right:16%;top:6%;width:56px;height:56px;border-radius:50%;background:#FFC83A;box-shadow:0 0 30px 10px rgba(255,200,58,.5);pointer-events:auto}
+.h4-tuft{left:0;right:0;bottom:28%;height:10px;background:radial-gradient(6px 10px at 6px 10px,#A88C35 60%,transparent 62%) repeat-x;background-size:14px 10px}
+.h4-palm{bottom:30%;width:14px;height:100px;background:repeating-linear-gradient(#8C5A3C 0 10px,#A9744B 10px 14px);pointer-events:auto}
+.h4-palm:before{content:"";position:absolute;left:-40px;top:-22px;width:94px;height:40px;background:radial-gradient(ellipse at 50% 100%,#3F8F3A 60%,transparent 62%)}
+.h4-palm.a{left:5%}.h4-palm.b{right:7%;transform:scale(.85);transform-origin:bottom}
+.h4-tent{left:44%;bottom:30%;width:70px;height:50px;background:#FF8A3D;clip-path:polygon(50% 0,100% 100%,0 100%);pointer-events:auto}
+.h4-pyr{bottom:30%;width:120px;height:80px;background:linear-gradient(90deg,#E5B36A 50%,#C9934A 50%);clip-path:polygon(50% 0,100% 100%,0 100%);pointer-events:auto}
+.h4-pyr.a{left:4%}.h4-pyr.b{right:6%;transform:scale(.7);transform-origin:bottom}
+.h4-dune{left:0;right:0;bottom:0;height:14%;background:radial-gradient(ellipse at 30% 100%,#E8BE78 50%,transparent 51%),radial-gradient(ellipse at 80% 100%,#E3B56C 45%,transparent 46%)}
+
+.h4-it{border:0;background:none;padding:0;cursor:pointer;touch-action:none;font:800 14px/1.1 var(--display);color:#173B40}
+.h4-it svg{display:block}
+.h4-tray{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:86%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px;padding:6px 10px 6px 70px;z-index:6}
+.h4-card{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:clamp(66px,9vw,88px);padding:6px;background:#fff;border-radius:16px;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.h4-card svg{width:clamp(48px,6.6vw,64px);height:clamp(48px,6.6vw,64px)}
+.h4-card b{font-size:12px}
+.h4-tray.many .h4-card{min-width:58px}.h4-tray.many .h4-card svg{width:44px;height:44px}
+.h4-card.h4-in{box-shadow:none;background:none;min-width:0;padding:0}
+.h4-card.h4-in svg{width:42px;height:42px}
+.h4-sz span{display:block}.h4-sz span svg{width:100%!important;height:auto!important}
+.h4-yay,.h4-pop{animation:q-bop .5s}
+.q-no{animation:q-wig .35s 2}
+/* spot */
+.h4-field{position:absolute;left:6%;right:6%;top:3%;bottom:24%;border-radius:26px;background:radial-gradient(ellipse at 50% 60%,rgba(122,154,58,.35),transparent 70%);z-index:4}
+.h4-hid{position:absolute;aspect-ratio:1}
+.h4-hid svg{width:100%;height:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.18))}
+.h4-hid.got{outline:4px solid #4DB35A;border-radius:50%;animation:q-bop .4s;pointer-events:none}
+/* big shape */
+.h4-big{position:absolute;left:50%;top:6%;transform:translateX(-50%);width:min(30vw,220px);aspect-ratio:1;background:rgba(255,255,255,.85);border-radius:26px;padding:16px;box-shadow:0 5px 0 rgba(23,59,64,.15);z-index:4}
+.h4-big svg{width:100%;height:100%}
+.h4-big.small{width:min(20vw,140px);padding:10px}
+.h4-big.count svg g{animation:h4trace 1.4s linear infinite}
+@keyframes h4trace{50%{stroke:#FF8A3D;stroke-width:4}}
+.h4-big.half svg{clip-path:inset(0 50% 0 0);transition:clip-path .5s}
+.h4-big.half.whole svg{clip-path:inset(0 0 0 0)}
+.h4-mirror{position:absolute;left:50%;top:8%;bottom:8%;border-left:3px dashed #3E9BDB}
+.h4-line{position:absolute;left:12%;right:12%;top:50%;border-top:4px dashed #173B40}
+.h4-line.diag{transform:rotate(45deg)}.h4-line.up{transform:rotate(90deg)}
+.h4-big.split svg{animation:q-wig .4s 2}
+/* rows of options */
+.h4-row{position:absolute;left:50%;top:44%;transform:translateX(-50%);width:max-content;max-width:90%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.6vw,18px);z-index:5}
+.h4-row.low{top:46%}
+.h4-opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.h4-opt svg{width:clamp(54px,7.6vw,78px);height:clamp(54px,7.6vw,78px)}
+.h4-opt b{font-size:13px}
+.h4-opt.got{box-shadow:0 0 0 5px #4DB35A}
+.h4-two{display:flex;gap:2px}.h4-two svg{width:clamp(40px,5vw,52px);height:clamp(40px,5vw,52px)}
+/* build board */
+.h4-board{position:absolute;left:50%;top:3%;transform:translateX(-50%);width:min(40vw,320px);height:min(44vh,300px);background:#FFF8E1;border:5px solid #C9A06A;border-radius:16px;z-index:4}
+.h4-board.built{background:#fff}
+.h4-slot{position:absolute;transform:translate(-50%,-50%);aspect-ratio:1;display:grid;place-items:center}
+.h4-slot svg{width:100%;height:100%}
+.h4-ghost g{stroke-dasharray:5 4;stroke:#8C5A3C}
+.h4-slot.q-open{background:rgba(77,179,90,.2);border-radius:10px}
+/* bins */
+.h4-bins{position:absolute;left:8%;right:8%;top:5%;display:flex;gap:12px;justify-content:center;z-index:4}
+.h4-bin{flex:1;max-width:220px;min-height:140px;border:4px solid #C9A06A;border-radius:18px;padding:6px;background:rgba(255,255,255,.92);display:flex;flex-direction:column}
+.h4-bin.q-open{box-shadow:0 0 0 4px #4DB35A}
+.h4-bl{text-align:center;font:800 17px/1.1 var(--display)}
+.h4-bin-in{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;flex:1;padding-top:6px}
+/* size line */
+.h4-line-up{position:absolute;left:50%;top:8%;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-end;z-index:4}
+.h4-slot2{min-width:clamp(80px,10vw,110px);min-height:clamp(100px,13vw,130px);border:3px dashed #C9A06A;border-radius:16px;background:rgba(255,255,255,.85);display:grid;place-items:end center;padding:16px 4px 6px;position:relative}
+.h4-slot2 i{position:absolute;top:3px;left:0;right:0;text-align:center;font:800 11px/1 var(--display);color:#8C5A3C;font-style:normal}
+.h4-slot2.full{border-style:solid;border-color:#4DB35A}
+.h4-slot2.q-open{box-shadow:0 0 0 4px #4DB35A}
+/* bag */
+.h4-bag{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#FFF8E1;border:3px solid #FFC83A;border-radius:20px;padding:10px 16px;width:min(70vw,520px);z-index:4}
+.h4-sack{flex:none;width:70px;height:76px;border-radius:40% 40% 30% 30%;background:radial-gradient(circle at 50% 30%,#C9A06A,#8C5A3C);clip-path:polygon(30% 0,70% 0,64% 16%,100% 40%,100% 100%,0 100%,0 40%,36% 16%)}
+.h4-bag ol{margin:0;padding-left:20px;font:700 16px/1.35 var(--body)}
+.h4-bag.open .h4-sack{animation:q-bop .5s}
+@media (max-width:640px){.h4-tray{padding-left:6px;max-width:96%}.h4-board{width:70vw}.h4-bag{width:90vw}}
+/* v154 css end */
+
+/* v155 css start */
+/* v155 Tito's Bug Detectives */
+.q-odd.q-env-bed .q-sky{background:linear-gradient(#BFE6FF,#EAF8FF)}
+.q-odd.q-env-bed .q-ground{background:linear-gradient(#7CC66E,#5AAE55)}
+.q-odd.q-env-pond .q-sky{background:linear-gradient(#A9DDF0,#E2F5FB)}
+.q-odd.q-env-pond .q-ground{background:linear-gradient(#6FBF7A,#4E9F62)}
+.q-odd.q-env-moon .q-sky{background:linear-gradient(#22305E,#4B5C9A)}
+.q-odd.q-env-moon .q-ground{background:linear-gradient(#2F6B4E,#234F3B)}
+.q-odd .q-ground{position:absolute;left:0;right:0;bottom:0;height:30%}
+.q-odd .q-far i,.q-odd .q-decor i{position:absolute;display:block}
+.o5-fl{bottom:29%;width:10px;height:70px;background:#4E9A4B;pointer-events:auto}
+.o5-fl:before{content:"";position:absolute;left:-19px;top:-26px;width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#FFC83A 0 26%,transparent 27%),radial-gradient(circle at 50% 12%,#FF8FB1 0 22%,transparent 23%),radial-gradient(circle at 88% 50%,#FF8FB1 0 22%,transparent 23%),radial-gradient(circle at 50% 88%,#FF8FB1 0 22%,transparent 23%),radial-gradient(circle at 12% 50%,#FF8FB1 0 22%,transparent 23%)}
+.o5-fl.a{left:6%}.o5-fl.b{left:14%;height:50px}.o5-fl.c{right:9%;height:60px}
+.o5-sunb{right:18%;top:6%;width:50px;height:50px;border-radius:50%;background:#FFD54A;box-shadow:0 0 26px 8px rgba(255,213,74,.5);pointer-events:auto}
+.o5-tuft{left:0;right:0;bottom:28%;height:10px;background:radial-gradient(6px 10px at 6px 10px,#4E9A4B 60%,transparent 62%) repeat-x;background-size:14px 10px}
+.q-env-moon .o5-tuft{background-image:radial-gradient(6px 10px at 6px 10px,#1F4A36 60%,transparent 62%)}
+.o5-water{left:0;right:0;bottom:22%;height:16%;background:linear-gradient(#5FB6E0,#3E9BDB);border-radius:50% 50% 0 0/30% 30% 0 0;pointer-events:auto}
+.o5-reed{bottom:30%;width:8px;height:90px;background:#3F7F3A;border-radius:4px;pointer-events:auto}
+.o5-reed:before{content:"";position:absolute;left:-4px;top:-6px;width:16px;height:34px;border-radius:8px;background:#8C5A3C}
+.o5-reed.a{left:5%}.o5-reed.b{right:6%;height:70px}
+.o5-moon{right:14%;top:7%;width:52px;height:52px;border-radius:50%;background:#FFF6C8;box-shadow:0 0 30px 10px rgba(255,246,200,.35);pointer-events:auto}
+.o5-ff{width:8px;height:8px;border-radius:50%;background:#FFF27A;box-shadow:0 0 12px 5px rgba(255,242,122,.7);animation:o5blink 2.4s ease-in-out infinite}
+.o5-ff.a{left:10%;top:30%}.o5-ff.b{left:30%;top:14%;animation-delay:.6s}.o5-ff.c{right:30%;top:22%;animation-delay:1.2s}.o5-ff.d{right:8%;top:40%;animation-delay:1.8s}
+@keyframes o5blink{50%{opacity:.15;transform:translateY(-8px)}}
+
+.o5-it{border:0;background:none;padding:0;cursor:pointer;touch-action:none;font:800 14px/1.1 var(--display);color:#173B40}
+.o5-it svg{display:block}
+.q-no{animation:q-wig .35s 2}
+.o5-yay{animation:q-bop .5s}
+/* flower bed */
+.o5-bed{position:absolute;left:50%;top:12%;transform:translateX(-50%);width:max-content;max-width:94%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1.4vw,16px);z-index:4}
+.o5-bed.top{top:3%}
+.o5-flower{position:relative;width:clamp(78px,11vw,124px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle,#FFF3B0 0 30%,transparent 31%),radial-gradient(circle at 50% 14%,#FFB3CB 0 21%,transparent 22%),radial-gradient(circle at 86% 50%,#FFB3CB 0 21%,transparent 22%),radial-gradient(circle at 50% 86%,#FFB3CB 0 21%,transparent 22%),radial-gradient(circle at 14% 50%,#FFB3CB 0 21%,transparent 22%),radial-gradient(circle at 25% 25%,#FFD0DE 0 19%,transparent 20%),radial-gradient(circle at 75% 25%,#FFD0DE 0 19%,transparent 20%),radial-gradient(circle at 75% 75%,#FFD0DE 0 19%,transparent 20%),radial-gradient(circle at 25% 75%,#FFD0DE 0 19%,transparent 20%)}
+.q-env-pond .o5-flower{background:radial-gradient(circle,#BFE7A8 0 62%,#8DCB78 63% 68%,transparent 69%)}
+.q-env-moon .o5-flower{background:radial-gradient(circle,#E6E9FF 0 26%,transparent 27%),radial-gradient(circle at 50% 14%,#B9C2F5 0 21%,transparent 22%),radial-gradient(circle at 86% 50%,#B9C2F5 0 21%,transparent 22%),radial-gradient(circle at 50% 86%,#B9C2F5 0 21%,transparent 22%),radial-gradient(circle at 14% 50%,#B9C2F5 0 21%,transparent 22%)}
+.o5-bug{width:70%;aspect-ratio:1;animation:o5in .45s backwards}
+.o5-bug.big,.o5-opt.big svg,.o5-card.big svg{transform:scale(1.32)}
+.o5-bug svg{width:100%;height:100%;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.o5-bug.pic{width:78%;background:#fff;border-radius:18px;padding:6px;box-shadow:0 3px 0 rgba(23,59,64,.15)}
+.o5-bug.got{outline:5px solid #4DB35A;outline-offset:4px;border-radius:50%;animation:q-bop .45s}
+.o5-bug.still{pointer-events:none}
+.o5-bug.look:after{content:"";position:absolute;inset:-6px;border:6px solid #8C5A3C;border-radius:50%;box-shadow:0 0 0 4px rgba(255,255,255,.7)}
+.o5-bug.look{position:relative}
+@keyframes o5in{from{opacity:0;transform:translateY(-30px) scale(.6)}}
+.o5-bed.leaves .o5-flower:after{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(circle at 40% 40%,#6FBF5A,#3F8F3A);opacity:0;transform:scale(.3);transition:.35s;pointer-events:none}
+.o5-bed.o5-cover .o5-flower:after{opacity:1;transform:scale(1)}
+.o5-flower.o5-flew{box-shadow:inset 0 0 0 4px rgba(140,90,60,.35)}
+/* option rows */
+.o5-row{position:absolute;left:50%;top:50%;transform:translateX(-50%);width:max-content;max-width:92%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.5vw,16px);z-index:5}
+.o5-row.low{top:48%}
+.o5-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.o5-opt svg{width:clamp(52px,7vw,74px);height:clamp(52px,7vw,74px)}
+.o5-opt.why{flex-direction:row;padding:10px 16px;gap:10px}
+.o5-opt.why b{font-size:clamp(14px,1.8vw,18px)}
+.o5-opt.got{box-shadow:0 0 0 5px #4DB35A}
+.o5-ic{display:inline-block;flex:none;width:34px;height:34px;border-radius:50%;vertical-align:middle}
+.o5-ic.c{background:conic-gradient(#E7466B 0 25%,#3E9BDB 0 50%,#FFC83A 0 75%,#4DB35A 0)}
+.o5-ic.z{border-radius:0;background:radial-gradient(circle at 22% 70%,#3E9BDB 0 20%,transparent 21%),radial-gradient(circle at 66% 50%,#3E9BDB 0 33%,transparent 34%)}
+.o5-ic.zb{width:36px;height:36px;background:#3E9BDB}.o5-ic.zs{width:16px;height:16px;margin:10px;background:#3E9BDB}
+.o5-ic.s{background:radial-gradient(circle at 32% 36%,#173B40 0 11%,transparent 12%),radial-gradient(circle at 68% 36%,#173B40 0 11%,transparent 12%),radial-gradient(circle at 50% 70%,#173B40 0 11%,transparent 12%),#E7466B}
+.o5-ic.ns{background:#E7466B}
+.o5-ic.k{border-radius:0}.o5-ic.k svg{width:100%;height:100%}
+.o5-ic.fly{border-radius:0;background:radial-gradient(ellipse at 30% 50%,#9CD8F5 0 28%,transparent 30%),radial-gradient(ellipse at 70% 50%,#9CD8F5 0 28%,transparent 30%),linear-gradient(90deg,transparent 46%,#173B40 46% 54%,transparent 54%)}
+.o5-ic.walk{border-radius:0;background:radial-gradient(circle at 25% 70%,#8C5A3C 0 12%,transparent 13%),radial-gradient(circle at 50% 40%,#8C5A3C 0 12%,transparent 13%),radial-gradient(circle at 75% 70%,#8C5A3C 0 12%,transparent 13%)}
+.o5-dot{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid #173B40;vertical-align:middle;margin-right:4px}
+/* tray + leaf houses */
+.o5-tray{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:88%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px;padding:6px 10px 6px 70px;z-index:6}
+.o5-card{display:grid;place-items:center;width:clamp(64px,8.6vw,84px);height:clamp(64px,8.6vw,84px);padding:6px;background:#fff;border-radius:16px;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.o5-card svg{width:78%;height:78%}
+.o5-card.big svg{transform:scale(1.25)}.o5-card:not(.big):not(.pic) svg{width:74%;height:74%}
+.o5-card.pic svg{width:92%;height:92%}
+.o5-tray.many .o5-card{width:60px;height:60px}
+.o5-card.o5-in{width:44px;height:44px;padding:2px;box-shadow:none;background:none}
+.o5-bins{position:absolute;left:6%;right:6%;top:4%;display:flex;gap:14px;justify-content:center;z-index:4}
+.o5-bin{position:relative;flex:1;max-width:230px;min-height:150px;border:4px solid #2F7D45;border-radius:14px 14px 18px 18px;padding:30px 6px 6px;background:rgba(240,255,236,.94);display:flex;flex-direction:column}
+.o5-roof{position:absolute;left:-10%;right:-10%;top:-26px;height:44px;background:radial-gradient(ellipse at 50% 100%,#4DB35A 0 60%,transparent 61%);border-radius:50% 50% 0 0}
+.o5-bin.q-open{box-shadow:0 0 0 5px #FFC83A}
+.o5-bl{display:flex;align-items:center;justify-content:center;gap:6px;font:800 17px/1.1 var(--display);color:#173B40;position:relative}
+.o5-bl svg{width:34px;height:34px}
+.o5-bin-in{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;align-content:flex-start;flex:1;padding-top:6px}
+/* jar */
+.o5-jar{position:absolute;left:50%;top:3%;transform:translateX(-50%);width:min(44vw,300px);height:40%;border:5px solid #7FB8D9;border-radius:22px 22px 34px 34px;background:linear-gradient(90deg,rgba(223,243,255,.9),rgba(255,255,255,.75) 40%,rgba(223,243,255,.9));z-index:4;display:flex;align-items:center;justify-content:center}
+.o5-lid{position:absolute;left:14%;right:14%;top:-18px;height:16px;border-radius:6px;background:#E7466B}
+.o5-jar-in{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px}
+.o5-jar-in .o5-bug{width:clamp(48px,6.4vw,70px)}
+.o5-jar-in .o5-bug.in{animation:o5in .5s}
+.o5-qm{position:absolute;right:-16px;top:-16px;width:40px;height:40px;border-radius:50%;background:#FFC83A;display:grid;place-items:center;font:900 24px/1 var(--display);color:#173B40;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+/* clues */
+.o5-clues{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;background:#FFF8E1;border:3px solid #C9A06A;border-radius:18px;padding:10px 18px;width:min(70vw,520px);z-index:4;box-shadow:0 5px 0 rgba(23,59,64,.12)}
+.o5-glass{flex:none;width:56px;height:56px;border-radius:50%;border:7px solid #8C5A3C;background:#DFF3FF;position:relative}
+.o5-glass:after{content:"";position:absolute;right:-20px;bottom:-14px;width:24px;height:9px;border-radius:5px;background:#8C5A3C;transform:rotate(45deg)}
+.o5-clues ol{margin:0;padding-left:22px;font:700 clamp(15px,1.9vw,18px)/1.4 var(--body);color:#173B40}
+/* two pictures */
+.o5-pics{position:absolute;left:4%;right:4%;top:3%;bottom:31%;display:flex;gap:3%;z-index:4}
+.o5-pane{position:relative;flex:1;border-radius:20px;border:4px solid #C9A06A;background:radial-gradient(circle at 30% 80%,#A8DD8F 0 18%,transparent 19%),radial-gradient(circle at 80% 30%,#A8DD8F 0 14%,transparent 15%),#E9F7DF}
+.o5-pane.r{border-color:#FF8A3D}
+.q-env-moon .o5-pane{background:#DDE3F7}
+.o5-pb,.o5-dif{position:absolute;width:clamp(40px,5.4vw,60px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.o5-pb svg,.o5-dif svg{width:100%;height:100%}
+.o5-pb.big svg,.o5-dif.big svg{transform:scale(1.4)}
+.o5-dif.got,.o5-pb.got{outline:4px solid #4DB35A;outline-offset:3px;border-radius:50%}
+.o5-dif.got{pointer-events:none}
+.o5-pb.o5-peek{outline:4px dashed #FFC83A;outline-offset:3px;border-radius:50%}
+/* two hoops */
+.o5-venn{position:absolute;left:50%;top:2%;transform:translateX(-50%);width:min(84%,640px);height:66%;z-index:4}
+.o5-hoop{position:absolute;top:0;height:78%;width:54%;border-radius:50%;border:6px solid;pointer-events:none}
+.o5-hoop.a{left:2%;border-color:#E7466B;background:rgba(231,70,107,.10)}
+.o5-hoop.b{right:2%;border-color:#3E9BDB;background:rgba(62,155,219,.10)}
+.o5-hoop span{position:absolute;top:-4px;left:50%;transform:translate(-50%,-50%);background:#fff;border-radius:12px;padding:3px 10px;font:800 15px/1.2 var(--display);color:#173B40;white-space:nowrap;box-shadow:0 2px 0 rgba(0,0,0,.12);display:flex;align-items:center;gap:4px}
+.o5-hoop span .o5-ic{width:20px;height:20px}
+.o5-hoop.a span{left:35%}.o5-hoop.b span{left:65%}
+.o5-zone{position:absolute;border-radius:16px;display:flex;flex-direction:column;align-items:center;padding-top:2px}
+.o5-zone i{font:700 11px/1 var(--display);color:#5A6B70;font-style:normal}
+.o5-zone.a{left:7%;top:16%;width:30%;height:48%}
+.o5-zone.ab{left:40%;top:16%;width:20%;height:48%}
+.o5-zone.b{left:63%;top:16%;width:30%;height:48%}
+.o5-zone.out{left:28%;top:82%;width:44%;height:18%;background:rgba(255,255,255,.7);border:3px dashed #8C5A3C;flex-direction:row;gap:6px;padding:0 6px}
+.o5-zone.q-open{box-shadow:0 0 0 4px #FFC83A;background:rgba(255,200,58,.15)}
+.o5-zin{display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
+.o5-zin .o5-card.o5-in{width:36px;height:36px}
+@media (max-width:640px){.o5-tray{padding-left:6px;max-width:96%}.o5-clues{width:90vw}.o5-jar{width:70vw}.o5-venn{width:94%}}
+/* v155 css end */
+
+/* v156 css start */
+/* v156 Coco's Shadow Theatre */
+.q-shadow.q-env-stage .q-sky{background:radial-gradient(ellipse at 50% 30%,#FFF1CF,#F3C98A 70%,#C9874A)}
+.q-shadow.q-env-stage .q-ground{background:linear-gradient(#A0623A,#7A4626)}
+.q-shadow.q-env-camp .q-sky{background:linear-gradient(#1D2550,#3D4A86)}
+.q-shadow.q-env-camp .q-ground{background:linear-gradient(#3B6B45,#2A5133)}
+.q-shadow.q-env-park .q-sky{background:linear-gradient(#9FD9FF,#E6F6FF)}
+.q-shadow.q-env-park .q-ground{background:linear-gradient(#86CF6E,#62B355)}
+.q-shadow .q-ground{position:absolute;left:0;right:0;bottom:0;height:30%}
+.q-shadow .q-far i,.q-shadow .q-decor i{position:absolute;display:block}
+.s6-curt{top:0;bottom:30%;width:12%;background:repeating-linear-gradient(90deg,#B3263F 0 14px,#D23A55 14px 26px);pointer-events:auto}
+.s6-curt.a{left:0;border-radius:0 0 60% 0}.s6-curt.b{right:0;border-radius:0 0 0 60%}
+.s6-lamp{left:50%;top:0;width:60px;height:16px;margin-left:-30px;background:#555;border-radius:0 0 30px 30px;box-shadow:0 10px 40px 14px rgba(255,236,170,.6);pointer-events:auto}
+.s6-boards{left:0;right:0;bottom:0;height:30%;background:repeating-linear-gradient(90deg,transparent 0 80px,rgba(0,0,0,.12) 80px 83px)}
+.s6-moon{right:14%;top:8%;width:46px;height:46px;border-radius:50%;background:#FFF6C8;box-shadow:0 0 26px 8px rgba(255,246,200,.35);pointer-events:auto}
+.s6-tent{left:5%;bottom:29%;width:110px;height:80px;background:linear-gradient(90deg,#FF8A3D 50%,#E5702A 50%);clip-path:polygon(50% 0,100% 100%,0 100%);pointer-events:auto}
+.s6-fire{right:8%;bottom:27%;width:46px;height:56px;background:radial-gradient(ellipse at 50% 90%,#FFF27A 0 22%,#FFB23D 40%,#FF6B3D 60%,transparent 62%);animation:s6flick .6s ease-in-out infinite alternate;pointer-events:auto}
+@keyframes s6flick{to{transform:scaleY(1.12) skewX(3deg)}}
+.s6-sun{left:8%;top:6%;width:56px;height:56px;border-radius:50%;background:#FFC83A;box-shadow:0 0 30px 10px rgba(255,200,58,.5);pointer-events:auto}
+.s6-dial{right:8%;bottom:28%;width:70px;height:26px;border-radius:50%;background:#E8D2A6;border-bottom:6px solid #C9A06A;pointer-events:auto}
+.s6-dial:before{content:"";position:absolute;left:34px;top:-26px;border-left:3px solid #8C5A3C;height:30px;transform:skewX(-20deg)}
+.s6-bush{left:4%;bottom:28%;width:90px;height:44px;border-radius:45px 45px 10px 10px;background:#4E9A4B;pointer-events:auto}
+.s6-grass{left:0;right:0;bottom:28%;height:10px;background:radial-gradient(6px 10px at 6px 10px,#3F8F3A 60%,transparent 62%) repeat-x;background-size:14px 10px}
+
+.s6-it{border:0;background:none;padding:0;cursor:pointer;touch-action:none;font:800 14px/1.1 var(--display);color:#173B40}
+.s6-it svg{display:block}
+.q-no{animation:q-wig .35s 2}
+.s6-yay,.s6-pop{animation:q-bop .5s}
+.s6-sil,.s6-col{display:block;width:100%;height:100%;transition:filter .5s}
+.s6-sil svg,.s6-col svg{width:100%;height:100%}
+.s6-sil{filter:brightness(0) opacity(.82)}
+.s6-sil.lit{filter:none}
+.q-env-camp .s6-sil{filter:brightness(0) opacity(.9)}
+/* shadow wall */
+.s6-wall{position:absolute;left:50%;top:3%;transform:translateX(-50%);width:max-content;max-width:90%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.6vw,18px);padding:12px 16px;border-radius:22px;background:radial-gradient(ellipse at 50% 40%,#FFF8DC,#F6E3B4);box-shadow:inset 0 0 0 4px rgba(140,90,60,.25),0 5px 0 rgba(23,59,64,.12);z-index:4}
+.s6-sh{width:clamp(78px,11vw,118px);aspect-ratio:1;display:grid;place-items:center;padding:6px;border-radius:16px}
+.s6-sh.q-open{box-shadow:0 0 0 4px #FFC83A;background:rgba(255,200,58,.15)}
+.s6-sh.full{background:rgba(77,179,90,.15)}
+.s6-col.lit{animation:q-bop .5s}
+.s6-tray{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:88%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px;padding:6px 10px 6px 70px;z-index:6}
+.s6-card{width:clamp(66px,8.8vw,90px);height:clamp(66px,8.8vw,90px);padding:6px;background:#fff;border-radius:16px;box-shadow:0 4px 0 rgba(23,59,64,.18);animation:s6in .4s backwards}
+@keyframes s6in{from{opacity:0;transform:translateY(20px)}}
+/* whose */
+.s6-screen{position:absolute;left:50%;top:3%;transform:translateX(-50%);width:min(24vw,180px);aspect-ratio:1;padding:20px;border-radius:24px;background:radial-gradient(circle at 50% 45%,#FFF8DC,#F3D58F);box-shadow:inset 0 0 0 5px rgba(140,90,60,.3),0 6px 0 rgba(23,59,64,.15);z-index:4}
+.s6-screen.lit{background:#fff}
+.s6-beam{position:absolute;inset:0;border-radius:24px;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.6),transparent 60%);pointer-events:none}
+.s6-row{position:absolute;left:50%;top:52%;transform:translateX(-50%);width:max-content;max-width:92%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.5vw,16px);z-index:5}
+.s6-opt{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px;background:#fff;border-radius:18px;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.s6-opt .s6-col,.s6-opt .s6-sil{width:clamp(54px,7.4vw,78px);height:clamp(54px,7.4vw,78px)}
+.s6-opt.sh{background:#FFF8DC}
+.s6-opt.got{box-shadow:0 0 0 5px #4DB35A}
+.s6-opt b{font-size:13px}
+/* torch */
+.s6-stage{position:absolute;left:5%;right:5%;top:3%;bottom:30%;border-radius:22px;background:#F6E3B4;overflow:hidden;z-index:4;box-shadow:0 5px 0 rgba(23,59,64,.15)}
+.s6-hid{position:absolute;width:clamp(56px,7.6vw,86px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.s6-hid.got{outline:4px solid #4DB35A;outline-offset:4px;border-radius:50%}
+.s6-dark{position:absolute;inset:0;pointer-events:none;--x:50%;--y:50%;--r:120px;background:radial-gradient(circle var(--r) at var(--x) var(--y),transparent 0 70%,rgba(12,14,36,.94) 100%);transition:opacity .6s}
+.s6-dark.off{opacity:0}
+.s6-want{position:absolute;right:6%;bottom:4%;display:flex;flex-direction:column;align-items:center;padding:6px 10px;background:#fff;border-radius:16px;box-shadow:0 4px 0 rgba(23,59,64,.18);z-index:6}
+.s6-want .s6-col{width:56px;height:56px}
+/* jigsaw */
+.s6-frame{position:absolute;left:50%;top:4%;transform:translateX(-50%);border-radius:14px;background:#FFF8DC;box-shadow:0 0 0 6px #C9A06A,0 8px 0 6px rgba(23,59,64,.12);z-index:4}
+.s6-ghost{position:absolute;inset:0;opacity:.16;filter:brightness(0)}
+.s6-ghost svg{width:100%;height:100%}
+.s6-pz{position:absolute;outline:2px dashed rgba(140,90,60,.6);outline-offset:-2px}
+.s6-pz.q-open{background:rgba(255,200,58,.25)}
+.s6-pc{position:relative;overflow:hidden;background:#FFF8DC;border-radius:6px;box-shadow:0 3px 0 rgba(23,59,64,.18)}
+.s6-pz .s6-pc.s6-in{position:absolute;left:0;top:0;border-radius:0;box-shadow:none;background:none}
+.s6-frame.done .s6-sil{filter:none;transition:filter .6s}
+.s6-frame.done .s6-pz{outline:0}
+/* memory */
+.s6-mem{position:absolute;left:50%;top:3%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,clamp(64px,9vw,96px));gap:clamp(6px,1.2vw,12px);z-index:4}
+.s6-mem.n10,.s6-mem.n12{grid-template-columns:repeat(6,clamp(58px,8vw,88px))}
+.s6-mem.n6{grid-template-columns:repeat(3,clamp(64px,9vw,96px))}
+.s6-mc{position:relative;aspect-ratio:1;border-radius:14px;perspective:400px}
+.s6-back,.s6-face{position:absolute;inset:0;border-radius:14px;backface-visibility:hidden;transition:transform .4s}
+.s6-back{background:repeating-linear-gradient(45deg,#8C5BD6 0 8px,#A57BE6 8px 16px);box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.s6-face{background:#FFF8DC;padding:8px;transform:rotateY(180deg);box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.s6-mc.up .s6-back{transform:rotateY(180deg)}.s6-mc.up .s6-face{transform:none}
+.s6-mc.got .s6-face{box-shadow:0 0 0 4px #4DB35A}
+/* turned */
+.s6-pup{position:absolute;left:50%;top:3%;transform:translateX(-50%);width:min(22vw,160px);aspect-ratio:1;padding:12px;background:#fff;border-radius:22px;box-shadow:0 5px 0 rgba(23,59,64,.15);z-index:4}
+/* science */
+.s6-sci{position:absolute;left:50%;top:3%;transform:translateX(-50%);width:min(40vw,300px);border-radius:18px;overflow:hidden;box-shadow:0 0 0 5px #fff,0 6px 0 5px rgba(23,59,64,.15);z-index:4}
+.s6-sci svg{display:block;width:100%;height:auto}
+.s6-row.sci{top:52%}
+.s6-opt.pnl{padding:5px}
+.s6-opt.pnl svg{width:clamp(110px,15vw,160px);height:auto;border-radius:10px}
+@media (max-width:640px){.s6-tray{padding-left:6px;max-width:96%}.s6-sci{width:70vw}.s6-screen{width:44vw}}
+/* v156 css end */
 </style>
 </head>
 <body>
@@ -34361,6 +34663,842 @@ Q.reg("sounds", {bands:[1,2,3], pal:"kiko", plan:{1:P1, 2:P2, 3:P3},
 /* desc */ try{ var gdD = typeof gameById==="function" && gameById("sounds"); if(gdD) gdD.about = "Kiko's Sound Studio: a listening game. Snap what you hear, guess who makes the sound, clap the beats, find rhymes, blend the robot's sounds and count the sounds in words."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.sounds){ ["Listen and snap, animal sounds, clap beats, first rhymes","Rhymes, first and last sounds, robot blends","Blend, count sounds, endings, long words"].forEach(function(t, i){ AGE_TXT.sounds[i] = t; }); } }catch(e){}
 })();
 /* v152 end */
+/* v154 start */
+/* v154: Shape Hunt as "Rory's Shape Safari" (owner 2026-12-12, every game its own identity). Ages 2-3, 4-5, 6-7.
+   Rory the lion leads a safari where flat (2D) shapes hide everywhere. Chapters: Grassland (levels 1-10), Jungle Camp (11-20),
+   Desert Ruins (21-30). Mechanics: spot every hidden shape (any size, any turn), count sides and corners, build a picture
+   with pattern blocks, sort by sides or curves, the turned twin, the mystery bag of clues, cut a shape in two, size line-up,
+   count the shapes in a picture and complete the half. Mistakes teach: Rory counts the sides out loud. */
+(function(){
+var Q = window.__q140; if(!Q || !ENGINES.shapes) return;
+function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
+function thing(cls, html, label){ var b = el("button", "h4-it "+cls, html); b.type = "button"; if(label!=null){ b.setAttribute("aria-label", String(label)); } return b; }
+function missOnce(){ if(G.qs.keep.m154===G.round) return; G.qs.keep.m154 = G.round; Q.miss(null); }
+function bubble(t){ Q.mood("think"); Q.talk(t); }
+function tray(sc, cls){ var t = el("div", "h4-tray "+(cls||"")); sc.el.appendChild(t); setTimeout(function(){ if(t.children.length>6) t.classList.add("many"); }, 0); return t; }
+function fresh(key, list, n){ var u = G.qs.keep["f154"+key] = G.qs.keep["f154"+key] || []; var l = list.filter(function(x){ return u.indexOf(x)<0; }); if(l.length<n){ u.length = 0; l = list.slice(); } var out = shuffle(l).slice(0, n); out.forEach(function(x){ u.push(x); }); return out; }
+var COLS = ["#E7466B","#3E9BDB","#FFC83A","#4DB35A","#FF8A3D","#8C5BD6","#1FB5A8"];
+function poly(n, r, rot){ var p = []; for(var i=0;i<n;i++){ var a = (rot||-90)*Math.PI/180 + i*2*Math.PI/n; p.push((32+r*Math.cos(a)).toFixed(1)+","+(32+r*Math.sin(a)).toFixed(1)); } return '<polygon points="'+p.join(" ")+'"/>'; }
+var D = {
+  circle:'<circle cx="32" cy="32" r="26"/>', square:'<rect x="8" y="8" width="48" height="48" rx="3"/>', triangle:'<polygon points="32,6 59,54 5,54"/>',
+  rectangle:'<rect x="4" y="16" width="56" height="32" rx="3"/>', oval:'<ellipse cx="32" cy="32" rx="28" ry="18"/>', star:'<polygon points="32,4 39.6,22 58,23 44,36 48.5,55 32,45 15.5,55 20,36 6,23 24.4,22"/>',
+  heart:'<path d="M32 56S6 40 6 22a13 13 0 0 1 26-5 13 13 0 0 1 26 5c0 18-26 34-26 34z"/>', diamond:'<polygon points="32,4 54,32 32,60 10,32"/>',
+  pentagon:poly(5, 28), hexagon:poly(6, 28, 0), octagon:poly(8, 28, 22.5), semicircle:'<path d="M4 42a28 28 0 0 1 56 0z"/>'};
+var SIDES = {circle:0, oval:0, heart:0, semicircle:1, triangle:3, square:4, rectangle:4, diamond:4, pentagon:5, hexagon:6, octagon:8, star:10};
+var CORN = {circle:0, oval:0, heart:0, semicircle:2, triangle:3, square:4, rectangle:4, diamond:4, pentagon:5, hexagon:6, octagon:8, star:10};
+var CURVY = {circle:1, oval:1, heart:1, semicircle:1};
+function kinds(){ return G.band===1 ? ["circle","square","triangle","star","heart"] : G.band===2 ? ["circle","square","triangle","rectangle","oval","star","heart","diamond"] : ["circle","square","triangle","rectangle","oval","diamond","pentagon","hexagon","octagon","semicircle"]; }
+function shp(k, col, rot, extra){ return '<svg viewBox="0 0 64 64" aria-hidden="true"'+(extra||"")+'><g fill="'+col+'" stroke="#173B40" stroke-width="2.5" stroke-linejoin="round" transform="rotate('+(rot||0)+' 32 32)">'+D[k]+'</g></svg>'; }
+function A(w){ return /^[aeiou]/.test(w) ? "an "+w : "a "+w; }
+function why(k){ return SIDES[k]===0 ? "A "+k+" is all curvy, with no straight sides." : k==="semicircle" ? "A semicircle has one straight side and one curved side." : "A "+k+" has "+SIDES[k]+" straight sides."; }
+/* ---------- 1. spot every hidden shape ---------- */
+function spotM(sc, s){
+  var n = +s.a[0] || 2, tot = +s.a[1] || 6, K = kinds(), t = fresh("sp", K, 1)[0], others = K.filter(function(x){ return x!==t && !(t==="square" && x==="rectangle") && !(t==="rectangle" && x==="square"); });
+  var list = []; for(var i=0;i<n;i++) list.push(t); while(list.length<tot) list.push(pick(others)); list = shuffle(list); var left = n;
+  var q = "Rory spotted "+n+" "+t+"s hiding in the grass. Find them all!"; Q.ask(q, "Big or small, turned or not, they are still "+t+"s.", q);
+  var field = el("div", "h4-field"); sc.el.appendChild(field);
+  var nodes = list.map(function(k, i){ var sz = G.band===1 ? rand(60, 84) : rand(44, 86), rot = G.band===1 ? 0 : rand(-40, 40), b = thing("h4-hid", shp(k, pick(COLS), k==="circle" ? 0 : rot), k); b.dataset.ok = k===t ? "1" : ""; b.style.width = sz+"px"; b.style.left = (4 + (i%4)*24 + rand(0, 6))+"%"; b.style.top = (6 + Math.floor(i/4)*30 + rand(0, 8))+"%"; field.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked || b.classList.contains("got")) return; say(k); if(k===t){ b.classList.add("got"); try{ sfx.tap(3); }catch(e){} left--; if(!left) later(function(){ Q.win(field, 400); }, 350); return; }
+      missOnce(); b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); bubble("That's "+A(k)+". "+why(t)); }); return b; });
+  Q.hints(why(t), function(){ return nodes.filter(function(b){ return b.dataset.ok && !b.classList.contains("got"); }).slice(0, 1); });
+}
+/* ---------- 2. count sides (or corners) ---------- */
+function sidesM(sc, s){
+  var what = s.a[0]==="corners" ? "corners" : "sides", K = kinds().filter(function(k){ return SIDES[k]>=3 && SIDES[k]<=8; }), k = fresh("si", K, 1)[0], n = what==="corners" ? CORN[k] : SIDES[k]; G.qs.sides = n;
+  var q = "How many "+what+" does this "+k+" have?"; Q.ask(q, "Touch each one as you count.", q);
+  var big = el("div", "h4-big", shp(k, pick(COLS), rand(-20, 20))); sc.el.appendChild(big);
+  var me = G; Q.stones(sc, Q.opts(n, 3, 3, 10), n, {teach:function(){ var i = 0; big.classList.add("count"); (function nx(){ if(G!==me || i>=n) return; say(String(i+1)); i++; setTimeout(nx, 650); })(); }});
+  Q.hints("Put your finger on one "+(what==="corners" ? "corner" : "side")+" and go around.", function(){ return [big]; });
+}
+/* ---------- 3. build a picture with pattern blocks ---------- */
+var PICS = {
+  house:[["square", 50, 62, 0, 28], ["triangle", 50, 30, 0, 28]],
+  boat:[["semicircle", 50, 66, 180, 34], ["triangle", 56, 30, 0, 22]],
+  tree:[["triangle", 50, 22, 0, 26], ["triangle", 50, 44, 0, 32], ["rectangle", 50, 74, 90, 16]],
+  rocket:[["rectangle", 50, 50, 90, 26], ["triangle", 50, 16, 0, 20], ["triangle", 34, 74, 0, 14], ["triangle", 66, 74, 0, 14]],
+  fish:[["oval", 44, 50, 0, 34], ["triangle", 78, 50, 90, 20]],
+  flower:[["circle", 50, 34, 0, 16], ["heart", 32, 34, 0, 14], ["heart", 68, 34, 0, 14], ["rectangle", 50, 70, 90, 18]],
+  robot:[["square", 50, 26, 0, 20], ["rectangle", 50, 58, 0, 30], ["circle", 34, 86, 0, 12], ["circle", 66, 86, 0, 12]],
+  castle:[["square", 30, 66, 0, 22], ["square", 70, 66, 0, 22], ["rectangle", 50, 66, 90, 14], ["triangle", 30, 36, 0, 18], ["triangle", 70, 36, 0, 18]]};
+function buildM(sc, s){
+  var size = s.a[0] || "s", names = size==="s" ? ["house","fish","boat"] : size==="m" ? ["tree","flower","robot"] : ["rocket","castle","robot"], pn = fresh("bu", names, 1)[0], plan = PICS[pn];
+  var q = "Build Rory a "+pn+"! Put each shape on its outline."; Q.ask(q, "Drag the shapes onto the dotted outlines.", q);
+  var board = el("div", "h4-board"); sc.el.appendChild(board);
+  var slots = plan.map(function(p){ var d = el("div", "h4-slot", shp(p[0], "rgba(255,255,255,.35)", p[3], ' class="h4-ghost"')); d.style.left = p[1]+"%"; d.style.top = p[2]+"%"; d.style.width = p[4]+"%"; d.dataset.k = p[0]; d.dataset.r = p[3]; board.appendChild(d); Q.target(d); return d; });
+  var extra = shuffle(kinds().filter(function(k){ return !plan.some(function(p){ return p[0]===k; }); })).slice(0, size==="s" ? 1 : 2);
+  var tr = tray(sc), left = plan.length;
+  shuffle(plan.map(function(p){ return p[0]; }).concat(extra)).forEach(function(k, i){ var col = COLS[i % COLS.length], c = thing("h4-card", shp(k, col)+'<b>'+esc(k)+'</b>', k); c.dataset.k = k; tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }); }, drop:function(t){ if(t.dataset.k!==k){ missOnce(); bubble("That outline is "+A(t.dataset.k)+". "+why(t.dataset.k)); return false; }
+      c.style.transform = ""; c.__off = true; c.remove(); t.innerHTML = shp(k, col, +t.dataset.r); t.classList.add("full", "h4-pop"); say(k); left--; if(!left) later(function(){ board.classList.add("h4-yay"); Q.talk("What a great "+pn+"!"); Q.win(board, 600); }, 400); return true; }}); });
+  Q.hints("Look at the outline. Count its sides.", function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }).slice(0, 1); });
+}
+/* ---------- 4. sort by sides or curves ---------- */
+function sortM(sc, s){
+  var rule = s.a[0] || "curvy", n = +s.a[1] || 4, K = kinds(), bins;
+  if(rule==="curvy") bins = [["c","Curvy"],["s","Straight sides"]]; else if(rule==="34") bins = [["3","3 sides"],["4","4 sides"]]; else bins = [["3","3 sides"],["4","4 sides"],["5","5 or more"]];
+  function key(k){ return rule==="curvy" ? (CURVY[k] ? "c" : "s") : SIDES[k]===3 ? "3" : SIDES[k]===4 ? "4" : "5"; }
+  var pool = K.filter(function(k){ return rule==="curvy" ? true : rule==="34" ? SIDES[k]===3 || SIDES[k]===4 : SIDES[k]>=3; }), items = []; bins.forEach(function(b){ var m = pool.filter(function(k){ return key(k)===b[0]; }); if(m.length) items.push(pick(m)); }); while(items.length<n) items.push(pick(pool)); items = shuffle(items);
+  var q = rule==="curvy" ? "Curvy shapes in one basket, straight-sided shapes in the other!" : "Sort the shapes by how many sides they have!"; Q.ask(q, "Drag each shape into its basket.", q);
+  var row = el("div", "h4-bins n"+bins.length); sc.el.appendChild(row);
+  var bs = bins.map(function(b){ var d = el("div", "h4-bin", '<div class="h4-bl"><b>'+b[1]+'</b></div><div class="h4-bin-in"></div>'); d.dataset.k = b[0]; row.appendChild(d); Q.target(d); return d; });
+  var tr = tray(sc), left = items.length;
+  items.forEach(function(k, i){ var c = thing("h4-card", shp(k, COLS[i % COLS.length], rand(-25, 25)), k); c.dataset.k = key(k); tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return bs; }, drop:function(t){ if(t.dataset.k!==c.dataset.k){ missOnce(); bubble(why(k)); return false; }
+      c.style.transform = ""; c.__off = true; $(".h4-bin-in", t).appendChild(c); c.classList.add("h4-in"); say(k); left--; if(!left) later(function(){ Q.win(row, 500); }, 300); return true; }}); });
+  Q.hints(rule==="curvy" ? "Run your finger around it. Is it smooth or does it have corners?" : "Count the sides.", function(){ return [tr.firstChild]; }, function(){ return tr.firstChild; }, function(){ var c = tr.firstChild; return c && bs.filter(function(b){ return b.dataset.k===c.dataset.k; })[0]; });
+}
+/* ---------- 5. the turned twin ---------- */
+function turnM(sc, s){
+  var k = +s.a[0] || 3, K = kinds().filter(function(x){ return x!=="circle"; }), t = fresh("tu", K, 1)[0], col = pick(COLS), list = shuffle([t].concat(shuffle(K.filter(function(x){ return x!==t && !(t==="square" && x==="diamond") && !(t==="diamond" && x==="square"); })).slice(0, k-1))), right = list.indexOf(t); G.qs.turn = right;
+  var q = "Rory's shape got turned around. Which one is the same shape?"; Q.ask(q, "Turning a shape doesn't change it.", q);
+  var top = el("div", "h4-big small", shp(t, col, 0)); sc.el.appendChild(top);
+  var row = el("div", "h4-row n"+k); sc.el.appendChild(row);
+  var nodes = list.map(function(x, i){ var b = thing("h4-opt", shp(x, col, rand(25, 160)), x); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say(x); if(i===right){ b.classList.add("got"); return Q.win(b, 500); }
+      missOnce(); b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); bubble("That's "+A(x)+", not "+A(t)+". "+why(t)); }); return b; });
+  Q.hints("Count the sides of Rory's shape, then find the one with the same number.", function(){ return [nodes[right]]; });
+}
+/* ---------- 6. the mystery bag ---------- */
+function clues(k){ var c = []; if(SIDES[k]===0) c.push("I have no straight sides.", "I have no corners."); else if(k==="semicircle") c.push("I have one straight side and one curved side.", "I look like half a circle."); else c.push("I have "+SIDES[k]+" straight sides.", "I have "+CORN[k]+" corners.");
+  if(k==="square") c.push("All my sides are the same length."); if(k==="rectangle") c.push("Two of my sides are long and two are short."); if(k==="diamond") c.push("I look like a square standing on its corner."); if(k==="oval") c.push("I look like a stretched circle, or an egg."); if(k==="circle") c.push("I am perfectly round."); if(k==="star") c.push("I have points that shine."); if(k==="heart") c.push("I mean love."); if(k==="hexagon") c.push("Bees build their homes in my shape."); if(k==="octagon") c.push("A stop sign is my shape.");
+  return c; }
+function bagM(sc, s){
+  var k = +s.a[0] || 3, K = kinds(), t = fresh("ba", K, 1)[0], cl = clues(t), list = shuffle([t].concat(shuffle(K.filter(function(x){ return x!==t && SIDES[x]!==SIDES[t]; })).slice(0, k-1))), right = list.indexOf(t); G.qs.bag = right;
+  var q = "What shape is hiding in Rory's mystery bag?"; Q.ask(q, "Listen to the clues, then tap the shape.", q+" "+cl[0]);
+  var bag = el("div", "h4-bag", '<span class="h4-sack"></span><ol></ol>'); sc.el.appendChild(bag); var shown = 0;
+  function more(){ if(shown>=cl.length) return; $("ol", bag).appendChild(el("li", "", esc(cl[shown]))); if(shown) say(cl[shown]); shown++; }
+  more(); if(G.band>1) more();
+  var row = el("div", "h4-row low n"+k); sc.el.appendChild(row);
+  var nodes = list.map(function(x, i){ var b = thing("h4-opt", shp(x, COLS[i % COLS.length])+'<b>'+esc(x)+'</b>', x); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say(x); if(i===right){ bag.classList.add("open"); return Q.win(b, 600); }
+      missOnce(); b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); bubble(why(x)+" Read the clue again."); more(); }); return b; });
+  Q.hints("Count the sides in each picture.", function(){ return [nodes[right]]; });
+}
+/* ---------- 7. cut a shape in two ---------- */
+var CUTS = [["square","corner to corner","triangle","triangle"],["rectangle","down the middle","square","square"],["circle","straight across the middle","semicircle","semicircle"],["square","down the middle","rectangle","rectangle"],["hexagon","corner to corner","trapezoid","trapezoid"],["diamond","across the middle","triangle","triangle"]];
+var TRAP = '<polygon points="4,52 16,12 48,12 60,52"/>'; D.trapezoid = TRAP; SIDES.trapezoid = 4; CORN.trapezoid = 4;
+function cutM(sc, s){
+  var c = fresh("cu", CUTS, 1)[0], opts = shuffle(["triangle","square","rectangle","semicircle","circle","trapezoid"].filter(function(x){ return x!==c[2]; })).slice(0, 2).concat([c[2]]), list = shuffle(opts), right = list.indexOf(c[2]); G.qs.cut = right;
+  var q = "Rory cuts the "+c[0]+" "+c[1]+". What two shapes does he get?"; Q.ask(q, "Picture the cut line, then tap the piece shape.", q);
+  var big = el("div", "h4-big cut", shp(c[0], pick(COLS), 0)+'<i class="h4-line '+(c[1].indexOf("corner")===0 ? "diag" : c[1].indexOf("across")===0 || c[1].indexOf("straight")===0 ? "flat" : "up")+'"></i>'); sc.el.appendChild(big);
+  var row = el("div", "h4-row low n3"); sc.el.appendChild(row);
+  var nodes = list.map(function(x, i){ var b = thing("h4-opt", '<span class="h4-two">'+shp(x, COLS[i], 0)+shp(x, COLS[i], 0)+'</span><b>2 '+esc(x)+'s</b>', x); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say("two "+x+"s"); if(i===right){ big.classList.add("split"); return Q.win(b, 700); }
+      missOnce(); b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); bubble("Look at the cut line. Each piece has "+(SIDES[c[2]]===1 ? "one straight side and a curve" : SIDES[c[2]]+" sides")+"."); }); return b; });
+  Q.hints("Count the sides of one piece after the cut.", function(){ return [big]; });
+}
+/* ---------- 8. size line-up ---------- */
+function sizeM(sc, s){
+  var n = +s.a[0] || 3, k = pick(kinds().filter(function(x){ return x!=="star"; })), sizes = [34, 48, 62, 76, 90].slice(0, n), down = s.a[1]==="down"; G.qs.size = n;
+  var q = down ? "Line up the "+k+"s from biggest to smallest!" : "Line up the "+k+"s from smallest to biggest!"; Q.ask(q, "Drag each shape to its spot.", q);
+  var row = el("div", "h4-line-up n"+n); sc.el.appendChild(row); var order = down ? sizes.slice().reverse() : sizes;
+  var slots = order.map(function(z, i){ var d = el("div", "h4-slot2", '<i>'+(i===0 ? (down ? "biggest" : "smallest") : i===n-1 ? (down ? "smallest" : "biggest") : "")+'</i>'); d.dataset.k = z; d.dataset.i = i; row.appendChild(d); Q.target(d); return d; });
+  var tr = tray(sc), left = n, col = pick(COLS);
+  shuffle(sizes.slice()).forEach(function(z){ var c = thing("h4-card h4-sz", '<span style="width:'+z+'px">'+shp(k, col)+'</span>', k); c.dataset.k = z; tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }); }, drop:function(t){ if(+t.dataset.k!==z){ missOnce(); var i = +t.dataset.i; bubble("Spot "+(i+1)+" needs the "+(i===0 ? (down ? "biggest" : "smallest") : "next "+(down ? "smaller" : "bigger"))+" one."); return false; }
+      c.style.transform = ""; c.__off = true; t.appendChild(c); c.classList.add("h4-in"); t.classList.add("full"); left--; if(!left) later(function(){ row.classList.add("h4-yay"); Q.win(row, 500); }, 300); return true; }}); });
+  Q.hints(down ? "Find the biggest first." : "Find the smallest first.", function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }).slice(0, 1); });
+}
+/* ---------- 9. count the shapes in a picture ---------- */
+function countM(sc, s){
+  var pn = fresh("co", ["tree","rocket","robot","castle","flower"], 1)[0], plan = PICS[pn], ks = plan.map(function(p){ return p[0]; }), t = pick(ks.filter(function(k, i, a){ return a.indexOf(k)===i; })), n = ks.filter(function(k){ return k===t; }).length; G.qs.count = n;
+  var q = "How many "+t+"s are in Rory's "+pn+"?"; Q.ask(q, "Count only the "+t+"s.", q);
+  var board = el("div", "h4-board built"); sc.el.appendChild(board);
+  var nodes = plan.map(function(p, i){ var d = el("div", "h4-slot full", shp(p[0], COLS[i % COLS.length], p[3])); d.style.left = p[1]+"%"; d.style.top = p[2]+"%"; d.style.width = p[4]+"%"; d.dataset.k = p[0]; board.appendChild(d); return d; });
+  var me = G; Q.stones(sc, Q.opts(n, 3, 0, 6), n, {teach:function(){ var i = 0, ts = nodes.filter(function(d){ return d.dataset.k===t; }); (function nx(){ if(G!==me || i>=ts.length) return; ts[i].classList.add("q-glow"); say(String(i+1)); i++; setTimeout(nx, 700); })(); }});
+  Q.hints("Touch each "+t+" as you count.", function(){ return nodes.filter(function(d){ return d.dataset.k===t; }).slice(0, 1); });
+}
+/* ---------- 10. complete the half ---------- */
+function halfM(sc, s){
+  var k = +s.a[0] || 3, K = ["circle","square","triangle","heart","star","hexagon","diamond","oval"], t = fresh("ha", K, 1)[0], list = shuffle([t].concat(shuffle(K.filter(function(x){ return x!==t; })).slice(0, k-1))), right = list.indexOf(t); G.qs.half = right;
+  var col = pick(COLS);
+  var q = "Rory found half a shape. What is the whole shape?"; Q.ask(q, "Imagine a mirror on the dotted line.", q);
+  var big = el("div", "h4-big half", shp(t, col, 0)+'<i class="h4-mirror"></i>'); sc.el.appendChild(big);
+  var row = el("div", "h4-row low n"+k); sc.el.appendChild(row);
+  var nodes = list.map(function(x, i){ var b = thing("h4-opt", shp(x, col)+'<b>'+esc(x)+'</b>', x); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say(x); if(i===right){ big.classList.add("whole"); return Q.win(b, 700); }
+      missOnce(); b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); bubble("Half of "+A(x)+" looks different. Look at the edge of Rory's half."); }); return b; });
+  Q.hints("Is the edge curved, pointy or straight?", function(){ return [nodes[right]]; });
+}
+
+var P1 = [
+ ["Grassland","Spot the shapes","spot:2:4 spot:2:4 spot:2:4 spot:2:4 spot:2:4"],
+ ["Rory's House","Build with shapes","build:s build:s build:s build:s build:s"],
+ ["Turned Around","Find the twin","turn:2 turn:2 turn:2 turn:2 turn:2"],
+ ["Curvy or Straight","Sort the shapes","sort:curvy:3 sort:curvy:3 sort:curvy:4 sort:curvy:3 sort:curvy:4"],
+ ["More Shapes","Spot three","spot:3:6 spot:3:6 spot:3:6 spot:3:6 spot:3:6"],
+ ["Small to Big","Line them up","size:3 size:3 size:3 size:3 size:3"],
+ ["Mystery Bag","Shape clues","bag:2 bag:2 bag:2 bag:2 bag:2"],
+ ["Three Choices","Turned twins","turn:3 turn:3 turn:3 turn:3 turn:3"],
+ ["Grassland Fun","Mix it up","spot:3:6 build:s size:3 turn:3 sort:curvy:4"],
+ ["Grassland Mission","Big Mission","build:s spot:3:6 bag:2 size:3 turn:3"],
+ ["Jungle Camp","Count the corners","sides sides sides sides sides"],
+ ["Jungle Builds","Trees and flowers","build:m build:m build:m build:m build:m"],
+ ["Busy Grass","Spot them all","spot:3:8 spot:3:8 spot:3:8 spot:3:8 spot:3:8"],
+ ["Half Shapes","Whole shape","half:2 half:2 half:2 half:2 half:2"],
+ ["Four Sizes","Small to big","size:4 size:4 size:4 size:4 size:4"],
+ ["Mystery Bag","Three shapes","bag:3 bag:3 bag:3 bag:3 bag:3"],
+ ["Jungle Sort","Curvy or straight","sort:curvy:5 sort:curvy:5 sort:curvy:5 sort:curvy:5 sort:curvy:5"],
+ ["Count the Shapes","How many?","count count count count count"],
+ ["Jungle Fun","Mix it up","half:2 build:m sides spot:3:8 bag:3"],
+ ["Jungle Mission","Big Mission","build:m count size:4 turn:3 half:2"],
+ ["Desert Ruins","Spot four","spot:4:8 spot:4:8 spot:4:8 spot:4:8 spot:4:8"],
+ ["Ruin Builds","Rockets and robots","build:l build:l build:l build:l build:l"],
+ ["Big to Small","Line them up","size:3:down size:3:down size:3:down size:3:down size:3:down"],
+ ["Ruin Halves","Whole shapes","half:3 half:3 half:3 half:3 half:3"],
+ ["Four Twins","Turned shapes","turn:4 turn:4 turn:4 turn:4 turn:4"],
+ ["Ruin Counts","How many?","count count count count count"],
+ ["Corner Count","Count them","sides sides sides sides sides"],
+ ["Mystery Bags","Four shapes","bag:4 bag:4 bag:4 bag:4 bag:4"],
+ ["Safari Skills","Everything you know","spot:4:8 build:l half:3 size:4 count"],
+ ["Grand Safari","Big Mission: everything!","build:l turn:4 bag:4 spot:4:8 half:3"]];
+var P2 = [
+ ["Grassland","Spot the shapes","spot:3:8 spot:3:8 spot:3:8 spot:3:8 spot:3:8"],
+ ["Count the Sides","How many sides?","sides sides sides sides sides"],
+ ["Rory's Builds","Pattern blocks","build:m build:m build:m build:m build:m"],
+ ["Three or Four","Sort by sides","sort:34:4 sort:34:4 sort:34:4 sort:34:4 sort:34:4"],
+ ["Turned Twins","Three choices","turn:3 turn:3 turn:3 turn:3 turn:3"],
+ ["Mystery Bag","Shape clues","bag:3 bag:3 bag:3 bag:3 bag:3"],
+ ["Half Shapes","Complete it","half:3 half:3 half:3 half:3 half:3"],
+ ["Count Corners","How many corners?","sides:corners sides:corners sides:corners sides:corners sides:corners"],
+ ["Grassland Fun","Mix it up","sort:34:5 bag:3 build:m half:3 spot:3:8"],
+ ["Grassland Mission","Big Mission","build:m sides turn:3 sort:34:5 count"],
+ ["Jungle Camp","Spot four","spot:4:10 spot:4:10 spot:4:10 spot:4:10 spot:4:10"],
+ ["Count the Shapes","How many?","count count count count count"],
+ ["Jungle Builds","Rockets and castles","build:l build:l build:l build:l build:l"],
+ ["Sides Sort","Three baskets","sort:345:6 sort:345:6 sort:345:6 sort:345:6 sort:345:6"],
+ ["Four Sizes","Big to small","size:4:down size:4:down size:4:down size:4:down size:4:down"],
+ ["Four Twins","Turned shapes","turn:4 turn:4 turn:4 turn:4 turn:4"],
+ ["Mystery Bag","Four shapes","bag:4 bag:4 bag:4 bag:4 bag:4"],
+ ["Cut in Two","What pieces?","cut cut cut cut cut"],
+ ["Jungle Fun","Mix it up","cut bag:4 sides:corners half:3 build:l"],
+ ["Jungle Mission","Big Mission","sort:345:6 cut count turn:4 build:l"],
+ ["Desert Ruins","Spot them all","spot:4:12 spot:4:12 spot:4:12 spot:4:12 spot:4:12"],
+ ["Ruin Halves","Four choices","half:4 half:4 half:4 half:4 half:4"],
+ ["Ruin Cuts","Cut in two","cut cut cut cut cut"],
+ ["Five Sizes","Small to big","size:5 size:5 size:5 size:5 size:5"],
+ ["Ruin Sides","Count sides","sides sides:corners sides sides:corners sides"],
+ ["Ruin Builds","Big builds","build:l build:l build:l build:l build:l"],
+ ["Sort the Ruins","Three baskets","sort:345:7 sort:345:7 sort:345:7 sort:345:7 sort:345:7"],
+ ["Ruin Counts","How many?","count count count count count"],
+ ["Safari Skills","Everything you know","cut half:4 bag:4 spot:4:12 sides"],
+ ["Grand Safari","Big Mission: everything!","build:l cut sort:345:7 turn:4 count"]];
+var P3 = [
+ ["Grassland","Count the sides","sides sides sides sides sides"],
+ ["Mystery Bag","Shape clues","bag:4 bag:4 bag:4 bag:4 bag:4"],
+ ["Sides Sort","Three baskets","sort:345:6 sort:345:6 sort:345:6 sort:345:6 sort:345:6"],
+ ["Cut in Two","What pieces?","cut cut cut cut cut"],
+ ["Spot Them","Hidden shapes","spot:4:10 spot:4:10 spot:4:10 spot:4:10 spot:4:10"],
+ ["Corners","Count corners","sides:corners sides:corners sides:corners sides:corners sides:corners"],
+ ["Turned Twins","Four choices","turn:4 turn:4 turn:4 turn:4 turn:4"],
+ ["Big Builds","Rockets and castles","build:l build:l build:l build:l build:l"],
+ ["Grassland Fun","Mix it up","cut bag:4 sort:345:6 sides spot:4:10"],
+ ["Grassland Mission","Big Mission","build:l cut sides:corners bag:4 turn:4"],
+ ["Jungle Camp","Five in the bag","bag:5 bag:5 bag:5 bag:5 bag:5"],
+ ["Half Shapes","Complete it","half:4 half:4 half:4 half:4 half:4"],
+ ["Jungle Cuts","Cut in two","cut cut cut cut cut"],
+ ["Busy Jungle","Spot them","spot:5:12 spot:5:12 spot:5:12 spot:5:12 spot:5:12"],
+ ["Sort Seven","Three baskets","sort:345:7 sort:345:7 sort:345:7 sort:345:7 sort:345:7"],
+ ["Count the Shapes","How many?","count count count count count"],
+ ["Five Twins","Turned shapes","turn:5 turn:5 turn:5 turn:5 turn:5"],
+ ["Five Sizes","Big to small","size:5:down size:5:down size:5:down size:5:down size:5:down"],
+ ["Jungle Fun","Mix it up","half:4 cut bag:5 sides:corners count"],
+ ["Jungle Mission","Big Mission","sort:345:7 spot:5:12 cut build:l bag:5"],
+ ["Desert Ruins","Sides and corners","sides sides:corners sides sides:corners sides"],
+ ["Ruin Bags","Five shapes","bag:5 bag:5 bag:5 bag:5 bag:5"],
+ ["Ruin Cuts","Cut in two","cut cut cut cut cut"],
+ ["Ruin Halves","Five choices","half:5 half:5 half:5 half:5 half:5"],
+ ["Ruin Spotting","Lots hiding","spot:5:12 spot:5:12 spot:5:12 spot:5:12 spot:5:12"],
+ ["Ruin Builds","Big builds","build:l build:l build:l build:l build:l"],
+ ["Eight Sort","Three baskets","sort:345:8 sort:345:8 sort:345:8 sort:345:8 sort:345:8"],
+ ["Ruin Counts","Counts and twins","count turn:5 count turn:5 count"],
+ ["Safari Skills","Everything you know","cut bag:5 half:5 sides:corners sort:345:8"],
+ ["Grand Safari","Big Mission: everything!","build:l cut spot:5:12 bag:5 turn:5"]];
+
+Q.reg("shapes", {bands:[1,2,3], pal:"rory", plan:{1:P1, 2:P2, 3:P3},
+  tag:function(s){ return s.m==="count" ? "math.count" : s.m==="size" ? "math.measure" : "math.shapes"; },
+  env:[{id:"grass", name:"Grassland", icon:"🦁", far:'<i class="h4-acacia a q-tapme"></i><i class="h4-acacia b q-tapme"></i><i class="h4-sun q-tapme"></i>', decor:'<i class="h4-tuft"></i>'},
+       {id:"jungle", name:"Jungle Camp", icon:"🌴", far:'<i class="h4-palm a q-tapme"></i><i class="h4-palm b q-tapme"></i><i class="h4-tent q-tapme"></i>', decor:'<i class="h4-tuft"></i>'},
+       {id:"desert", name:"Desert Ruins", icon:"🏜️", far:'<i class="h4-pyr a q-tapme"></i><i class="h4-pyr b q-tapme"></i><i class="h4-sun q-tapme"></i>', decor:'<i class="h4-dune"></i>'}],
+  unlocks:[{at:3, name:"a safari hat", x:90, y:40, svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="44" rx="28" ry="8" fill="#C9A06A"/><path d="M16 44q2-24 16-24t16 24z" fill="#D7B98E"/><rect x="16" y="36" width="32" height="5" fill="#8C5A3C"/></svg>'},
+           {at:6, name:"binoculars", x:84, y:30, svg:'<svg viewBox="0 0 64 64"><circle cx="20" cy="40" r="12" fill="#173B40"/><circle cx="44" cy="40" r="12" fill="#173B40"/><circle cx="20" cy="40" r="7" fill="#7FD3E8"/><circle cx="44" cy="40" r="7" fill="#7FD3E8"/><rect x="26" y="30" width="12" height="8" fill="#455A64"/></svg>'},
+           {at:10, name:"a shape compass", x:94, y:42, svg:'<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="24" fill="#FFC83A" stroke="#C9930E" stroke-width="3"/><polygon points="32,12 37,32 32,52 27,32" fill="#E7466B"/></svg>'},
+           {at:15, name:"a golden pyramid", x:88, y:36, svg:'<svg viewBox="0 0 64 64"><polygon points="32,8 60,54 4,54" fill="#FFC83A" stroke="#C9930E" stroke-width="3"/><polygon points="32,8 60,54 32,54" fill="#E5A70F"/></svg>'}],
+  hide:[[6, 24], [92, 22], [74, 8], [30, 6], [94, 52], [3, 50]],
+  mech:{spot:spotM, sides:sidesM, build:buildM, sort:sortM, turn:turnM, bag:bagM, cut:cutM, size:sizeM, count:countM, half:halfM}});
+/* desc */ try{ var gdD = typeof gameById==="function" && gameById("shapes"); if(gdD) gdD.about = "Rory's Shape Safari: spot hidden shapes, build pictures with pattern blocks, count sides and corners, solve mystery-bag clues, cut shapes in two and find turned twins."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.shapes){ ["Spot shapes, build a house, curvy or straight","Count sides and corners, sort, halves and clues","Cut shapes, five-sided and more, mystery bags"].forEach(function(t, i){ AGE_TXT.shapes[i] = t; }); } }catch(e){}
+})();
+/* v154 end */
+/* v155 start */
+/* v155: Odd Bug Out as "Tito's Bug Detectives" (owner 2026-12-12, every game its own identity). Ages 2-3, 4-5, 6-7.
+   Tito the turtle runs a slow-and-careful detective agency in the garden. Chapters: Flower Bed (levels 1-10), Pond Edge (11-20),
+   Moonlit Garden (21-30). Mechanics: spot the bug that doesn't belong (color, kind, size, spots, then hidden rules like
+   "can fly" or "has 6 legs"), say WHY it is different, sort bugs into leaf houses, guess the rule of Tito's jar, solve
+   clue cards, spot the differences between two pictures, remember who flew away, find the twins and sort into two hoops.
+   Mistakes teach: Tito says what is the same about the others. */
+(function(){
+var Q = window.__q140; if(!Q || !ENGINES.odd) return;
+function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
+function thing(cls, html, label){ var b = el("button", "o5-it "+cls, html); b.type = "button"; if(label!=null){ b.setAttribute("aria-label", String(label)); } return b; }
+function missOnce(){ if(G.qs.keep.m155===G.round) return; G.qs.keep.m155 = G.round; Q.miss(null); }
+function bubble(t){ Q.mood("think"); Q.talk(t); }
+function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
+function tray(sc){ var t = el("div", "o5-tray"); sc.el.appendChild(t); setTimeout(function(){ if(t.children.length>6) t.classList.add("many"); }, 0); return t; }
+function fresh(key, list, n){ var u = G.qs.keep["f155"+key] = G.qs.keep["f155"+key] || []; var l = list.filter(function(x){ return u.indexOf(x)<0; }); if(l.length<n){ u.length = 0; l = list.slice(); } var out = shuffle(l).slice(0, n); out.forEach(function(x){ u.push(x); }); return out; }
+
+/* ---------- the bugs ---------- */
+var COL = {red:"#E7466B", blue:"#3E9BDB", yellow:"#FFC83A", green:"#4DB35A", purple:"#8C5BD6", orange:"#FF8A3D"};
+var CN = Object.keys(COL);
+var KINDS = ["ladybug","bee","beetle","butterfly","ant","snail","caterpillar","dragonfly","spider"];
+var SPOTTY = {ladybug:1, beetle:1, butterfly:1};
+var FLY = {ladybug:1, bee:1, beetle:1, butterfly:1, dragonfly:1};
+var SIX = {ladybug:1, bee:1, beetle:1, butterfly:1, ant:1, dragonfly:1};
+var PL = {ladybug:"ladybugs", bee:"bees", beetle:"beetles", butterfly:"butterflies", ant:"ants", snail:"snails", caterpillar:"caterpillars", dragonfly:"dragonflies", spider:"spiders"};
+function spotsAt(k, n){ var P = k==="butterfly" ? [[16,22],[48,22],[18,44],[46,44]] : k==="beetle" ? [[24,30],[40,30],[24,46],[40,46]] : [[22,34],[42,34],[24,50],[40,50]]; var o = ""; for(var i=0;i<n && i<4;i++) o += '<circle cx="'+P[i][0]+'" cy="'+P[i][1]+'" r="'+(k==="butterfly" ? 4 : 4.5)+'" fill="#173B40"/>'; return o; }
+var INK = "#173B40";
+function legs6(y0, dx){ var o = ""; for(var i=0;i<3;i++){ var y = y0 + i*9; o += '<path d="M'+(32-dx)+' '+y+'l-12 '+(i-1)*4+'M'+(32+dx)+' '+y+'l12 '+(i-1)*4+'" stroke="'+INK+'" stroke-width="2.6" stroke-linecap="round"/>'; } return o; }
+function eyes(x1, x2, y){ return '<circle cx="'+x1+'" cy="'+y+'" r="2.4" fill="#fff"/><circle cx="'+x2+'" cy="'+y+'" r="2.4" fill="#fff"/><circle cx="'+x1+'" cy="'+(y+.6)+'" r="1.2" fill="'+INK+'"/><circle cx="'+x2+'" cy="'+(y+.6)+'" r="1.2" fill="'+INK+'"/>'; }
+function bugSVG(b){ var c = COL[b.c] || b.c, k = b.k, s = b.s||0, o;
+  if(k==="ladybug") o = legs6(32, 16)+'<circle cx="32" cy="17" r="9" fill="'+INK+'"/>'+eyes(28, 36, 15)+'<circle cx="32" cy="40" r="20" fill="'+c+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M32 21v39" stroke="'+INK+'" stroke-width="2.5"/>'+spotsAt(k, s);
+  else if(k==="beetle") o = legs6(30, 14)+'<path d="M24 12l-5-7M40 12l5-7" stroke="'+INK+'" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="15" r="8" fill="'+INK+'"/>'+eyes(28.5, 35.5, 14)+'<ellipse cx="32" cy="39" rx="15" ry="22" fill="'+c+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M32 18v42" stroke="'+INK+'" stroke-width="2.5"/>'+spotsAt(k, s);
+  else if(k==="bee") o = '<ellipse cx="25" cy="18" rx="10" ry="8" fill="#DFF3FF" stroke="#9CC9E6" stroke-width="1.5"/><ellipse cx="39" cy="16" rx="10" ry="8" fill="#DFF3FF" stroke="#9CC9E6" stroke-width="1.5"/><ellipse cx="32" cy="38" rx="22" ry="15" fill="'+c+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M24 25v26M34 23.5v29" stroke="'+INK+'" stroke-width="5"/><circle cx="51" cy="36" r="6" fill="'+INK+'"/><circle cx="52" cy="34" r="1.6" fill="#fff"/><path d="M10 38l-6 2" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>';
+  else if(k==="butterfly") o = '<ellipse cx="19" cy="23" rx="14" ry="13" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/><ellipse cx="45" cy="23" rx="14" ry="13" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/><ellipse cx="21" cy="45" rx="11" ry="10" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/><ellipse cx="43" cy="45" rx="11" ry="10" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/>'+spotsAt(k, s)+'<rect x="29" y="14" width="6" height="40" rx="3" fill="'+INK+'"/><path d="M30 15q-4-9-9-10M34 15q4-9 9-10" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  else if(k==="ant") o = '<path d="M20 36l-6 10M20 36l-8 0M32 38l-2 12M32 38l2 12M44 36l6 10M44 36l8 0" stroke="'+INK+'" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="14" cy="34" rx="10" ry="9" fill="'+c+'" stroke="'+INK+'" stroke-width="2.2"/><ellipse cx="31" cy="35" rx="7" ry="6" fill="'+c+'" stroke="'+INK+'" stroke-width="2.2"/><circle cx="48" cy="31" r="9" fill="'+c+'" stroke="'+INK+'" stroke-width="2.2"/>'+eyes(46, 52, 29)+'<path d="M50 23q2-9 8-10M46 23q-1-9-5-11" stroke="'+INK+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  else if(k==="snail") o = '<path d="M6 52q0-8 10-8h34q8 0 8-14l3 0q0 22-14 22z" fill="#F6D6A8" stroke="'+INK+'" stroke-width="2.2"/><path d="M56 30l-3-10M60 30l3-10" stroke="'+INK+'" stroke-width="2.2"/><circle cx="53" cy="19" r="2.4" fill="'+INK+'"/><circle cx="63" cy="19" r="2.4" fill="'+INK+'"/><circle cx="28" cy="32" r="17" fill="'+c+'" stroke="'+INK+'" stroke-width="2.5"/><path d="M28 32m-3 0a3 3 0 1 1 6 0a7 7 0 1 1-14 0a11 11 0 1 1 22 0" fill="none" stroke="'+INK+'" stroke-width="2.2"/>';
+  else if(k==="caterpillar") o = '<circle cx="10" cy="42" r="8" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/><circle cx="21" cy="38" r="8.5" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/><circle cx="32" cy="41" r="8.5" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/><circle cx="43" cy="37" r="8.5" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/><circle cx="53" cy="29" r="10" fill="'+c+'" stroke="'+INK+'" stroke-width="2.2"/>'+eyes(50, 57, 27)+'<path d="M50 20l-3-8M56 20l3-8" stroke="'+INK+'" stroke-width="2" stroke-linecap="round"/><path d="M8 50v4M20 46v4M32 49v4M43 45v4" stroke="'+INK+'" stroke-width="2.4" stroke-linecap="round"/>';
+  else if(k==="dragonfly") o = '<ellipse cx="20" cy="22" rx="15" ry="6" fill="#DFF3FF" stroke="#9CC9E6" stroke-width="1.5" transform="rotate(-20 20 22)"/><ellipse cx="44" cy="22" rx="15" ry="6" fill="#DFF3FF" stroke="#9CC9E6" stroke-width="1.5" transform="rotate(20 44 22)"/><ellipse cx="20" cy="34" rx="14" ry="5" fill="#DFF3FF" stroke="#9CC9E6" stroke-width="1.5" transform="rotate(14 20 34)"/><ellipse cx="44" cy="34" rx="14" ry="5" fill="#DFF3FF" stroke="#9CC9E6" stroke-width="1.5" transform="rotate(-14 44 34)"/><rect x="29" y="22" width="6" height="38" rx="3" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/><circle cx="32" cy="17" r="7" fill="'+c+'" stroke="'+INK+'" stroke-width="2"/>'+eyes(29, 35, 16);
+  else /* spider */ { o = ""; for(var i=0;i<4;i++){ var y = 26 + i*7; o += '<path d="M26 '+(y+4)+'q-12 '+(-8+i*3)+' -20 '+(2+i*4)+'M38 '+(y+4)+'q12 '+(-8+i*3)+' 20 '+(2+i*4)+'" stroke="'+INK+'" stroke-width="2.4" fill="none" stroke-linecap="round"/>'; }
+    o += '<circle cx="32" cy="42" r="14" fill="'+c+'" stroke="'+INK+'" stroke-width="2.4"/><circle cx="32" cy="24" r="9" fill="'+c+'" stroke="'+INK+'" stroke-width="2.4"/>'+eyes(28.5, 35.5, 23); }
+  return '<svg viewBox="0 0 64 64" aria-hidden="true">'+o+'</svg>'; }
+function name(b){ return (b.z ? "big " : "")+b.c+" "+b.k+(b.s ? " with "+b.s+" spot"+(b.s>1 ? "s" : "") : ""); }
+function key(b){ return b.k+"|"+b.c+"|"+(b.s||0)+"|"+(b.z||0); }
+function mk(k, c, s, z){ return {k:k, c:c, s:SPOTTY[k] ? (s||0) : 0, z:z||0}; }
+function rbug(K){ var k = pick(K || pool()); return mk(k, pick(CN), SPOTTY[k] ? pick([0, 2, 3]) : 0, 0); }
+function pool(){ return G.band===1 ? ["ladybug","bee","butterfly","snail","caterpillar"] : G.band===2 ? ["ladybug","bee","beetle","butterfly","ant","snail","caterpillar"] : KINDS; }
+function bugBtn(cls, b, i){ var d = thing(cls, bugSVG(b), name(b)); d.className += b.z ? " big" : ""; d.style.animationDelay = (i||0)*0.07+"s"; return d; }
+function picOf(w){ try{ var h = window.__v74 && __v74.pic(w); if(h) return h.replace("<svg", '<svg aria-hidden="true"'); }catch(e){} try{ if(window.__v48 && __v48.azSVG && __v48.LIST.indexOf(w)>=0) return __v48.azSVG(w); }catch(e){} return ""; }
+var GRP = {animal:["cow","pig","duck","dog","cat","lion","sheep","horse","frog","monkey"], food:["apple","banana","pear","carrot","grapes","lemon","corn","peach"], thing:["ball","kite","boat","key","spoon","book","umbrella","coin"]};
+var GRPN = {animal:"animals", food:"food", thing:"things"};
+function grpItems(g, n){ return shuffle(GRP[g].filter(function(w){ return picOf(w); })).slice(0, n); }
+function bed(sc, cls){ var b = el("div", "o5-bed "+(cls||"")); sc.el.appendChild(b); return b; }
+
+/* ---------- 1. odd bug out ---------- */
+var ATTR_WHY = {c:"Different color", z:"Different size", s:"Different spots", k:"Different bug"};
+function makeOdd(attr, n){ var list = [], odd, base, K = pool();
+  if(attr==="c"){ var k = pick(K), cs = shuffle(CN), s = SPOTTY[k] ? pick([0, 2]) : 0; base = mk(k, cs[0], s); odd = mk(k, cs[1], s); }
+  else if(attr==="k"){ var ks = shuffle(K.slice()), c = pick(CN); base = mk(ks[0], c, 0); odd = mk(ks[1], c, 0); }
+  else if(attr==="z"){ var k2 = pick(K), c2 = pick(CN), big = G.band===1 || Math.random()<.5; base = mk(k2, c2, 2, big ? 0 : 1); odd = mk(k2, c2, 2, big ? 1 : 0); }
+  else { var k3 = pick(["ladybug","beetle","butterfly"]), c3 = pick(["red","yellow","orange","green"]), a = G.band===1 ? [3, 0] : shuffle([[2, 3], [3, 4], [2, 4], [1, 3]])[0]; if(Math.random()<.5) a = [a[1], a[0]]; base = mk(k3, c3, a[0]); odd = mk(k3, c3, a[1]); }
+  for(var i=0;i<n-1;i++) list.push(base); var at = rand(0, n-1); list.splice(at, 0, odd); return {list:list, at:at, base:base, odd:odd}; }
+function sameLine(attr, base, odd){ return attr==="c" ? "The others are all "+base.c+". This one is "+odd.c+"." : attr==="k" ? "The others are all "+PL[base.k]+". This one is "+A(odd.k)+"." : attr==="z" ? "The others are all "+(base.z ? "big" : "small")+". This one is "+(odd.z ? "big" : "small")+"." : "The others have "+base.s+" spot"+(base.s===1 ? "" : "s")+". This one has "+odd.s+"."; }
+function A(w){ return /^[aeiou]/.test(w) ? "an "+w : "a "+w; }
+function oddM(sc, s){
+  var attr = s.a[0] || "c", n = +s.a[1] || 3, list, at, line, q, hint, lbl = [];
+  if(attr==="fly" || attr==="legs"){ var ins = attr==="fly" ? Object.keys(FLY) : Object.keys(SIX), outK = attr==="fly" ? ["ant","snail","caterpillar","spider"] : ["spider","snail"], o = pick(outK);
+    list = shuffle(ins).slice(0, n-1).map(function(k){ return mk(k, pick(CN), 2); }); at = rand(0, n-1); list.splice(at, 0, mk(o, pick(CN), 0));
+    q = "Tito's tricky case: they all look different, but one does not belong. Which one?"; hint = attr==="fly" ? "Think: which of these can fly?" : "Count the legs. Insects have 6 legs.";
+    line = attr==="fly" ? "All the others can fly. "+A(o).replace(/^./, function(x){ return x.toUpperCase(); })+" can't fly." : o==="spider" ? "The others are insects with 6 legs. A spider has 8 legs." : "The others are insects with 6 legs. A snail has no legs at all.";
+  } else if(attr==="grp"){ var gs = shuffle(Object.keys(GRP)), main = grpItems(gs[0], n-1), od = grpItems(gs[1], 1)[0]; list = main.slice(); at = rand(0, n-1); list.splice(at, 0, od); lbl = list;
+    q = "One of these doesn't belong in the group. Which one?"; hint = "Are they animals, food or things?"; line = "The others are "+GRPN[gs[0]]+". A "+od+" is "+(gs[1]==="thing" ? "a thing" : gs[1]==="food" ? "food" : "an animal")+".";
+  } else { var r = makeOdd(attr, n); list = r.list; at = r.at; line = sameLine(attr, r.base, r.odd);
+    q = attr==="s" ? "Count the spots! Which bug is different?" : "One bug is not like the others. Which one?"; hint = attr==="c" ? "Look at the colors." : attr==="z" ? "Look at how big they are." : attr==="k" ? "Look at what kind of bug each one is." : "Count the spots on each bug."; }
+  function missLine(x){ if(lbl.length){ var g = Object.keys(GRP).filter(function(k){ return GRP[k].indexOf(x)>=0; })[0]; return "A "+x+" is "+(g==="thing" ? "a thing" : g==="food" ? "food" : "an animal")+", like most of the others. Find the one that doesn't fit."; }
+    if(attr==="fly") return "A "+x.k+" can fly, like the others. Which one can't?"; if(attr==="legs") return "A "+x.k+" is an insect with 6 legs, like the others.";
+    return "This one is just like its friends. "+hint; }
+  G.qs.odd = at; Q.ask(q, hint, q);
+  var b = bed(sc, "n"+n), nodes = list.map(function(x, i){ var d = lbl.length ? thing("o5-bug pic", picOf(x), x) : bugBtn("o5-bug", x, i); var f = el("div", "o5-flower"); f.appendChild(d); b.appendChild(f);
+    d.addEventListener("click", function(){ if(!G || G.locked) return; if(i===at){ d.classList.add("got"); Q.talk(line); return Q.win(d, 900); } missOnce(); no(d); bubble(missLine(x)); }); return d; });
+  Q.hints(hint, function(){ return [nodes[at]]; });
+}
+/* ---------- 2. why is it different? ---------- */
+function whyM(sc, s){
+  var n = +s.a[0] || 4, attr = pick(G.band===3 ? ["c","z","s","k"] : ["c","z","k","s"]), r = makeOdd(attr, n), opts = shuffle([attr].concat(shuffle(["c","z","s","k"].filter(function(x){ return x!==attr; })).slice(0, 2))), right = opts.indexOf(attr); G.qs.why = right;
+  var q = "Tito found the odd bug! Why is it different?"; Q.ask(q, "Compare it with the others. What changed?", q);
+  var b = bed(sc, "n"+n+" top"); r.list.forEach(function(x, i){ var f = el("div", "o5-flower"); var d = bugBtn("o5-bug still"+(i===r.at ? " look" : ""), x, i); f.appendChild(d); b.appendChild(f); });
+  var row = el("div", "o5-row"); sc.el.appendChild(row);
+  var ICON = {c:'<i class="o5-ic c"></i>', z:'<i class="o5-ic z"></i>', s:'<i class="o5-ic s"></i>', k:'<i class="o5-ic k">'+bugSVG(mk("bee", "yellow"))+'</i>'};
+  var nodes = opts.map(function(a, i){ var d = thing("o5-opt why", ICON[a]+'<b>'+ATTR_WHY[a]+'</b>', ATTR_WHY[a]); row.appendChild(d);
+    d.addEventListener("click", function(){ if(!G || G.locked) return; say(ATTR_WHY[a]); if(i===right){ d.classList.add("got"); Q.talk(sameLine(attr, r.base, r.odd)); return Q.win(d, 900); } missOnce(); no(d);
+      bubble(a==="c" ? "Look again: is its color really different?" : a==="z" ? "Look again: is it really bigger or smaller?" : a==="s" ? "Count the spots. Are they really different?" : "Is it really a different kind of bug?"); }); return d; });
+  Q.hints("Look at the bug with the magnifying glass, then look at its friends.", function(){ return [nodes[right]]; });
+}
+/* ---------- 3. sort into leaf houses ---------- */
+function sortM(sc, s){
+  var attr = s.a[0] || "c", n = +s.a[1] || 4, bins, items = [], q, why;
+  if(attr==="c"){ var cs = shuffle(CN).slice(0, 2), k = pick(pool()); bins = cs.map(function(c){ return [c, '<i class="o5-dot" style="background:'+COL[c]+'"></i><b>'+c+'</b>']; });
+    for(var i=0;i<n;i++) items.push(mk(G.band===1 ? k : pick(pool()), cs[i % 2], 2)); q = "Put each bug in the leaf house of its color!"; why = function(x){ return "That bug is "+x.c+"."; }; }
+  else if(attr==="k"){ var nk = n>=6 && G.band>1 ? 3 : 2, ks = shuffle(pool()).slice(0, nk); bins = ks.map(function(k){ return [k, bugSVG(mk(k, "#C9C9C9", 0))+'<b>'+PL[k]+'</b>']; });
+    for(var j=0;j<n;j++) items.push(mk(ks[j % nk], pick(CN), 2)); q = "Sort the bugs: same kind of bug, same house. Colors may try to trick you!"; why = function(x){ return "That's "+A(x.k)+"."; }; }
+  else if(attr==="z"){ bins = [["0", '<i class="o5-ic zs"></i><b>small</b>'], ["1", '<i class="o5-ic zb"></i><b>big</b>']]; for(var m=0;m<n;m++) items.push(mk(pick(pool()), pick(CN), 2, m % 2)); q = "Big bugs in one house, small bugs in the other!"; why = function(x){ return "That bug is "+(x.z ? "big" : "small")+"."; }; }
+  else if(attr==="s"){ bins = [["y", '<i class="o5-ic s"></i><b>spots</b>'], ["n", '<i class="o5-ic ns"></i><b>no spots</b>']]; for(var u=0;u<n;u++){ var kk = pick(["ladybug","beetle","butterfly"]); items.push(mk(kk, pick(CN), u % 2 ? 0 : pick([1, 2, 3, 4]))); } q = "Bugs with spots in one house, bugs with no spots in the other!"; why = function(x){ return x.s ? "That bug has spots." : "That bug has no spots."; }; }
+  else if(attr==="fly"){ bins = [["y", '<i class="o5-ic fly"></i><b>can fly</b>'], ["n", '<i class="o5-ic walk"></i><b>can\'t fly</b>']]; var F = shuffle(Object.keys(FLY)), C = shuffle(["ant","snail","caterpillar","spider"]); for(var v=0;v<n;v++) items.push(mk(v % 2 ? C[v % C.length] : F[v % F.length], pick(CN), 2)); q = "Which bugs can fly? Sort them!"; why = function(x){ return FLY[x.k] ? "A "+x.k+" can fly." : "A "+x.k+" can't fly."; }; }
+  else { var gs = shuffle(Object.keys(GRP)).slice(0, n>=6 ? 3 : 2); bins = gs.map(function(g){ return [g, '<b>'+GRPN[g]+'</b>']; }); gs.forEach(function(g){ grpItems(g, Math.ceil(n/gs.length)).forEach(function(w){ items.push({w:w, g:g}); }); }); items = items.slice(0, n);
+    q = "Tito's big tidy-up: animals, food and things!"; why = function(x){ return "A "+x.w+" is "+(x.g==="thing" ? "a thing" : x.g==="food" ? "food" : "an animal")+"."; }; }
+  function kOf(x){ return attr==="c" ? x.c : attr==="k" ? x.k : attr==="z" ? String(x.z) : attr==="s" ? (x.s ? "y" : "n") : attr==="fly" ? (FLY[x.k] ? "y" : "n") : x.g; }
+  items = shuffle(items); Q.ask(q, "Drag each one into its house.", q);
+  var row = el("div", "o5-bins n"+bins.length); sc.el.appendChild(row);
+  var bs = bins.map(function(b){ var d = el("div", "o5-bin", '<div class="o5-roof"></div><div class="o5-bl">'+b[1]+'</div><div class="o5-bin-in"></div>'); d.dataset.k = b[0]; row.appendChild(d); Q.target(d); return d; });
+  var tr = tray(sc), left = items.length;
+  items.forEach(function(x, i){ var c = x.w ? thing("o5-card pic", picOf(x.w), x.w) : bugBtn("o5-card", x, i); c.dataset.k = kOf(x); tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return bs; }, drop:function(t){ if(t.dataset.k!==c.dataset.k){ missOnce(); bubble(why(x)); return false; }
+      c.style.transform = ""; c.__off = true; $(".o5-bin-in", t).appendChild(c); c.classList.add("o5-in"); say(x.w || x.k); left--; if(!left) later(function(){ Q.win(row, 500); }, 300); return true; }}); });
+  Q.hints("Look at the picture on each house.", function(){ return [tr.firstChild]; }, function(){ return tr.firstChild; }, function(){ var c = tr.firstChild; return c && bs.filter(function(b){ return b.dataset.k===c.dataset.k; })[0]; });
+}
+/* ---------- 4. guess the rule of Tito's jar ---------- */
+function ruleM(sc, s){
+  var n = +s.a[0] || 3, R = G.band===2 ? ["c","s","z","k"] : ["c","s","k","fly","six","z"], r = fresh("ru", R, 1)[0], jar = [], opts = [], txt, c0 = pick(CN), k0 = pick(pool());
+  function fits(b){ return r==="c" ? b.c===c0 : r==="s" ? b.s>0 : r==="z" ? b.z===1 : r==="k" ? b.k===k0 : r==="fly" ? !!FLY[b.k] : !!SIX[b.k]; }
+  var K = pool(), tries = 0;
+  function some(ok){ for(var g=0; g<200; g++){ var k = r==="k" ? (ok ? k0 : pick(K.filter(function(x){ return x!==k0; }))) : r==="s" ? pick(["ladybug","beetle","butterfly"]) : r==="fly" ? (ok ? pick(Object.keys(FLY)) : pick(["ant","snail","caterpillar","spider"])) : r==="six" ? (ok ? pick(Object.keys(SIX)) : pick(["spider","snail"])) : pick(K);
+      var b = mk(k, r==="c" ? (ok ? c0 : pick(CN.filter(function(x){ return x!==c0; }))) : pick(CN), r==="s" ? (ok ? pick([1, 2, 3, 4]) : 0) : (SPOTTY[k] ? pick([0, 2]) : 0), r==="z" ? (ok ? 1 : 0) : (G.band===3 ? rand(0, 1) : 0)); if(fits(b)===ok) return b; } }
+  var keys = {}; while(jar.length<3 && tries++<300){ var b = some(true); if(!keys[key(b)] && jar.every(function(x){ return (x.k!==b.k || r==="k" || r==="s") && (x.c!==b.c || r==="c"); })){ keys[key(b)] = 1; jar.push(b); } }
+  if(r!=="z" && G.band===3 && jar.length===3){ jar[0].z = 0; jar[1].z = 1; }
+  var right = some(true); tries = 0; while(keys[key(right)] && tries++<50) right = some(true); opts.push(right); keys[key(right)] = 1;
+  tries = 0; while(opts.length<n && tries++<300){ var d = some(false); if(!keys[key(d)]){ keys[key(d)] = 1; opts.push(d); } }
+  txt = r==="c" ? "Every bug in the jar is "+c0+"." : r==="s" ? "Every bug in the jar has spots." : r==="z" ? "Every bug in the jar is big." : r==="k" ? "Every bug in the jar is "+A(k0)+"." : r==="fly" ? "Every bug in the jar can fly." : "Every bug in the jar has 6 legs.";
+  opts = shuffle(opts); var at = opts.indexOf(right); G.qs.rule = at;
+  var q = "Tito's jar has a secret rule. Which bug can go in the jar?"; Q.ask(q, "What is the same about every bug in the jar?", q);
+  var jw = el("div", "o5-jar", '<span class="o5-lid"></span><div class="o5-jar-in"></div><span class="o5-qm">?</span>'); sc.el.appendChild(jw); jar.forEach(function(x, i){ $(".o5-jar-in", jw).appendChild(bugBtn("o5-bug still", x, i)); });
+  var row = el("div", "o5-row low"); sc.el.appendChild(row);
+  var nodes = opts.map(function(x, i){ var d = bugBtn("o5-opt", x, i); row.appendChild(d);
+    d.addEventListener("click", function(){ if(!G || G.locked) return; if(i===at){ d.classList.add("got"); $(".o5-jar-in", jw).appendChild(bugBtn("o5-bug still in", x, 0)); jw.classList.add("o5-yay"); Q.talk(txt); return Q.win(jw, 1000); }
+      missOnce(); no(d); bubble("That bug doesn't follow the rule. "+(G.band===2 ? txt : "Look at the jar again. What is the same about every bug?")); }); return d; });
+  Q.hints("Look at the jar. "+txt, function(){ return [nodes[at]]; });
+}
+/* ---------- 5. clue cards ---------- */
+function passes(c, b, t){ return c.id==="k" ? b.k===t.k : c.id==="c" ? b.c===t.c : c.id==="s" ? (!!b.s)===(!!t.s) : c.id==="z" ? b.z===t.z : b.c!==c.v; }
+function clueM(sc, s){
+  var n = +s.a[0] || 3, K = pool(), k = pick(K.filter(function(x){ return G.band===3 || SPOTTY[x] || Math.random()<.4; })), t = mk(k, pick(CN), SPOTTY[k] ? pick([0, 2, 3]) : 0, G.band===3 ? rand(0, 1) : 0), C;
+  var sayS = t.s ? "It has spots." : "It has no spots.";
+  if(G.band===3){ var nc = pick(CN.filter(function(x){ return x!==t.c; })), more = [{id:"k", say:"It is "+A(t.k)+"."}, {id:"z", say:t.z ? "It is big." : "It is small."}]; if(SPOTTY[t.k]) more.push({id:"s", say:sayS}); C = [{id:"nc", v:nc, say:"It is not "+nc+"."}].concat(shuffle(more).slice(0, 2)); }
+  else { var av = [{id:"k", say:"It is "+A(t.k)+"."}, {id:"c", say:"It is "+t.c+"."}]; if(SPOTTY[t.k]) av.push({id:"s", say:sayS}); C = shuffle(av).slice(0, 2); }
+  C = shuffle(C);
+  function ok(b){ return C.every(function(c){ return passes(c, b, t); }); }
+  var opts = [t], keys = {}; keys[key(t)] = 1; var tries = 0;
+  while(opts.length<n && tries++<400){ var c = pick(C), d = mk(t.k, t.c, t.s, t.z);
+    if(c.id==="k") d = mk(pick(K.filter(function(x){ return x!==t.k; })), t.c, t.s, t.z);
+    else if(c.id==="c") d.c = pick(CN.filter(function(x){ return x!==t.c; })); else if(c.id==="nc") d.c = c.v; else if(c.id==="s") d.s = t.s ? 0 : 2; else d.z = t.z ? 0 : 1;
+    if(Math.random()<.4 && c.id!=="c" && c.id!=="nc"){ var cc = pick(CN.filter(function(x){ return !C.some(function(y){ return y.id==="nc" && y.v===x; }) && !C.some(function(y){ return y.id==="c"; }); })); if(cc) d.c = cc; }
+    if(!ok(d) && !keys[key(d)]){ keys[key(d)] = 1; opts.push(d); } }
+  opts = shuffle(opts); var at = opts.indexOf(t); G.qs.clue = at;
+  var q = "Tito's clue cards! Which bug do the clues describe?"; Q.ask(q, "Check every clue.", q+" "+C.map(function(c){ return c.say; }).join(" "));
+  var card = el("div", "o5-clues", '<span class="o5-glass"></span><ol>'+C.map(function(c){ return '<li>'+esc(c.say)+'</li>'; }).join("")+'</ol>'); sc.el.appendChild(card);
+  var row = el("div", "o5-row low"); sc.el.appendChild(row);
+  var nodes = opts.map(function(x, i){ var d = bugBtn("o5-opt", x, i); row.appendChild(d);
+    d.addEventListener("click", function(){ if(!G || G.locked) return; if(i===at){ d.classList.add("got"); return Q.win(d, 600); } missOnce(); no(d);
+      var bad = C.filter(function(c){ return !passes(c, x, t); })[0]; bubble(bad ? "Check the clue \""+bad.say+"\" That bug doesn't match it." : "Check every clue again."); }); return d; });
+  Q.hints("Read one clue at a time and cross out the bugs that don't match.", function(){ return [nodes[at]]; });
+}
+/* ---------- 6. spot the differences ---------- */
+var SPOTS = [[14,26],[38,18],[64,28],[86,20],[22,66],[50,56],[78,68],[90,46]];
+function diffM(sc, s){
+  var n = +s.a[0] || 1, m = G.band===1 ? 5 : G.band===2 ? 6 : 8, pos = shuffle(SPOTS.slice()).slice(0, m), L = [], R = [], K = pool();
+  for(var i=0;i<m;i++){ var b = mk(K[i % K.length], pick(CN), 2); L.push(b); R.push(b); }
+  var ch = shuffle(pos.map(function(_, i){ return i; })).slice(0, n), what = {};
+  ch.forEach(function(i){ var b = L[i], how = pick(G.band===1 ? ["c","k"] : ["c","k","z","s"].filter(function(h){ return h!=="s" || SPOTTY[b.k]; })), d = mk(b.k, b.c, b.s, b.z);
+    if(how==="c") d.c = pick(CN.filter(function(x){ return x!==b.c; })); else if(how==="k"){ var nk = pick(KINDS.filter(function(x){ return x!==b.k && K.indexOf(x)>=0; })); d = mk(nk, b.c, 2, b.z); } else if(how==="z") d.z = 1; else d.s = b.s ? 0 : 3; R[i] = d; what[i] = how; });
+  var q = n===1 ? "One bug changed in the second picture. Find it!" : "Find the "+n+" changes in the second picture!"; Q.ask(q, "Look at one spot in the first picture, then the same spot in the second.", q);
+  var wrap = el("div", "o5-pics"), pl = el("div", "o5-pane"), pr = el("div", "o5-pane r"); wrap.appendChild(pl); wrap.appendChild(pr); sc.el.appendChild(wrap); var left = n;
+  pos.forEach(function(p, i){ var a = el("div", "o5-pb", bugSVG(L[i])); a.className += L[i].z ? " big" : ""; a.style.left = p[0]+"%"; a.style.top = p[1]+"%"; pl.appendChild(a);
+    var d = thing("o5-dif"+(R[i].z ? " big" : ""), bugSVG(R[i]), name(R[i])); d.dataset.ok = ch.indexOf(i)>=0 ? "1" : ""; d.style.left = p[0]+"%"; d.style.top = p[1]+"%"; pr.appendChild(d);
+    d.addEventListener("click", function(){ if(!G || G.locked || d.classList.contains("got")) return; if(d.dataset.ok){ d.classList.add("got"); a.classList.add("got"); try{ sfx.tap(3); }catch(e){}
+        var w = what[i]; Q.talk(w==="c" ? "It changed color!" : w==="k" ? "It turned into "+A(R[i].k)+"!" : w==="z" ? "It got bigger!" : "Its spots changed!"); left--; if(!left) later(function(){ Q.win(pr, 500); }, 500); return; }
+      missOnce(); no(d); a.classList.add("o5-peek"); setTimeout(function(){ a.classList.remove("o5-peek"); }, 1200); bubble("That bug looks the same in both pictures."); }); });
+  Q.hints("Look at one bug at a time in both pictures.", function(){ return [].slice.call(pr.querySelectorAll(".o5-dif")).filter(function(d){ return d.dataset.ok && !d.classList.contains("got"); }).slice(0, 1); });
+}
+/* ---------- 7. who flew away? ---------- */
+function goneM(sc, s){
+  var n = +s.a[0] || 3, ks = shuffle(pool().slice()), list = [], used = {};
+  for(var i=0;i<n;i++){ var k = ks[i % ks.length], b = mk(k, pick(CN), SPOTTY[k] ? 2 : 0); if(used[key(b)]){ b.c = CN[(CN.indexOf(b.c)+1) % CN.length]; } used[key(b)] = 1; list.push(b); }
+  var gi = rand(0, n-1), gone = list[gi], show = G.band===1 ? 4200 : G.band===2 ? 3600 : 3000;
+  var q = "Look closely and remember every bug! Then one will fly away."; Q.ask(q, "Say their names to help you remember.", q);
+  var b = bed(sc, "n"+n+" top leaves"), cells = list.map(function(x, i){ var f = el("div", "o5-flower"); f.appendChild(bugBtn("o5-bug still", x, i)); b.appendChild(f); return f; });
+  var me = G; G.qs.gone = -1;
+  later(function(){ b.classList.add("o5-cover"); say("Close your eyes!"); later(function(){ var f = cells[gi]; f.classList.add("o5-flew"); f.innerHTML = ""; later(function(){ b.classList.remove("o5-cover");
+    var opts = [gone], ky = {}; ky[key(gone)] = 1; var others = list.filter(function(x, i){ return i!==gi; }); var stay = pick(others); opts.push(stay); ky[key(stay)] = 1; var tries = 0;
+    while(opts.length<(G.band===1 ? 3 : 4) && tries++<100){ var o = rbug(); if(!ky[key(o)] && !list.some(function(x){ return key(x)===key(o); })){ ky[key(o)] = 1; opts.push(o); } }
+    opts = shuffle(opts); var at = opts.indexOf(gone); G.qs.gone = at; var q2 = "Who flew away?"; Q.ask(q2, "One flower is empty now. Who was sitting there?", q2);
+    var row = el("div", "o5-row low"); sc.el.appendChild(row);
+    var nodes = opts.map(function(x, i){ var d = bugBtn("o5-opt", x, i); row.appendChild(d);
+      d.addEventListener("click", function(){ if(!G || G.locked) return; if(i===at){ d.classList.add("got"); var f = cells[gi]; f.classList.remove("o5-flew"); f.appendChild(bugBtn("o5-bug still back", gone, 0)); return Q.win(f, 700); }
+        missOnce(); no(d); bubble(key(x)===key(stay) ? "That bug is still here on a flower!" : "Hmm, that bug wasn't in the garden."); }); return d; });
+    Q.hints("Look at the empty flower. Which bug is missing from the garden?", function(){ return [nodes[at]]; }); }, 900); }, 700); }, show);
+  Q.hints("Remember every bug.", function(){ return []; });
+}
+/* ---------- 8. find the twins ---------- */
+function twinsM(sc, s){
+  var n = +s.a[0] || 3, K = pool(), k = pick(K), t = mk(k, pick(CN), SPOTTY[k] ? 2 : 0, 0), list = [t, t], keys = {}; keys[key(t)] = 1; var tries = 0;
+  while(list.length<n && tries++<200){ var how = pick(["c","c","k","s","z"]), d = mk(t.k, t.c, t.s, t.z);
+    if(how==="c") d.c = pick(CN.filter(function(x){ return x!==t.c; })); else if(how==="k"){ var nk = pick(K.filter(function(x){ return x!==t.k; })); d = mk(nk, t.c, t.s, 0); } else if(how==="s"){ if(!SPOTTY[t.k] || G.band===1) continue; d.s = t.s===2 ? pick([1, 3]) : 2; } else { if(G.band===1) continue; d.z = 1; }
+    if(!keys[key(d)]){ keys[key(d)] = 1; list.push(d); } }
+  var ord = shuffle(list.map(function(_, i){ return i; })), left = 2, first = null;
+  var q = "Two bugs are twins: exactly the same! Find them both."; Q.ask(q, "Check the color, the spots and the size.", q);
+  var b = bed(sc, "n"+n), nodes = ord.map(function(j, i){ var x = list[j], d = bugBtn("o5-bug", x, i); d.dataset.ok = j<2 ? "1" : ""; var f = el("div", "o5-flower"); f.appendChild(d); b.appendChild(f);
+    d.addEventListener("click", function(){ if(!G || G.locked || d.classList.contains("got")) return; if(d.dataset.ok){ d.classList.add("got"); try{ sfx.tap(3); }catch(e){} left--; if(!left){ Q.talk("Twins! Same bug, same color, same spots, same size."); later(function(){ Q.win(b, 500); }, 400); } return; }
+      missOnce(); no(d); var diff = x.c!==t.c ? "Its color is different." : x.k!==t.k ? "It's a different kind of bug." : x.s!==t.s ? "Count its spots." : "Its size is different."; bubble("Close, but not a twin. "+diff); }); return d; });
+  Q.hints("Find one bug, then look for its copy.", function(){ return nodes.filter(function(d){ return d.dataset.ok && !d.classList.contains("got"); }).slice(0, 1); });
+}
+/* ---------- 9. two hoops (Venn) ---------- */
+function vennM(sc, s){
+  var n = +s.a[0] || 6, c0 = pick(["red","blue","yellow","green"]), useFly = Math.random()<.5;
+  var A1 = {t:c0, f:function(b){ return b.c===c0; }, l:'<i class="o5-dot" style="background:'+COL[c0]+'"></i>'+c0}, B1 = useFly ? {f:function(b){ return !!FLY[b.k]; }, l:'<i class="o5-ic fly"></i>can fly'} : {f:function(b){ return b.s>0; }, l:'<i class="o5-ic s"></i>has spots'};
+  function kOf(b){ var a = A1.f(b), bb = B1.f(b); return a && bb ? "ab" : a ? "a" : bb ? "b" : "out"; }
+  var need = ["ab","a","b","out"], items = [], tries = 0;
+  while(items.length<n && tries++<400){ var want = need[items.length % 4], k = useFly ? pick(KINDS) : pick(["ladybug","beetle","butterfly"]), b = mk(k, (want==="ab" || want==="a") ? c0 : pick(CN.filter(function(x){ return x!==c0; })), useFly ? (SPOTTY[k] ? 2 : 0) : ((want==="ab" || want==="b") ? pick([1, 2, 3]) : 0));
+    if(kOf(b)===want) items.push(b); }
+  var q = "Two hoops! Is the bug "+c0+"? "+(useFly ? "Can it fly?" : "Does it have spots?")+" Both? Then it goes in the middle."; Q.ask(q, "Bugs that are neither go on the grass.", q);
+  var box = el("div", "o5-venn", '<div class="o5-hoop a"><span>'+A1.l+'</span></div><div class="o5-hoop b"><span>'+B1.l+'</span></div>'); sc.el.appendChild(box);
+  var Z = [["a","only "+c0], ["ab","both"], ["b", useFly ? "only flying" : "only spots"], ["out","neither"]], zs = Z.map(function(z){ var d = el("div", "o5-zone "+z[0], '<i>'+z[1]+'</i><div class="o5-zin"></div>'); d.dataset.k = z[0]; box.appendChild(d); Q.target(d); return d; });
+  var tr = tray(sc), left = items.length;
+  shuffle(items).forEach(function(x, i){ var c = bugBtn("o5-card", x, i); c.dataset.k = kOf(x); tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return zs; }, drop:function(t){ if(t.dataset.k!==c.dataset.k){ missOnce(); var a = A1.f(x), bb = B1.f(x); bubble("This bug is "+(a ? "" : "not ")+c0+", and it "+(useFly ? (bb ? "can fly" : "can't fly") : (bb ? "has spots" : "has no spots"))+"."); return false; }
+      c.style.transform = ""; c.__off = true; $(".o5-zin", t).appendChild(c); c.classList.add("o5-in"); left--; if(!left) later(function(){ Q.win(box, 500); }, 300); return true; }}); });
+  Q.hints("Ask two questions about each bug.", function(){ return [tr.firstChild]; }, function(){ return tr.firstChild; }, function(){ var c = tr.firstChild; return c && zs.filter(function(z){ return z.dataset.k===c.dataset.k; })[0]; });
+}
+
+var P1 = [
+ ["Flower Bed","Spot the odd color","odd:c:3 odd:c:3 odd:c:3 odd:c:3 odd:c:3"],
+ ["Bug Houses","Sort by color","sort:c:4 sort:c:4 sort:c:4 sort:c:4 sort:c:4"],
+ ["Big and Small","Spot the odd size","odd:z:3 odd:z:3 odd:z:3 odd:z:3 odd:z:3"],
+ ["Who Flew Away?","Remember the bugs","gone:2 gone:2 gone:3 gone:2 gone:3"],
+ ["Odd Bug","A different bug","odd:k:3 odd:k:3 odd:k:3 odd:k:3 odd:k:3"],
+ ["Twins","Find the twins","twins:3 twins:3 twins:3 twins:3 twins:3"],
+ ["Spot Check","Spots or no spots","odd:s:3 odd:s:3 odd:s:3 odd:s:3 odd:s:3"],
+ ["Bug Houses","Sort by kind","sort:k:4 sort:k:4 sort:k:4 sort:k:4 sort:k:4"],
+ ["Two Pictures","What changed?","diff:1 diff:1 diff:1 diff:1 diff:1"],
+ ["Garden Case","Big Mission","odd:c:4 twins:3 gone:3 sort:c:4 diff:1"],
+ ["Pond Edge","Four bugs now","odd:c:4 odd:k:4 odd:c:4 odd:k:4 odd:c:4"],
+ ["Big and Small","Sort by size","sort:z:4 sort:z:4 sort:z:4 sort:z:4 sort:z:4"],
+ ["Who Flew Away?","Three bugs","gone:3 gone:3 gone:3 gone:3 gone:3"],
+ ["Twins","Four bugs","twins:4 twins:4 twins:4 twins:4 twins:4"],
+ ["Mixed Clues","Color or size?","odd:z:4 odd:c:4 odd:z:4 odd:k:4 odd:c:4"],
+ ["Bug Houses","Kinds of bugs","sort:k:6 sort:k:6 sort:k:6 sort:k:6 sort:k:6"],
+ ["Two Pictures","Find the change","diff:1 diff:1 diff:1 diff:1 diff:1"],
+ ["Spot Check","Spots or no spots","sort:s:4 sort:s:4 sort:s:4 sort:s:4 sort:s:4"],
+ ["Odd Bug","Spot it fast","odd:k:4 odd:s:4 odd:c:4 odd:z:4 odd:k:4"],
+ ["Pond Case","Big Mission","sort:k:6 twins:4 gone:3 odd:z:4 diff:1"],
+ ["Moonlit Garden","Five bugs","odd:c:5 odd:k:5 odd:z:5 odd:c:5 odd:k:5"],
+ ["Who Flew Away?","Four bugs","gone:4 gone:4 gone:4 gone:4 gone:4"],
+ ["Two Pictures","Two changes","diff:2 diff:2 diff:2 diff:2 diff:2"],
+ ["Twins","Five bugs","twins:5 twins:5 twins:5 twins:5 twins:5"],
+ ["Bug Houses","Big and small","sort:z:6 sort:z:6 sort:z:6 sort:z:6 sort:z:6"],
+ ["Spot Check","Count to spot","odd:s:4 odd:s:4 odd:s:4 odd:s:4 odd:s:4"],
+ ["Bug Houses","Colors mixed","sort:c:6 sort:c:6 sort:c:6 sort:c:6 sort:c:6"],
+ ["Mixed Clues","Anything goes","odd:k:5 odd:z:5 odd:s:4 odd:c:5 odd:k:5"],
+ ["Fireflies","Remember all","gone:4 twins:5 gone:4 twins:5 gone:4"],
+ ["Grand Case","Big Mission: everything!","diff:2 gone:4 twins:5 sort:k:6 odd:c:5"]];
+var P2 = [
+ ["Flower Bed","Spot the odd bug","odd:k:4 odd:c:4 odd:z:4 odd:k:4 odd:c:4"],
+ ["Why?","Say why it's different","why:4 why:4 why:4 why:4 why:4"],
+ ["Bug Houses","Sort by kind","sort:k:6 sort:k:6 sort:k:6 sort:k:6 sort:k:6"],
+ ["Spot Count","Count the spots","odd:s:4 odd:s:4 odd:s:4 odd:s:4 odd:s:4"],
+ ["Tito's Jar","Guess the rule","rule:3 rule:3 rule:3 rule:3 rule:3"],
+ ["Who Flew Away?","Remember four","gone:4 gone:4 gone:4 gone:4 gone:4"],
+ ["Twins","Exactly the same","twins:4 twins:4 twins:4 twins:4 twins:4"],
+ ["Clue Cards","Two clues","clue:3 clue:3 clue:3 clue:3 clue:3"],
+ ["Two Pictures","Find two changes","diff:2 diff:2 diff:2 diff:2 diff:2"],
+ ["Garden Case","Big Mission","why:4 rule:3 clue:3 twins:4 diff:2"],
+ ["Pond Edge","Five bugs","odd:k:5 odd:s:5 odd:z:5 odd:c:5 odd:s:5"],
+ ["Bug Houses","Spots or not","sort:s:6 sort:s:6 sort:s:6 sort:s:6 sort:s:6"],
+ ["Tito's Jar","Trickier rules","rule:4 rule:4 rule:4 rule:4 rule:4"],
+ ["Why?","Five bugs","why:5 why:5 why:5 why:5 why:5"],
+ ["Clue Cards","Four suspects","clue:4 clue:4 clue:4 clue:4 clue:4"],
+ ["Who Flew Away?","Five bugs","gone:5 gone:5 gone:5 gone:5 gone:5"],
+ ["Bug Houses","Three houses","sort:k:6 sort:k:6 sort:k:6 sort:k:6 sort:k:6"],
+ ["Twins","Five bugs","twins:5 twins:5 twins:5 twins:5 twins:5"],
+ ["Two Pictures","Two changes","diff:2 diff:2 diff:2 diff:2 diff:2"],
+ ["Pond Case","Big Mission","clue:4 why:5 rule:4 gone:5 sort:s:6"],
+ ["Moonlit Garden","Six bugs","odd:s:6 odd:k:6 odd:z:6 odd:c:6 odd:s:6"],
+ ["Bug Houses","Big and small","sort:z:6 sort:z:6 sort:z:6 sort:z:6 sort:z:6"],
+ ["Tito's Jar","Four suspects","rule:4 rule:4 rule:4 rule:4 rule:4"],
+ ["Two Pictures","Three changes","diff:3 diff:3 diff:3 diff:3 diff:3"],
+ ["Clue Cards","Tricky clues","clue:4 clue:4 clue:4 clue:4 clue:4"],
+ ["Twins","Six bugs","twins:6 twins:6 twins:6 twins:6 twins:6"],
+ ["Why?","Six bugs","why:6 why:6 why:6 why:6 why:6"],
+ ["Who Flew Away?","Six bugs","gone:6 gone:6 gone:6 gone:6 gone:6"],
+ ["Fireflies","Mixed cases","rule:4 clue:4 twins:6 why:6 diff:3"],
+ ["Grand Case","Big Mission: everything!","diff:3 gone:6 rule:4 clue:4 sort:k:6"]];
+var P3 = [
+ ["Flower Bed","Can it fly?","odd:fly:4 odd:fly:4 odd:fly:4 odd:fly:4 odd:fly:4"],
+ ["Tito's Jar","Guess the rule","rule:4 rule:4 rule:4 rule:4 rule:4"],
+ ["Bug Houses","Fly or crawl","sort:fly:6 sort:fly:6 sort:fly:6 sort:fly:6 sort:fly:6"],
+ ["Clue Cards","Three clues","clue:4 clue:4 clue:4 clue:4 clue:4"],
+ ["Six Legs","Insect or not?","odd:legs:4 odd:legs:4 odd:legs:4 odd:legs:4 odd:legs:4"],
+ ["Why?","Say why","why:5 why:5 why:5 why:5 why:5"],
+ ["Two Hoops","Sort in two hoops","venn:4 venn:4 venn:4 venn:4 venn:4"],
+ ["Two Pictures","Three changes","diff:3 diff:3 diff:3 diff:3 diff:3"],
+ ["Odd One Out","Groups","odd:grp:4 odd:grp:4 odd:grp:4 odd:grp:4 odd:grp:4"],
+ ["Garden Case","Big Mission","odd:fly:4 rule:4 clue:4 venn:4 diff:3"],
+ ["Pond Edge","Five suspects","odd:fly:5 odd:legs:5 odd:grp:5 odd:fly:5 odd:legs:5"],
+ ["Who Flew Away?","Remember six","gone:6 gone:6 gone:6 gone:6 gone:6"],
+ ["Big Tidy-Up","Animals, food, things","sort:grp:6 sort:grp:6 sort:grp:6 sort:grp:6 sort:grp:6"],
+ ["Tito's Jar","Five suspects","rule:5 rule:5 rule:5 rule:5 rule:5"],
+ ["Two Hoops","Six bugs","venn:6 venn:6 venn:6 venn:6 venn:6"],
+ ["Clue Cards","Five suspects","clue:5 clue:5 clue:5 clue:5 clue:5"],
+ ["Twins","Six bugs","twins:6 twins:6 twins:6 twins:6 twins:6"],
+ ["Why?","Six bugs","why:6 why:6 why:6 why:6 why:6"],
+ ["Two Pictures","Three changes","diff:3 diff:3 diff:3 diff:3 diff:3"],
+ ["Pond Case","Big Mission","venn:6 clue:5 rule:5 odd:legs:5 gone:6"],
+ ["Moonlit Garden","Hidden rules","odd:fly:6 odd:legs:6 odd:grp:6 odd:legs:6 odd:fly:6"],
+ ["Bug Houses","Spots or not","sort:s:8 sort:s:8 sort:s:8 sort:s:8 sort:s:8"],
+ ["Tito's Jar","Six suspects","rule:6 rule:6 rule:6 rule:6 rule:6"],
+ ["Two Hoops","Eight bugs","venn:8 venn:8 venn:8 venn:8 venn:8"],
+ ["Two Pictures","Four changes","diff:4 diff:4 diff:4 diff:4 diff:4"],
+ ["Clue Cards","Six suspects","clue:6 clue:6 clue:6 clue:6 clue:6"],
+ ["Big Tidy-Up","Six things","sort:grp:6 sort:fly:8 sort:grp:6 sort:fly:8 sort:grp:6"],
+ ["Who Flew Away?","Seven bugs","gone:7 gone:7 gone:7 gone:7 gone:7"],
+ ["Fireflies","Tricky cases","twins:7 why:6 odd:grp:6 rule:6 clue:6"],
+ ["Grand Case","Big Mission: everything!","venn:8 diff:4 rule:6 clue:6 odd:legs:6"]];
+
+Q.reg("odd", {bands:[1,2,3], pal:"tito", plan:{1:P1, 2:P2, 3:P3},
+  tag:function(s){ return s.m==="gone" ? "logic.memory" : s.m==="sort" || s.m==="venn" ? "logic.sorting" : s.m==="diff" || s.m==="twins" ? "logic.visual" : "logic.odd"; },
+  env:[{id:"bed", name:"Flower Bed", icon:"🌷", far:'<i class="o5-fl a q-tapme"></i><i class="o5-fl b q-tapme"></i><i class="o5-fl c q-tapme"></i><i class="o5-sunb q-tapme"></i>', decor:'<i class="o5-tuft"></i>'},
+       {id:"pond", name:"Pond Edge", icon:"🐸", far:'<i class="o5-water q-tapme"></i><i class="o5-reed a q-tapme"></i><i class="o5-reed b q-tapme"></i>', decor:'<i class="o5-tuft"></i>'},
+       {id:"moon", name:"Moonlit Garden", icon:"🌙", far:'<i class="o5-moon q-tapme"></i><i class="o5-ff a"></i><i class="o5-ff b"></i><i class="o5-ff c"></i><i class="o5-ff d"></i>', decor:'<i class="o5-tuft"></i>'}],
+  unlocks:[{at:3, name:"a magnifying glass", x:90, y:40, svg:'<svg viewBox="0 0 64 64"><circle cx="26" cy="26" r="17" fill="#BFE8FF" stroke="#8C5A3C" stroke-width="6"/><path d="M38 38l18 18" stroke="#8C5A3C" stroke-width="8" stroke-linecap="round"/></svg>'},
+           {at:6, name:"a detective hat", x:84, y:30, svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="46" rx="28" ry="8" fill="#8C6A4A"/><path d="M14 46q2-26 18-26t18 26z" fill="#A9845E"/><rect x="15" y="38" width="34" height="6" fill="#5A3E2A"/></svg>'},
+           {at:10, name:"a bug jar", x:94, y:42, svg:'<svg viewBox="0 0 64 64"><rect x="18" y="6" width="28" height="8" rx="3" fill="#E7466B"/><rect x="12" y="14" width="40" height="44" rx="10" fill="#DFF3FF" stroke="#7FB8D9" stroke-width="3"/><circle cx="32" cy="36" r="8" fill="#E7466B"/><circle cx="32" cy="27" r="4" fill="#173B40"/></svg>'},
+           {at:15, name:"a firefly lantern", x:88, y:36, svg:'<svg viewBox="0 0 64 64"><path d="M24 8h16M32 8v6" stroke="#5A3E2A" stroke-width="4"/><rect x="16" y="14" width="32" height="42" rx="8" fill="#2A3F48"/><circle cx="26" cy="30" r="5" fill="#FFF27A"/><circle cx="38" cy="40" r="5" fill="#FFF27A"/><circle cx="30" cy="46" r="3" fill="#FFF27A"/></svg>'}],
+  hide:[[6, 24], [92, 22], [74, 8], [30, 6], [94, 52], [3, 50]],
+  mech:{odd:oddM, why:whyM, sort:sortM, rule:ruleM, clue:clueM, diff:diffM, gone:goneM, twins:twinsM, venn:vennM}});
+/* desc */ try{ var gdD = typeof gameById==="function" && gameById("odd"); if(gdD) gdD.about = "Tito's Bug Detectives: spot the bug that doesn't belong, say why, guess the secret rule of Tito's jar, solve clue cards, spot the differences and remember who flew away."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.odd){ ["Odd color, size or bug, twins, who flew away","Say why, clue cards, Tito's secret jar rules","Can it fly? 6 legs? Two hoops and tricky clues"].forEach(function(t, i){ AGE_TXT.odd[i] = t; }); } }catch(e){}
+})();
+/* v155 end */
+/* v156 start */
+/* v156: Shadow Match as "Coco's Shadow Theatre" (owner 2026-12-12, every game its own identity). Ages 2-3, 4-5, 6-7.
+   Coco the bunny puts on shadow shows. Chapters: Puppet Stage (levels 1-10), Campfire Night (11-20), Sundial Park (21-30).
+   Mechanics: put each picture on its shadow (flipped and turned at 6-7), whose shadow is this, the flashlight hunt in the
+   dark, shadow jigsaw, shadow memory, the turned shadow, and shadow science: where does the shadow fall when the sun is
+   on one side, long or short shadows, and a big or small shadow when the light comes closer.
+   Mistakes teach: Coco points at ears, legs and tails, or at where the light comes from. */
+(function(){
+var Q = window.__q140; if(!Q || !ENGINES.shadow) return;
+function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
+function thing(cls, html, label){ var b = el("button", "s6-it "+cls, html); b.type = "button"; if(label!=null){ b.setAttribute("aria-label", String(label)); } return b; }
+function missOnce(){ if(G.qs.keep.m156===G.round) return; G.qs.keep.m156 = G.round; Q.miss(null); }
+function bubble(t){ Q.mood("think"); Q.talk(t); }
+function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
+function tray(sc){ var t = el("div", "s6-tray"); sc.el.appendChild(t); return t; }
+function fresh(key, list, n){ var u = G.qs.keep["f156"+key] = G.qs.keep["f156"+key] || []; var l = list.filter(function(x){ return u.indexOf(x)<0; }); if(l.length<n){ u.length = 0; l = list.slice(); } var out = shuffle(l).slice(0, n); out.forEach(function(x){ u.push(x); }); return out; }
+function picOf(w){ try{ var h = window.__v74 && __v74.pic(w); if(h) return h.replace("<svg", '<svg aria-hidden="true"'); }catch(e){} try{ if(window.__v48 && __v48.azSVG && __v48.LIST.indexOf(w)>=0) return __v48.azSVG(w); }catch(e){} return ""; }
+var EASY = ["cow","duck","fish","banana","star","flower","apple","cat","ball","pear"];
+var MORE = ["pig","dog","sheep","lion","elephant","giraffe","rabbit","horse","monkey","penguin","owl","whale","frog","carrot","grapes","pineapple","kite","umbrella","key","spoon","boat","leaf","tree","butterfly","snowman","turtle","camel","kangaroo","crocodile"];
+var SIMILAR = [["apple","peach","orange","ball","lemon","pear"],["cat","dog","fox","rabbit"],["pig","sheep","cow","horse"],["lion","tiger","monkey"],["giraffe","camel","kangaroo","horse"],["duck","penguin","owl"],["whale","fish","turtle"]];
+function words(){ var l = (G.band===1 ? EASY : EASY.concat(MORE)).filter(function(w){ return picOf(w); }); return l; }
+function clash(a, list){ return list.indexOf(a)>=0 || SIMILAR.some(function(g){ return g.indexOf(a)>=0 && list.some(function(b){ return b!==a && g.indexOf(b)>=0; }); }); }
+function apart(n, avoid){ var out = [], all = shuffle(words()); avoid = avoid || []; all.forEach(function(w){ if(out.length<n && !clash(w, out) && avoid.indexOf(w)<0) out.push(w); }); return out; }
+function lookalikes(t, n){ var g = SIMILAR.filter(function(x){ return x.indexOf(t)>=0; })[0] || [], ws = words(), l = shuffle(g.filter(function(w){ return w!==t && ws.indexOf(w)>=0; })); if(l.length<n) l = l.concat(apart(n, [t].concat(l))); return l.slice(0, n); }
+function A(w){ return /^[aeiou]/.test(w) ? "an "+w : "a "+w; }
+function tf(){ return G.band===3 ? "scaleX("+pick([1, -1])+") rotate("+pick([-30, 25, 90, 180, -90, 0])+"deg)" : G.band===2 && Math.random()<.4 ? "scaleX(-1)" : "none"; }
+function shade(w, t){ return '<span class="s6-sil" style="transform:'+(t||"none")+'">'+picOf(w)+'</span>'; }
+function color(w){ return '<span class="s6-col">'+picOf(w)+'</span>'; }
+
+/* ---------- 1. picture on its shadow ---------- */
+function matchM(sc, s){
+  var n = +s.a[0] || 2, mode = s.a[1] || "", ws = apart(n), extra = G.band>1 ? apart(1, ws).filter(function(w){ return !clash(w, ws); }) : [];
+  var q = "Put each picture on its shadow!"; Q.ask(q, mode ? "Some shadows are flipped or turned around!" : "Look at the outline: ears, legs, tails.", q);
+  var wall = el("div", "s6-wall n"+n); sc.el.appendChild(wall);
+  var slots = shuffle(ws).map(function(w){ var t = mode==="turn" ? "scaleX("+pick([1, -1])+") rotate("+pick([90, 180, -90, 45])+"deg)" : mode==="flip" ? "scaleX(-1)" : tf(); var d = el("div", "s6-sh", shade(w, t)); d.dataset.k = w; d.__t = t; wall.appendChild(d); Q.target(d); return d; });
+  var tr = tray(sc), left = n;
+  shuffle(ws.concat(extra)).forEach(function(w, i){ var c = thing("s6-card", color(w), w); c.dataset.k = w; c.style.animationDelay = i*0.07+"s"; tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return slots.filter(function(x){ return !x.classList.contains("full"); }); }, drop:function(t){ if(t.dataset.k!==w){ missOnce(); bubble(ws.indexOf(w)<0 ? "The "+w+" has no shadow here. It's a trick!" : "The "+w+" doesn't fit that shadow. Look at its outline."); return false; }
+      c.__off = true; c.remove(); t.innerHTML = '<span class="s6-col lit" style="transform:'+t.__t+'">'+picOf(w)+'</span>'; t.classList.add("full", "s6-pop"); say(w); left--; if(!left) later(function(){ wall.classList.add("s6-yay"); Q.win(wall, 500); }, 300); return true; }}); });
+  Q.hints("Find a shadow with the same shape.", function(){ var s0 = slots.filter(function(x){ return !x.classList.contains("full"); })[0]; return s0 ? [s0] : []; }, function(){ var s0 = slots.filter(function(x){ return !x.classList.contains("full"); })[0]; return s0 && [].slice.call(tr.children).filter(function(c){ return c.dataset.k===s0.dataset.k; })[0]; }, function(){ return slots.filter(function(x){ return !x.classList.contains("full"); })[0]; });
+}
+/* ---------- 2. whose shadow? ---------- */
+function whoseM(sc, s){
+  var k = +s.a[0] || 2, t = fresh("wh", words(), 1)[0], list = shuffle([t].concat(G.band===1 ? apart(k-1, [t]).filter(function(w){ return !clash(w, [t]); }).slice(0, k-1) : lookalikes(t, k-1))), right = list.indexOf(t); G.qs.whose = right;
+  var q = "Whose shadow is on Coco's stage?"; Q.ask(q, "Look at the shape of the head, legs and tail.", q);
+  var big = el("div", "s6-screen", '<span class="s6-beam"></span>'+shade(t, G.band===3 ? pick(["scaleX(-1)", "rotate(20deg)", "rotate(-20deg)", "none"]) : "none")); sc.el.appendChild(big);
+  var row = el("div", "s6-row"); sc.el.appendChild(row);
+  var nodes = list.map(function(w, i){ var b = thing("s6-opt", color(w)+'<b>'+esc(w)+'</b>', w); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say(w); if(i===right){ b.classList.add("got"); big.classList.add("lit"); $(".s6-sil", big).classList.add("lit"); return Q.win(big, 700); }
+      missOnce(); no(b); bubble("Hmm, "+A(w)+" has a different outline. Look at the shadow again."); }); return b; });
+  Q.hints("Trace the outline with your finger.", function(){ return [nodes[right]]; });
+}
+/* ---------- 3. flashlight hunt ---------- */
+function torchM(sc, s){
+  var m = +s.a[0] || 3, ws = apart(m), t = ws[0], R = G.band===1 ? 150 : G.band===2 ? 115 : 90;
+  var q = "It's dark! Shine the flashlight and find the "+t+"'s shadow."; Q.ask(q, "Move your finger to move the light.", q);
+  var stage = el("div", "s6-stage"); sc.el.appendChild(stage);
+  var want = el("div", "s6-want", color(t)+'<b>'+esc(t)+'</b>'); sc.el.appendChild(want);
+  var spots = shuffle([[14,22],[38,60],[62,24],[86,58],[26,40],[74,40],[50,18],[50,70]]).slice(0, m);
+  var nodes = ws.map(function(w, i){ var d = thing("s6-hid", shade(w, G.band===3 ? pick(["scaleX(-1)", "none", "rotate(15deg)"]) : "none"), "a shadow"); d.dataset.ok = w===t ? "1" : ""; d.style.left = spots[i][0]+"%"; d.style.top = spots[i][1]+"%"; stage.appendChild(d);
+    d.addEventListener("click", function(){ if(!G || G.locked) return; if(w===t){ d.classList.add("got"); $(".s6-sil", d).classList.add("lit"); dark.classList.add("off"); say(w); return Q.win(d, 700); } missOnce(); no(d); say(w); bubble("That's the "+w+"'s shadow. Keep looking for the "+t+"!"); }); return d; });
+  var dark = el("div", "s6-dark"); stage.appendChild(dark); dark.style.setProperty("--r", R+"px");
+  function mv(e){ var r = stage.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; if(!p) return; dark.style.setProperty("--x", (p.clientX - r.left)+"px"); dark.style.setProperty("--y", (p.clientY - r.top)+"px"); }
+  stage.addEventListener("pointermove", mv); stage.addEventListener("pointerdown", mv);
+  later(function(){ var r = stage.getBoundingClientRect(); dark.style.setProperty("--x", r.width/2+"px"); dark.style.setProperty("--y", r.height/2+"px"); }, 50);
+  Q.hints("Sweep the light slowly from side to side.", function(){ return [nodes[0]]; });
+}
+/* ---------- 4. shadow jigsaw ---------- */
+function partsM(sc, s){
+  var n = +s.a[0] || 2, w = fresh("pa", words(), 1)[0], W = Math.min(170, Math.round(window.innerWidth*0.19)), H = W, P;
+  if(n===2) P = [[0,0,1,.5],[0,.5,1,.5]]; else if(n===3) P = [[0,0,1,1/3],[0,1/3,1,1/3],[0,2/3,1,1/3]]; else P = [[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]];
+  var q = "Coco's shadow broke into "+n+" pieces! Put the "+w+" back together."; Q.ask(q, "Match the edges of each piece.", q);
+  var frame = el("div", "s6-frame", '<span class="s6-ghost">'+picOf(w)+'</span>'); frame.style.width = W+"px"; frame.style.height = H+"px"; sc.el.appendChild(frame);
+  function piece(p){ return '<span class="s6-sil" style="position:absolute;width:'+W+'px;height:'+H+'px;left:'+(-p[0]*W)+'px;top:'+(-p[1]*H)+'px">'+picOf(w)+'</span>'; }
+  var slots = P.map(function(p, i){ var d = el("div", "s6-pz"); d.dataset.k = String(i); d.style.left = p[0]*W+"px"; d.style.top = p[1]*H+"px"; d.style.width = p[2]*W+"px"; d.style.height = p[3]*H+"px"; frame.appendChild(d); Q.target(d); return d; });
+  var tr = tray(sc), left = n;
+  shuffle(P.map(function(p, i){ return i; })).forEach(function(i){ var p = P[i], c = thing("s6-pc", piece(p), "a piece of the "+w+" shadow"); c.dataset.k = String(i); c.style.width = p[2]*W+"px"; c.style.height = p[3]*H+"px"; tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return slots.filter(function(x){ return !x.classList.contains("full"); }); }, drop:function(t){ if(t.dataset.k!==c.dataset.k){ missOnce(); bubble(n===2 ? "That piece goes on the other half. Is it the top or the bottom?" : "Not there. Look at the edges: do they join up?"); return false; }
+      c.__off = true; c.style.transform = ""; t.appendChild(c); c.classList.add("s6-in"); t.classList.add("full"); left--; if(!left) later(function(){ frame.classList.add("done"); say(w); Q.win(frame, 600); }, 300); return true; }}); });
+  Q.hints("Start with the top piece.", function(){ return slots.filter(function(x){ return !x.classList.contains("full"); }).slice(0, 1); });
+}
+/* ---------- 5. shadow memory ---------- */
+function memM(sc, s){
+  var n = +s.a[0] || 2, ws = apart(n), cards = [];
+  ws.forEach(function(w){ cards.push({w:w, sh:0}); cards.push({w:w, sh:1}); }); cards = shuffle(cards);
+  var q = "Shadow memory! Find each picture and its shadow."; Q.ask(q, "Turn over two cards. Remember where things are!", q);
+  var grid = el("div", "s6-mem n"+cards.length); sc.el.appendChild(grid); var open = [], left = n, busy = false;
+  var nodes = cards.map(function(c){ var b = thing("s6-mc", '<span class="s6-back"></span><span class="s6-face">'+(c.sh ? shade(c.w) : color(c.w))+'</span>', "a card"); b.dataset.k = c.w; grid.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked || busy || b.classList.contains("up")) return; b.classList.add("up"); b.setAttribute("aria-label", (c.sh ? "shadow of " : "")+c.w); open.push(b); if(!c.sh) say(c.w);
+      if(open.length===2){ var a = open[0], z = open[1]; open = [];
+        if(a.dataset.k===z.dataset.k){ a.classList.add("got"); z.classList.add("got"); try{ sfx.tap(3); }catch(e){} left--; if(!left) later(function(){ Q.win(grid, 500); }, 400); }
+        else { busy = true; Q.talk("Not a pair. Remember where they are!"); later(function(){ a.classList.remove("up"); z.classList.remove("up"); busy = false; }, 1000); } } }); return b; });
+  Q.hints("Turn over one card, then think: where was its partner?", function(){ var u = nodes.filter(function(b){ return b.classList.contains("up") && !b.classList.contains("got"); })[0]; return u ? nodes.filter(function(b){ return b!==u && b.dataset.k===u.dataset.k; }) : []; });
+}
+/* ---------- 6. the turned shadow ---------- */
+function turnM(sc, s){
+  var k = +s.a[0] || 3, t = fresh("tu", words(), 1)[0], list = shuffle([t].concat(lookalikes(t, k-1))), right = list.indexOf(t); G.qs.turn = right;
+  var q = "Coco turned the puppet around. Which shadow belongs to the "+t+"?"; Q.ask(q, "A shadow can be flipped or turned, but its shape stays the same.", q);
+  var big = el("div", "s6-pup", color(t)); sc.el.appendChild(big);
+  var row = el("div", "s6-row"); sc.el.appendChild(row);
+  var nodes = list.map(function(w, i){ var b = thing("s6-opt sh", shade(w, "scaleX("+pick([1, -1])+") rotate("+pick([90, 180, -90, 135, -45])+"deg)"), "a shadow"); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===right){ b.classList.add("got"); $(".s6-sil", b).classList.add("lit"); say(t); return Q.win(b, 600); } missOnce(); no(b); bubble("Turn it in your head. That is the shadow of "+A(w)+"."); }); return b; });
+  Q.hints("Find a part that sticks out, like a tail or a stem.", function(){ return [nodes[right]]; });
+}
+/* ---------- 7. shadow science ---------- */
+function tree(x, col){ return '<rect x="'+(x-3)+'" y="34" width="6" height="28" fill="#8C5A3C"/><circle cx="'+x+'" cy="30" r="13" fill="'+(col||"#4DB35A")+'"/>'; }
+function shadowOn(x, dir, len){ return dir===0 ? '<ellipse cx="'+x+'" cy="63" rx="11" ry="4" fill="rgba(30,30,50,.62)"/>' : '<path d="M'+x+' 63 L'+(x+dir*len)+' 65" stroke="rgba(30,30,50,.62)" stroke-width="8" stroke-linecap="round"/>'; }
+function park(inner, sunX, sunY){ return '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#DFF3FF"/><rect y="62" width="120" height="18" fill="#7CC66E"/>'+(sunX!=null ? '<circle cx="'+sunX+'" cy="'+sunY+'" r="8" fill="#FFC83A"/><circle cx="'+sunX+'" cy="'+sunY+'" r="12" fill="rgba(255,200,58,.3)"/>' : '')+inner+'</svg>'; }
+function torchWall(size){ return '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#2A2F4F"/><rect x="96" y="4" width="20" height="72" fill="#FFF3C4"/><path d="M'+(size==="near" ? 40 : 14)+' 48 L96 '+(size==="near" ? 8 : 22)+' L96 '+(size==="near" ? 72 : 58)+'z" fill="rgba(255,243,196,.35)"/><rect x="'+(size==="near" ? 26 : 2)+'" y="43" width="14" height="10" rx="2" fill="#FF8A3D"/><circle cx="'+(size==="near" ? 52 : 52)+'" cy="44" r="6" fill="#F4EEF7" stroke="#8C5A3C"/><rect x="51" y="50" width="2" height="16" fill="#8C5A3C"/></svg>'; }
+function wallShadow(big){ return '<svg viewBox="0 0 120 80" aria-hidden="true"><rect width="120" height="80" fill="#FFF3C4"/><circle cx="60" cy="38" r="'+(big ? 24 : 9)+'" fill="#2A2F4F"/><rect x="'+(big ? 56 : 58.5)+'" y="'+(big ? 60 : 46)+'" width="'+(big ? 8 : 3)+'" height="'+(big ? 20 : 14)+'" fill="#2A2F4F"/></svg>'; }
+function sunM(sc, s){
+  var kind = s.a[0] || "side", q, hint, opts, right, line, top;
+  if(kind==="side"){ var sx = pick([14, 106]), dir = sx<60 ? 1 : -1; top = park(tree(60), sx, 16); opts = [park(tree(60)+shadowOn(60, -1, 34)), park(tree(60)+shadowOn(60, 1, 34)), park(tree(60)+shadowOn(60, 0, 0))]; right = dir>0 ? 1 : 0;
+    q = "The sun is on the "+(sx<60 ? "left" : "right")+". Where will the tree's shadow be?"; hint = "Shadows fall on the side away from the light."; line = "The sun is on the "+(sx<60 ? "left" : "right")+", so the shadow falls to the "+(sx<60 ? "right" : "left")+"."; }
+  else if(kind==="len"){ var hi = Math.random()<.5, sx2 = pick([20, 100]), d2 = sx2<60 ? 1 : -1; top = park(tree(60), hi ? 60 : sx2, hi ? 10 : 50); opts = [park(tree(60)+shadowOn(60, d2, 48)), park(tree(60)+shadowOn(60, 0, 0)), park(tree(60)+shadowOn(60, -d2, 48))]; right = hi ? 1 : 0;
+    q = hi ? "It's noon and the sun is high up. What does the tree's shadow look like?" : "It's evening and the sun is low. What does the tree's shadow look like?"; hint = "High sun, short shadow. Low sun, long shadow."; line = hi ? "When the sun is right above us, the shadow is short and right under the tree." : "When the sun is low, shadows grow long, away from the sun."; }
+  else { var near = Math.random()<.5; top = torchWall(near ? "near" : "far"); opts = [wallShadow(true), wallShadow(false)]; right = near ? 0 : 1;
+    q = near ? "Coco moved the flashlight close to the puppet. What will the shadow look like?" : "Coco moved the flashlight far away. What will the shadow look like?"; hint = "Closer light makes a bigger shadow."; line = near ? "Close light makes a big shadow!" : "Far light makes a smaller shadow."; }
+  var ord = shuffle(opts.map(function(_, i){ return i; })), at = ord.indexOf(right); G.qs.sun = at;
+  Q.ask(q, hint, q);
+  var big = el("div", "s6-sci", top); sc.el.appendChild(big);
+  var row = el("div", "s6-row sci"); sc.el.appendChild(row);
+  var nodes = ord.map(function(j, i){ var b = thing("s6-opt pnl", opts[j], "picture "+(i+1)); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===at){ b.classList.add("got"); Q.talk(line); return Q.win(b, 1200); } missOnce(); no(b); bubble(hint); }); return b; });
+  Q.hints(hint, function(){ return [nodes[at]]; });
+}
+
+var P1 = [
+ ["Puppet Stage","Two shadows","match:2 match:2 match:2 match:2 match:2"],
+ ["Whose Shadow?","Pick the picture","whose:2 whose:2 whose:2 whose:2 whose:2"],
+ ["Lights Out","Flashlight hunt","torch:2 torch:2 torch:3 torch:2 torch:3"],
+ ["Shadow Puzzle","Two pieces","parts:2 parts:2 parts:2 parts:2 parts:2"],
+ ["Puppet Stage","Three shadows","match:3 match:3 match:3 match:3 match:3"],
+ ["Shadow Memory","Find the pairs","mem:2 mem:2 mem:2 mem:2 mem:2"],
+ ["Whose Shadow?","Three pictures","whose:3 whose:3 whose:3 whose:3 whose:3"],
+ ["Lights Out","Three shadows","torch:3 torch:3 torch:3 torch:3 torch:3"],
+ ["Shadow Puzzle","Put it together","parts:2 match:3 parts:2 match:3 parts:2"],
+ ["Opening Night","Big Mission","match:3 whose:3 torch:3 parts:2 mem:2"],
+ ["Campfire","Shadows by the fire","match:3 match:3 match:3 match:3 match:3"],
+ ["Lights Out","Four shadows","torch:4 torch:4 torch:4 torch:4 torch:4"],
+ ["Shadow Memory","Three pairs","mem:3 mem:3 mem:3 mem:3 mem:3"],
+ ["Whose Shadow?","Look closely","whose:3 whose:3 whose:3 whose:3 whose:3"],
+ ["Shadow Puzzle","Three pieces","parts:3 parts:3 parts:3 parts:3 parts:3"],
+ ["Puppet Stage","Four shadows","match:4 match:4 match:4 match:4 match:4"],
+ ["Lights Out","Hide and seek","torch:4 whose:3 torch:4 whose:3 torch:4"],
+ ["Shadow Memory","Remember!","mem:3 mem:3 mem:3 mem:3 mem:3"],
+ ["Campfire","Mixed show","parts:3 match:4 whose:3 torch:4 mem:3"],
+ ["Campfire Show","Big Mission","match:4 torch:4 parts:3 mem:3 whose:3"],
+ ["Sunny Park","Sun and shadows","sun:side sun:side sun:side sun:side sun:side"],
+ ["Puppet Stage","Flipped shadows","match:3:flip match:3:flip match:3:flip match:3:flip match:3:flip"],
+ ["Lights Out","Five shadows","torch:5 torch:5 torch:5 torch:5 torch:5"],
+ ["Shadow Memory","Four pairs","mem:4 mem:4 mem:4 mem:4 mem:4"],
+ ["Shadow Puzzle","Three pieces","parts:3 parts:3 parts:3 parts:3 parts:3"],
+ ["Whose Shadow?","Four pictures","whose:4 whose:4 whose:4 whose:4 whose:4"],
+ ["Sunny Park","Where's the shadow?","sun:side match:4 sun:side match:4 sun:side"],
+ ["Puppet Stage","Four shadows","match:4 match:4 match:4 match:4 match:4"],
+ ["Lights Out","Spot it fast","torch:5 whose:4 torch:5 whose:4 torch:5"],
+ ["Grand Show","Big Mission: everything!","match:4 torch:5 parts:3 mem:4 whose:4"]];
+var P2 = [
+ ["Puppet Stage","One picture is a trick","match:3 match:3 match:3 match:3 match:3"],
+ ["Whose Shadow?","Lookalikes","whose:3 whose:3 whose:3 whose:3 whose:3"],
+ ["Lights Out","Flashlight hunt","torch:4 torch:4 torch:4 torch:4 torch:4"],
+ ["Shadow Puzzle","Three pieces","parts:3 parts:3 parts:3 parts:3 parts:3"],
+ ["Shadow Memory","Three pairs","mem:3 mem:3 mem:3 mem:3 mem:3"],
+ ["Sunny Park","Where's the shadow?","sun:side sun:side sun:side sun:side sun:side"],
+ ["Puppet Stage","Four shadows","match:4 match:4 match:4 match:4 match:4"],
+ ["Flashlight Science","Near or far?","sun:near sun:near sun:near sun:near sun:near"],
+ ["Whose Shadow?","Four lookalikes","whose:4 whose:4 whose:4 whose:4 whose:4"],
+ ["Opening Night","Big Mission","match:4 whose:4 torch:4 parts:3 sun:side"],
+ ["Campfire","Flipped shadows","match:4:flip match:4:flip match:4:flip match:4:flip match:4:flip"],
+ ["Lights Out","Five shadows","torch:5 torch:5 torch:5 torch:5 torch:5"],
+ ["Shadow Memory","Four pairs","mem:4 mem:4 mem:4 mem:4 mem:4"],
+ ["Shadow Puzzle","Four pieces","parts:4 parts:4 parts:4 parts:4 parts:4"],
+ ["Turned Around","The turned shadow","turn:3 turn:3 turn:3 turn:3 turn:3"],
+ ["Flashlight Science","Near and far","sun:near sun:side sun:near sun:side sun:near"],
+ ["Whose Shadow?","Tricky ones","whose:4 whose:4 whose:4 whose:4 whose:4"],
+ ["Lights Out","Six shadows","torch:6 torch:6 torch:6 torch:6 torch:6"],
+ ["Campfire","Mixed show","turn:3 mem:4 parts:4 match:4:flip torch:5"],
+ ["Campfire Show","Big Mission","match:4:flip turn:3 sun:near parts:4 mem:4"],
+ ["Sunny Park","Long and short","sun:len sun:len sun:len sun:len sun:len"],
+ ["Puppet Stage","Five shadows","match:5 match:5 match:5 match:5 match:5"],
+ ["Shadow Memory","Five pairs","mem:5 mem:5 mem:5 mem:5 mem:5"],
+ ["Turned Around","Four shadows","turn:4 turn:4 turn:4 turn:4 turn:4"],
+ ["Lights Out","Six shadows","torch:6 torch:6 torch:6 torch:6 torch:6"],
+ ["Sunny Park","Sun science","sun:len sun:side sun:near sun:len sun:side"],
+ ["Shadow Puzzle","Four pieces","parts:4 parts:4 parts:4 parts:4 parts:4"],
+ ["Whose Shadow?","Five lookalikes","whose:5 whose:5 whose:5 whose:5 whose:5"],
+ ["Sundial","Mixed show","turn:4 match:5 sun:len mem:5 torch:6"],
+ ["Grand Show","Big Mission: everything!","match:5 turn:4 sun:len parts:4 mem:5"]];
+var P3 = [
+ ["Puppet Stage","Flipped and turned","match:4:turn match:4:turn match:4:turn match:4:turn match:4:turn"],
+ ["Turned Around","The turned shadow","turn:4 turn:4 turn:4 turn:4 turn:4"],
+ ["Sunny Park","Where's the shadow?","sun:side sun:side sun:side sun:side sun:side"],
+ ["Lights Out","Small flashlight","torch:5 torch:5 torch:5 torch:5 torch:5"],
+ ["Shadow Puzzle","Four pieces","parts:4 parts:4 parts:4 parts:4 parts:4"],
+ ["Whose Shadow?","Turned lookalikes","whose:4 whose:4 whose:4 whose:4 whose:4"],
+ ["Sunny Park","Long and short","sun:len sun:len sun:len sun:len sun:len"],
+ ["Shadow Memory","Five pairs","mem:5 mem:5 mem:5 mem:5 mem:5"],
+ ["Flashlight Science","Near or far?","sun:near sun:near sun:near sun:near sun:near"],
+ ["Opening Night","Big Mission","match:4:turn turn:4 sun:len parts:4 torch:5"],
+ ["Campfire","Five turned shadows","match:5:turn match:5:turn match:5:turn match:5:turn match:5:turn"],
+ ["Turned Around","Five shadows","turn:5 turn:5 turn:5 turn:5 turn:5"],
+ ["Lights Out","Six shadows","torch:6 torch:6 torch:6 torch:6 torch:6"],
+ ["Shadow Memory","Six pairs","mem:6 mem:6 mem:6 mem:6 mem:6"],
+ ["Sunny Park","Sun science","sun:len sun:side sun:near sun:len sun:side"],
+ ["Whose Shadow?","Five lookalikes","whose:5 whose:5 whose:5 whose:5 whose:5"],
+ ["Shadow Puzzle","Four pieces","parts:4 parts:4 parts:4 parts:4 parts:4"],
+ ["Lights Out","Seven shadows","torch:7 torch:7 torch:7 torch:7 torch:7"],
+ ["Campfire","Mixed show","turn:5 mem:6 match:5:turn sun:len torch:6"],
+ ["Campfire Show","Big Mission","match:5:turn turn:5 parts:4 mem:6 sun:near"],
+ ["Sundial","Shadow science","sun:len sun:near sun:side sun:len sun:near"],
+ ["Puppet Stage","Six shadows","match:6:turn match:6:turn match:6:turn match:6:turn match:6:turn"],
+ ["Turned Around","Six shadows","turn:6 turn:6 turn:6 turn:6 turn:6"],
+ ["Lights Out","Eight shadows","torch:8 torch:8 torch:8 torch:8 torch:8"],
+ ["Shadow Memory","Six pairs","mem:6 mem:6 mem:6 mem:6 mem:6"],
+ ["Whose Shadow?","Six lookalikes","whose:6 whose:6 whose:6 whose:6 whose:6"],
+ ["Shadow Puzzle","Tricky pieces","parts:4 parts:4 parts:4 parts:4 parts:4"],
+ ["Sundial","Mixed science","sun:side sun:len sun:near sun:side sun:len"],
+ ["Sundial","Tricky show","turn:6 torch:8 mem:6 match:6:turn whose:6"],
+ ["Grand Show","Big Mission: everything!","match:6:turn turn:6 sun:len parts:4 torch:8"]];
+
+Q.reg("shadow", {bands:[1,2,3], pal:"coco", plan:{1:P1, 2:P2, 3:P3},
+  tag:function(s){ return s.m==="sun" ? "science.light" : s.m==="mem" ? "logic.memory" : "logic.visual"; },
+  env:[{id:"stage", name:"Puppet Stage", icon:"🎭", far:'<i class="s6-curt a q-tapme"></i><i class="s6-curt b q-tapme"></i><i class="s6-lamp q-tapme"></i>', decor:'<i class="s6-boards"></i>'},
+       {id:"camp", name:"Campfire Night", icon:"🔥", far:'<i class="s6-moon q-tapme"></i><i class="s6-tent q-tapme"></i><i class="s6-fire q-tapme"></i>', decor:'<i class="s6-grass"></i>'},
+       {id:"park", name:"Sundial Park", icon:"☀️", far:'<i class="s6-sun q-tapme"></i><i class="s6-dial q-tapme"></i><i class="s6-bush q-tapme"></i>', decor:'<i class="s6-grass"></i>'}],
+  unlocks:[{at:3, name:"a flashlight", x:90, y:40, svg:'<svg viewBox="0 0 64 64"><rect x="8" y="26" width="30" height="14" rx="4" fill="#FF8A3D"/><path d="M38 22h8l10-8v38l-10-8h-8z" fill="#FFC83A"/><path d="M58 20l4-4M58 46l4 4M60 33h4" stroke="#FFC83A" stroke-width="3"/></svg>'},
+           {at:6, name:"a bunny puppet", x:84, y:30, svg:'<svg viewBox="0 0 64 64"><ellipse cx="24" cy="16" rx="6" ry="14" fill="#F4EEF7" stroke="#8C5A3C" stroke-width="2"/><ellipse cx="40" cy="16" rx="6" ry="14" fill="#F4EEF7" stroke="#8C5A3C" stroke-width="2"/><circle cx="32" cy="38" r="16" fill="#F4EEF7" stroke="#8C5A3C" stroke-width="2"/><rect x="29" y="52" width="6" height="12" fill="#8C5A3C"/></svg>'},
+           {at:10, name:"a ticket", x:94, y:42, svg:'<svg viewBox="0 0 64 64"><path d="M6 18h52v10a5 5 0 0 0 0 8v10H6V36a5 5 0 0 0 0-8z" fill="#E7466B"/><path d="M18 18v28" stroke="#fff" stroke-dasharray="3 3" stroke-width="2"/><polygon points="38,24 41,30 48,31 43,36 44,42 38,39 32,42 33,36 28,31 35,30" fill="#FFC83A"/></svg>'},
+           {at:15, name:"a sundial", x:88, y:36, svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="46" rx="26" ry="10" fill="#C9A06A"/><ellipse cx="32" cy="42" rx="26" ry="10" fill="#E8D2A6"/><polygon points="32,42 32,16 44,42" fill="#8C5A3C"/><path d="M32 42L12 46" stroke="#555" stroke-width="3"/></svg>'}],
+  hide:[[6, 24], [92, 22], [74, 8], [30, 6], [94, 52], [3, 50]],
+  mech:{match:matchM, whose:whoseM, torch:torchM, parts:partsM, mem:memM, turn:turnM, sun:sunM}});
+/* desc */ try{ var gdD = typeof gameById==="function" && gameById("shadow"); if(gdD) gdD.about = "Coco's Shadow Theatre: put pictures on their shadows, hunt shadows with a flashlight in the dark, fix broken shadow puzzles, play shadow memory and learn where shadows fall when the sun moves."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.shadow){ ["Match shadows, flashlight hunt, shadow puzzles","Lookalikes, shadow memory, where the sun shines","Flipped and turned shadows, long and short shadows"].forEach(function(t, i){ AGE_TXT.shadow[i] = t; }); } }catch(e){}
+})();
+/* v156 end */
 
 })();
 </script>
