@@ -7230,6 +7230,268 @@ button.f130chip:hover{border-color:#E7466B}
 .d9-dom svg{width:100%;height:auto;filter:drop-shadow(0 4px 0 rgba(23,59,64,.18))}
 @media (max-width:640px){.d9-board{width:96%}}
 /* v159 css end */
+
+/* v160 css start */
+/* v160 Paz's Rainbow Paint Studio */
+.q-colors.q-env-shed .q-sky{background:linear-gradient(#FFE6CC,#FFF6EC)}
+.q-colors.q-env-shed .q-ground{background:linear-gradient(#C9A06A,#A97E4C)}
+.q-colors.q-env-garden .q-sky{background:linear-gradient(#BDE6FF,#F0FAFF)}
+.q-colors.q-env-garden .q-ground{background:linear-gradient(#8ED67A,#62B552)}
+.q-colors.q-env-gallery .q-sky{background:linear-gradient(#F3ECFA,#FFFFFF)}
+.q-colors.q-env-gallery .q-ground{background:linear-gradient(#B98B5E,#8C6440)}
+.q-colors .q-ground{position:absolute;left:0;right:0;bottom:0;height:30%}
+.q-colors .q-far i,.q-colors .q-decor i{position:absolute;display:block}
+.c0-shelf{left:3%;top:20%;width:130px;height:10px;background:#8C5A3C;border-radius:3px;pointer-events:auto}
+.c0-shelf:before{content:"";position:absolute;left:10px;bottom:10px;width:26px;height:30px;border-radius:4px;background:#E53935;box-shadow:36px 0 0 #FDD835,72px 0 0 #1E88E5}
+.c0-can{bottom:28%;width:44px;height:52px;border-radius:6px;background:linear-gradient(#ECEFF1 0 30%,#43A047 30%);border:3px solid #455A64;pointer-events:auto}
+.c0-can.a{left:5%}.c0-can.b{right:7%;background:linear-gradient(#ECEFF1 0 30%,#8E24AA 30%)}
+.c0-win{right:16%;top:7%;width:80px;height:64px;border:6px solid #fff;border-radius:6px;background:linear-gradient(#9FD8FF,#E0F4FF)}
+.c0-splat{bottom:8%;width:60px;height:30px;border-radius:50%;opacity:.55}
+.c0-splat.a{left:24%;background:#FDD835}.c0-splat.b{right:20%;background:#E53935;transform:scale(.7)}
+.c0-rbow{left:50%;top:2%;width:340px;height:170px;margin-left:-170px;border-radius:170px 170px 0 0;background:radial-gradient(circle at 50% 100%,transparent 0 52%,#8E24AA 52% 58%,#1E88E5 58% 64%,#43A047 64% 70%,#FDD835 70% 76%,#FB8C00 76% 82%,#E53935 82% 88%,transparent 88%);opacity:.45;pointer-events:auto}
+.c0-flw{bottom:29%;width:10px;height:56px;background:#3F8F3A;pointer-events:auto}
+.c0-flw:before{content:"";position:absolute;left:-17px;top:-24px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle,#FDD835 0 26%,transparent 27%),radial-gradient(circle at 50% 12%,#E53935 0 22%,transparent 23%),radial-gradient(circle at 88% 50%,#1E88E5 0 22%,transparent 23%),radial-gradient(circle at 50% 88%,#8E24AA 0 22%,transparent 23%),radial-gradient(circle at 12% 50%,#FB8C00 0 22%,transparent 23%)}
+.c0-flw.a{left:6%}.c0-flw.b{right:8%;height:44px}
+.c0-sunp{right:6%;top:5%;width:46px;height:46px;border-radius:50%;background:#FFD54A;box-shadow:0 0 22px 6px rgba(255,213,74,.5);pointer-events:auto}
+.c0-frame{top:6%;width:80px;height:62px;border:7px solid #FFC83A;border-radius:4px;box-shadow:0 3px 0 rgba(0,0,0,.15);pointer-events:auto}
+.c0-frame.a{left:4%;background:linear-gradient(135deg,#E53935 0 33%,#FDD835 33% 66%,#1E88E5 66%)}
+.c0-frame.b{left:50%;margin-left:-40px;top:3%;width:70px;height:54px;background:radial-gradient(circle at 30% 40%,#FB8C00 0 12px,transparent 13px),#BDE6FF}
+.c0-frame.c{right:5%;background:linear-gradient(#90CAF9 0 60%,#43A047 60%)}
+.c0-rope{left:0;right:0;bottom:30%;height:6px;background:repeating-linear-gradient(90deg,#C9A06A 0 10px,#B88A54 10px 20px);opacity:.7}
+
+.c0-it{border:0;background:none;padding:0;cursor:pointer;touch-action:none;font:800 14px/1.1 var(--display);color:#173B40}
+.c0-it svg{display:block}
+.q-no{animation:q-wig .35s 2}
+.c0-sw{display:inline-block;width:clamp(40px,6vw,58px);height:clamp(40px,6vw,58px);border-radius:50%;border:3px solid #173B40;vertical-align:middle;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)}
+.c0-sw.q{display:inline-grid;place-items:center;background:#fff;border-style:dashed;font:900 28px/1 var(--display);color:#8C5A3C}
+/* pots */
+.c0-pots{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(6px,1.4vw,14px);padding-left:clamp(70px,12vw,110px);z-index:7;width:max-content;max-width:94%}
+.c0-pots.big{top:14%;bottom:auto;padding-left:0}
+.c0-pots.side{bottom:auto;top:4%;left:auto;right:2%;transform:none;flex-direction:column;flex-wrap:wrap;max-height:92%;width:auto;padding-left:0}
+.c0-pot{display:flex;flex-direction:column;align-items:center;padding:4px 6px;border-radius:16px;background:rgba(255,255,255,.75);box-shadow:0 4px 0 rgba(23,59,64,.15)}
+.c0-pot svg{width:clamp(52px,7.4vw,74px);height:clamp(52px,7.4vw,74px)}
+.c0-pots.big .c0-pot svg{width:clamp(78px,11vw,110px);height:clamp(78px,11vw,110px)}
+.c0-pots.side .c0-pot svg{width:clamp(38px,5vw,52px);height:clamp(38px,5vw,52px)}
+.c0-pots.side .c0-pot{padding:2px 4px;flex-direction:row;gap:4px}
+.c0-pot b{font-size:13px}
+.c0-pot.nolab b{visibility:hidden}
+.c0-pot.got,.c0-pot.sel{box-shadow:0 0 0 5px #4DB35A;background:#fff}
+.c0-pot.pour{animation:c0pour .5s}
+@keyframes c0pour{40%{transform:rotate(-28deg) translateY(-10px)}}
+.c0-pot.small svg{width:44px;height:44px}
+/* I spy */
+.c0-spy{position:absolute;left:50%;top:8%;transform:translateX(-50%);width:max-content;max-width:90%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,2vw,22px);z-index:4;padding:10px}
+.c0-thing{transform:rotate(var(--r,0deg));padding:6px;border-radius:18px;transition:transform .2s}
+.c0-thing:hover{transform:rotate(0) scale(1.06)}
+.c0-thing.got{box-shadow:0 0 0 5px #4DB35A;background:rgba(255,255,255,.6)}
+/* buckets */
+.c0-buckets{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:flex;gap:clamp(8px,1.8vw,18px);z-index:4}
+.c0-bucket{display:flex;flex-direction:column;align-items:center;width:clamp(96px,14vw,150px);min-height:clamp(120px,17vw,170px);padding:6px;border-radius:10px 10px 30px 30px;background:rgba(255,255,255,.9);border:4px solid #9AA9B0}
+.c0-bucket b{font-size:15px}
+.c0-bk{display:block;width:70%;height:18px;border-radius:9px;margin-bottom:2px}
+.c0-bin{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.c0-bucket.q-open,.c0-slot.q-open,.c0-band.q-open{box-shadow:0 0 0 4px #FFC83A}
+.c0-tray{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:88%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:8px;padding:6px 10px 6px 70px;z-index:6}
+.c0-card{padding:4px;border-radius:14px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.c0-card.c0-in{box-shadow:none;background:none;padding:0}
+.c0-card.c0-in svg{width:34px!important;height:34px!important}
+/* bowl */
+.c0-goal,.c0-eq{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:8px 16px;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(23,59,64,.12);z-index:4;font:900 22px/1 var(--display);color:#173B40;white-space:nowrap}
+.c0-eq b{font-size:30px}
+.c0-bowl{position:absolute;left:50%;top:26%;transform:translateX(-50%);width:clamp(150px,22vw,210px);height:clamp(84px,12vw,116px);border-radius:10px 10px 50% 50%/10px 10px 100% 100%;background:#ECEFF1;border:5px solid #455A64;overflow:hidden;z-index:4}
+.c0-paint{position:absolute;left:0;right:0;bottom:0;height:0;transition:height .5s,background .5s}
+.c0-paint.on{height:70%}
+.c0-bowl.got{box-shadow:0 0 0 6px #4DB35A}
+.c0-opts{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:clamp(8px,2vw,18px);padding-left:clamp(70px,12vw,110px);z-index:7}
+.c0-opt{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 14px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.c0-opt .c0-sw{width:clamp(54px,8vw,76px);height:clamp(54px,8vw,76px)}
+.c0-opt.got{box-shadow:0 0 0 5px #4DB35A}
+/* paint picture */
+.c0-canvas{position:absolute;left:50%;top:3%;transform:translateX(-55%);width:min(58vw,440px);z-index:4;border-radius:14px;overflow:hidden;box-shadow:0 0 0 6px #fff,0 8px 0 6px rgba(23,59,64,.12);background:#fff}
+.c0-pic{display:block;width:100%;height:auto}
+.c0-pic [data-part]{cursor:pointer;transition:fill .3s}
+.c0-canvas.armed .c0-pic [data-part]:hover{stroke:#173B40;stroke-width:3}
+.c0-flash{stroke:#E53935!important;stroke-width:4!important}
+.c0-pic .q-glow{stroke:#FFC83A!important;stroke-width:6!important}
+/* shades + line */
+.c0-line{position:absolute;left:50%;top:6%;transform:translateX(-50%);display:flex;gap:8px;z-index:4}
+.c0-slot{width:clamp(64px,9vw,92px);height:clamp(78px,11vw,104px);border:3px dashed #9AA9B0;border-radius:14px;background:rgba(255,255,255,.85);display:grid;place-items:end center;padding:14px 4px 6px;position:relative}
+.c0-slot i{position:absolute;top:3px;left:0;right:0;text-align:center;font:800 11px/1 var(--display);color:#5A6B72;font-style:normal}
+.c0-slot.full{border-style:solid;border-color:#4DB35A}
+.c0-chip{display:block;width:clamp(46px,6.4vw,64px);height:clamp(46px,6.4vw,64px);border-radius:10px;border:2px solid rgba(23,59,64,.3)}
+.c0-card.chip.c0-in .c0-chip{width:clamp(46px,6.4vw,64px);height:clamp(46px,6.4vw,64px)}
+/* rainbow */
+.c0-bow{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:min(60vw,460px);display:flex;flex-direction:column;align-items:center;gap:5px;z-index:4;padding:10px;border-radius:24px;background:rgba(255,255,255,.55)}
+.c0-band{width:var(--w);height:clamp(22px,3.4vw,32px);border-radius:999px;border:3px dashed #9AA9B0;background:#fff;transition:background .4s}
+.c0-band.full{border:3px solid rgba(23,59,64,.15)}
+.c0-bow.shine{animation:q-bop .6s}
+/* memory */
+.c0-mem{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:grid;grid-template-columns:repeat(4,clamp(62px,9vw,92px));gap:clamp(6px,1.2vw,12px);z-index:4}
+.c0-mem.lots{grid-template-columns:repeat(6,clamp(54px,8vw,80px))}
+.c0-mc{position:relative;height:clamp(62px,9vw,92px);border-radius:14px;perspective:400px}
+.c0-mem.lots .c0-mc{height:clamp(54px,8vw,80px)}
+.c0-back,.c0-face{position:absolute;inset:0;border-radius:14px;display:grid;place-items:center;backface-visibility:hidden;transition:transform .35s;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.c0-back{background:repeating-linear-gradient(45deg,#FFC83A 0 8px,#FFB300 8px 16px);font:900 30px/1 var(--display);color:#fff}
+.c0-face{transform:rotateY(180deg);border:3px solid #173B40}
+.c0-face b{font-size:12px;background:rgba(255,255,255,.85);padding:2px 5px;border-radius:6px}
+.c0-mc.up .c0-back{transform:rotateY(180deg)}.c0-mc.up .c0-face{transform:rotateY(0)}
+.c0-mc.done{opacity:.85}.c0-mc.done .c0-face{box-shadow:0 0 0 4px #4DB35A}
+@media (max-width:640px){.c0-tray,.c0-pots{padding-left:6px;max-width:96%}.c0-canvas{width:70vw}.c0-mem.lots{grid-template-columns:repeat(4,clamp(54px,17vw,80px))}}
+/* v160 css end */
+
+/* v161 css start */
+/* v161 Bix's Word Dam */
+.q-words.q-env-bank .q-sky{background:linear-gradient(#BDE6FF,#EEF9FF)}
+.q-words.q-env-bank .q-ground{background:linear-gradient(#8ED67A,#62B552)}
+.q-words.q-env-bridge .q-sky{background:linear-gradient(#FFE1C2,#FFF6EA)}
+.q-words.q-env-bridge .q-ground{background:linear-gradient(#7CC66E,#4E9A4B)}
+.q-words.q-env-dam .q-sky{background:linear-gradient(#C9E7F5,#F2FAFD)}
+.q-words.q-env-dam .q-ground{background:linear-gradient(#6FB55A,#4E8F42)}
+.q-words .q-ground{position:absolute;left:0;right:0;bottom:0;height:30%}
+.q-words .q-far i,.q-words .q-decor i{position:absolute;display:block}
+.wd-hill{left:-6%;bottom:26%;width:46%;height:120px;border-radius:50% 50% 0 0;background:#9BD27E;pointer-events:auto}
+.wd-tree{bottom:29%;width:14px;height:70px;background:#8C5A3C;pointer-events:auto}
+.wd-tree:before{content:"";position:absolute;left:-28px;top:-50px;width:70px;height:64px;border-radius:50%;background:#3F8F3A;box-shadow:inset -8px -8px 0 rgba(0,0,0,.08)}
+.wd-tree.a{left:8%}.wd-tree.b{right:9%;height:56px}
+.wd-sun{right:18%;top:6%;width:48px;height:48px;border-radius:50%;background:#FFD54A;box-shadow:0 0 24px 8px rgba(255,213,74,.5);pointer-events:auto}
+.wd-water{left:0;right:0;bottom:0;height:12%;background:linear-gradient(#7EC8F0,#3E9BDB);opacity:.85}
+.wd-span{left:30%;right:30%;bottom:34%;height:18px;border-radius:9px;background:repeating-linear-gradient(90deg,#9A6A45 0 22px,#7A5236 22px 26px);pointer-events:auto}
+.wd-wall{left:22%;right:22%;bottom:28%;height:54px;background:repeating-linear-gradient(0deg,#9A6A45 0 16px,#7A5236 16px 18px);border-radius:12px 12px 0 0;pointer-events:auto}
+.wd-fall{left:46%;width:8%;bottom:12%;height:16%;background:repeating-linear-gradient(90deg,#BFE6FF 0 6px,#7EC8F0 6px 12px);animation:wdfall 1s linear infinite;opacity:.9}
+@keyframes wdfall{to{background-position:0 24px}}
+
+.wd-it{border:0;background:none;padding:0;cursor:pointer;touch-action:none;font:800 14px/1.1 var(--display);color:#173B40}
+.q-no{animation:q-wig .35s 2}
+.wd-yay{animation:q-bop .5s}
+.wd-pic{display:inline-block}
+.wd-pic svg{display:block;width:100%;height:100%}
+/* letter logs */
+.wd-log{display:inline-grid;place-items:center;min-width:clamp(58px,8vw,78px);height:clamp(58px,8vw,78px);padding:0 10px;border-radius:12px;background:linear-gradient(#B07A4A,#9A6A45);border:3px solid #6B4A30;box-shadow:inset 0 -6px 0 rgba(0,0,0,.15),0 4px 0 rgba(23,59,64,.18);color:#FFF6E2}
+.wd-log b{font:900 clamp(30px,4.6vw,44px)/1 var(--display);text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.wd-log.word b{font-size:clamp(24px,3.6vw,34px);letter-spacing:1px}
+.wd-log.big{min-width:clamp(86px,12vw,110px);height:clamp(86px,12vw,110px)}
+.wd-log.big b{font-size:clamp(46px,7vw,66px)}
+.wd-log.big.word{min-width:0;padding:0 22px}
+.wd-log.big.word b{font-size:clamp(38px,6vw,56px)}
+.wd-log.got{box-shadow:0 0 0 5px #4DB35A}
+.wd-show{position:absolute;left:50%;top:5%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 18px;border-radius:22px;background:rgba(255,255,255,.9);box-shadow:0 5px 0 rgba(23,59,64,.12);z-index:4}
+.wd-show>b{font:900 24px/1 var(--display);color:#173B40}
+.wd-show.in{position:static;transform:none;padding:6px;box-shadow:none;background:none}
+.wd-river{position:absolute;left:50%;top:44%;transform:translateX(-50%);width:max-content;max-width:92%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.8vw,18px);z-index:6;padding-left:clamp(0px,6vw,60px)}
+.wd-river.low{top:auto;bottom:4%;padding-left:clamp(70px,12vw,110px)}
+.wd-river .wd-log{animation:wdbob 3s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes wdbob{50%{transform:translateY(-5px) rotate(-2deg)}}
+.wd-pics{position:absolute;left:50%;bottom:4%;transform:translateX(-50%);width:max-content;max-width:92%;display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(8px,1.8vw,18px);padding-left:clamp(70px,12vw,110px);z-index:6}
+.wd-card{display:flex;flex-direction:column;align-items:center;padding:8px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.wd-card small{font:800 16px/1.2 var(--display)}
+.wd-card.got{box-shadow:0 0 0 5px #4DB35A}
+.wd-card.sm{padding:4px;border-radius:14px}
+.wd-card.wd-in{box-shadow:none;background:none;padding:0}
+.wd-card.wd-in .wd-pic{width:38px!important;height:38px!important}
+/* build: the dam */
+.wd-build{position:absolute;left:50%;top:3%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;padding:8px 16px;border-radius:22px;background:rgba(255,255,255,.88);box-shadow:0 5px 0 rgba(23,59,64,.12);z-index:4}
+.wd-dam{display:flex;gap:6px;padding:8px;border-radius:14px;background:repeating-linear-gradient(0deg,rgba(154,106,69,.18) 0 10px,transparent 10px 20px)}
+.wd-slot{position:relative;display:grid;place-items:center;min-width:clamp(62px,8.6vw,84px);height:clamp(62px,8.6vw,84px);border:3px dashed #9A6A45;border-radius:14px;background:rgba(255,255,255,.7)}
+.wd-slot i{position:absolute;font:900 clamp(30px,4.6vw,44px)/1 var(--display);color:rgba(154,106,69,.35);font-style:normal}
+.wd-slot.full{border-color:transparent;background:none}
+.wd-slot.full i{display:none}
+.wd-slot.gap{border:3px dashed #E53935;background:#fff}
+.wd-slot.old .wd-log{box-shadow:0 0 0 4px #FFC83A}
+.wd-slot.q-open,.wd-basket.q-open{box-shadow:0 0 0 4px #FFC83A}
+.wd-tray{position:absolute;left:50%;bottom:3%;transform:translateX(-50%);width:max-content;max-width:88%;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:10px;padding:6px 10px 6px 70px;z-index:6}
+/* baskets */
+.wd-baskets{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:flex;gap:clamp(8px,1.8vw,18px);z-index:4}
+.wd-basket{display:flex;flex-direction:column;align-items:center;gap:6px;width:clamp(110px,16vw,170px);min-height:clamp(130px,19vw,190px);padding:8px 6px;border-radius:10px 10px 34px 34px;background:repeating-linear-gradient(90deg,#E3C48F 0 10px,#D2B07A 10px 20px);border:4px solid #9A6A45}
+.wd-bin{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+@media (max-width:640px){.wd-tray,.wd-pics,.wd-river.low{padding-left:6px;max-width:96%}.wd-build{gap:6px;padding:6px}.wd-build .wd-pic{width:64px!important;height:64px!important}}
+/* v161 css end */
+
+/* v162 css start */
+/* v162 Juno's Bug Buffet */
+.q-flies.q-env-pond .q-sky{background:linear-gradient(#BDE6FF,#EAF8FF)}
+.q-flies.q-env-pond .q-ground{background:linear-gradient(#86CF6E,#5FB050)}
+.q-flies.q-env-night .q-sky{background:linear-gradient(#1D2550,#3B4A86)}
+.q-flies.q-env-night .q-ground{background:linear-gradient(#2F6B4E,#234F3B)}
+.q-flies.q-env-canopy .q-sky{background:linear-gradient(#CDEFC4,#F0FBEA)}
+.q-flies.q-env-canopy .q-ground{background:linear-gradient(#4E9A4B,#2F6B2B)}
+.q-flies .q-ground{position:absolute;left:0;right:0;bottom:0;height:30%}
+.q-flies .q-far i,.q-flies .q-decor i{position:absolute;display:block}
+.fz-reed{bottom:29%;width:8px;height:90px;background:#3F7F3A;border-radius:4px;pointer-events:auto}
+.fz-reed:before{content:"";position:absolute;left:-4px;top:-6px;width:16px;height:34px;border-radius:8px;background:#8C5A3C}
+.fz-reed.a{left:5%}.fz-reed.b{right:6%;height:70px}
+.fz-sun{right:18%;top:6%;width:48px;height:48px;border-radius:50%;background:#FFD54A;box-shadow:0 0 24px 8px rgba(255,213,74,.5);pointer-events:auto}
+.fz-pond{left:8%;right:8%;bottom:4%;height:20%;border-radius:50%;background:radial-gradient(ellipse,#7EC8F0,#3E9BDB);opacity:.75}
+.fz-lily{bottom:12%;width:54px;height:20px;border-radius:50%;background:#43A047;clip-path:polygon(0 0,46% 0,50% 50%,54% 0,100% 0,100% 100%,0 100%)}
+.fz-lily.a{left:20%}.fz-lily.b{right:24%;transform:scale(.8)}
+.fz-moon{right:14%;top:7%;width:52px;height:52px;border-radius:50%;background:#FFF6C8;box-shadow:0 0 30px 10px rgba(255,246,200,.35);pointer-events:auto}
+.fz-glow{width:8px;height:8px;border-radius:50%;background:#FFF27A;box-shadow:0 0 12px 5px rgba(255,242,122,.7);animation:fzblink 2.4s ease-in-out infinite}
+.fz-glow.a{left:12%;top:28%}.fz-glow.b{left:34%;top:12%;animation-delay:.8s}.fz-glow.c{right:28%;top:24%;animation-delay:1.6s}
+@keyframes fzblink{50%{opacity:.15;transform:translateY(-8px)}}
+.fz-vine{top:0;width:10px;height:44%;background:#2E7D32;border-radius:0 0 6px 6px;pointer-events:auto}
+.fz-vine:after{content:"";position:absolute;left:-10px;bottom:-6px;width:30px;height:18px;border-radius:50%;background:#43A047}
+.fz-vine.a{left:4%}.fz-vine.b{right:5%;height:34%}
+.fz-leafy{left:30%;right:30%;top:-30px;height:70px;border-radius:0 0 50% 50%;background:radial-gradient(circle at 30% 30%,#66BB6A 0 30%,transparent 31%),radial-gradient(circle at 70% 30%,#43A047 0 34%,transparent 35%),radial-gradient(circle at 50% 50%,#2E7D32 0 40%,transparent 41%);pointer-events:auto}
+.fz-branch{left:0;right:0;bottom:24%;height:16px;background:#7A5236;border-radius:8px;opacity:.8}
+
+.fz-it{border:0;background:none;padding:0;cursor:pointer;touch-action:none;font:800 14px/1.1 var(--display);color:#173B40}
+.fz-it svg{display:block}
+.q-no{animation:q-wig .35s 2}
+/* swarm */
+.fz-swarm{position:absolute;left:12%;right:6%;top:4%;height:50%;z-index:4}
+.fz-swarm.low{top:22%;height:36%}
+.fz-fly{position:absolute;width:clamp(46px,6.4vw,62px);height:clamp(46px,6.4vw,62px);margin:-23px 0 0 -23px;animation:fzbuzz 1.6s ease-in-out infinite}
+.fz-fly svg{width:100%;height:100%}
+.q-env-night .fz-fly svg{filter:drop-shadow(0 0 6px #FFF27A)}
+@keyframes fzbuzz{25%{transform:translate(3px,-4px) rotate(4deg)}75%{transform:translate(-3px,3px) rotate(-4deg)}}
+.fz-fly.eaten{animation:none;pointer-events:none}
+.fz-fly.away{animation:fzaway 1s forwards;pointer-events:none}
+@keyframes fzaway{to{transform:translate(60vw,-40vh) rotate(30deg);opacity:0}}
+.fz-fly.ghost{animation:none;pointer-events:none;opacity:.25;filter:grayscale(1)}
+.fz-fly .q-cnum,.fz-dot .q-cnum{position:absolute;left:50%;top:-6px;transform:translateX(-50%)}
+.fz-stop{position:absolute;right:6%;bottom:6%;z-index:7;padding:14px 22px;border-radius:50%;background:#E53935;color:#fff;box-shadow:0 5px 0 #8E1B1B;font-size:20px;min-width:86px;min-height:86px}
+.fz-stop b{color:#fff;font-size:20px}
+.fz-stop.got{box-shadow:0 0 0 6px #4DB35A}
+/* lily pad line */
+.fz-line{position:absolute;left:50%;top:16%;transform:translateX(-50%);display:flex;gap:4px;z-index:5;padding:10px 12px 10px clamp(10px,4vw,40px);border-radius:999px;background:linear-gradient(#7EC8F0,#3E9BDB)}
+.fz-pad{width:clamp(42px,6vw,58px);height:clamp(36px,5vw,48px);border-radius:50%;background:#43A047;box-shadow:inset 0 -5px 0 #2E7D32;color:#fff}
+.fz-pad b{font-size:clamp(16px,2.4vw,22px);color:#fff}
+.fz-line.long .fz-pad{width:clamp(30px,3.9vw,44px);height:clamp(30px,3.9vw,40px)}
+.fz-line.long .fz-pad b{font-size:clamp(12px,1.7vw,17px)}
+.fz-pad.start{background:#FFC83A;box-shadow:inset 0 -5px 0 #C9930E}
+.fz-pad.start b{color:#173B40}
+.fz-pad.hopped{background:#9CCC65}
+.fz-pad.got{box-shadow:0 0 0 5px #fff,0 0 0 9px #4DB35A}
+/* jar + equation */
+.fz-eq{position:absolute;left:50%;top:4%;transform:translateX(-50%);display:flex;gap:10px;padding:8px 18px;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 4px 0 rgba(23,59,64,.12);z-index:5;font:900 clamp(28px,4.4vw,40px)/1 var(--display);color:#173B40}
+.fz-eq .q{min-width:40px;text-align:center;border-bottom:4px dashed #FB8C00}
+.fz-jar{position:absolute;left:50%;top:20%;transform:translateX(-50%);width:clamp(140px,20vw,190px);height:clamp(150px,22vw,210px);border-radius:24px 24px 34px 34px;background:rgba(227,242,253,.35);border:5px solid rgba(144,164,174,.9);z-index:4}
+.fz-jar:before{content:"";position:absolute;left:14%;right:14%;top:-18px;height:16px;border-radius:6px;background:#8C5A3C;transition:transform .5s}
+.fz-jar.open:before{transform:translate(60px,-20px) rotate(40deg)}
+.fz-ff{position:absolute;width:12px;height:12px;border-radius:50%;background:#FFF27A;box-shadow:0 0 10px 4px rgba(255,242,122,.8);animation:fzblink 2.2s ease-in-out infinite}
+.fz-ff.out{animation:fzout 1.4s forwards}
+@keyframes fzout{to{transform:translate(var(--x,40px),-260px);opacity:0}}
+/* story */
+.fz-story{position:absolute;left:50%;top:5%;transform:translateX(-50%);width:min(80%,560px);padding:14px 20px;border-radius:20px;background:#FFF8E7;box-shadow:0 5px 0 rgba(23,59,64,.12);z-index:4}
+.fz-story p{margin:0;font:800 clamp(18px,2.6vw,24px)/1.35 var(--display);color:#173B40;text-align:center}
+.fz-opts{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);display:flex;gap:clamp(8px,2vw,18px);padding-left:clamp(70px,12vw,110px);z-index:7}
+.fz-opt{padding:14px 20px;border-radius:18px;background:#fff;box-shadow:0 4px 0 rgba(23,59,64,.18)}
+.fz-opt b{font:900 clamp(24px,3.6vw,34px)/1 var(--display);white-space:nowrap}
+.fz-opt.got{box-shadow:0 0 0 5px #4DB35A}
+/* ten-frames */
+.fz-frames{position:absolute;left:50%;top:6%;transform:translateX(-50%);display:flex;gap:16px;z-index:4}
+.fz-frame{display:grid;grid-template-columns:repeat(5,clamp(36px,5vw,52px));grid-auto-rows:clamp(36px,5vw,52px);gap:3px;padding:6px;border-radius:10px;background:#fff;border:4px solid #173B40}
+.fz-cell{display:block;border:2px solid #CFD8DC;border-radius:6px;transition:opacity .3s,transform .3s}
+.fz-cell svg{width:100%;height:100%}
+.fz-cell.eaten{opacity:.15;transform:scale(.6)}
+/* rows: how many more */
+.fz-rows{position:absolute;left:50%;top:6%;transform:translateX(-50%);display:flex;flex-direction:column;gap:10px;padding:12px 16px;border-radius:20px;background:rgba(255,255,255,.88);z-index:4}
+.fz-row{display:flex;align-items:center;gap:3px}
+.fz-who{width:58px;font:900 18px/1 var(--display);color:#173B40}
+.fz-dot{position:relative;display:block;width:clamp(26px,3.6vw,40px);height:clamp(26px,3.6vw,40px)}
+.fz-dot svg{width:100%;height:100%}
+.fz-rows.fz-glow .fz-dot.xtra{outline:3px solid #FFC83A;border-radius:50%}
+@media (max-width:640px){.fz-opts{padding-left:6px}.fz-swarm{left:4%;right:4%}}
+/* v162 css end */
 </style>
 </head>
 <body>
@@ -36478,6 +36740,874 @@ Q.reg("dice", {bands:[1,2,3], pal:"rocco", plan:{1:P1, 2:P2, 3:P3},
 /* desc */ try{ var gdD = typeof gameById==="function" && gameById("dice"); if(gdD) gdD.about = "Rocco's Dice Carnival: see dots in a flash, roll and match, hop the race board, add two to five dice, make a number with two dice, total dominoes and find the hidden die."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.dice){ ["Quick looks, roll and match, hop the race board","Add two and three dice, dominoes, the hidden die","Add up to five dice, make 12, fast flash pairs"].forEach(function(t, i){ AGE_TXT.dice[i] = t; }); } }catch(e){}
 })();
 /* v159 end */
+/* v160 start */
+/* v160: Paint Puddles as "Paz's Rainbow Paint Studio" (owner 2026-12-12, every game its own identity). Ages 2-3, 4-5, 6-7.
+   Paz the parrot paints the town. Chapters: Paint Shed (levels 1-10), Rainbow Garden (11-20), Art Gallery (21-30).
+   Mechanics: tap the paint pot, I spy (one color, then color + thing), sort into color buckets, mix two paints in the bowl,
+   guess what two colors make, paint a picture by instructions, line up shades light to dark, fix the rainbow, color memory,
+   and lighter or darker (add white or black). Mistakes teach: the bowl shows what the wrong pair really makes. */
+(function(){
+var Q = window.__q140; if(!Q || !ENGINES.colors) return;
+if(typeof PAL_ART!=="undefined" && !PAL_ART.paz) PAL_ART.paz = function(){
+  return '<svg viewBox="0 0 100 110" overflow="visible" aria-hidden="true"><ellipse cx="50" cy="106" rx="26" ry="4" fill="rgba(0,0,0,.12)"/><g class="pal-b">'+
+    '<path d="M42 88l-8 20 10-4 4 6 4-20z" fill="#1E88E5"/><path d="M54 88l4 22 6-8 8 2-8-18z" fill="#FDD835"/>'+
+    '<ellipse cx="50" cy="70" rx="24" ry="28" fill="#E53935"/><ellipse cx="50" cy="78" rx="14" ry="17" fill="#FFB74D"/>'+
+    '<g class="pal-arm pal-l"><path d="M28 58q-16 14-8 34 10-6 14-20z" fill="#43A047"/><path d="M24 80q2-8 8-10" stroke="#1E88E5" stroke-width="4" fill="none"/></g>'+
+    '<g class="pal-arm pal-r"><path d="M72 58q16 14 8 34-10-6-14-20z" fill="#43A047"/><path d="M76 80q-2-8-8-10" stroke="#1E88E5" stroke-width="4" fill="none"/></g>'+
+    '<circle cx="50" cy="38" r="20" fill="#E53935"/><path d="M38 20q6-14 14-4 4-10 10 2" fill="#FDD835"/>'+
+    '<ellipse cx="42" cy="36" rx="7" ry="8" fill="#fff"/><ellipse cx="58" cy="36" rx="7" ry="8" fill="#fff"/><circle cx="43" cy="37" r="3.6" fill="#173B40"/><circle cx="57" cy="37" r="3.6" fill="#173B40"/><circle cx="44.2" cy="35.6" r="1.2" fill="#fff"/><circle cx="58.2" cy="35.6" r="1.2" fill="#fff"/>'+
+    '<path d="M44 46q6-4 12 0-2 10-6 12-4-2-6-12z" fill="#FFC83A" stroke="#C9930E" stroke-width="1.5"/></g></svg>'; };
+function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
+function btn(cls, html, label){ var b = el("button", "c0-it "+cls, html); b.type = "button"; if(label!=null) b.setAttribute("aria-label", String(label)); return b; }
+function missOnce(){ if(G.qs.keep.m160===G.round) return; G.qs.keep.m160 = G.round; Q.miss(null); }
+function bubble(t){ Q.mood("think"); Q.talk(t); }
+function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
+function fresh(key, list, n){ var u = G.qs.keep["f160"+key] = G.qs.keep["f160"+key] || []; var l = list.filter(function(x){ return u.indexOf(x)<0; }); if(l.length<n){ u.length = 0; l = list.slice(); } var out = shuffle(l).slice(0, n); out.forEach(function(x){ u.push(x); }); return out; }
+var INK = "#173B40";
+var C = {red:"#E53935", orange:"#FB8C00", yellow:"#FDD835", green:"#43A047", blue:"#1E88E5", purple:"#8E24AA", pink:"#F48FB1", brown:"#8D5A3C", black:"#263238", white:"#FFFFFF", gray:"#9E9E9E",
+  "light blue":"#90CAF9", "dark blue":"#0D3C8C", "light green":"#A5D6A7", "dark green":"#1B5E20", "dark red":"#8E1B1B"};
+var SET = {1:["red","yellow","blue","green"], 2:["red","yellow","blue","green","orange","purple","pink","brown"], 3:["red","yellow","blue","green","orange","purple","pink","brown","black","white","gray"]};
+function colors(n){ var s = SET[G.band] || SET[1]; return shuffle(s.slice()).slice(0, Math.min(n, s.length)); }
+/* two paints -> what they make */
+var MIX = {"red+yellow":"orange", "blue+yellow":"green", "blue+red":"purple", "red+white":"pink", "blue+white":"light blue", "green+white":"light green", "black+white":"gray", "green+red":"brown", "black+blue":"dark blue", "black+green":"dark green", "black+red":"dark red"};
+function mixOf(a, b){ if(a===b) return a; return MIX[[a, b].sort().join("+")] || "muddy"; }
+function pairFor(t){ for(var k in MIX) if(MIX[k]===t) return k.split("+"); return null; }
+function hex(c){ return C[c] || "#7B6A55"; }
+/* things that can be any color: [svg with F as the color] */
+var TH = {
+  balloon:'<ellipse cx="32" cy="26" rx="18" ry="22" fill="F" stroke="'+INK+'" stroke-width="2"/><path d="M29 47l3 4 3-4z" fill="F"/><path d="M32 51q-4 6 0 12" stroke="'+INK+'" stroke-width="1.5" fill="none"/><ellipse cx="25" cy="18" rx="4" ry="6" fill="#fff" opacity=".5"/>',
+  car:'<path d="M6 40l6-14h26l10 12h10v12H6z" fill="F" stroke="'+INK+'" stroke-width="2"/><path d="M15 28h10v10H12zM29 28h8l7 10H29z" fill="#DFF3FF"/><circle cx="18" cy="51" r="6" fill="'+INK+'"/><circle cx="46" cy="51" r="6" fill="'+INK+'"/>',
+  fish:'<ellipse cx="28" cy="32" rx="19" ry="13" fill="F" stroke="'+INK+'" stroke-width="2"/><path d="M45 32l14-11v22z" fill="F" stroke="'+INK+'" stroke-width="2"/><circle cx="18" cy="29" r="2.8" fill="'+INK+'"/>',
+  flower:'<path d="M31 40v22" stroke="#3F8F3A" stroke-width="4"/><circle cx="32" cy="14" r="9" fill="F" stroke="'+INK+'" stroke-width="1.5"/><circle cx="46" cy="24" r="9" fill="F" stroke="'+INK+'" stroke-width="1.5"/><circle cx="41" cy="39" r="9" fill="F" stroke="'+INK+'" stroke-width="1.5"/><circle cx="23" cy="39" r="9" fill="F" stroke="'+INK+'" stroke-width="1.5"/><circle cx="18" cy="24" r="9" fill="F" stroke="'+INK+'" stroke-width="1.5"/><circle cx="32" cy="28" r="7" fill="#FFF3C4" stroke="'+INK+'" stroke-width="1.5"/>',
+  ball:'<circle cx="32" cy="34" r="24" fill="F" stroke="'+INK+'" stroke-width="2"/><path d="M10 30q22 10 44 0" stroke="#fff" stroke-width="5" fill="none" opacity=".8"/>',
+  hat:'<path d="M32 6L14 52h36z" fill="F" stroke="'+INK+'" stroke-width="2"/><circle cx="32" cy="6" r="5" fill="#fff" stroke="'+INK+'" stroke-width="1.5"/><path d="M22 34h20" stroke="#fff" stroke-width="4"/><ellipse cx="32" cy="54" rx="22" ry="5" fill="F" stroke="'+INK+'" stroke-width="2"/>',
+  cup:'<path d="M12 18h34l-4 38H16z" fill="F" stroke="'+INK+'" stroke-width="2"/><path d="M46 26q12 0 10 12t-12 8" stroke="'+INK+'" stroke-width="3" fill="none"/>',
+  sock:'<path d="M20 6h20v28l14 12q4 10-6 12L22 46q-4-4-2-10z" fill="F" stroke="'+INK+'" stroke-width="2"/><path d="M20 12h20" stroke="#fff" stroke-width="4"/>'};
+var TNAME = {balloon:"balloon", car:"car", fish:"fish", flower:"flower", ball:"ball", hat:"hat", cup:"cup", sock:"sock"};
+function thing(k, c, h){ var f = hex(c), s = TH[k].replace(/"F"/g, '"'+f+'"'); return '<svg viewBox="0 0 64 64" aria-hidden="true" style="width:'+h+'px;height:'+h+'px">'+s+'</svg>'; }
+function potSVG(c){ var f = hex(c); return '<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 22h44l-4 34q-1 4-5 4H19q-4 0-5-4z" fill="#ECEFF1" stroke="'+INK+'" stroke-width="2"/><ellipse cx="32" cy="22" rx="22" ry="7" fill="'+f+'" stroke="'+INK+'" stroke-width="2"/><path d="M16 30h32v10H16z" fill="'+f+'"/><path d="M40 20q6 8 2 14" stroke="'+f+'" stroke-width="5" stroke-linecap="round" fill="none"/></svg>'; }
+function pot(c, extra){ var b = btn("c0-pot "+(extra||""), potSVG(c)+'<b>'+c+'</b>', c+" paint"); b.dataset.c = c; return b; }
+function sw(c){ return '<i class="c0-sw" style="background:'+hex(c)+'"></i>'; }
+
+/* ---------- 1. tap the paint pot ---------- */
+function potM(sc, s){
+  var n = +s.a[0] || 3, cs = colors(n), want = cs[rand(0, cs.length-1)]; if(s.a[1]==="new" && G.band===1){ want = pick(["red","yellow","blue","green"]); if(cs.indexOf(want)<0) cs[0] = want; cs = shuffle(cs); }
+  var ans = cs.indexOf(want); G.qs.pot = ans;
+  var q = "Paz needs "+want+" paint. Tap the "+want+" pot!"; Q.ask(q, "Tap a pot to hear its color.", q);
+  var row = el("div", "c0-pots big"); sc.el.appendChild(row);
+  var list = cs.map(function(c, i){ var b = pot(c, G.band===1 ? "nolab" : ""); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===ans){ b.classList.add("got"); Q.drops(b); return Q.win(b, 500); } missOnce(); no(b); bubble("That one is "+c+". Find "+want+", like "+(LIKE[want]||"this color")+"."); }); return b; });
+  Q.hints(want+" is like "+(LIKE[want]||want)+".", function(){ return [list[ans]]; });
+}
+var LIKE = {red:"a strawberry", yellow:"the sun", blue:"the sky", green:"grass", orange:"an orange", purple:"grapes", pink:"a pig", brown:"chocolate", black:"the night", white:"snow", gray:"a rain cloud"};
+/* ---------- 2. I spy ---------- */
+function spyM(sc, s){
+  var n = +s.a[0] || 3, ks = Object.keys(TH), items = [], want;
+  if(G.band===1){ var k = fresh("sk", ks, 1)[0]; colors(n).forEach(function(c){ items.push([k, c]); }); }
+  else if(G.band===2){ colors(n).forEach(function(c){ items.push([pick(ks), c]); }); }
+  else { var k2 = shuffle(ks.slice()).slice(0, 2), cs = colors(2); items = [[k2[0], cs[0]], [k2[1], cs[0]], [k2[0], cs[1]], [k2[1], cs[1]]]; var more = colors(n); for(var i=0; items.length<n && i<more.length; i++) if(more[i]!==cs[0] && more[i]!==cs[1]) items.push([pick(ks), more[i]]); }
+  items = shuffle(items); want = items[rand(0, items.length-1)];
+  var ans = items.indexOf(want); G.qs.spy = ans;
+  var q = G.band===3 ? "I spy a "+want[1]+" "+TNAME[want[0]]+". Can you find it?" : G.band===1 ? "I spy a "+want[1]+" "+TNAME[want[0]]+". Tap it!" : "I spy something "+want[1]+". What is it?";
+  Q.ask(q, G.band===3 ? "Check both: the color and the thing." : "Look for the color.", q);
+  var row = el("div", "c0-spy"); sc.el.appendChild(row);
+  var list = items.map(function(it, i){ var b = btn("c0-thing", thing(it[0], it[1], G.band===1 ? 92 : 78), it[1]+" "+TNAME[it[0]]); b.style.setProperty("--r", rand(-8, 8)+"deg"); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===ans){ b.classList.add("got"); Q.burst(b, [hex(want[1]), "#fff"]); return Q.win(b, 500); } missOnce(); no(b);
+      bubble(it[1]===want[1] ? "Right color! But that's a "+TNAME[it[0]]+". Find the "+TNAME[want[0]]+"." : "That's a "+it[1]+" "+TNAME[it[0]]+". Look for "+want[1]+"."); }); return b; });
+  Q.hints("Look for "+want[1]+".", function(){ return [list[ans]]; });
+}
+/* ---------- 3. sort into color buckets ---------- */
+function sortM(sc, s){
+  var k = +s.a[0] || 2, n = +s.a[1] || (k*2), cs = colors(k), ks = Object.keys(TH);
+  var q = "Help Paz tidy up! Put each thing in the bucket of the same color."; Q.ask(q, "Drag each one to its bucket.", q);
+  var bx = el("div", "c0-buckets"); sc.el.appendChild(bx);
+  var bks = cs.map(function(c){ var d = el("div", "c0-bucket", '<i class="c0-bk" style="background:'+hex(c)+'"></i><b>'+c+'</b><div class="c0-bin"></div>'); d.dataset.c = c; bx.appendChild(d); Q.target(d); return d; });
+  var items = []; for(var i=0;i<n;i++) items.push([pick(ks), cs[i % k]]); items = shuffle(items);
+  var tr = el("div", "c0-tray"); sc.el.appendChild(tr); var left = n;
+  items.forEach(function(it){ var c = btn("c0-card", thing(it[0], it[1], 54), it[1]+" "+TNAME[it[0]]); c.dataset.c = it[1]; tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return bks; }, drop:function(t){ if(t.dataset.c!==c.dataset.c){ missOnce(); bubble("That "+TNAME[it[0]]+" is "+it[1]+". Find the "+it[1]+" bucket."); return false; }
+      c.__off = true; c.style.transform = ""; $(".c0-bin", t).appendChild(c); c.classList.add("c0-in"); left--; try{ sfx.tap(n-left); }catch(e){} if(!left) later(function(){ Q.win(bx, 400); }, 300); return true; }}); });
+  Q.hints("Match the color of the thing to the bucket.", function(){ var c = $(".c0-tray .c0-card", sc.el); return c ? [c] : []; }, function(){ return $(".c0-tray .c0-card", sc.el); }, function(){ var c = $(".c0-tray .c0-card", sc.el); return c && bks.filter(function(b){ return b.dataset.c===c.dataset.c; })[0]; });
+}
+/* ---------- 4. mix two paints to make the target ---------- */
+function mixM(sc, s){
+  var pool = G.band===3 ? ["orange","green","purple","pink","light blue","gray","brown","dark blue","light green"] : G.band===2 ? ["orange","green","purple"] : ["orange","green","purple"];
+  var want = fresh("mx", pool, 1)[0], pr = pairFor(want); G.qs.mix = pr.slice();
+  var base = G.band===1 ? ["red","yellow","blue"] : G.band===2 ? ["red","yellow","blue","white"] : ["red","yellow","blue","white","black","green"];
+  pr.forEach(function(c){ if(base.indexOf(c)<0) base.push(c); }); base = shuffle(base);
+  var q = "Paz wants "+want+"! Pour two paints into the bowl to make "+want+"."; Q.ask(q, "Tap two pots. Watch the bowl.", q);
+  var top = el("div", "c0-goal", '<span>Make</span>'+sw(want)+'<b>'+want+'</b>'); sc.el.appendChild(top);
+  var bowl = el("div", "c0-bowl", '<i class="c0-paint"></i>'); sc.el.appendChild(bowl);
+  var row = el("div", "c0-pots"); sc.el.appendChild(row); var got = [], busy = false;
+  var pots = base.map(function(c){ var b = pot(c); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked || busy) return; got.push(c); b.classList.add("pour"); setTimeout(function(){ b.classList.remove("pour"); }, 500); say(c);
+      var p = $(".c0-paint", bowl); p.style.background = hex(got.length===1 ? c : mixOf(got[0], got[1])); p.classList.add("on"); Q.drops(bowl);
+      if(got.length<2) return; busy = true; var made = mixOf(got[0], got[1]);
+      if(made===want){ bowl.classList.add("got"); Q.talk(got[0]+" and "+got[1]+" make "+want+"!"); later(function(){ Q.win(bowl, 700); }, 300); return; }
+      missOnce(); bubble(made==="muddy" ? got[0]+" and "+got[1]+" make a muddy color. Let's try again for "+want+"." : got[0]===got[1] ? "Two "+got[0]+"s just make "+got[0]+". We need two different paints." : got[0]+" and "+got[1]+" make "+made+"! We need "+want+". Try again.");
+      later(function(){ got = []; busy = false; p.classList.remove("on"); }, 1800); }); return b; });
+  Q.hints(want+" is made from "+pr[0]+" and "+pr[1]+".", function(){ return pots.filter(function(b){ return pr.indexOf(b.dataset.c)>=0; }); });
+}
+/* ---------- 5. guess what two colors make ---------- */
+function guessM(sc, s){
+  var pool = G.band===3 ? Object.keys(MIX) : ["red+yellow","blue+yellow","blue+red"], key = fresh("gs", pool, 1)[0], pr = shuffle(key.split("+")), made = MIX[key];
+  var others = shuffle(["orange","green","purple","pink","brown","gray","light blue"].filter(function(c){ return c!==made; })).slice(0, G.band===1 ? 1 : 2);
+  if(G.band<3){ others = shuffle(pr.concat(others).filter(function(c){ return c!==made; })).slice(0, G.band===1 ? 1 : 2); }
+  var opts = shuffle([made].concat(others)), ans = opts.indexOf(made); G.qs.guess = ans;
+  var q = pr[0]+" and "+pr[1]+" go in the bowl. What color will they make?"; Q.ask(q, "Think, then tap the color.", q);
+  var top = el("div", "c0-eq", sw(pr[0])+'<b>+</b>'+sw(pr[1])+'<b>=</b><i class="c0-sw q">?</i>'); sc.el.appendChild(top);
+  var row = el("div", "c0-opts"); sc.el.appendChild(row);
+  var list = opts.map(function(c, i){ var b = btn("c0-opt", sw(c)+'<b>'+c+'</b>', c); row.appendChild(b); b.dataset.ok = i===ans ? "1" : "";
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say(c); if(i===ans){ b.classList.add("got"); var q2 = $(".c0-sw.q", top); q2.textContent = ""; q2.style.background = hex(made); return Q.win(b, 700); }
+      missOnce(); no(b); bubble(pr[0]+" and "+pr[1]+" don't make "+c+". Picture them swirling together."); }); return b; });
+  Q.hints(pr[0]+" plus "+pr[1]+".", function(){ return [list[ans]]; });
+}
+/* ---------- 6. paint the picture ---------- */
+var PICS = {
+  house:{parts:{sky:'<rect x="0" y="0" width="200" height="110" PART/>', sun:'<circle cx="166" cy="30" r="18" PART/>', grass:'<rect x="0" y="110" width="200" height="40" PART/>', wall:'<rect x="40" y="62" width="74" height="58" PART/>', roof:'<path d="M32 64l45-36 45 36z" PART/>', door:'<rect x="68" y="88" width="20" height="32" PART/>', leaves:'<circle cx="160" cy="76" r="22" PART/>', trunk:'<rect x="154" y="96" width="12" height="26" PART/>'},
+    nat:{sun:"yellow", grass:"green", leaves:"green", trunk:"brown", sky:"blue", roof:"red"}},
+  boat:{parts:{sky:'<rect x="0" y="0" width="200" height="96" PART/>', sun:'<circle cx="30" cy="28" r="16" PART/>', sea:'<path d="M0 96q25-10 50 0t50 0 50 0 50 0v54H0z" PART/>', hull:'<path d="M50 100h104l-16 22H66z" PART/>', sail:'<path d="M100 28v66H60z" PART/>', flag:'<path d="M104 22h22l-6 6 6 6h-22z" PART/>', fish:'<path d="M150 130q12-10 24 0-12 10-24 0zM174 130l8-6v12z" PART/>'},
+    nat:{sun:"yellow", sea:"blue", sky:"light blue", hull:"brown"}},
+  garden:{parts:{sky:'<rect x="0" y="0" width="200" height="104" PART/>', cloud:'<path d="M20 40a12 12 0 0 1 20-10 14 14 0 0 1 26 4 10 10 0 0 1 0 20H24a10 10 0 0 1-4-14z" PART/>', grass:'<rect x="0" y="104" width="200" height="46" PART/>', stem:'<rect x="96" y="70" width="8" height="52" PART/>', petals:'<path d="M100 30a12 12 0 1 1 0 .1M80 50a12 12 0 1 1 0 .1M120 50a12 12 0 1 1 0 .1M88 70a12 12 0 1 1 0 .1M112 70a12 12 0 1 1 0 .1" PART/>', middle:'<circle cx="100" cy="54" r="11" PART/>', pot:'<path d="M80 116h40l-6 30H86z" PART/>', bug:'<ellipse cx="156" cy="120" rx="14" ry="10" PART/>'},
+    nat:{grass:"green", stem:"green", middle:"yellow", sky:"blue", cloud:"white", pot:"brown", bug:"red"}}};
+function paintM(sc, s){
+  var n = +s.a[0] || 2, pk = fresh("pp", Object.keys(PICS), 1)[0], P = PICS[pk], parts = Object.keys(P.parts), steps = [];
+  var order = shuffle(parts.slice()).slice(0, n);
+  order.forEach(function(p){ var c = G.band===1 && P.nat[p] ? P.nat[p] : pick((SET[G.band]||SET[1]).concat(G.band===3 ? ["light blue","light green","dark blue"] : [])); steps.push({p:p, c:c}); });
+  var used = steps.map(function(x){ return x.c; }), palC = used.filter(function(c, i){ return used.indexOf(c)===i; });
+  colors(G.band===1 ? 3 : 5).forEach(function(c){ if(palC.indexOf(c)<0 && palC.length<(G.band===1 ? 4 : 6)) palC.push(c); }); palC = shuffle(palC);
+  var i = 0, brush = null; G.qs.paint = steps[0];
+  var svg = '<svg viewBox="0 0 200 150" class="c0-pic" aria-hidden="true">'+parts.map(function(p){ return P.parts[p].replace("PART", 'data-part="'+p+'" fill="#fff" stroke="#9AA9B0" stroke-width="2"'); }).join("")+'</svg>';
+  var cv = el("div", "c0-canvas", svg); sc.el.appendChild(cv);
+  var row = el("div", "c0-pots side"); sc.el.appendChild(row);
+  function ask(){ var st = steps[i]; G.qs.paint = st; var q = "Paint the "+st.p+" "+st.c+"!"; Q.ask(q, "Tap a paint pot, then tap the "+st.p+".", q); }
+  var pots = palC.map(function(c){ var b = pot(c); row.appendChild(b); b.addEventListener("click", function(){ if(!G || G.locked) return; brush = c; say(c); pots.forEach(function(x){ x.classList.toggle("sel", x===b); }); cv.classList.add("armed"); }); return b; });
+  $$("[data-part]", cv).forEach(function(node){ node.addEventListener("click", function(){ if(!G || G.locked || i>=steps.length) return; var st = steps[i], p = node.getAttribute("data-part");
+    if(!brush){ bubble("First tap a paint pot to dip your brush."); return; }
+    if(p!==st.p){ if(node.getAttribute("data-done")) return; missOnce(); bubble("That's the "+p+". Find the "+st.p+"."); node.classList.add("c0-flash"); setTimeout(function(){ node.classList.remove("c0-flash"); }, 700); return; }
+    if(brush!==st.c){ missOnce(); var old = node.getAttribute("fill"); node.setAttribute("fill", hex(brush)); bubble("That's "+brush+". The "+st.p+" should be "+st.c+"."); later(function(){ node.setAttribute("fill", old); }, 900); return; }
+    node.setAttribute("fill", hex(brush)); node.setAttribute("data-done", "1"); Q.burst(cv, [hex(brush), "#fff"], 8); i++;
+    if(i>=steps.length){ G.qs.paint = null; Q.talk("What a picture!"); later(function(){ Q.win(cv, 700); }, 400); return; } later(ask, 500); }); });
+  ask();
+  Q.hints("Dip in the right paint, then tap the right part.", function(){ var st = steps[i]; return st ? pots.filter(function(b){ return b.dataset.c===st.c; }).concat([$('[data-part="'+st.p+'"]', cv)]) : []; });
+}
+/* ---------- 7. shades light to dark ---------- */
+var HUE = {blue:[210, 80], green:[125, 55], red:[0, 75], purple:[285, 55], orange:[30, 90], pink:[335, 75]};
+function shadeM(sc, s){
+  var n = +s.a[0] || 3, hn = fresh("sh", Object.keys(HUE), 1)[0], h = HUE[hn], ls = []; for(var i=0;i<n;i++) ls.push(Math.round(86 - i*(56/(n-1))));
+  var q = "Line up the "+hn+" paints from lightest to darkest!"; Q.ask(q, "Lightest on the left, darkest on the right.", q);
+  var line = el("div", "c0-line"); sc.el.appendChild(line);
+  var slots = ls.map(function(l, i){ var d = el("div", "c0-slot", '<i>'+(i===0 ? "lightest" : i===n-1 ? "darkest" : "")+'</i>'); d.dataset.k = String(i); line.appendChild(d); Q.target(d); return d; });
+  var tr = el("div", "c0-tray"); sc.el.appendChild(tr); var left = n;
+  shuffle(ls.map(function(l, i){ return [l, i]; })).forEach(function(x){ var c = btn("c0-card chip", '<i class="c0-chip" style="background:hsl('+h[0]+','+h[1]+'%,'+x[0]+'%)"></i>', hn+" shade"); c.dataset.k = String(x[1]); tr.appendChild(c);
+    Q.drag(c, {targets:function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }); }, drop:function(t){ if(t.dataset.k!==c.dataset.k){ missOnce(); var j = +t.dataset.k; bubble(j===0 ? "This spot needs the lightest one, the most like white." : j===n-1 ? "This spot needs the darkest one." : "Find the next one, a little darker."); return false; }
+      c.__off = true; c.style.transform = ""; t.appendChild(c); c.classList.add("c0-in"); t.classList.add("full"); left--; if(!left) later(function(){ Q.win(line, 500); }, 300); return true; }}); });
+  Q.hints("Start with the lightest one.", function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }).slice(0, 1); });
+}
+/* ---------- 8. fix the rainbow ---------- */
+var BOW = ["red","orange","yellow","green","blue","purple"];
+function bowM(sc, s){
+  var n = +s.a[0] || 1, miss = shuffle(BOW.slice()).slice(0, n);
+  var q = n===1 ? "Oh no! One color fell out of the rainbow. Put it back!" : n>=6 ? "Build the whole rainbow, from red at the top to purple at the bottom!" : "Some colors fell out of the rainbow. Put them back!";
+  Q.ask(q, "Red, orange, yellow, green, blue, purple.", q);
+  var bow = el("div", "c0-bow"); sc.el.appendChild(bow);
+  var slots = []; BOW.forEach(function(c, i){ var d = el("div", "c0-band", ""); d.style.setProperty("--w", (100 - i*9)+"%"); d.dataset.k = c; if(miss.indexOf(c)<0){ d.style.background = hex(c); d.classList.add("full"); } else { slots.push(d); Q.target(d); } bow.appendChild(d); });
+  var tr = el("div", "c0-tray"); sc.el.appendChild(tr); var left = n;
+  shuffle(miss.slice()).forEach(function(c){ var b = pot(c, "small"); b.dataset.k = c; tr.appendChild(b);
+    Q.drag(b, {targets:function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }); }, drop:function(t){ if(t.dataset.k!==c){ missOnce(); var i = BOW.indexOf(t.dataset.k); bubble(i>0 ? "That stripe comes after "+BOW[i-1]+"." : "The top stripe is the first color of the rainbow."); return false; }
+      b.__off = true; b.style.display = "none"; t.style.background = hex(c); t.classList.add("full"); say(c); left--; if(!left){ bow.classList.add("shine"); later(function(){ Q.win(bow, 700); }, 400); } return true; }}); });
+  Q.hints("Say it from the top: red, orange, yellow, green, blue, purple.", function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }).slice(0, 1); });
+}
+/* ---------- 9. color memory ---------- */
+function memM(sc, s){
+  var n = +s.a[0] || 2, cs = colors(n); if(cs.length<n){ cs = cs.concat(["light blue","light green","gray","dark blue"].slice(0, n-cs.length)); }
+  var cards = shuffle(cs.concat(cs)); G.qs.mem = cards.slice();
+  var q = "Paz hid the paint under the cards. Find the matching pairs!"; Q.ask(q, "Flip two cards. Remember where each color is.", q);
+  var grid = el("div", "c0-mem"+(cards.length>8 ? " lots" : "")); sc.el.appendChild(grid);
+  var open = [], left = n, busy = false;
+  var list = cards.map(function(c, i){ var b = btn("c0-mc", '<span class="c0-back">?</span><span class="c0-face" style="background:'+hex(c)+'"><b>'+c+'</b></span>', "card"); b.dataset.i = String(i); grid.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked || busy || b.classList.contains("up")) return; b.classList.add("up"); say(c); open.push(b);
+      if(open.length<2) return; var a = open[0], d = open[1]; open = [];
+      if(cards[+a.dataset.i]===cards[+d.dataset.i]){ a.classList.add("done"); d.classList.add("done"); left--; try{ sfx.yay(); }catch(e){} if(!left) later(function(){ Q.win(grid, 500); }, 400); return; }
+      busy = true; later(function(){ a.classList.remove("up"); d.classList.remove("up"); busy = false; }, 1000); }); return b; });
+  Q.hints("Try to remember where you saw each color.", function(){ var u = list.filter(function(b){ return !b.classList.contains("done"); }); if(!u.length) return []; var c = cards[+u[0].dataset.i]; return u.filter(function(b){ return cards[+b.dataset.i]===c; }); });
+}
+/* ---------- 10. lighter or darker ---------- */
+function tintM(sc, s){
+  var base = fresh("tn", ["blue","green","red"], 1)[0], dark = Math.random()<.5, want = (dark ? "dark " : "light ")+base; if(base==="red" && !dark) want = "pink";
+  var right = dark ? "black" : "white", opts = shuffle(["white","black"]), ans = opts.indexOf(right); G.qs.tint = ans;
+  var q = "Paz has "+base+". How can we make "+want+"? Add white or black?"; Q.ask(q, "White makes colors lighter. Black makes them darker.", q);
+  var top = el("div", "c0-eq", sw(base)+'<b>+</b><i class="c0-sw q">?</i><b>=</b>'+sw(want)); sc.el.appendChild(top);
+  var row = el("div", "c0-pots"); sc.el.appendChild(row);
+  var list = opts.map(function(c, i){ var b = pot(c); row.appendChild(b); b.dataset.ok = i===ans ? "1" : "";
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say(c); if(i===ans){ b.classList.add("got"); var q2 = $(".c0-sw.q", top); q2.textContent = ""; q2.style.background = hex(c); return Q.win(b, 600); }
+      missOnce(); no(b); bubble(c==="black" ? "Black makes it darker. We want it lighter." : "White makes it lighter. We want it darker."); }); return b; });
+  Q.hints(dark ? "Darker, like the night." : "Lighter, like adding snow.", function(){ return [list[ans]]; });
+}
+
+var P1 = [
+ ["Paint Shed","Tap the color","pot:2 pot:2 pot:2 pot:2 pot:2"],
+ ["Red and Yellow","I spy a color","spy:2 spy:2 spy:2 spy:2 spy:2"],
+ ["Three Pots","Three to choose","pot:3 pot:3 pot:3 pot:3 pot:3"],
+ ["Tidy Up","Color buckets","sort:2:4 sort:2:4 sort:2:4 sort:2:4 sort:2:4"],
+ ["Rainbow Hole","Fix the rainbow","bow:1 bow:1 bow:1 bow:1 bow:1"],
+ ["Paint a Picture","Paint by color","paint:2 paint:2 paint:2 paint:2 paint:2"],
+ ["Peek-a-Boo","Color pairs","mem:2 mem:2 mem:2 mem:2 mem:2"],
+ ["I Spy","Three things","spy:3 spy:3 spy:3 spy:3 spy:3"],
+ ["Four Pots","All four colors","pot:4 pot:4 pot:4 pot:4 pot:4"],
+ ["Paint Shed Mission","Big Mission","pot:3 spy:3 sort:2:4 bow:1 paint:2"],
+ ["Rainbow Garden","Six things","sort:2:6 sort:2:6 sort:2:6 sort:2:6 sort:2:6"],
+ ["Rainbow Hole","Two missing","bow:2 bow:2 bow:2 bow:2 bow:2"],
+ ["Magic Bowl","Red and yellow?","guess guess guess guess guess"],
+ ["Peek-a-Boo","Three pairs","mem:3 mem:3 mem:3 mem:3 mem:3"],
+ ["Paint a Picture","Three parts","paint:3 paint:3 paint:3 paint:3 paint:3"],
+ ["I Spy","Four things","spy:4 spy:4 spy:4 spy:4 spy:4"],
+ ["Three Buckets","Sort three colors","sort:3:6 sort:3:6 sort:3:6 sort:3:6 sort:3:6"],
+ ["Mixing Bowl","Make a new color","mix mix mix mix mix"],
+ ["Garden Mix","Mixed","guess bow:2 mem:3 spy:4 pot:4"],
+ ["Rainbow Garden Mission","Big Mission","sort:3:6 paint:3 mix bow:2 mem:3"],
+ ["Art Gallery","Mix it up","mix mix guess mix guess"],
+ ["Rainbow Hole","Three missing","bow:3 bow:3 bow:3 bow:3 bow:3"],
+ ["Peek-a-Boo","Four pairs","mem:4 mem:4 mem:4 mem:4 mem:4"],
+ ["Paint a Picture","Four parts","paint:4 paint:4 paint:4 paint:4 paint:4"],
+ ["Three Buckets","Lots to sort","sort:3:9 sort:3:9 sort:3:9 sort:3:9 sort:3:9"],
+ ["Light and Dark","Line up shades","shade:3 shade:3 shade:3 shade:3 shade:3"],
+ ["I Spy","Five things","spy:5 spy:5 spy:5 spy:5 spy:5"],
+ ["Magic Bowl","What will it make?","guess mix guess mix guess"],
+ ["Gallery Mix","Mixed","shade:3 bow:3 paint:4 mem:4 sort:3:9"],
+ ["Grand Gallery","Big Mission: everything!","mix bow:3 paint:4 shade:3 mem:4"]];
+var P2 = [
+ ["Paint Shed","Eight colors","pot:4 pot:4 pot:4 pot:4 pot:4"],
+ ["I Spy","What is it?","spy:4 spy:4 spy:4 spy:4 spy:4"],
+ ["Rainbow Hole","Fix the rainbow","bow:2 bow:2 bow:2 bow:2 bow:2"],
+ ["Magic Bowl","What will it make?","guess guess guess guess guess"],
+ ["Mixing Bowl","Make orange, green, purple","mix mix mix mix mix"],
+ ["Three Buckets","Sort three colors","sort:3:6 sort:3:6 sort:3:6 sort:3:6 sort:3:6"],
+ ["Paint a Picture","Paint by color","paint:3 paint:3 paint:3 paint:3 paint:3"],
+ ["Peek-a-Boo","Four pairs","mem:4 mem:4 mem:4 mem:4 mem:4"],
+ ["Light and Dark","Line up shades","shade:3 shade:3 shade:3 shade:3 shade:3"],
+ ["Paint Shed Mission","Big Mission","mix guess bow:2 paint:3 sort:3:6"],
+ ["Rainbow Garden","Six things","spy:6 spy:6 spy:6 spy:6 spy:6"],
+ ["Rainbow Hole","Three missing","bow:3 bow:3 bow:3 bow:3 bow:3"],
+ ["Mixing Bowl","Pick the two","mix mix guess mix mix"],
+ ["Light and Dark","Four shades","shade:4 shade:4 shade:4 shade:4 shade:4"],
+ ["Paint a Picture","Four parts","paint:4 paint:4 paint:4 paint:4 paint:4"],
+ ["Peek-a-Boo","Five pairs","mem:5 mem:5 mem:5 mem:5 mem:5"],
+ ["Four Buckets","Sort four colors","sort:4:8 sort:4:8 sort:4:8 sort:4:8 sort:4:8"],
+ ["Magic Bowl","Think first","guess guess mix guess mix"],
+ ["Garden Mix","Mixed","shade:4 bow:3 spy:6 mem:5 mix"],
+ ["Rainbow Garden Mission","Big Mission","paint:4 mix shade:4 sort:4:8 bow:3"],
+ ["Art Gallery","Whole rainbow","bow:6 bow:6 bow:6 bow:6 bow:6"],
+ ["Light and Dark","Five shades","shade:5 shade:5 shade:5 shade:5 shade:5"],
+ ["Mixing Bowl","Mixing master","mix mix mix mix mix"],
+ ["Paint a Picture","Five parts","paint:5 paint:5 paint:5 paint:5 paint:5"],
+ ["Peek-a-Boo","Six pairs","mem:6 mem:6 mem:6 mem:6 mem:6"],
+ ["Four Buckets","Lots to sort","sort:4:10 sort:4:10 sort:4:10 sort:4:10 sort:4:10"],
+ ["Magic Bowl","Guess and mix","guess mix guess mix guess"],
+ ["I Spy","Seven things","spy:7 spy:7 spy:7 spy:7 spy:7"],
+ ["Gallery Mix","Mixed","bow:6 shade:5 mem:6 paint:5 mix"],
+ ["Grand Gallery","Big Mission: everything!","bow:6 mix paint:5 shade:5 guess"]];
+var P3 = [
+ ["Paint Shed","Color and thing","spy:4 spy:4 spy:4 spy:4 spy:4"],
+ ["Mixing Bowl","Make new colors","mix mix mix mix mix"],
+ ["Magic Bowl","What will it make?","guess guess guess guess guess"],
+ ["Light or Dark?","White or black","tint tint tint tint tint"],
+ ["Light and Dark","Five shades","shade:5 shade:5 shade:5 shade:5 shade:5"],
+ ["Rainbow","Whole rainbow","bow:6 bow:6 bow:6 bow:6 bow:6"],
+ ["Paint a Picture","Paint by color","paint:4 paint:4 paint:4 paint:4 paint:4"],
+ ["Peek-a-Boo","Six pairs","mem:6 mem:6 mem:6 mem:6 mem:6"],
+ ["Four Buckets","Sort four colors","sort:4:8 sort:4:8 sort:4:8 sort:4:8 sort:4:8"],
+ ["Paint Shed Mission","Big Mission","mix tint guess shade:5 paint:4"],
+ ["Rainbow Garden","Tricky I spy","spy:6 spy:6 spy:6 spy:6 spy:6"],
+ ["Mixing Bowl","Pink, gray, brown","mix mix mix mix mix"],
+ ["Light or Dark?","Tints and shades","tint guess tint guess tint"],
+ ["Light and Dark","Six shades","shade:6 shade:6 shade:6 shade:6 shade:6"],
+ ["Paint a Picture","Five parts","paint:5 paint:5 paint:5 paint:5 paint:5"],
+ ["Peek-a-Boo","Seven pairs","mem:7 mem:7 mem:7 mem:7 mem:7"],
+ ["Five Buckets","Sort five colors","sort:5:10 sort:5:10 sort:5:10 sort:5:10 sort:5:10"],
+ ["Magic Bowl","Mixing master","guess mix guess mix guess"],
+ ["Garden Mix","Mixed","tint shade:6 spy:6 mem:7 mix"],
+ ["Rainbow Garden Mission","Big Mission","paint:5 mix tint shade:6 bow:6"],
+ ["Art Gallery","Gallery I spy","spy:8 spy:8 spy:8 spy:8 spy:8"],
+ ["Mixing Bowl","Dark colors","mix mix tint mix mix"],
+ ["Light and Dark","Seven shades","shade:7 shade:7 shade:7 shade:7 shade:7"],
+ ["Paint a Picture","Six parts","paint:6 paint:6 paint:6 paint:6 paint:6"],
+ ["Peek-a-Boo","Eight pairs","mem:8 mem:8 mem:8 mem:8 mem:8"],
+ ["Five Buckets","Lots to sort","sort:5:12 sort:5:12 sort:5:12 sort:5:12 sort:5:12"],
+ ["Magic Bowl","Every mix","guess guess mix guess mix"],
+ ["Light or Dark?","Tint master","tint tint mix tint tint"],
+ ["Gallery Mix","Mixed","shade:7 mem:8 paint:6 tint spy:8"],
+ ["Grand Gallery","Big Mission: everything!","mix paint:6 shade:7 tint guess"]];
+
+Q.reg("colors", {bands:[1,2,3], pal:"paz", plan:{1:P1, 2:P2, 3:P3},
+  tag:function(s){ return s.m==="mix" || s.m==="guess" || s.m==="tint" ? "art.colors.mix" : s.m==="shade" ? "art.colors.shade" : s.m==="mem" ? "logic.memory" : "art.colors.name"; },
+  env:[{id:"shed", name:"Paint Shed", icon:"🎨", far:'<i class="c0-shelf q-tapme"></i><i class="c0-can a q-tapme"></i><i class="c0-can b q-tapme"></i><i class="c0-win"></i>', decor:'<i class="c0-splat a"></i><i class="c0-splat b"></i>'},
+       {id:"garden", name:"Rainbow Garden", icon:"🌈", far:'<i class="c0-rbow q-tapme"></i><i class="c0-flw a q-tapme"></i><i class="c0-flw b q-tapme"></i><i class="c0-sunp q-tapme"></i>', decor:'<i class="c0-splat a"></i>'},
+       {id:"gallery", name:"Art Gallery", icon:"🖼️", far:'<i class="c0-frame a q-tapme"></i><i class="c0-frame b q-tapme"></i><i class="c0-frame c q-tapme"></i>', decor:'<i class="c0-rope"></i>'}],
+  unlocks:[{at:3, name:"a paint brush", x:90, y:40, svg:'<svg viewBox="0 0 64 64"><rect x="28" y="6" width="8" height="34" rx="3" fill="#C9A06A"/><rect x="26" y="38" width="12" height="8" fill="#9AA9B0"/><path d="M26 46h12l-2 14q-4 4-8 0z" fill="#E53935"/></svg>'},
+           {at:6, name:"a palette", x:84, y:30, svg:'<svg viewBox="0 0 64 64"><path d="M32 8C14 8 4 22 6 36s18 20 26 18 4-10 10-10 18 2 16-14S48 8 32 8z" fill="#E3C48F" stroke="#8C5A3C" stroke-width="2"/><circle cx="20" cy="24" r="5" fill="#E53935"/><circle cx="32" cy="18" r="5" fill="#FDD835"/><circle cx="44" cy="22" r="5" fill="#1E88E5"/><circle cx="18" cy="38" r="5" fill="#43A047"/></svg>'},
+           {at:10, name:"a rainbow kite", x:94, y:42, svg:'<svg viewBox="0 0 64 64"><path d="M32 4l20 22-20 26-20-26z" fill="#FDD835" stroke="#173B40" stroke-width="2"/><path d="M32 4L12 26h40z" fill="#E53935"/><path d="M32 52l-4 10M32 52l4 10" stroke="#1E88E5" stroke-width="3"/></svg>'},
+           {at:15, name:"a golden frame", x:88, y:36, svg:'<svg viewBox="0 0 64 64"><rect x="6" y="8" width="52" height="46" rx="4" fill="#FFC83A" stroke="#C9930E" stroke-width="3"/><rect x="14" y="16" width="36" height="30" fill="#BDE6FF"/><circle cx="24" cy="26" r="5" fill="#FDD835"/><path d="M14 46l12-12 10 8 14-12v16z" fill="#43A047"/></svg>'}],
+  hide:[[6, 24], [92, 22], [74, 8], [30, 6], [94, 52], [3, 50]],
+  mech:{pot:potM, spy:spyM, sort:sortM, mix:mixM, guess:guessM, paint:paintM, shade:shadeM, bow:bowM, mem:memM, tint:tintM}});
+/* desc */ try{ var gdD = typeof gameById==="function" && gameById("colors"); if(gdD) gdD.about = "Paz's Rainbow Paint Studio: name colors, sort into buckets, mix two paints into a new color, paint pictures, fix the rainbow and line up shades from light to dark."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.colors){ ["Tap the color, I spy, sort and fix the rainbow","Mix orange, green and purple, paint and shades","Tints and shades, every mix, tricky I spy"].forEach(function(t, i){ AGE_TXT.colors[i] = t; }); } }catch(e){}
+})();
+/* v160 end */
+/* v161 start */
+/* v161: Word Builder as "Bix's Word Dam" (owner 2026-12-12, every game its own identity). Ages 2-3, 4-5, 6-7 (Grades 2-4 keep the
+   older spelling-bee engine). Bix the beaver builds a dam out of letter logs. Chapters: River Bank (levels 1-10), Log Bridge (11-20),
+   Big Dam (21-30). Mechanics: find the same letter log, first letter of a picture, build the word with letter logs (copy, then from
+   scrambled logs, then with extra logs), the missing letter, rhymes, read the word and find its picture, change one letter to make a
+   new word, sort pictures by first letter, and spot the right spelling. Mistakes teach: Bix sounds the word out log by log. */
+(function(){
+var Q = window.__q140; if(!Q || !ENGINES.words) return;
+if(typeof PAL_ART!=="undefined" && !PAL_ART.bix) PAL_ART.bix = function(){
+  return '<svg viewBox="0 0 100 110" overflow="visible" aria-hidden="true"><ellipse cx="50" cy="106" rx="30" ry="4" fill="rgba(0,0,0,.12)"/><g class="pal-b">'+
+    '<ellipse cx="76" cy="96" rx="20" ry="9" fill="#5A3E2A" transform="rotate(-20 76 96)"/><path d="M62 92l26-10M66 98l24-8" stroke="#3E2A1C" stroke-width="2"/>'+
+    '<ellipse cx="50" cy="72" rx="27" ry="30" fill="#9A6A45"/><ellipse cx="50" cy="80" rx="17" ry="19" fill="#D8B48A"/>'+
+    '<ellipse cx="38" cy="103" rx="9" ry="4.5" fill="#5A3E2A"/><ellipse cx="62" cy="103" rx="9" ry="4.5" fill="#5A3E2A"/>'+
+    '<g class="pal-arm pal-l"><ellipse cx="26" cy="76" rx="7" ry="13" fill="#9A6A45" transform="rotate(24 26 76)"/></g><g class="pal-arm pal-r"><ellipse cx="74" cy="76" rx="7" ry="13" fill="#9A6A45" transform="rotate(-24 74 76)"/></g>'+
+    '<circle cx="31" cy="26" r="7" fill="#7A5236"/><circle cx="69" cy="26" r="7" fill="#7A5236"/><circle cx="50" cy="42" r="23" fill="#9A6A45"/><ellipse cx="50" cy="51" rx="13" ry="9" fill="#D8B48A"/>'+
+    '<circle cx="42" cy="37" r="4.4" fill="#173B40"/><circle cx="58" cy="37" r="4.4" fill="#173B40"/><circle cx="43.4" cy="35.6" r="1.5" fill="#fff"/><circle cx="59.4" cy="35.6" r="1.5" fill="#fff"/>'+
+    '<ellipse cx="50" cy="46" rx="4.6" ry="3.2" fill="#3A2A20"/><rect x="45.5" y="53" width="4" height="7" rx="1" fill="#fff" stroke="#C9B9A0"/><rect x="50.5" y="53" width="4" height="7" rx="1" fill="#fff" stroke="#C9B9A0"/></g></svg>'; };
+function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
+function btn(cls, html, label){ var b = el("button", "wd-it "+cls, html); b.type = "button"; if(label!=null) b.setAttribute("aria-label", String(label)); return b; }
+function missOnce(){ if(G.qs.keep.m161===G.round) return; G.qs.keep.m161 = G.round; Q.miss(null); }
+function bubble(t){ Q.mood("think"); Q.talk(t); }
+function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
+function fresh(key, list, n){ var u = G.qs.keep["f161"+key] = G.qs.keep["f161"+key] || []; var l = list.filter(function(x){ return u.indexOf(x)<0; }); if(l.length<n){ u.length = 0; l = list.slice(); } var out = shuffle(l).slice(0, n); out.forEach(function(x){ u.push(x); }); return out; }
+var INK = "#173B40", S2 = 'stroke="'+INK+'" stroke-width="2"';
+/* pictures Bix draws himself (the site draws the rest) */
+var D = {
+  bat:'<path d="M32 26q-6-10-14-6-8 2-14 12 8-2 10 4 6-4 10 2 4-6 8-2 4-4 8 2 4-6 10-2 2-6 10-4-6-10-14-12-8-4-14 6z" fill="#5E4B8B" '+S2+'/><circle cx="29" cy="28" r="1.6" fill="#fff"/><circle cx="35" cy="28" r="1.6" fill="#fff"/>',
+  fan:'<circle cx="32" cy="26" r="20" fill="#DFF3FF" '+S2+'/><path d="M32 26l-4-16q8-2 10 6zM32 26l16 2q0 8-8 8zM32 26l-10 12q-6-6-2-12z" fill="#3E9BDB"/><circle cx="32" cy="26" r="4" fill="'+INK+'"/><path d="M32 46v10M20 58h24" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/>',
+  can:'<rect x="16" y="10" width="32" height="46" rx="4" fill="#B0BEC5" '+S2+'/><rect x="16" y="22" width="32" height="20" fill="#E53935"/><ellipse cx="32" cy="10" rx="16" ry="4" fill="#CFD8DC" '+S2+'/>',
+  cap:'<path d="M10 40q0-26 24-26t22 26z" fill="#1E88E5" '+S2+'/><path d="M10 40h48q4 6-6 8H8q-4-4 2-8z" fill="#1565C0" '+S2+'/><circle cx="34" cy="14" r="3" fill="#E53935"/>',
+  van:'<path d="M4 20h36l12 10h8v20H4z" fill="#FFC83A" '+S2+'/><path d="M40 22l10 9H40z" fill="#DFF3FF"/><rect x="10" y="24" width="10" height="9" fill="#DFF3FF"/><rect x="24" y="24" width="10" height="9" fill="#DFF3FF"/><circle cx="16" cy="51" r="6" fill="'+INK+'"/><circle cx="48" cy="51" r="6" fill="'+INK+'"/>',
+  map:'<path d="M6 14l16-6 20 6 16-6v42l-16 6-20-6-16 6z" fill="#FFF3C4" '+S2+'/><path d="M22 8v42M42 14v42" stroke="'+INK+'" stroke-width="1.5"/><path d="M12 40q10-12 20-4t18-14" stroke="#E53935" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/><path d="M46 20l4 4M50 20l-4 4" stroke="#E53935" stroke-width="2.5"/>',
+  log:'<rect x="8" y="22" width="46" height="22" rx="4" fill="#9A6A45" '+S2+'/><ellipse cx="54" cy="33" rx="7" ry="11" fill="#E3C48F" '+S2+'/><ellipse cx="54" cy="33" rx="3" ry="5" fill="none" stroke="#9A6A45" stroke-width="1.5"/><path d="M14 28h24M18 38h20" stroke="#7A5236" stroke-width="1.5"/>',
+  pot:'<path d="M10 24h44v22q0 10-10 10H20q-10 0-10-10z" fill="#607D8B" '+S2+'/><rect x="8" y="18" width="48" height="7" rx="3" fill="#78909C" '+S2+'/><path d="M10 30H4M54 30h6" stroke="'+INK+'" stroke-width="4" stroke-linecap="round"/><path d="M24 12q2-6 0-10M34 12q2-6 0-10" stroke="#B0BEC5" stroke-width="2" fill="none"/>',
+  top:'<path d="M12 26h40L32 58z" fill="#E53935" '+S2+'/><path d="M14 26q18-14 36 0" fill="#FDD835" '+S2+'/><rect x="29" y="6" width="6" height="12" rx="2" fill="#8C5A3C"/><path d="M18 34h28" stroke="#fff" stroke-width="3"/>',
+  mop:'<rect x="30" y="4" width="5" height="36" rx="2" fill="#C9A06A" '+S2+'/><path d="M20 40h24l6 18H14z" fill="#ECEFF1" '+S2+'/><path d="M20 46l-2 12M28 44v14M36 44v14M44 46l2 12" stroke="#B0BEC5" stroke-width="2"/>',
+  pin:'<path d="M32 4q8 0 8 10t-4 12q8 8 8 18t-12 16q-12-4-12-16t8-18q-4-2-4-12t8-10z" fill="#fff" '+S2+'/><path d="M26 24h12M25 28h14" stroke="#E53935" stroke-width="3"/>',
+  web:'<circle cx="32" cy="32" r="26" fill="none" stroke="#90A4AE" stroke-width="1.5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#90A4AE" stroke-width="1.5"/><circle cx="32" cy="32" r="8" fill="none" stroke="#90A4AE" stroke-width="1.5"/><path d="M32 4v56M4 32h56M12 12l40 40M52 12L12 52" stroke="#90A4AE" stroke-width="1.5"/><circle cx="44" cy="22" r="4" fill="'+INK+'"/>',
+  jet:'<path d="M6 34q20-6 46-4l8 4-8 4q-26 2-46-4z" fill="#ECEFF1" '+S2+'/><path d="M26 32l10-18h6l-4 18zM26 36l10 16h6l-4-16zM8 34l-2-10h6l6 10z" fill="#3E9BDB" '+S2+'/>',
+  ten:'<rect x="6" y="10" width="52" height="44" rx="10" fill="#FFF3C4" '+S2+'/><text x="32" y="44" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="30" fill="#E53935">10</text>',
+  rug:'<rect x="8" y="16" width="48" height="32" rx="4" fill="#E53935" '+S2+'/><rect x="14" y="22" width="36" height="20" rx="3" fill="#FFC83A"/><path d="M8 18H4M8 26H4M8 34H4M8 42H4M56 18h4M56 26h4M56 34h4M56 42h4" stroke="'+INK+'" stroke-width="2"/>',
+  mug:'<rect x="12" y="14" width="32" height="40" rx="6" fill="#43A047" '+S2+'/><path d="M44 22q12 0 12 10t-12 10" stroke="'+INK+'" stroke-width="4" fill="none"/><path d="M20 8q2-4 0-6M30 8q2-4 0-6" stroke="#B0BEC5" stroke-width="2" fill="none"/>',
+  nut:'<path d="M32 10q16 2 18 22t-18 26q-18-6-18-26t18-22z" fill="#B07A4A" '+S2+'/><path d="M16 22q16-8 32 0" fill="#7A5236"/><path d="M32 4v8" stroke="'+INK+'" stroke-width="3"/>',
+  bell:'<path d="M32 8q14 0 16 16t8 24H8q6-8 8-24t16-16z" fill="#FFC83A" '+S2+'/><circle cx="32" cy="52" r="5" fill="#C9930E"/><rect x="29" y="2" width="6" height="7" rx="2" fill="#C9930E"/>',
+  tent:'<path d="M32 8L4 56h56z" fill="#43A047" '+S2+'/><path d="M32 8l-10 48h20z" fill="#2E7D32"/><path d="M32 30l-6 26h12z" fill="'+INK+'"/>',
+  flag:'<rect x="12" y="6" width="4" height="54" fill="#8C5A3C"/><path d="M16 8h38l-8 10 8 10H16z" fill="#E53935" '+S2+'/>',
+  crab:'<ellipse cx="32" cy="38" rx="18" ry="12" fill="#E53935" '+S2+'/><path d="M14 32q-10-6-8-16 6 2 8 8zM50 32q10-6 8-16-6 2-8 8z" fill="#E53935" '+S2+'/><path d="M16 44l-8 6M18 48l-6 8M48 44l8 6M46 48l6 8" stroke="'+INK+'" stroke-width="2"/><circle cx="26" cy="28" r="3" fill="#fff" '+S2+'/><circle cx="38" cy="28" r="3" fill="#fff" '+S2+'/>',
+  ring:'<circle cx="32" cy="38" r="18" fill="none" stroke="#FFC83A" stroke-width="7"/><path d="M24 18l8-12 8 12-8 6z" fill="#6FD3F2" '+S2+'/>',
+  bone:'<path d="M14 22a7 7 0 1 1 8-8l20 20a7 7 0 1 1 8 8 7 7 0 1 1-8 8L22 30a7 7 0 1 1-8-8z" fill="#FFF8E7" '+S2+'/>',
+  rope:'<path d="M32 32m-20 0a20 20 0 1 0 40 0a20 20 0 1 0-40 0M32 32m-12 0a12 12 0 1 0 24 0a12 12 0 1 0-24 0" fill="none" stroke="#C9A06A" stroke-width="6"/><path d="M52 32q6 10 4 22" stroke="#C9A06A" stroke-width="6" fill="none"/>',
+  cone:'<path d="M18 30l14 30 14-30z" fill="#E3B27A" '+S2+'/><circle cx="32" cy="24" r="14" fill="#F48FB1" '+S2+'/><circle cx="28" cy="20" r="2" fill="#fff"/>',
+  lamp:'<path d="M20 8h24l8 22H12z" fill="#FFC83A" '+S2+'/><rect x="30" y="30" width="4" height="22" fill="'+INK+'"/><rect x="18" y="52" width="28" height="6" rx="3" fill="'+INK+'"/>'};
+function pic(w, h){ var s = D[w] ? '<svg viewBox="0 0 64 64" aria-hidden="true">'+D[w]+'</svg>' : "";
+  if(!s){ try{ var V8 = window.__v48; if(V8 && V8.LIST && V8.LIST.indexOf(w)>=0) s = V8.azSVG(w); }catch(e){} }
+  if(!s){ try{ s = (window.__v74 && window.__v74.pic(w)) || ""; }catch(e){} }
+  return '<span class="wd-pic" style="width:'+(h||70)+'px;height:'+(h||70)+'px">'+s+'</span>'; }
+var CVC = ["cat","hat","bat","fan","can","cap","van","map","dog","log","fox","box","pot","top","mop","pig","pin","bed","pen","hen","net","web","jet","ten","bug","bus","sun","cup","rug","mug","nut"];
+var BIG = ["frog","drum","ship","fish","duck","sock","ball","nest","hand","kite","cake","tree","moon","star","leaf","goat","boat","corn","book","bell","tent","flag","crab","ring","bone","rope","cone","lamp","shell","sheep","horse","mouse","spoon","whale","zebra","tiger","apple"];
+var RHY = [["cat","hat","bat"],["fan","can","van"],["cap","map"],["dog","log","frog"],["fox","box"],["pot"],["top","mop"],["pen","hen","ten"],["net","jet"],["bug","rug","mug"],["bell","shell"],["goat","boat"],["bone","cone"],["cake"],["sun"],["pig"],["bed"],["fish"],["ring"],["moon","spoon"],["tree"],["star"],["cup"],["nut"],["sock"]];
+function famOf(w){ for(var i=0;i<RHY.length;i++) if(RHY[i].indexOf(w)>=0) return RHY[i]; return [w]; }
+var AZ = "abcdefghijklmnopqrstuvwxyz".split("");
+var LIKE = {b:"dp", d:"bp", p:"qb", q:"pg", m:"nw", n:"mh", u:"nv", h:"nk", f:"tl", t:"fl", i:"lj", l:"it", c:"oe", e:"ca", a:"oe", o:"ac", g:"qy", s:"zc", r:"nh", w:"mv", v:"wy", k:"hx", j:"ig", x:"kz", y:"vg", z:"sx"};
+function near(L, n, avoid){ var out = (LIKE[L]||"").split("").filter(function(x){ return x!==L && (avoid||[]).indexOf(x)<0; }); shuffle(AZ.slice()).forEach(function(x){ if(out.indexOf(x)<0 && x!==L && (avoid||[]).indexOf(x)<0) out.push(x); }); return out.slice(0, n); }
+function U(L){ return L.toUpperCase(); }
+function logEl(L, cls){ return btn("wd-log "+(cls||""), '<b>'+(G.band===1 ? U(L) : L)+'</b>', U(L)); }
+var DIG = /^(sh|ch|th|wh)/;
+
+/* ---------- 1. find the same letter log ---------- */
+function sameM(sc, s){
+  var n = +s.a[0] || 3, L = fresh("sm", "abcdefghmoprst".split(""), 1)[0], opts = shuffle([L].concat(near(L, n-1))), ans = opts.indexOf(L); G.qs.same = ans;
+  var q = "Bix needs another "+U(L)+" log. Find the same letter!"; Q.ask(q, "Look at the shape of "+U(L)+".", q);
+  var top = el("div", "wd-show", '<span class="wd-log big"><b>'+U(L)+'</b></span>'); sc.el.appendChild(top);
+  var row = el("div", "wd-river"); sc.el.appendChild(row);
+  var list = opts.map(function(x, i){ var b = logEl(x); b.style.setProperty("--d", (i*0.4)+"s"); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say(U(x)); if(i===ans){ b.classList.add("got"); return Q.win(b, 500); } missOnce(); no(b); bubble("That's "+U(x)+". Look for "+U(L)+", the same shape."); }); return b; });
+  Q.hints("Match the shape exactly.", function(){ return [list[ans]]; });
+}
+/* ---------- 2. first letter ---------- */
+function firstM(sc, s){
+  var n = +s.a[0] || 2, rev = s.a[1]==="pic", pool = (G.band===3 ? BIG : CVC).concat(G.band===1 ? ["egg","owl","sun","apple","moon","fish"] : []).filter(function(x){ return !DIG.test(x); });
+  var w = fresh("fs", pool, 1)[0], L = w[0];
+  if(!rev){ var opts = shuffle([L].concat(near(L, n-1))), ans = opts.indexOf(L); G.qs.first = ans;
+    var q = "What sound does "+w+" start with? Find its first letter."; Q.ask(q, "Say it slowly: "+w+".", q);
+    sc.el.appendChild(el("div", "wd-show", pic(w, 110)));
+    var row = el("div", "wd-river"); sc.el.appendChild(row);
+    var list = opts.map(function(x, i){ var b = logEl(x); row.appendChild(b);
+      b.addEventListener("click", function(){ if(!G || G.locked) return; say(U(x)); if(i===ans){ b.classList.add("got"); Q.talk(w+" starts with "+U(L)+"."); return Q.win(b, 700); } missOnce(); no(b); bubble(U(x)+" is not the start. "+w+"... listen to the very first sound."); }); return b; });
+    Q.hints(w+" starts with "+U(L)+".", function(){ return [list[ans]]; }); return; }
+  var others = shuffle(pool.filter(function(x){ return x[0]!==L; })).slice(0, n-1), ws = shuffle([w].concat(others)), a2 = ws.indexOf(w); G.qs.first = a2;
+  var q2 = "Which picture starts with "+U(L)+"?"; Q.ask(q2, U(L)+" says its sound at the start.", q2);
+  sc.el.appendChild(el("div", "wd-show", '<span class="wd-log big"><b>'+(G.band===1 ? U(L) : L)+'</b></span>'));
+  var row2 = el("div", "wd-pics"); sc.el.appendChild(row2);
+  var l2 = ws.map(function(x, i){ var b = btn("wd-card", pic(x, 84)+'<small>'+(G.band===1 ? "" : "")+'</small>', x); row2.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say(x); if(i===a2){ b.classList.add("got"); return Q.win(b, 600); } missOnce(); no(b); bubble(x+" starts with "+U(x[0])+". Find one that starts with "+U(L)+"."); }); return b; });
+  Q.hints("Say each picture and listen to the start.", function(){ return [l2[a2]]; });
+}
+/* ---------- 3. build the word with letter logs ---------- */
+function buildM(sc, s){
+  var mode = s.a[0] || "cvc", xtra = +s.a[1] || 0, w = fresh("bd", mode==="big" ? BIG.filter(function(x){ return x.length<=5; }) : CVC, 1)[0], show = mode==="show";
+  var q = show ? "Copy the word! Put the logs on the matching letters to spell "+w+"." : "Build the word "+w+" with the letter logs!"; Q.ask(q, show ? "Match each log to the letter under it." : "Say "+w+" slowly. Which sound comes first?", q);
+  var top = el("div", "wd-build"); sc.el.appendChild(top); top.appendChild(el("div", "wd-show in", pic(w, 96)));
+  var dam = el("div", "wd-dam"); top.appendChild(dam);
+  var slots = w.split("").map(function(L, i){ var d = el("div", "wd-slot", show ? '<i>'+(G.band===1 ? U(L) : L)+'</i>' : ""); d.dataset.k = L; d.dataset.i = String(i); dam.appendChild(d); Q.target(d); return d; });
+  var tiles = w.split(""); near(w[0], xtra, w.split("")).forEach(function(x){ tiles.push(x); });
+  var tr = el("div", "wd-tray"); sc.el.appendChild(tr); var left = w.length, me = G;
+  shuffle(tiles).forEach(function(L){ var b = logEl(L, "tile"); b.dataset.k = L; tr.appendChild(b);
+    Q.drag(b, {targets:function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }); }, drop:function(t){
+      if(t.dataset.k!==L){ missOnce(); var i = +t.dataset.i; bubble(w.split("").map(U).join(", ")+". Spot "+(i+1)+" needs "+U(w[i])+"."); return false; }
+      b.__off = true; b.style.transform = ""; t.appendChild(b); t.classList.add("full"); say(U(L)); left--;
+      if(!left){ dam.classList.add("wd-yay"); later(function(){ say(w); Q.win(dam, 700); }, 400); } return true; }}); });
+  Q.hints("Sound it out: "+w.split("").map(U).join(", ")+".", function(){ var d = slots.filter(function(x){ return !x.classList.contains("full"); })[0]; return d ? [d] : []; },
+    function(){ var d = slots.filter(function(x){ return !x.classList.contains("full"); })[0]; return d && $$(".wd-tray .wd-log", sc.el).filter(function(b){ return b.dataset.k===d.dataset.k && !b.__off; })[0]; },
+    function(){ return slots.filter(function(x){ return !x.classList.contains("full"); })[0]; });
+}
+/* ---------- 4. the missing letter ---------- */
+function gapM(sc, s){
+  var where = s.a[0] || "mid", n = +s.a[1] || 3, w = fresh("gp", where==="any" ? BIG.filter(function(x){ return x.length<=5; }) : CVC, 1)[0];
+  var i = where==="first" ? 0 : where==="mid" ? 1 : where==="last" ? w.length-1 : rand(0, w.length-1), L = w[i];
+  var vowel = "aeiou".indexOf(L)>=0, opts = shuffle([L].concat(vowel ? shuffle("aeiou".split("").filter(function(x){ return x!==L; })).slice(0, n-1) : near(L, n-1))), ans = opts.indexOf(L); G.qs.gap = ans;
+  var q = "A log is missing from "+w+"! Which letter goes in the gap?"; Q.ask(q, "Say "+w+" slowly and listen for the missing sound.", q);
+  var top = el("div", "wd-build"); sc.el.appendChild(top); top.appendChild(el("div", "wd-show in", pic(w, 96)));
+  var dam = el("div", "wd-dam"); top.appendChild(dam);
+  w.split("").forEach(function(x, j){ dam.appendChild(el("div", "wd-slot full"+(j===i ? " gap" : ""), j===i ? "" : '<span class="wd-log"><b>'+x+'</b></span>')); });
+  var row = el("div", "wd-river low"); sc.el.appendChild(row);
+  var list = opts.map(function(x, k){ var b = logEl(x); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say(U(x)); if(k===ans){ b.classList.add("got"); $(".gap", dam).innerHTML = '<span class="wd-log"><b>'+x+'</b></span>'; say(w); return Q.win(b, 700); }
+      missOnce(); no(b); bubble("With "+U(x)+" it says "+w.slice(0, i)+x+w.slice(i+1)+". We need "+w+"."); }); return b; });
+  Q.hints("Listen: "+w.split("").map(U).join(", ")+".", function(){ return [list[ans]]; });
+}
+/* ---------- 5. rhymes ---------- */
+function rhymeM(sc, s){
+  var n = +s.a[0] || 2, fams = RHY.filter(function(f){ return f.length>1; }), f = fresh("rh", fams.map(function(x){ return x.join(","); }), 1)[0].split(","), w = pick(f), r = pick(f.filter(function(x){ return x!==w; }));
+  var others = shuffle(RHY.filter(function(x){ return x.indexOf(w)<0; }).map(function(x){ return pick(x); })).slice(0, n-1), ws = shuffle([r].concat(others)), ans = ws.indexOf(r); G.qs.rhyme = ans;
+  var q = "Which one rhymes with "+w+"?"; Q.ask(q, "Rhymes sound the same at the end: "+w+"...", q);
+  var top = el("div", "wd-show", pic(w, 100)+'<b>'+w+'</b>'); sc.el.appendChild(top);
+  var row = el("div", "wd-pics"); sc.el.appendChild(row);
+  var list = ws.map(function(x, i){ var b = btn("wd-card", pic(x, 84)+(G.band>1 ? '<small>'+x+'</small>' : ""), x); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; say(x); if(i===ans){ b.classList.add("got"); Q.talk(w+", "+x+". They rhyme!"); return Q.win(b, 800); } missOnce(); no(b); bubble(w+", "+x+"... they don't sound the same at the end."); }); return b; });
+  Q.hints("Say "+w+" and then each picture.", function(){ return [list[ans]]; });
+}
+/* ---------- 6. read the word, find the picture ---------- */
+function readM(sc, s){
+  var n = +s.a[0] || 3, big = s.a[1]==="big", pool = big ? BIG : CVC, w = fresh("rd", pool, 1)[0];
+  var sim = pool.filter(function(x){ return x!==w && (x[0]===w[0] || x.slice(-2)===w.slice(-2)); }), others = shuffle(sim).slice(0, G.band===3 ? n-1 : 1); shuffle(pool.filter(function(x){ return x!==w && others.indexOf(x)<0; })).slice(0, n-1-others.length).forEach(function(x){ others.push(x); });
+  var ws = shuffle([w].concat(others)), ans = ws.indexOf(w); G.qs.read = ans;
+  var q = "Bix wrote a word on the log. Read it, then find its picture!"; Q.ask(q, "Sound out each letter, then blend.", q);
+  var top = el("div", "wd-show", '<span class="wd-log big word"><b>'+w+'</b></span>'); sc.el.appendChild(top);
+  var row = el("div", "wd-pics"); sc.el.appendChild(row);
+  var list = ws.map(function(x, i){ var b = btn("wd-card", pic(x, 84), x); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===ans){ say(w); b.classList.add("got"); return Q.win(b, 700); } missOnce(); no(b); bubble("That's "+x+". Let's sound it out: "+w.split("").map(U).join(", ")+"."); }); return b; });
+  Q.hints("Read it sound by sound.", function(){ return [top, list[ans]]; });
+}
+/* ---------- 7. change one letter ---------- */
+var SWAPS = [["cat","hat"],["hat","bat"],["bat","cat"],["fan","can"],["can","van"],["van","fan"],["cap","map"],["dog","log"],["fox","box"],["pot","top"],["top","mop"],["pen","hen"],["hen","ten"],["net","jet"],["bug","rug"],["rug","mug"],["mug","bug"],["pig","pin"],["pin","pen"],["pen","pin"],["bed","bud"],["cup","cap"],["cap","cup"],["sun","bun"],["hat","hut"],["map","mop"],["mop","map"],["bus","bug"],["fan","fin"],["log","leg"],["can","cat"],["cat","can"],["pot","pet"],["net","nut"],["ten","tent"]];
+function swapM(sc, s){
+  var where = s.a[0] || "first", ok = SWAPS.filter(function(p){ if(p[0].length!==p[1].length) return false; var d = []; for(var i=0;i<p[0].length;i++) if(p[0][i]!==p[1][i]) d.push(i); return d.length===1 && (where==="any" || (where==="first" ? d[0]===0 : d[0]>0)) && (pic(p[1]).indexOf("<svg")>=0); });
+  var p = pick(ok), a = p[0], b = p[1], i = 0; for(var k=0;k<a.length;k++) if(a[k]!==b[k]) i = k;
+  var L = b[i], opts = shuffle([L].concat(near(L, 2, [a[i]]))), ans = opts.indexOf(L); G.qs.swap = ans;
+  var q = "Change one log to turn "+a+" into "+b+"!"; Q.ask(q, where==="any" ? "Which letter is different?" : "Which log needs a new letter?", q);
+  var top = el("div", "wd-build"); sc.el.appendChild(top); top.appendChild(el("div", "wd-show in", pic(b, 96)));
+  var dam = el("div", "wd-dam"); top.appendChild(dam);
+  a.split("").forEach(function(x, j){ dam.appendChild(el("div", "wd-slot full"+(j===i && G.band<3 ? " old" : ""), '<span class="wd-log"><b>'+x+'</b></span>')); });
+  var row = el("div", "wd-river low"); sc.el.appendChild(row);
+  var list = opts.map(function(x, k){ var bt = logEl(x); row.appendChild(bt);
+    bt.addEventListener("click", function(){ if(!G || G.locked) return; say(U(x)); if(k===ans){ bt.classList.add("got"); dam.children[i].innerHTML = '<span class="wd-log"><b>'+x+'</b></span>'; dam.children[i].classList.remove("old"); say(b); return Q.win(bt, 700); }
+      missOnce(); no(bt); bubble("That would say "+a.slice(0, i)+x+a.slice(i+1)+". Listen: "+b+"."); }); return bt; });
+  Q.hints(a+"... "+b+". The sound that changes is "+U(L)+".", function(){ return [dam.children[i], list[ans]]; });
+}
+/* ---------- 8. sort pictures by first letter ---------- */
+function sortM(sc, s){
+  var k = +s.a[0] || 2, n = +s.a[1] || 4, pool = CVC.concat(BIG).filter(function(x){ return !DIG.test(x); }), by = {}; pool.forEach(function(w){ (by[w[0]] = by[w[0]] || []).push(w); });
+  var Ls = shuffle(Object.keys(by).filter(function(L){ return by[L].length>=Math.ceil(n/k); })).slice(0, k), items = [];
+  for(var i=0;i<n;i++){ var L = Ls[i % k], c = by[L].filter(function(w){ return items.indexOf(w)<0; }); if(c.length) items.push(pick(c)); }
+  var q = "Bix has two baskets. Sort the pictures by their first letter!"; if(k>2) q = "Sort the pictures into the baskets by their first letter!"; Q.ask(q, "Say each picture. Which sound does it start with?", q);
+  var bx = el("div", "wd-baskets"); sc.el.appendChild(bx);
+  var bks = Ls.map(function(L){ var d = el("div", "wd-basket", '<span class="wd-log"><b>'+(G.band===1 ? U(L) : L)+'</b></span><div class="wd-bin"></div>'); d.dataset.k = L; bx.appendChild(d); Q.target(d); return d; });
+  var tr = el("div", "wd-tray"); sc.el.appendChild(tr); var left = items.length;
+  shuffle(items).forEach(function(w){ var c = btn("wd-card sm", pic(w, 56), w); c.dataset.k = w[0]; tr.appendChild(c);
+    Q.drag(c, {pick:function(){ say(w); }, targets:function(){ return bks; }, drop:function(t){ if(t.dataset.k!==w[0]){ missOnce(); bubble(w+" starts with "+U(w[0])+"."); return false; }
+      c.__off = true; c.style.transform = ""; $(".wd-bin", t).appendChild(c); c.classList.add("wd-in"); left--; if(!left) later(function(){ Q.win(bx, 400); }, 300); return true; }}); });
+  Q.hints("Say the word and listen to the first sound.", function(){ var c = $(".wd-tray .wd-card", sc.el); return c ? [c] : []; }, function(){ return $(".wd-tray .wd-card", sc.el); }, function(){ var c = $(".wd-tray .wd-card", sc.el); return c && bks.filter(function(b){ return b.dataset.k===c.dataset.k; })[0]; });
+}
+/* ---------- 9. the right spelling ---------- */
+function wrongs(w){ var out = [], V = "aeiou";
+  for(var i=0;i<w.length;i++) if(V.indexOf(w[i])>=0){ var v = pick(V.replace(w[i], "").split("")); out.push(w.slice(0, i)+v+w.slice(i+1)); }
+  if(/e$/.test(w)) out.push(w.slice(0, -1)); else out.push(w+"e");
+  if(w.length>3) out.push(w.slice(0, 1)+w.slice(2)); out.push(w.slice(0, -1)+w.slice(-1)+w.slice(-1));
+  if(/oa/.test(w)) out.push(w.replace("oa", "o")+"e"); if(/ee/.test(w)) out.push(w.replace("ee", "ea")); if(/ck/.test(w)) out.push(w.replace("ck", "k")); if(/sh/.test(w)) out.push(w.replace("sh", "s"));
+  return shuffle(out.filter(function(x, i){ return x!==w && out.indexOf(x)===i; })); }
+function spellM(sc, s){
+  var n = +s.a[0] || 3, w = fresh("sp", BIG, 1)[0], opts = shuffle([w].concat(wrongs(w).slice(0, n-1))), ans = opts.indexOf(w); G.qs.spell = ans;
+  var q = "Bix painted the word for "+w+" three ways. Which one is spelled right?"; if(n!==3) q = "Which one spells "+w+" the right way?"; Q.ask(q, "Look at every letter.", "Which one spells "+w+" the right way?");
+  sc.el.appendChild(el("div", "wd-show", pic(w, 104)));
+  var row = el("div", "wd-river low"); sc.el.appendChild(row);
+  var list = opts.map(function(x, i){ var b = btn("wd-log word", '<b>'+x+'</b>', x); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===ans){ say(w); b.classList.add("got"); return Q.win(b, 700); } missOnce(); no(b); bubble("Close! "+w+" is spelled "+w.split("").map(U).join(", ")+"."); }); return b; });
+  Q.hints("Spell it in your head: "+w+".", function(){ return [list[ans]]; });
+}
+
+var P1 = [
+ ["River Bank","Same letter","same:2 same:2 same:2 same:2 same:2"],
+ ["Letter Logs","Three logs","same:3 same:3 same:3 same:3 same:3"],
+ ["Copy Cat","Copy the word","build:show build:show build:show build:show build:show"],
+ ["First Sound","What does it start with?","first:2 first:2 first:2 first:2 first:2"],
+ ["Rhyme Time","Sounds the same","rhyme:2 rhyme:2 rhyme:2 rhyme:2 rhyme:2"],
+ ["Two Baskets","Sort by letter","sort:2:4 sort:2:4 sort:2:4 sort:2:4 sort:2:4"],
+ ["Picture Hunt","Starts with...","first:2:pic first:2:pic first:2:pic first:2:pic first:2:pic"],
+ ["Letter Logs","Four logs","same:4 same:4 same:4 same:4 same:4"],
+ ["Copy Cat","More words","build:show build:show build:show build:show build:show"],
+ ["River Bank Mission","Big Mission","same:3 first:2 rhyme:2 build:show sort:2:4"],
+ ["Log Bridge","Three letters","first:3 first:3 first:3 first:3 first:3"],
+ ["Rhyme Time","Three pictures","rhyme:3 rhyme:3 rhyme:3 rhyme:3 rhyme:3"],
+ ["Picture Hunt","Three pictures","first:3:pic first:3:pic first:3:pic first:3:pic first:3:pic"],
+ ["Two Baskets","Six pictures","sort:2:6 sort:2:6 sort:2:6 sort:2:6 sort:2:6"],
+ ["Copy Cat","Build it","build:show build:show build:show build:show build:show"],
+ ["Letter Logs","Five logs","same:5 same:5 same:5 same:5 same:5"],
+ ["Missing Log","First letter gap","gap:first:2 gap:first:2 gap:first:2 gap:first:2 gap:first:2"],
+ ["Bridge Mix","Mixed","first:3 rhyme:3 same:5 build:show first:3:pic"],
+ ["First Builder","Your first word","build:cvc build:show build:cvc build:show build:cvc"],
+ ["Log Bridge Mission","Big Mission","sort:2:6 gap:first:2 rhyme:3 build:cvc first:3"],
+ ["Big Dam","Build words","build:cvc build:cvc build:cvc build:cvc build:cvc"],
+ ["Missing Log","Which letter?","gap:first:3 gap:first:3 gap:first:3 gap:first:3 gap:first:3"],
+ ["Rhyme Time","Rhyme master","rhyme:3 rhyme:3 rhyme:3 rhyme:3 rhyme:3"],
+ ["Read It","First reading","read:2 read:2 read:2 read:2 read:2"],
+ ["Three Baskets","Sort three letters","sort:3:6 sort:3:6 sort:3:6 sort:3:6 sort:3:6"],
+ ["Picture Hunt","Four pictures","first:4:pic first:4:pic first:4:pic first:4:pic first:4:pic"],
+ ["Big Dam","Build again","build:cvc build:cvc build:cvc build:cvc build:cvc"],
+ ["Letter Logs","Six logs","same:6 same:6 same:6 same:6 same:6"],
+ ["Dam Mix","Mixed","read:2 build:cvc gap:first:3 sort:3:6 rhyme:3"],
+ ["Grand Dam","Big Mission: everything!","build:cvc read:2 rhyme:3 first:4:pic gap:first:3"]];
+var P2 = [
+ ["River Bank","First sound","first:3 first:3 first:3 first:3 first:3"],
+ ["Build a Word","Three-letter words","build:cvc build:cvc build:cvc build:cvc build:cvc"],
+ ["Rhyme Time","Rhyming pictures","rhyme:3 rhyme:3 rhyme:3 rhyme:3 rhyme:3"],
+ ["Missing Log","The middle sound","gap:mid:3 gap:mid:3 gap:mid:3 gap:mid:3 gap:mid:3"],
+ ["Read It","Read and find","read:3 read:3 read:3 read:3 read:3"],
+ ["Two Baskets","Sort by letter","sort:2:6 sort:2:6 sort:2:6 sort:2:6 sort:2:6"],
+ ["Picture Hunt","Starts with...","first:4:pic first:4:pic first:4:pic first:4:pic first:4:pic"],
+ ["Missing Log","The last sound","gap:last:3 gap:last:3 gap:last:3 gap:last:3 gap:last:3"],
+ ["Magic Change","Change the first letter","swap:first swap:first swap:first swap:first swap:first"],
+ ["River Bank Mission","Big Mission","build:cvc read:3 gap:mid:3 rhyme:3 swap:first"],
+ ["Log Bridge","Extra logs","build:cvc:1 build:cvc:1 build:cvc:1 build:cvc:1 build:cvc:1"],
+ ["Missing Log","Any sound","gap:mid:4 gap:last:3 gap:first:4 gap:mid:4 gap:last:3"],
+ ["Read It","Look-alike words","read:4 read:4 read:4 read:4 read:4"],
+ ["Magic Change","Change the end","swap:end swap:end swap:end swap:end swap:end"],
+ ["Three Baskets","Sort three letters","sort:3:6 sort:3:6 sort:3:6 sort:3:6 sort:3:6"],
+ ["Rhyme Time","Four pictures","rhyme:4 rhyme:4 rhyme:4 rhyme:4 rhyme:4"],
+ ["Big Words","First long words","build:big build:big build:big build:big build:big"],
+ ["Magic Change","Any letter","swap:any swap:any swap:any swap:any swap:any"],
+ ["Bridge Mix","Mixed","read:4 swap:any gap:mid:4 build:cvc:1 sort:3:6"],
+ ["Log Bridge Mission","Big Mission","build:big read:4 swap:any rhyme:4 gap:last:3"],
+ ["Big Dam","Two extra logs","build:cvc:2 build:cvc:2 build:cvc:2 build:cvc:2 build:cvc:2"],
+ ["Read It","Long words","read:3:big read:3:big read:3:big read:3:big read:3:big"],
+ ["Big Words","Build long words","build:big build:big build:big build:big build:big"],
+ ["Right Spelling","Which one is right?","spell:2 spell:2 spell:2 spell:2 spell:2"],
+ ["Three Baskets","Lots to sort","sort:3:9 sort:3:9 sort:3:9 sort:3:9 sort:3:9"],
+ ["Missing Log","Long word gaps","gap:any:3 gap:any:3 gap:any:3 gap:any:3 gap:any:3"],
+ ["Magic Change","Change master","swap:any swap:first swap:end swap:any swap:any"],
+ ["Rhyme Time","Rhyme master","rhyme:4 rhyme:4 rhyme:4 rhyme:4 rhyme:4"],
+ ["Dam Mix","Mixed","spell:2 build:big read:3:big gap:any:3 sort:3:9"],
+ ["Grand Dam","Big Mission: everything!","build:big spell:2 read:3:big swap:any gap:any:3"]];
+var P3 = [
+ ["River Bank","Build a word","build:cvc:1 build:cvc:1 build:cvc:1 build:cvc:1 build:cvc:1"],
+ ["Read It","Look-alike words","read:4 read:4 read:4 read:4 read:4"],
+ ["Big Words","Four and five letters","build:big build:big build:big build:big build:big"],
+ ["Missing Log","Long word gaps","gap:any:3 gap:any:3 gap:any:3 gap:any:3 gap:any:3"],
+ ["Right Spelling","Which one is right?","spell:3 spell:3 spell:3 spell:3 spell:3"],
+ ["Magic Change","Change one letter","swap:any swap:any swap:any swap:any swap:any"],
+ ["Rhyme Time","Rhyme master","rhyme:4 rhyme:4 rhyme:4 rhyme:4 rhyme:4"],
+ ["Read It","Long words","read:4:big read:4:big read:4:big read:4:big read:4:big"],
+ ["Three Baskets","Sort by letter","sort:3:9 sort:3:9 sort:3:9 sort:3:9 sort:3:9"],
+ ["River Bank Mission","Big Mission","build:big spell:3 gap:any:3 read:4:big swap:any"],
+ ["Log Bridge","Extra logs","build:big:1 build:big:1 build:big:1 build:big:1 build:big:1"],
+ ["Missing Log","Four choices","gap:any:4 gap:any:4 gap:any:4 gap:any:4 gap:any:4"],
+ ["Right Spelling","Four to check","spell:4 spell:4 spell:4 spell:4 spell:4"],
+ ["Read It","Tricky reading","read:5:big read:5:big read:5:big read:5:big read:5:big"],
+ ["Four Baskets","Sort four letters","sort:4:8 sort:4:8 sort:4:8 sort:4:8 sort:4:8"],
+ ["Magic Change","Change master","swap:any swap:end swap:any swap:first swap:any"],
+ ["Big Words","Two extra logs","build:big:2 build:big:2 build:big:2 build:big:2 build:big:2"],
+ ["Rhyme Time","Five pictures","rhyme:5 rhyme:5 rhyme:5 rhyme:5 rhyme:5"],
+ ["Bridge Mix","Mixed","spell:4 build:big:1 read:5:big gap:any:4 swap:any"],
+ ["Log Bridge Mission","Big Mission","build:big:2 spell:4 gap:any:4 rhyme:5 sort:4:8"],
+ ["Big Dam","Long words","build:big:2 build:big:2 build:big:2 build:big:2 build:big:2"],
+ ["Right Spelling","Spelling bee","spell:4 spell:4 spell:4 spell:4 spell:4"],
+ ["Missing Log","Gap master","gap:any:4 gap:any:4 gap:any:4 gap:any:4 gap:any:4"],
+ ["Read It","Speed reading","read:5:big read:5:big read:5:big read:5:big read:5:big"],
+ ["Four Baskets","Lots to sort","sort:4:12 sort:4:12 sort:4:12 sort:4:12 sort:4:12"],
+ ["Magic Change","Word ladder","swap:any swap:any swap:any swap:any swap:any"],
+ ["Big Words","Build it fast","build:big:2 build:big:1 build:big:2 build:big:1 build:big:2"],
+ ["Rhyme Time","Rhyme champion","rhyme:5 rhyme:5 rhyme:5 rhyme:5 rhyme:5"],
+ ["Dam Mix","Mixed","spell:4 read:5:big build:big:2 swap:any gap:any:4"],
+ ["Grand Dam","Big Mission: everything!","build:big:2 spell:4 read:5:big gap:any:4 rhyme:5"]];
+
+Q.reg("words", {bands:[1,2,3], pal:"bix", plan:{1:P1, 2:P2, 3:P3},
+  tag:function(s){ return s.m==="rhyme" ? "reading.rhyme" : s.m==="spell" || s.m==="build" ? "reading.spelling" : s.m==="read" ? "reading.decode" : s.m==="same" ? "reading.letters" : "reading.phonics"; },
+  env:[{id:"bank", name:"River Bank", icon:"🦫", far:'<i class="wd-hill q-tapme"></i><i class="wd-tree a q-tapme"></i><i class="wd-tree b q-tapme"></i><i class="wd-sun q-tapme"></i>', decor:'<i class="wd-water"></i>'},
+       {id:"bridge", name:"Log Bridge", icon:"🌉", far:'<i class="wd-tree a q-tapme"></i><i class="wd-span q-tapme"></i><i class="wd-sun q-tapme"></i>', decor:'<i class="wd-water"></i>'},
+       {id:"dam", name:"Big Dam", icon:"🪵", far:'<i class="wd-wall q-tapme"></i><i class="wd-fall"></i><i class="wd-tree b q-tapme"></i>', decor:'<i class="wd-water"></i>'}],
+  unlocks:[{at:3, name:"a little log", x:90, y:40, svg:'<svg viewBox="0 0 64 64">'+D.log+'</svg>'},
+           {at:6, name:"a letter flag", x:84, y:30, svg:'<svg viewBox="0 0 64 64">'+D.flag+'<text x="34" y="24" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="14" fill="#fff">A</text></svg>'},
+           {at:10, name:"a reading lamp", x:94, y:42, svg:'<svg viewBox="0 0 64 64">'+D.lamp+'</svg>'},
+           {at:15, name:"a golden bell", x:88, y:36, svg:'<svg viewBox="0 0 64 64">'+D.bell+'</svg>'}],
+  hide:[[6, 24], [92, 22], [74, 8], [30, 6], [94, 52], [3, 50]],
+  mech:{same:sameM, first:firstM, build:buildM, gap:gapM, rhyme:rhymeM, read:readM, swap:swapM, sort:sortM, spell:spellM}});
+/* desc */ try{ var gdD = typeof gameById==="function" && gameById("words"); if(gdD) gdD.about = "Bix's Word Dam: match letter logs, find first sounds and rhymes, build words log by log, fill the missing letter, read and change words, then spot the right spelling. Older grades keep the spelling bee."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.words){ ["Same letters, first sounds, rhymes, copy words","Build cat, dog, sun; missing sounds; change a letter","Long words, extra logs, right spelling, reading"].forEach(function(t, i){ AGE_TXT.words[i] = t; }); } }catch(e){}
+})();
+/* v161 end */
+/* v162 start */
+/* v162: Fly Snack as "Juno's Bug Buffet" (owner 2026-12-12, every game its own identity). Ages 2-3, 4-5, 6-7.
+   Juno the chameleon catches flies with a long sticky tongue. Chapters: Lily Pond (levels 1-10), Firefly Night (11-20),
+   Treetop Canopy (21-30). Mechanics: zap flies then count what's left, flies fly away, how many were eaten, eat until a number
+   is left, hop back on the lily pad number line, the firefly jar (take away within 20), story problems (pick the number
+   sentence), ten-frame take-away, missing number, and how many more. Mistakes teach: Juno counts the flies that are left. */
+(function(){
+var Q = window.__q140; if(!Q || !ENGINES.flies) return;
+if(typeof PAL_ART!=="undefined" && !PAL_ART.juno) PAL_ART.juno = function(){
+  return '<svg viewBox="0 0 100 110" overflow="visible" aria-hidden="true"><ellipse cx="50" cy="106" rx="30" ry="4" fill="rgba(0,0,0,.12)"/><g class="pal-b">'+
+    '<path d="M74 84q20 4 18 18-2 10-12 8-8-2-6-8 2-6 8-4" stroke="#43A047" stroke-width="8" fill="none" stroke-linecap="round"/>'+
+    '<ellipse cx="48" cy="74" rx="28" ry="24" fill="#4CAF50"/><path d="M24 70q24-14 48 0" stroke="#FDD835" stroke-width="4" fill="none" stroke-dasharray="6 6"/><ellipse cx="48" cy="84" rx="18" ry="12" fill="#C5E1A5"/>'+
+    '<ellipse cx="36" cy="103" rx="9" ry="4.5" fill="#2E7D32"/><ellipse cx="62" cy="103" rx="9" ry="4.5" fill="#2E7D32"/>'+
+    '<g class="pal-arm pal-l"><ellipse cx="24" cy="82" rx="6" ry="12" fill="#43A047" transform="rotate(24 24 82)"/></g><g class="pal-arm pal-r"><ellipse cx="72" cy="82" rx="6" ry="12" fill="#43A047" transform="rotate(-24 72 82)"/></g>'+
+    '<path d="M30 46q0-22 22-24 18 0 20 18 0 16-20 18-22 2-22-12z" fill="#66BB6A"/><path d="M34 26q10-10 26-4" stroke="#2E7D32" stroke-width="4" fill="none"/>'+
+    '<circle cx="40" cy="38" r="9" fill="#AED581" stroke="#2E7D32" stroke-width="2"/><circle cx="62" cy="38" r="9" fill="#AED581" stroke="#2E7D32" stroke-width="2"/><circle cx="41" cy="38" r="4" fill="#173B40"/><circle cx="61" cy="38" r="4" fill="#173B40"/><circle cx="42.4" cy="36.6" r="1.4" fill="#fff"/><circle cx="62.4" cy="36.6" r="1.4" fill="#fff"/>'+
+    '<path d="M40 52q10 6 22 0" stroke="#173B40" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="36" cy="50" r="3.5" fill="#FF8FB1" opacity=".6"/><circle cx="66" cy="50" r="3.5" fill="#FF8FB1" opacity=".6"/></g></svg>'; };
+function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
+function btn(cls, html, label){ var b = el("button", "fz-it "+cls, html); b.type = "button"; if(label!=null) b.setAttribute("aria-label", String(label)); return b; }
+function missOnce(){ if(G.qs.keep.m162===G.round) return; G.qs.keep.m162 = G.round; Q.miss(null); }
+function bubble(t){ Q.mood("think"); Q.talk(t); }
+function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
+var INK = "#173B40";
+function night(){ return G.qs.L && G.qs.L.ch===1; }
+function bugName(n){ var b = night() ? "firefl" : "fl"; return n===1 ? b+"y" : b+"ies"; }
+function flySVG(){ return night()
+  ? '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="24" rx="7" ry="9" fill="#FFF27A"/><ellipse cx="20" cy="15" rx="6" ry="6" fill="#3E3A5C"/><ellipse cx="11" cy="18" rx="8" ry="5" fill="#E3F2FD" opacity=".8" transform="rotate(-30 11 18)"/><ellipse cx="29" cy="18" rx="8" ry="5" fill="#E3F2FD" opacity=".8" transform="rotate(30 29 18)"/><circle cx="18" cy="14" r="1.5" fill="#fff"/><circle cx="22" cy="14" r="1.5" fill="#fff"/></svg>'
+  : '<svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="11" cy="14" rx="9" ry="6" fill="#DFF3FF" stroke="#90A4AE" stroke-width="1.2" transform="rotate(-25 11 14)"/><ellipse cx="29" cy="14" rx="9" ry="6" fill="#DFF3FF" stroke="#90A4AE" stroke-width="1.2" transform="rotate(25 29 14)"/><ellipse cx="20" cy="24" rx="8" ry="10" fill="#37474F"/><circle cx="20" cy="14" r="6" fill="#455A64"/><circle cx="17" cy="13" r="2.4" fill="#E53935"/><circle cx="23" cy="13" r="2.4" fill="#E53935"/></svg>'; }
+/* a swarm: flies spread over a grid of cells */
+function swarm(sc, n, cls){ var box = el("div", "fz-swarm "+(cls||"")), cols = Math.min(n<=6 ? n : Math.ceil(n/2), 10), rows = Math.ceil(n/cols), list = [];
+  for(var i=0;i<n;i++){ var f = btn("fz-fly", flySVG(), "a "+bugName(1)), r = Math.floor(i/cols), c = i%cols;
+    f.style.left = ((c+0.5)/cols*100 + rand(-8, 8)/cols)+"%"; f.style.top = ((r+0.5)/rows*100 + rand(-10, 10)/rows)+"%"; f.style.animationDelay = (Math.random()*2).toFixed(2)+"s"; box.appendChild(f); list.push(f); }
+  sc.el.appendChild(box); box.flies = list; return box; }
+function gulp(sc, f){ var pal = $(".q-pal", sc.bud) || $(".q-pip", sc.bud); f.__off = true; f.classList.add("eaten"); try{ sfx.pop ? sfx.pop() : sfx.tap(1); }catch(e){} if(pal) Q.fly(f, pal, function(){ f.style.visibility = "hidden"; }, 380); else f.style.visibility = "hidden"; Q.mood("cheer", 600); }
+function countLeft(sc, box, done){ var left = box.flies.filter(function(f){ return !f.__off; }); Q.countAlong(left, done); }
+
+/* ---------- 1. zap k flies, then how many are left ---------- */
+function zapM(sc, s){
+  var max = +s.a[0] || 5, n = rand(Math.max(2, Math.ceil(max/2)), max), k = rand(1, Math.min(+s.a[1] || 3, n-1)), left = n-k; G.qs.zap = {k:k, left:left};
+  var q = "Juno is hungry! Tap "+k+" "+bugName(k)+" for Juno to eat."; Q.ask(q, "There are "+n+". Juno eats "+k+".", q);
+  var box = swarm(sc, n), ate = 0, me = G;
+  box.flies.forEach(function(f){ f.addEventListener("click", function(){ if(!G || G.locked || f.__off || ate>=k) return; ate++; say(String(ate)); gulp(sc, f);
+    if(ate<k) return; later(function(){ var q2 = n+" take away "+k+". How many "+bugName(2)+" are left?"; Q.ask(q2, "Count the ones still buzzing.", q2);
+      Q.stones(sc, Q.opts(left, 3, 0, max), left, {teach:function(){ countLeft(sc, box); }}); Q.hints("Count the "+bugName(2)+" that are left.", function(){ return box.flies.filter(function(x){ return !x.__off; }); }); }, 600); }); });
+  Q.hints("Tap one "+bugName(1)+" at a time.", function(){ return box.flies.filter(function(x){ return !x.__off; }).slice(0, 1); });
+}
+/* ---------- 2. some fly away ---------- */
+function awayM(sc, s){
+  var max = +s.a[0] || 5, n = rand(Math.max(2, Math.ceil(max/2)), max), k = rand(1, Math.min(n-1, G.band===1 ? 2 : n-1)), left = n-k; G.qs.away = left;
+  var q = "Watch! "+n+" "+bugName(n)+". Some will fly away."; Q.ask(q, "Count, then watch closely.", q);
+  var box = swarm(sc, n), me = G;
+  later(function(){ shuffle(box.flies.slice()).slice(0, k).forEach(function(f, i){ setTimeout(function(){ if(G!==me) return; f.__off = true; f.classList.add("away"); try{ sfx.whoosh ? sfx.whoosh() : sfx.tap(2); }catch(e){} }, i*450); });
+    later(function(){ var q2 = k+" flew away. How many "+bugName(2)+" are still here?"; Q.ask(q2, n+" take away "+k+".", q2);
+      Q.stones(sc, Q.opts(left, 3, 0, max), left, {teach:function(){ countLeft(sc, box); }}); }, k*450 + 700); }, 1600);
+  Q.hints("Count the ones still here.", function(){ return box.flies.filter(function(x){ return !x.__off; }); });
+}
+/* ---------- 3. how many were eaten? ---------- */
+function goneM(sc, s){
+  var max = +s.a[0] || 10, n = rand(Math.max(3, Math.ceil(max/2)), max), m = rand(1, n-1), k = n-m; G.qs.gone = k;
+  var q = "There were "+n+" "+bugName(n)+". Now there are "+m+". How many did Juno eat?"; Q.ask(q, "The empty spots show where the eaten ones were.", q);
+  var box = swarm(sc, n); shuffle(box.flies.slice()).slice(0, k).forEach(function(f){ f.__off = true; f.classList.add("ghost"); });
+  Q.stones(sc, Q.opts(k, 3, 1, max), k, {teach:function(){ Q.countAlong(box.flies.filter(function(f){ return f.__off; })); }});
+  Q.hints("Count the empty spots, or count up from "+m+" to "+n+".", function(){ return box.flies.filter(function(f){ return f.__off; }); });
+}
+/* ---------- 4. eat until k are left ---------- */
+function leftM(sc, s){
+  var max = +s.a[0] || 5, n = rand(Math.max(3, Math.ceil(max/2)), max), want = rand(G.band===1 ? 1 : 0, Math.min(n-1, G.band===1 ? 2 : n-1)); G.qs.left = want;
+  var q = "Juno can eat until only "+want+" "+bugName(want)+" "+(want===1 ? "is" : "are")+" left. Then press Stop!"; if(want===0) q = "Juno is very hungry! Eat them all, then press Stop!"; Q.ask(q, "Tap a "+bugName(1)+" to eat it. Press Stop when "+want+" "+(want===1 ? "is" : "are")+" left.", q);
+  var box = swarm(sc, n), stop = btn("fz-stop", '<b>Stop!</b>', "stop"); sc.el.appendChild(stop);
+  function left(){ return box.flies.filter(function(f){ return !f.__off; }).length; }
+  box.flies.forEach(function(f){ f.addEventListener("click", function(){ if(!G || G.locked || f.__off) return; gulp(sc, f); say(String(left())); }); });
+  stop.addEventListener("click", function(){ if(!G || G.locked) return; var l = left(); if(l===want){ stop.classList.add("got"); Q.talk(n+" take away "+(n-want)+" leaves "+want+"!"); return Q.win(stop, 700); }
+    missOnce(); no(stop); if(l>want){ bubble("There are still "+l+". Eat "+(l-want)+" more."); }
+    else { bubble("Oops, only "+l+" left. Here come the extra ones back!"); box.flies.filter(function(f){ return f.__off; }).slice(0, want-l).forEach(function(f){ f.__off = false; f.classList.remove("eaten"); f.style.visibility = ""; f.style.transform = ""; f.style.transition = ""; }); } });
+  Q.hints("Count the ones left after each bite.", function(){ return left()===want ? [stop] : box.flies.filter(function(f){ return !f.__off; }).slice(0, 1); });
+}
+/* ---------- 5. hop back on the lily pads ---------- */
+function hopM(sc, s){
+  var max = +s.a[0] || 10, n = rand(Math.max(3, Math.ceil(max/2)), max), k = rand(1, Math.min(n, G.band===1 ? 2 : G.band===2 ? 5 : 9)), ans = n-k; G.qs.hop = ans;
+  var q = "Juno sits on lily pad "+n+". Hop back "+k+". Which pad does Juno land on?"; Q.ask(q, n+" take away "+k+". Count back the hops.", q);
+  var line = el("div", "fz-line"+(max>10 ? " long" : "")), me = G; sc.el.appendChild(line);
+  var pads = []; for(var i=0;i<=max;i++){ var p = btn("fz-pad", '<b>'+i+'</b>', String(i)); p.dataset.n = String(i); if(i===n) p.classList.add("start"); line.appendChild(p); pads.push(p); }
+  pads.forEach(function(p, i){ p.addEventListener("click", function(){ if(!G || G.locked) return; say(String(i)); if(i===ans){ p.classList.add("got"); return Q.win(p, 600); }
+    missOnce(); no(p); bubble("Let's hop back together from "+n+"."); var j = 0; (function nx(){ if(G!==me || j>=k) return; j++; var t = pads[n-j]; t.classList.remove("q-bop"); void t.offsetWidth; t.classList.add("q-bop", "hopped"); say(String(j)); setTimeout(nx, 650); })(); }); });
+  Q.hints("Count back "+k+" hops from "+n+".", function(){ return [pads[n]]; });
+}
+/* ---------- 6. the firefly jar ---------- */
+function jarM(sc, s){
+  var max = +s.a[0] || 20, n = rand(Math.max(6, Math.ceil(max/2)), max), k = rand(2, Math.min(9, n-1)), ans = n-k; G.qs.jar = ans;
+  var q = "The jar has "+n+" fireflies. "+k+" fly out to light the path. How many are still in the jar?"; Q.ask(q, n+" − "+k+" = ?", q);
+  var jar = el("div", "fz-jar"), eq = el("div", "fz-eq", '<b>'+n+'</b><b>−</b><b>'+k+'</b><b>=</b><b class="q">?</b>'); sc.el.appendChild(eq); sc.el.appendChild(jar);
+  var bugs = []; for(var i=0;i<n;i++){ var b = el("i", "fz-ff"); b.style.left = rand(8, 84)+"%"; b.style.top = rand(10, 82)+"%"; b.style.animationDelay = (Math.random()*2).toFixed(2)+"s"; jar.appendChild(b); bugs.push(b); }
+  var me = G; later(function(){ jar.classList.add("open"); bugs.slice(0, k).forEach(function(b, i){ setTimeout(function(){ if(G===me) b.classList.add("out"); }, i*180); }); }, 900);
+  Q.stones(sc, Q.opts(ans, 3, 0, max), ans, {win:function(b){ $(".q", eq).textContent = String(ans); Q.win(b); }, teach:function(){ bubble("Count back "+k+" from "+n+", or count up from "+k+" to "+n+"."); }});
+  Q.hints(n+" take away "+k+".", function(){ return [eq]; });
+}
+/* ---------- 7. story problem: which number sentence? ---------- */
+var STORY = ["Juno saw N flies. She ate K. How many are left?", "N fireflies glowed. K flew home to sleep. How many still glow?", "There were N bugs on the leaf. K hopped off. How many are on the leaf now?", "Juno had N berries. She gave K to Pip. How many does Juno have now?"];
+function storyM(sc, s){
+  var max = +s.a[0] || 10, n = rand(Math.max(4, Math.ceil(max/2)), max), k = rand(1, n-1), t = pick(STORY).replace("N", n).replace("K", k);
+  var right = n+" − "+k, opts = shuffle([right, n+" + "+k, (k<n-k ? (n-k)+" − "+k : k+" + "+(n-k))].filter(function(x, i, a){ return a.indexOf(x)===i; })), ans = opts.indexOf(right); G.qs.story = ans;
+  Q.ask(t, "Which number sentence tells the story?", t+" Which number sentence matches?");
+  var card = el("div", "fz-story", '<p>'+esc(t)+'</p>'), row = el("div", "fz-opts"); sc.el.appendChild(card); sc.el.appendChild(row);
+  var list = opts.map(function(x, i){ var b = btn("fz-opt", '<b>'+x+'</b>', x.replace("−", "minus").replace("+", "plus")); row.appendChild(b);
+    b.addEventListener("click", function(){ if(!G || G.locked) return; if(i===ans){ b.classList.add("got"); b.innerHTML = '<b>'+right+' = '+(n-k)+'</b>'; Q.talk(n+" take away "+k+" is "+(n-k)+"."); return Q.win(b, 900); }
+      missOnce(); no(b); bubble(x.indexOf("+")>=0 ? "Plus means more joined in. In the story, some went away." : "The story starts with "+n+"."); }); return b; });
+  Q.hints("The story starts with "+n+" and "+k+" go away.", function(){ return [list[ans]]; });
+}
+/* ---------- 8. ten-frame take-away ---------- */
+function frameM(sc, s){
+  var max = +s.a[0] || 20, n = rand(11, Math.min(max, 18)), k = rand(Math.max(2, n-10+1), 9), ans = n-k; G.qs.frame = ans;
+  var q = n+" flies sit on the ten-frames. Juno eats "+k+". How many are left?"; Q.ask(q, "Eat from the loose ones first, then from the full ten.", q);
+  var wrap = el("div", "fz-frames"); sc.el.appendChild(wrap); var cells = [];
+  [10, n-10].forEach(function(cnt){ var fr = el("div", "fz-frame"); for(var i=0;i<10;i++){ var c = el("i", "fz-cell"+(i<cnt ? " on" : ""), i<cnt ? flySVG() : ""); fr.appendChild(c); if(i<cnt) cells.push(c); } wrap.appendChild(fr); });
+  var me = G, eat = cells.slice().reverse().slice(0, k);
+  later(function(){ eat.forEach(function(c, i){ setTimeout(function(){ if(G!==me) return; c.classList.add("eaten"); try{ sfx.tap(i+1); }catch(e){} }, i*260); }); }, 900);
+  Q.stones(sc, Q.opts(ans, 3, 0, max), ans, {teach:function(){ bubble(n+" take away "+(n-10)+" makes 10. Then take away "+(k-(n-10))+" more: "+ans+"."); }});
+  Q.hints("First take "+(n-10)+" to get to 10.", function(){ return [wrap]; });
+}
+/* ---------- 9. missing number ---------- */
+function missM(sc, s){
+  var max = +s.a[0] || 10, n = rand(Math.max(4, Math.ceil(max/2)), max), k = rand(1, n-1), m = n-k; G.qs.miss = k;
+  var q = n+" take away what makes "+m+"?"; Q.ask(q, n+" − ? = "+m, q);
+  var eq = el("div", "fz-eq", '<b>'+n+'</b><b>−</b><b class="q">?</b><b>=</b><b>'+m+'</b>'); sc.el.appendChild(eq);
+  var box = swarm(sc, n, "low"); box.flies.slice(m).forEach(function(f){ f.classList.add("ghost"); });
+  Q.stones(sc, Q.opts(k, 3, 1, max), k, {win:function(b){ $(".q", eq).textContent = String(k); Q.win(b); }, teach:function(){ Q.countAlong(box.flies.slice(m)); }});
+  Q.hints("Count up from "+m+" to "+n+".", function(){ return box.flies.slice(m); });
+}
+/* ---------- 10. how many more? ---------- */
+function moreM(sc, s){
+  var max = +s.a[0] || 10, a = rand(Math.max(3, Math.ceil(max/2)), max), b = rand(1, a-1), d = a-b; G.qs.more = d;
+  var q = "Juno caught "+a+" "+bugName(a)+". Pip caught "+b+". How many more did Juno catch?"; Q.ask(q, "Line them up and look at the extras.", q);
+  var wrap = el("div", "fz-rows"); sc.el.appendChild(wrap);
+  var r1 = el("div", "fz-row", '<span class="fz-who">Juno</span>'), r2 = el("div", "fz-row", '<span class="fz-who">Pip</span>'); wrap.appendChild(r1); wrap.appendChild(r2); var xs = [];
+  for(var i=0;i<a;i++){ var f = el("i", "fz-dot"+(i>=b ? " xtra" : ""), flySVG()); r1.appendChild(f); if(i>=b) xs.push(f); }
+  for(var j=0;j<b;j++) r2.appendChild(el("i", "fz-dot", flySVG()));
+  Q.stones(sc, Q.opts(d, 3, 1, max), d, {teach:function(){ wrap.classList.add("fz-glow"); Q.countAlong(xs); }});
+  Q.hints("The ones with no partner are the extras.", function(){ return xs; });
+}
+
+var P1 = [
+ ["Lily Pond","Juno eats one","zap:3:1 zap:3:1 zap:3:1 zap:3:1 zap:3:1"],
+ ["Fly Away","Watch them go","away:3 away:3 away:3 away:3 away:3"],
+ ["Snack Time","Eat until...","left:3 left:3 left:3 left:3 left:3"],
+ ["Four Flies","Up to 4","zap:4:1 zap:4:2 zap:4:1 zap:4:2 zap:4:1"],
+ ["Fly Away","Four flies","away:4 away:4 away:4 away:4 away:4"],
+ ["Snack Time","Four flies","left:4 left:4 left:4 left:4 left:4"],
+ ["Five Flies","Up to 5","zap:5:2 zap:5:2 zap:5:2 zap:5:2 zap:5:2"],
+ ["Line Up","Who has more?","more:4 more:4 more:4 more:4 more:4"],
+ ["Pond Mix","Mixed","away:5 zap:5:2 left:5 more:4 zap:5:2"],
+ ["Lily Pond Mission","Big Mission","zap:5:2 away:5 left:5 more:5 away:5"],
+ ["Firefly Night","Fireflies!","zap:5:2 zap:5:2 zap:5:2 zap:5:2 zap:5:2"],
+ ["Lily Pads","Hop back","hop:5 hop:5 hop:5 hop:5 hop:5"],
+ ["Fly Away","Five fireflies","away:5 away:5 away:5 away:5 away:5"],
+ ["Snack Time","Five fireflies","left:5 left:5 left:5 left:5 left:5"],
+ ["Line Up","How many more?","more:5 more:5 more:5 more:5 more:5"],
+ ["Six Bugs","Up to 6","zap:6:2 zap:6:3 zap:6:2 zap:6:3 zap:6:2"],
+ ["Empty Spots","How many gone?","gone:5 gone:5 gone:5 gone:5 gone:5"],
+ ["Lily Pads","Hop back again","hop:6 hop:6 hop:6 hop:6 hop:6"],
+ ["Night Mix","Mixed","gone:5 hop:6 zap:6:3 more:5 left:6"],
+ ["Firefly Night Mission","Big Mission","hop:6 gone:5 away:6 left:6 zap:6:3"],
+ ["Treetop Canopy","Up to 7","zap:7:3 zap:7:3 zap:7:3 zap:7:3 zap:7:3"],
+ ["Empty Spots","Up to 7","gone:7 gone:7 gone:7 gone:7 gone:7"],
+ ["Snack Time","Seven bugs","left:7 left:7 left:7 left:7 left:7"],
+ ["Lily Pads","Up to 7","hop:7 hop:7 hop:7 hop:7 hop:7"],
+ ["Fly Away","Seven flies","away:7 away:7 away:7 away:7 away:7"],
+ ["Line Up","Up to 7","more:7 more:7 more:7 more:7 more:7"],
+ ["Eight Flies","Up to 8","zap:8:3 zap:8:3 zap:8:3 zap:8:3 zap:8:3"],
+ ["Empty Spots","Up to 8","gone:8 gone:8 gone:8 gone:8 gone:8"],
+ ["Canopy Mix","Mixed","hop:8 gone:8 more:7 left:8 zap:8:3"],
+ ["Grand Buffet","Big Mission: everything!","zap:8:3 away:8 gone:8 hop:8 left:8"]];
+var P2 = [
+ ["Lily Pond","Zap and count","zap:6:3 zap:6:3 zap:6:3 zap:6:3 zap:6:3"],
+ ["Fly Away","Up to 8","away:8 away:8 away:8 away:8 away:8"],
+ ["Empty Spots","How many eaten?","gone:8 gone:8 gone:8 gone:8 gone:8"],
+ ["Lily Pads","Hop back","hop:10 hop:10 hop:10 hop:10 hop:10"],
+ ["Snack Time","Eat until...","left:8 left:8 left:8 left:8 left:8"],
+ ["Story Time","Pick the number sentence","story:8 story:8 story:8 story:8 story:8"],
+ ["Line Up","How many more?","more:8 more:8 more:8 more:8 more:8"],
+ ["Missing Number","What was eaten?","miss:8 miss:8 miss:8 miss:8 miss:8"],
+ ["Ten Flies","Up to 10","zap:10:4 zap:10:4 zap:10:4 zap:10:4 zap:10:4"],
+ ["Lily Pond Mission","Big Mission","zap:10:4 gone:8 hop:10 story:8 left:8"],
+ ["Firefly Night","Ten fireflies","away:10 away:10 away:10 away:10 away:10"],
+ ["Empty Spots","Up to 10","gone:10 gone:10 gone:10 gone:10 gone:10"],
+ ["Lily Pads","Bigger hops","hop:10 hop:10 hop:10 hop:10 hop:10"],
+ ["Story Time","Firefly stories","story:10 story:10 story:10 story:10 story:10"],
+ ["Missing Number","Up to 10","miss:10 miss:10 miss:10 miss:10 miss:10"],
+ ["Line Up","Up to 10","more:10 more:10 more:10 more:10 more:10"],
+ ["Snack Time","Ten fireflies","left:10 left:10 left:10 left:10 left:10"],
+ ["Firefly Jar","First jar","jar:12 jar:12 jar:12 jar:12 jar:12"],
+ ["Night Mix","Mixed","miss:10 story:10 hop:10 more:10 gone:10"],
+ ["Firefly Night Mission","Big Mission","jar:12 miss:10 story:10 left:10 hop:10"],
+ ["Treetop Canopy","Big zaps","zap:10:6 zap:10:6 zap:10:6 zap:10:6 zap:10:6"],
+ ["Lily Pads","Up to 12","hop:12 hop:12 hop:12 hop:12 hop:12"],
+ ["Firefly Jar","Up to 12","jar:12 jar:12 jar:12 jar:12 jar:12"],
+ ["Missing Number","Up to 12","miss:12 miss:12 miss:12 miss:12 miss:12"],
+ ["Story Time","Treetop stories","story:12 story:12 story:12 story:12 story:12"],
+ ["Line Up","Up to 12","more:12 more:12 more:12 more:12 more:12"],
+ ["Empty Spots","Up to 12","gone:12 gone:12 gone:12 gone:12 gone:12"],
+ ["Snack Time","Twelve bugs","left:12 left:12 left:12 left:12 left:12"],
+ ["Canopy Mix","Mixed","jar:12 hop:12 miss:12 story:12 more:12"],
+ ["Grand Buffet","Big Mission: everything!","jar:12 story:12 miss:12 gone:12 hop:12"]];
+var P3 = [
+ ["Lily Pond","Take away to 12","zap:12:6 zap:12:6 zap:12:6 zap:12:6 zap:12:6"],
+ ["Lily Pads","Hop back to 15","hop:15 hop:15 hop:15 hop:15 hop:15"],
+ ["Firefly Jar","Up to 15","jar:15 jar:15 jar:15 jar:15 jar:15"],
+ ["Ten-Frames","Take from the ten","frame:15 frame:15 frame:15 frame:15 frame:15"],
+ ["Story Time","Number sentences","story:15 story:15 story:15 story:15 story:15"],
+ ["Missing Number","Up to 15","miss:15 miss:15 miss:15 miss:15 miss:15"],
+ ["Line Up","How many more?","more:15 more:15 more:15 more:15 more:15"],
+ ["Empty Spots","Up to 15","gone:15 gone:15 gone:15 gone:15 gone:15"],
+ ["Snack Time","Eat until...","left:12 left:12 left:12 left:12 left:12"],
+ ["Lily Pond Mission","Big Mission","frame:15 jar:15 hop:15 story:15 miss:15"],
+ ["Firefly Night","Up to 20","jar:20 jar:20 jar:20 jar:20 jar:20"],
+ ["Ten-Frames","Up to 20","frame:20 frame:20 frame:20 frame:20 frame:20"],
+ ["Lily Pads","Hop back to 20","hop:20 hop:20 hop:20 hop:20 hop:20"],
+ ["Missing Number","Up to 20","miss:20 miss:20 miss:20 miss:20 miss:20"],
+ ["Story Time","Night stories","story:20 story:20 story:20 story:20 story:20"],
+ ["Line Up","Up to 20","more:20 more:20 more:20 more:20 more:20"],
+ ["Empty Spots","Up to 20","gone:20 gone:20 gone:20 gone:20 gone:20"],
+ ["Fly Away","Big swarm","away:15 away:15 away:15 away:15 away:15"],
+ ["Night Mix","Mixed","frame:20 miss:20 more:20 hop:20 story:20"],
+ ["Firefly Night Mission","Big Mission","jar:20 frame:20 gone:20 miss:20 story:20"],
+ ["Treetop Canopy","Ten-frame master","frame:20 frame:20 frame:20 frame:20 frame:20"],
+ ["Firefly Jar","Jar master","jar:20 jar:20 jar:20 jar:20 jar:20"],
+ ["Missing Number","Tricky gaps","miss:20 miss:20 miss:20 miss:20 miss:20"],
+ ["Lily Pads","Long hops","hop:20 hop:20 hop:20 hop:20 hop:20"],
+ ["Story Time","Canopy stories","story:20 story:20 story:20 story:20 story:20"],
+ ["Line Up","Compare big rows","more:20 more:20 more:20 more:20 more:20"],
+ ["Snack Time","Fifteen bugs","left:15 left:15 left:15 left:15 left:15"],
+ ["Empty Spots","Gone master","gone:20 gone:20 gone:20 gone:20 gone:20"],
+ ["Canopy Mix","Mixed","frame:20 jar:20 miss:20 more:20 hop:20"],
+ ["Grand Buffet","Big Mission: everything!","frame:20 story:20 jar:20 miss:20 gone:20"]];
+
+Q.reg("flies", {bands:[1,2,3], pal:"juno", plan:{1:P1, 2:P2, 3:P3},
+  tag:function(s){ return s.m==="story" ? "math.subtract.story" : s.m==="more" ? "math.compare" : s.m==="miss" || s.m==="gone" ? "math.subtract.missing" : "math.subtract"; },
+  env:[{id:"pond", name:"Lily Pond", icon:"🪷", far:'<i class="fz-reed a q-tapme"></i><i class="fz-reed b q-tapme"></i><i class="fz-sun q-tapme"></i>', decor:'<i class="fz-pond"></i><i class="fz-lily a"></i><i class="fz-lily b"></i>'},
+       {id:"night", name:"Firefly Night", icon:"✨", far:'<i class="fz-moon q-tapme"></i><i class="fz-glow a"></i><i class="fz-glow b"></i><i class="fz-glow c"></i><i class="fz-reed a q-tapme"></i>', decor:'<i class="fz-pond"></i>'},
+       {id:"canopy", name:"Treetop Canopy", icon:"🌴", far:'<i class="fz-vine a q-tapme"></i><i class="fz-vine b q-tapme"></i><i class="fz-leafy q-tapme"></i>', decor:'<i class="fz-branch"></i>'}],
+  unlocks:[{at:3, name:"a lily flower", x:90, y:40, svg:'<svg viewBox="0 0 64 64"><ellipse cx="32" cy="48" rx="26" ry="8" fill="#43A047"/><path d="M32 46l-10-20 10 8 10-8z" fill="#F48FB1"/><path d="M32 46l-16-12 8 2zM32 46l16-12-8 2z" fill="#F8BBD0"/></svg>'},
+           {at:6, name:"a bug net", x:84, y:30, svg:'<svg viewBox="0 0 64 64"><rect x="30" y="30" width="5" height="30" rx="2" fill="#C9A06A"/><circle cx="32" cy="20" r="16" fill="#E3F2FD" stroke="#455A64" stroke-width="3"/><path d="M20 12l24 16M44 12L20 28" stroke="#90A4AE" stroke-width="1.5"/></svg>'},
+           {at:10, name:"a glowing jar", x:94, y:42, svg:'<svg viewBox="0 0 64 64"><rect x="20" y="6" width="24" height="7" rx="3" fill="#8C5A3C"/><rect x="14" y="13" width="36" height="44" rx="10" fill="#E3F2FD" opacity=".9" stroke="#90A4AE" stroke-width="2"/><circle cx="26" cy="30" r="4" fill="#FFF27A"/><circle cx="38" cy="40" r="4" fill="#FFF27A"/><circle cx="30" cy="46" r="3" fill="#FFF27A"/></svg>'},
+           {at:15, name:"a jungle flower", x:88, y:36, svg:'<svg viewBox="0 0 64 64"><path d="M32 60V34" stroke="#2E7D32" stroke-width="4"/><path d="M32 34q-20-6-18-24 12 4 18 16 6-12 18-16 2 18-18 24z" fill="#FB8C00"/><circle cx="32" cy="24" r="5" fill="#FDD835"/></svg>'}],
+  hide:[[6, 24], [92, 22], [74, 8], [30, 6], [94, 52], [3, 50]],
+  mech:{zap:zapM, away:awayM, gone:goneM, left:leftM, hop:hopM, jar:jarM, story:storyM, frame:frameM, miss:missM, more:moreM}});
+/* desc */ try{ var gdD = typeof gameById==="function" && gameById("flies"); if(gdD) gdD.about = "Juno's Bug Buffet: feed Juno the chameleon and count what's left, watch fireflies fly away, hop back on lily pads, empty the firefly jar and solve take-away stories within 20."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.flies){ ["Eat one, fly away, how many left?","Take away to 12: pads, stories, missing numbers","Within 20: ten-frames, the jar, compare"].forEach(function(t, i){ AGE_TXT.flies[i] = t; }); } }catch(e){}
+})();
+/* v162 end */
 
 })();
 </script>
