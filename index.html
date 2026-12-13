@@ -7493,6 +7493,9 @@ button.f130chip:hover{border-color:#E7466B}
 @media (max-width:640px){.fz-opts{padding-left:6px}.fz-swarm{left:4%;right:4%}}
 /* v162 css end */
 
+
+
+
 /* v163 css start */
 /* v163 Benny's Corner Shop */
 .q-coins.q-env-toys .q-sky{background:linear-gradient(#FFE9D6,#FFF8F0)}
@@ -37877,6 +37880,7 @@ if(typeof PAL_ART!=="undefined" && !PAL_ART.benny) PAL_ART.benny = function(){
     '<path d="M47 49h6l-3 3z" fill="#FF8FB1"/><path d="M50 52v3M46 56q4 3 8 0" stroke="#173B40" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="36" cy="50" r="3.5" fill="#FF8FB1" opacity=".55"/><circle cx="64" cy="50" r="3.5" fill="#FF8FB1" opacity=".55"/></g></svg>'; };
 function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
 function btn(cls, html, label){ var b = el("button", "k1-it "+cls, html); b.type = "button"; if(label!=null) b.setAttribute("aria-label", String(label)); return b; }
+function quiet(n){ n.setAttribute("aria-label", " "); return n; }
 function missOnce(){ if(G.qs.keep.m163===G.round) return; G.qs.keep.m163 = G.round; Q.miss(null); }
 function bubble(t){ Q.mood("think"); Q.talk(t); }
 function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
@@ -37932,7 +37936,7 @@ function piggyM(sc, s){
   var tray = el("div", "k1-tray"); sc.el.appendChild(tray); var got = 0;
   for(var i=0;i<n+3;i++){ var b = btn("k1-cn", coin(k), k); tray.appendChild(b);
     (function(b){ b.addEventListener("click", function(){ if(!G || G.locked || b.__off || got>=n) return; b.__off = true; got++; say(String(got)); $(".k1-pn", pig).textContent = String(got); Q.fly(b, pig, function(){ b.style.visibility = "hidden"; pig.classList.remove("q-bop"); void pig.offsetWidth; pig.classList.add("q-bop"); }, 360);
-      if(got===n) later(function(){ Q.talk("Yum! "+n+" for the piggy."); Q.win(pig, 600); }, 500); }); })(b); }
+      if(got===n) later(function(){ Q.talk("Yum! "+n+" for the piggy."); Q.win(quiet(pig), 600); }, 500); }); })(b); }
   Q.hints("Count each coin as it drops: 1, 2, 3...", function(){ return [$(".k1-tray .k1-cn:not([style*=hidden])", sc.el)].filter(Boolean); });
 }
 /* ---------- 5. sort coins into jars ---------- */
@@ -37945,7 +37949,7 @@ function sortM(sc, s){
   var tray = el("div", "k1-tray"); sc.el.appendChild(tray); var left = n;
   list.forEach(function(k){ var b = btn("k1-cn", coin(k), k); b.dataset.k = k; tray.appendChild(b);
     Q.drag(b, {targets:function(){ return js; }, drop:function(t){ if(t.dataset.k!==k){ missOnce(); bubble("That's a "+k+". Find the "+k+" jar."); return false; }
-      b.__off = true; b.style.transform = ""; $(".k1-bin", t).appendChild(b); b.classList.add("k1-in"); left--; try{ sfx.tap(n-left); }catch(e){} if(!left) later(function(){ Q.win(jars, 400); }, 300); return true; }}); });
+      b.__off = true; b.style.transform = ""; $(".k1-bin", t).appendChild(b); b.classList.add("k1-in"); left--; try{ sfx.tap(n-left); }catch(e){} if(!left) later(function(){ Q.win(quiet(jars), 400); }, 300); return true; }}); });
   Q.hints("Match the coin to the jar's picture.", function(){ var c = $(".k1-tray .k1-cn", sc.el); return c ? [c] : []; }, function(){ return $(".k1-tray .k1-cn", sc.el); }, function(){ var c = $(".k1-tray .k1-cn", sc.el); return c && js.filter(function(j){ return j.dataset.k===c.dataset.k; })[0]; });
 }
 /* ---------- 6. count the money ---------- */
@@ -37974,7 +37978,7 @@ function payM(sc, s){
   ks.forEach(function(k){ var b = btn("k1-src", coin(k)+'<small>'+k+'</small>', "add a "+k); b.dataset.k = k; box.appendChild(b);
     b.addEventListener("click", function(){ if(!G || G.locked || paid.length>=20) return; paid.push(k); var c = btn("k1-pc", coin(k, true), "take back"); $(".k1-cin", ctr).appendChild(c); try{ sfx.tap(paid.length); }catch(e){} show();
       c.addEventListener("click", function(){ if(!G || G.locked) return; var i = Array.prototype.indexOf.call($(".k1-cin", ctr).children, c); if(i>=0){ paid.splice(i, 1); c.remove(); show(); } }); }); });
-  payB.addEventListener("click", function(){ if(!G || G.locked) return; var t = tot(); if(t===price){ payB.classList.add("got"); Q.talk("Thank you! "+cents(price)+" exactly."); return Q.win(payB, 700); }
+  payB.addEventListener("click", function(){ if(!G || G.locked) return; var t = tot(); if(t===price){ payB.classList.add("got"); Q.talk("Thank you! "+cents(price)+" exactly."); return Q.win(quiet(payB), 700); }
     missOnce(); no(payB); bubble(t<price ? "You put "+cents(t)+". We need "+(price-t)+" more." : "You put "+cents(t)+". That's "+(t-price)+" too many. Take some back."); });
   show();
   Q.hints(ks.length>1 ? "Use the biggest coins first, then pennies." : "Add one penny for each cent.", function(){ return tot()===price ? [payB] : [box]; });
@@ -38130,6 +38134,7 @@ if(typeof PAL_ART!=="undefined" && !PAL_ART.tess) PAL_ART.tess = function(){
     '<path d="M44 39q6 4 12 0" stroke="#173B40" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M34 18q16-12 32 0" fill="#FFC83A" stroke="#E5A70F" stroke-width="2"/><rect x="30" y="16" width="40" height="5" rx="2" fill="#E5A70F"/></g></svg>'; };
 function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
 function btn(cls, html, label){ var b = el("button", "m2-it "+cls, html); b.type = "button"; if(label!=null) b.setAttribute("aria-label", String(label)); return b; }
+function quiet(n){ n.setAttribute("aria-label", " "); return n; }
 function missOnce(){ if(G.qs.keep.m164===G.round) return; G.qs.keep.m164 = G.round; Q.miss(null); }
 function bubble(t){ Q.mood("think"); Q.talk(t); }
 function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
@@ -38206,7 +38211,7 @@ function dressM(sc, s){
   var tr = el("div", "m2-tray"); sc.el.appendChild(tr); var left = take.length;
   items.forEach(function(c){ var b = btn("m2-card", svg(CL[c][0])+'<small>'+CL[c][2]+'</small>', CL[c][2]); b.dataset.ok = take.indexOf(c)>=0 || good.indexOf(c)>=0 ? "1" : ""; tr.appendChild(b);
     Q.drag(b, {pick:function(){ say(CL[c][2]); }, targets:function(){ return [kid]; }, drop:function(){ if(!b.dataset.ok){ missOnce(); bubble("The "+CL[c][2]+" is for "+CL[c][1][0]+" days, not "+wx+" days."); return false; }
-      b.__off = true; b.style.transform = ""; $(".m2-worn", kid).appendChild(b); b.classList.add("m2-in"); left--; if(!left){ later(function(){ Q.talk("Tess is ready for the "+(wx==="sunny" ? "sun" : wx==="rainy" ? "rain" : "snow")+"!"); Q.win(kid, 700); }, 300); } return true; }}); });
+      b.__off = true; b.style.transform = ""; $(".m2-worn", kid).appendChild(b); b.classList.add("m2-in"); left--; if(!left){ later(function(){ Q.talk("Tess is ready for the "+(wx==="sunny" ? "sun" : wx==="rainy" ? "rain" : "snow")+"!"); Q.win(quiet(kid), 700); }, 300); } return true; }}); });
   Q.hints("What do you wear when it's "+wx+"?", function(){ return $$(".m2-tray .m2-card", sc.el).filter(function(b){ return b.dataset.ok; }).slice(0, 1); }, function(){ return $$(".m2-tray .m2-card", sc.el).filter(function(b){ return b.dataset.ok; })[0]; }, function(){ return kid; });
 }
 /* ---------- 3. day or night ---------- */
@@ -38219,7 +38224,7 @@ function dnM(sc, s){
   var tr = el("div", "m2-tray"); sc.el.appendChild(tr); var left = pick2.length;
   pick2.forEach(function(k){ var b = btn("m2-card", svg(DN[k][0]), DN[k][2]); b.dataset.k = DN[k][1]; tr.appendChild(b);
     Q.drag(b, {pick:function(){ say(DN[k][2]); }, targets:function(){ return sides; }, drop:function(t){ if(t.dataset.k!==DN[k][1]){ missOnce(); bubble(DN[k][2].charAt(0).toUpperCase()+DN[k][2].slice(1)+" goes with the "+DN[k][1]+"."); return false; }
-      b.__off = true; b.style.transform = ""; $(".m2-bin", t).appendChild(b); b.classList.add("m2-in"); left--; if(!left) later(function(){ Q.win(bx, 400); }, 300); return true; }}); });
+      b.__off = true; b.style.transform = ""; $(".m2-bin", t).appendChild(b); b.classList.add("m2-in"); left--; if(!left) later(function(){ Q.win(quiet(bx), 400); }, 300); return true; }}); });
   Q.hints("Is it something you see when the sun is out?", function(){ var c = $(".m2-tray .m2-card", sc.el); return c ? [c] : []; }, function(){ return $(".m2-tray .m2-card", sc.el); }, function(){ var c = $(".m2-tray .m2-card", sc.el); return c && sides.filter(function(x){ return x.dataset.k===c.dataset.k; })[0]; });
 }
 /* ---------- 4. which season? ---------- */
@@ -38239,7 +38244,7 @@ function train(sc, list, n, label, cls){
   var tr = el("div", "m2-tray"); sc.el.appendChild(tr); var left = n;
   shuffle(miss.slice()).forEach(function(i){ var x = list[i], b = btn("m2-tile", '<b>'+x+'</b>', x); b.dataset.k = x; tr.appendChild(b);
     Q.drag(b, {pick:function(){ say(x); }, targets:function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }); }, drop:function(t){ if(t.dataset.k!==x){ missOnce(); var j = list.indexOf(t.dataset.k); bubble(j>0 ? "This car comes after "+list[j-1]+"." : "This is the first car: "+list[0]+"."); return false; }
-      b.__off = true; b.style.transform = ""; t.innerHTML = ""; t.appendChild(b); b.classList.add("m2-in"); t.classList.add("full"); left--; if(!left){ line.classList.add("go"); later(function(){ Q.win(line, 700); }, 500); } return true; }}); });
+      b.__off = true; b.style.transform = ""; t.innerHTML = ""; t.appendChild(b); b.classList.add("m2-in"); t.classList.add("full"); left--; if(!left){ line.classList.add("go"); later(function(){ Q.win(quiet(line), 700); }, 500); } return true; }}); });
   Q.hints("Say them in order from the start: "+list.slice(0, 3).join(", ")+"...", function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }).slice(0, 1); });
 }
 function cycleM(sc, s){ var n = +s.a[0] || 1, st = rand(0, 3), l = SEASONS.slice(st).concat(SEASONS.slice(0, st)); var q = "The seasons go round and round. Put the missing season back on the wheel!"; Q.ask(q, "Spring, summer, fall, winter, and then spring again.", q); train(sc, l, n, "season", "wheel"); }
@@ -38267,7 +38272,7 @@ function orderM(sc, s){
   var tr = el("div", "m2-tray"); sc.el.appendChild(tr); var left = n;
   shuffle(idx.slice()).forEach(function(r){ var b = btn("m2-card", svg(RT[r][1])+'<small>'+RT[r][0]+'</small>', RT[r][0]); b.dataset.k = String(r); tr.appendChild(b);
     Q.drag(b, {pick:function(){ say(RT[r][0]); }, targets:function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }); }, drop:function(t){ if(t.dataset.k!==b.dataset.k){ missOnce(); var j = slots.indexOf(t); bubble(j===0 ? "What do we do first in the morning?" : "What comes after "+RT[+slots[j-1].dataset.k][0]+"?"); return false; }
-      b.__off = true; b.style.transform = ""; t.appendChild(b); b.classList.add("m2-in"); t.classList.add("full"); left--; if(!left) later(function(){ Q.win(line, 500); }, 300); return true; }}); });
+      b.__off = true; b.style.transform = ""; t.appendChild(b); b.classList.add("m2-in"); t.classList.add("full"); left--; if(!left) later(function(){ Q.win(quiet(line), 500); }, 300); return true; }}); });
   Q.hints("Morning things first, bedtime last.", function(){ return slots.filter(function(d){ return !d.classList.contains("full"); }).slice(0, 1); });
 }
 /* ---------- 10. the calendar page ---------- */
@@ -38278,7 +38283,7 @@ function calM(sc, s){
   for(var i=0;i<start;i++) grid.appendChild(el("span", "m2-blank"));
   var cells = []; for(var dd=1; dd<=len; dd++){ var c = btn("m2-day", '<b>'+dd+'</b>', MONTHS[m]+" "+dd); c.dataset.n = String(dd); grid.appendChild(c); cells.push(c); }
   var d0 = rand(1, len-7);
-  if(mode==="date"){ ans = d0-1; q = "Tap the "+d0+(d0===1||d0===21||d0===31 ? "st" : d0===2||d0===22 ? "nd" : d0===3||d0===23 ? "rd" : "th")+" of "+MONTHS[m]+" on Tess's calendar!"; }
+  if(mode==="date"){ ans = d0-1; q = "Tap "+MONTHS[m]+" "+d0+" on Tess's calendar!"; }
   else if(mode==="week"){ ans = d0-1+7; q = "Tess's party is one week after "+MONTHS[m]+" "+d0+". Tap the party day!"; cells[d0-1].classList.add("mark"); }
   else if(mode==="dow"){ var dw = DAYS[(start+d0-1)%7]; opts = shuffle([dw, DAYS[(start+d0)%7], DAYS[(start+d0+5)%7]]); ans = opts.indexOf(dw); q = "What day of the week is "+MONTHS[m]+" "+d0+"?"; cells[d0-1].classList.add("mark"); }
   else { var wd = rand(0, 6), first = (wd - start + 7)%7 + 1; ans = first-1; q = "Tap the first "+DAYS[wd]+" in "+MONTHS[m]+"!"; }
@@ -38418,6 +38423,7 @@ if(typeof PAL_ART!=="undefined" && !PAL_ART.leo) PAL_ART.leo = function(){
     '<ellipse cx="50" cy="50" rx="4" ry="3" fill="#6D4C41"/><path d="M45 55q5 4 10 0" stroke="#173B40" stroke-width="2" fill="none" stroke-linecap="round"/></g></svg>'; };
 function later(fn, ms){ var me = G, id = setTimeout(function(){ if(G===me) fn(); }, ms); onCleanup(function(){ clearTimeout(id); }); }
 function btn(cls, html, label){ var b = el("button", "f5-it "+cls, html); b.type = "button"; if(label!=null) b.setAttribute("aria-label", String(label)); return b; }
+function quiet(n){ n.setAttribute("aria-label", " "); return n; }
 function missOnce(){ if(G.qs.keep.m165===G.round) return; G.qs.keep.m165 = G.round; Q.miss(null); }
 function bubble(t){ Q.mood("think"); Q.talk(t); }
 function no(b){ b.classList.add("q-no"); setTimeout(function(){ b.classList.remove("q-no"); }, 700); }
@@ -38486,7 +38492,7 @@ function cutM(sc, s){
   var wrap = el("div", "f5-big cut", base+svgL); sc.el.appendChild(wrap); var got = 0;
   $$(".f5-ln", wrap).forEach(function(g){ g.addEventListener("click", function(){ if(!G || G.locked || g.classList.contains("done")) return; var l = lines[+g.getAttribute("data-i")];
     if(!l.ok){ missOnce(); g.classList.add("bad"); setTimeout(function(){ g.classList.remove("bad"); }, 900); bubble("That cut makes one big piece and one small piece. Not fair!"); return; }
-    g.classList.add("done"); try{ sfx.tap(got+1); }catch(e){} got++; if(got===need){ Q.talk(NW[n].charAt(0).toUpperCase()+NW[n].slice(1)+" fair pieces!"); later(function(){ Q.win(wrap, 700); }, 300); } }); });
+    g.classList.add("done"); try{ sfx.tap(got+1); }catch(e){} got++; if(got===need){ Q.talk(NW[n].charAt(0).toUpperCase()+NW[n].slice(1)+" fair pieces!"); later(function(){ Q.win(quiet(wrap), 700); }, 300); } }); });
   Q.hints("Cut right through the middle.", function(){ return $$(".f5-ln", wrap).filter(function(g){ return lines[+g.getAttribute("data-i")].ok && !g.classList.contains("done"); }); });
 }
 /* ---------- 5. share between friends ---------- */
@@ -38499,7 +38505,7 @@ function shareM(sc, s){
   var sl = k==="pizza" ? '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4L36 36H4z" fill="#FFD54F" stroke="#D9962F" stroke-width="2.5"/><circle cx="20" cy="22" r="3.5" fill="#C62828"/><circle cx="14" cy="31" r="3" fill="#C62828"/><path d="M4 36h32" stroke="#D9962F" stroke-width="5"/></svg>' : '<svg viewBox="0 0 40 40" aria-hidden="true"><rect x="8" y="10" width="24" height="26" rx="2" fill="#FFF3E0" stroke="#C9A06A" stroke-width="2.5"/><rect x="8" y="10" width="24" height="7" fill="#F48FB1"/><circle cx="20" cy="7" r="4" fill="#E53935"/></svg>';
   for(var j=0;j<n;j++){ var c = btn("f5-sl", sl, "a slice"); tr.appendChild(c);
     (function(c){ Q.drag(c, {targets:function(){ return ps; }, drop:function(t){ var m = +t.dataset.n; if(m>=each){ missOnce(); bubble(t.querySelector("b").textContent+" already has "+each+". Fair means the same for everyone."); return false; }
-      c.__off = true; c.style.transform = ""; $(".f5-pin", t).appendChild(c); c.classList.add("f5-in"); t.dataset.n = String(m+1); left--; try{ sfx.tap(n-left); }catch(e){} if(!left){ Q.talk("Everyone gets "+each+"!"); later(function(){ Q.win(plates, 500); }, 300); } return true; }}); })(c); }
+      c.__off = true; c.style.transform = ""; $(".f5-pin", t).appendChild(c); c.classList.add("f5-in"); t.dataset.n = String(m+1); left--; try{ sfx.tap(n-left); }catch(e){} if(!left){ Q.talk("Everyone gets "+each+"!"); later(function(){ Q.win(quiet(plates), 500); }, 300); } return true; }}); })(c); }
   Q.hints("Give one slice to each friend, then go round again.", function(){ return ps.slice().sort(function(a, b){ return +a.dataset.n - +b.dataset.n; }).slice(0, 1); });
 }
 /* ---------- 6. toppings on part of it ---------- */
@@ -38511,7 +38517,7 @@ function topM(sc, s){
   function draw(){ wrap.innerHTML = food(kind, equalCuts(n), {top:tops}); $$(".f5-pc", wrap).forEach(function(p){ p.addEventListener("click", function(){ if(!G || G.locked) return; var i = +p.getAttribute("data-i"), j = tops.indexOf(i); if(j>=0) tops.splice(j, 1); else tops.push(i); try{ sfx.tap(tops.length); }catch(e){} draw(); }); }); }
   draw();
   var done = btn("f5-done", '<b>Done</b>', "done"); sc.el.appendChild(done);
-  done.addEventListener("click", function(){ if(!G || G.locked) return; if(tops.length===k0){ done.classList.add("got"); Q.talk(fname(k0, n).charAt(0).toUpperCase()+fname(k0, n).slice(1)+" has "+what+"!"); return Q.win(done, 700); }
+  done.addEventListener("click", function(){ if(!G || G.locked) return; if(tops.length===k0){ done.classList.add("got"); Q.talk(fname(k0, n).charAt(0).toUpperCase()+fname(k0, n).slice(1)+" has "+what+"!"); return Q.win(quiet(done), 700); }
     missOnce(); no(done); bubble(fname(k0, n).charAt(0).toUpperCase()+fname(k0, n).slice(1)+" means "+k0+" of the "+n+" pieces. You have "+tops.length+"."); });
   Q.hints(k0+" of "+n+" pieces.", function(){ return tops.length===k0 ? [done] : [wrap]; });
 }
