@@ -1,12 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<!-- Google tag (gtag.js) for Google Ads -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18583615515"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('set',{allow_ad_personalization_signals:false});gtag('config','AW-18583615515');</script>
+<!-- v190: Google Ads tag loads only on ad landings, the purchase return and parent pages, never just for children's play -->
+<script>(function(){var PAR=/^#(pricing|subscribe|account|parents|plans|codes|revadmin)\b/,on=0;window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments);};
+function ads(){if(on)return;on=1;gtag('js',new Date());gtag('set',{allow_ad_personalization_signals:false});gtag('config','AW-18583615515');var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=AW-18583615515';document.head.appendChild(s);}
+window.ffkAds=ads;if(/[?&](gclid|gbraid|wbraid|utm_source|paid)=/.test(location.search)||PAR.test(location.hash))ads();else addEventListener('hashchange',function(){if(PAR.test(location.hash))ads();});})();</script>
 
 <meta charset="utf-8">
-<script nowprocket nitro-exclude type="text/javascript" id="sa-dynamic-optimization" data-uuid="ce81820c-b06c-4ca2-a255-99a2ccdb6492" src="https://dashboard.searchatlas.com/scripts/dynamic_optimization.js"></script>
+<script>/* v190: SEO script only for pages people land on, not game screens, and after the page is ready */(function(){if(/^#(play|world|kingdom|books|book|color|paint|food|studio)/.test(location.hash))return;addEventListener('load',function(){setTimeout(function(){var s=document.createElement('script');s.setAttribute('nowprocket','');s.setAttribute('nitro-exclude','');s.id='sa-dynamic-optimization';s.setAttribute('data-uuid','ce81820c-b06c-4ca2-a255-99a2ccdb6492');s.src='https://dashboard.searchatlas.com/scripts/dynamic_optimization.js';document.head.appendChild(s);},2500);});})();</script>
 <title>FirstFoundationkids | Learning games for kids ages 2 to Grade 4</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="google-site-verification" content="D-y-duxTh_ajeUaSGPuBqnzh8A6eOz91hhCS-Q0AS1k" />
@@ -7867,6 +7868,103 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
 }
 @media (prefers-reduced-motion:reduce){.v180-pop{animation:none}.v180-g:hover,.v180-age:hover{transform:none}}
 /* v180 css end */
+
+
+
+
+/* v190 css start */
+/* v190: learning stages, daily journey, skills dashboard, safety + install card */
+.v190-j{margin:22px 0 0;background:linear-gradient(180deg,#F4FBFF,#EAF6FF);border:3px solid #CFE8FA;border-radius:28px;padding:22px 20px 18px;box-shadow:0 10px 28px rgba(40,110,170,.10);color:#1c3340;position:relative}
+.v190-j h2{margin:2px 0 4px;font-family:Grandstander,system-ui,sans-serif;font-size:clamp(24px,4vw,34px);line-height:1.1}
+.v190-ey{margin:0;font:800 12px/1.2 Lexend,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#2B7BC7}
+.v190-lead{margin:4px 0 0;font:500 16px/1.45 Lexend,system-ui,sans-serif;color:#40525c}
+.v190-top{display:flex;align-items:center;gap:14px}
+.v190-top > div:first-child{flex:1;min-width:0}
+.v190-stage{margin:2px 0 0;font:700 15px/1.3 Lexend,system-ui,sans-serif;color:#40525c;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.v190-chg,.v190-cancel{min-height:36px;padding:0 14px;border-radius:999px;border:2px solid #CFE0EA;background:#fff;color:#1c3340;font:700 14px/1 Lexend,system-ui,sans-serif;cursor:pointer}
+.v190-ring{--p:0;flex:0 0 auto;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#43AE4F calc(var(--p)*1%),#DDEBF3 0);position:relative}
+.v190-ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:#fff}
+.v190-ring b{position:relative;font:900 20px/1 Grandstander,system-ui,sans-serif;color:#1c3340}
+.v190-stages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+@media (max-width:720px){.v190-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.v190-st{display:flex;flex-direction:column;align-items:flex-start;gap:3px;min-height:72px;padding:10px 14px;border-radius:20px;border:3px solid #CFE8FA;background:#fff;cursor:pointer;text-align:left;color:#1c3340}
+.v190-st b{font:800 18px/1.1 Lexend,system-ui,sans-serif}
+.v190-st span{font:600 13px/1.25 Lexend,system-ui,sans-serif;color:#5b6c75}
+.v190-st:hover,.v190-st:focus-visible{border-color:#3E9BDB;transform:translateY(-2px)}
+.v190-st.on{border-color:#43AE4F;background:#EFFAEC}
+.v190-nav{margin-top:12px;display:flex;justify-content:flex-end}
+.v190-path{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;counter-reset:none}
+.v190-it a{position:relative;display:flex;flex-direction:column;gap:6px;height:100%;min-height:150px;text-decoration:none;color:#1c3340;background:var(--gbg,#F3F7FF);border-radius:22px;padding:12px 12px 14px;border:3px solid transparent;box-shadow:0 5px 0 rgba(0,0,0,.07);transition:transform .15s ease}
+.v190-it a:hover,.v190-it a:focus-visible{transform:translateY(-3px)}
+.v190-it.cur a{border-color:#F26A23;box-shadow:0 6px 0 #F2B08A}
+.v190-it.done a{opacity:.62}
+.v190-num{position:absolute;top:-8px;left:-6px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;border:3px solid #CFE0EA;font:900 16px/1 Lexend,system-ui,sans-serif;color:#1c3340;z-index:1}
+.v190-it.done .v190-num{background:#43AE4F;border-color:#43AE4F;color:#fff}
+.v190-it.cur .v190-num{background:#F26A23;border-color:#F26A23;color:#fff}
+.v190-art{display:block;height:78px}
+.v190-art svg{width:100%;height:100%}
+.v190-ic{display:grid;place-items:center;height:100%;font-size:46px}
+.v190-txt{display:flex;flex-direction:column;gap:3px}
+.v190-txt i{align-self:flex-start;font:800 11px/1 Lexend,system-ui,sans-serif;font-style:normal;color:#fff;border-radius:999px;padding:4px 8px;letter-spacing:.03em}
+.v190-txt b{font:800 16px/1.2 Lexend,system-ui,sans-serif}
+.v190-txt small{font:600 13px/1.3 Lexend,system-ui,sans-serif;color:#4c5d66}
+.v190-play{align-self:flex-start;margin-top:auto;background:linear-gradient(180deg,#FF8E4F,#F26A23);color:#fff;border-radius:999px;padding:8px 18px;font:800 15px/1 Lexend,system-ui,sans-serif;box-shadow:0 4px 0 #C9501A}
+.v190-how,.v190-free{margin:12px 0 0;font:600 14px/1.4 Lexend,system-ui,sans-serif;color:#4c5d66}
+.v190-free{color:#2E7D3A}
+.v190-done{display:flex;align-items:center;gap:14px;margin-top:14px;background:#FFF6DA;border:3px solid #FFE08A;border-radius:20px;padding:12px 16px}
+.v190-done p{margin:0;font:700 16px/1.4 Lexend,system-ui,sans-serif}
+.v190-burst{font-size:40px;color:#F2A81D;animation:v190spin 2.4s ease-in-out infinite}
+@keyframes v190spin{0%,100%{transform:rotate(-12deg) scale(1)}50%{transform:rotate(12deg) scale(1.15)}}
+.v190-pop{animation:v190pop .8s ease}
+@keyframes v190pop{0%{transform:scale(.97)}40%{transform:scale(1.02)}100%{transform:none}}
+.v190-fin{margin:10px auto 6px;display:flex;flex-direction:column;align-items:center;gap:6px;font:800 16px/1.2 Lexend,system-ui,sans-serif;color:#1c3340}
+.v190-dots{display:flex;gap:6px}
+.v190-dots i{width:14px;height:14px;border-radius:50%;background:#DDEBF3;border:2px solid #BFD3DF}
+.v190-dots i.on{background:#43AE4F;border-color:#2E9A3F}
+/* parents dashboard */
+.v190-dash h2{font-family:Grandstander,system-ui,sans-serif;font-size:clamp(24px,3.6vw,32px);margin:2px 0 8px}
+.v190-dash h3{font:800 17px/1.2 Lexend,system-ui,sans-serif;margin:0 0 8px}
+.v190-sel{display:grid;gap:6px;font:700 15px/1.2 Lexend,system-ui,sans-serif;max-width:420px}
+.v190-sel select{font:inherit;font-weight:600;padding:10px 12px;border-radius:12px;border:3px solid var(--line,#DCE6EA);background:#fff;color:#1c3340;min-height:48px}
+.v190-goal{margin:12px 0 0;font:500 15px/1.45 Lexend,system-ui,sans-serif;color:#40525c}
+.v190-sum{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.v190-sum span{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;background:#F5F8FA;border:2px solid #E3EBEF;font:700 14px/1 Lexend,system-ui,sans-serif;color:#40525c}
+.v190-sum b{color:var(--c);font-size:18px}
+.v190-need{margin:16px 0 4px;background:#FFF3F1;border:2px solid #F8CFC9;border-radius:18px;padding:14px}
+.v190-nrow{display:flex;align-items:center;gap:12px;padding:8px 0;border-top:1px solid #F8DCD8}
+.v190-nrow:first-of-type{border-top:0}
+.v190-nrow > div{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.v190-nrow b{font:700 15px/1.3 Lexend,system-ui,sans-serif}
+.v190-nrow small{font:500 13px/1.4 Lexend,system-ui,sans-serif;color:#5b6c75}
+.v190-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:linear-gradient(180deg,#59C266,#3FA34C);color:#fff;font:800 15px/1 Lexend,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #2E7D3A;white-space:nowrap}
+.v190-up{margin:14px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#EFFAEC;border:2px solid #CDEBC5;border-radius:18px;padding:12px 14px;font:600 15px/1.4 Lexend,system-ui,sans-serif}
+.v190-area{margin-top:18px}
+.v190-area h3{display:flex;align-items:center;gap:8px}
+.v190-area h3::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--ac)}
+.v190-area ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.v190-area li{display:grid;grid-template-columns:1fr auto auto;grid-template-areas:"sk pill try" "bar bar bar";align-items:center;gap:6px 10px;background:#FAFCFD;border:2px solid #E8EFF3;border-radius:16px;padding:10px 12px}
+.v190-sk{grid-area:sk;display:flex;flex-direction:column;gap:2px;min-width:0}
+.v190-sk b{font:800 15px/1.2 Lexend,system-ui,sans-serif}
+.v190-sk span{font:500 14px/1.35 Lexend,system-ui,sans-serif;color:#40525c}
+.v190-sk small{font:500 12px/1.35 Lexend,system-ui,sans-serif;color:#6b7c84}
+.v190-pill{grid-area:pill;border-radius:999px;padding:5px 10px;font:800 12px/1 Lexend,system-ui,sans-serif;color:var(--c);background:#fff;border:2px solid var(--c);white-space:nowrap}
+.v190-try{grid-area:try;min-height:40px;display:inline-flex;align-items:center;padding:0 14px;border-radius:999px;background:#EAF4FF;color:#2B7BC7;font:800 14px/1 Lexend,system-ui,sans-serif;text-decoration:none}
+.v190-bar{grid-area:bar;height:6px;border-radius:6px;background:#E8EFF3;overflow:hidden}
+.v190-bar i{display:block;height:100%;border-radius:6px}
+@media (max-width:520px){.v190-area li{grid-template-columns:1fr auto;grid-template-areas:"sk sk" "pill try" "bar bar"}.v190-nrow{flex-wrap:wrap}}
+.v190-note{margin:16px 0 0;font:500 13px/1.45 Lexend,system-ui,sans-serif;color:#6b7c84}
+.v190-safe{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:10px;font:500 15px/1.45 Lexend,system-ui,sans-serif;color:#40525c}
+.v190-safe b{color:#1c3340}
+.v190-mic{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px;margin-top:10px}
+.v190-mic label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font:600 15px/1.3 Lexend,system-ui,sans-serif}
+.v190-mic input{font:inherit;min-height:44px;width:140px;padding:0 12px;border-radius:12px;border:3px solid var(--line,#DCE6EA)}
+.v190-err{flex-basis:100%;color:#C0392B;font:700 14px/1.3 Lexend,system-ui,sans-serif}
+.v190-inst{margin-top:18px;padding-top:14px;border-top:2px solid #EEF3F6}
+.v190-inst p{margin:0 0 10px;font:500 15px/1.45 Lexend,system-ui,sans-serif;color:#40525c}
+@media (max-width:560px){.v190-path{grid-template-columns:1fr;gap:10px}.v190-it a{flex-direction:row;align-items:center;min-height:0;padding:10px 12px 10px 14px;gap:10px}.v190-art{flex:0 0 76px;height:62px}.v190-txt{flex:1;min-width:0}.v190-play{margin:0;padding:8px 14px}.v190-top{align-items:flex-start}.v190-ring{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){.v190-burst,.v190-pop{animation:none}.v190-it a,.v190-st{transition:none}}
+@media print{.v190-j,.v190-safecard{display:none!important}}
+/* v190 css end */
 </style>
 </head>
 <body>
@@ -8527,7 +8625,7 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
       <p class="eyebrow">Questions</p>
       <h2 class="h2big">Parents often ask</h2>
       <div class="faq" style="margin-top:20px">
-        <details><summary>What is free?</summary><p>Level 1 of every age group in all 74 worlds, the Fruit &amp; Veggie Book, Magic Paint, 3 Color Book pictures, Today's Hop, the School Day and stickers. No account or card needed.</p></details>
+        <details><summary>What is free?</summary><p>Level 1 of every age group in all 92 games, the Fruit &amp; Veggie Book, Magic Paint, 3 Color Book pictures, Today's Hop, the School Day and stickers. No account or card needed.</p></details>
         <details><summary>Does my child need to read?</summary><p>No. Pip reads every question and answer out loud, and kids answer by tapping or by saying the answer. You can switch the voice off at any time.</p></details>
         <details><summary>Does it help with school?</summary><p>Yes, that is what Pip's Pond School is for. Its short lessons practice skills commonly taught in kindergarten through fourth grade: listening to and reading short stories, sight words, handwriting, math word problems, telling time and early science. It is extra practice for home and does not replace your child's teacher or school.</p></details>
         <details><summary>Is there a free trial?</summary><p>No trial. Instead, the first level of every age group stays free, so you can try before you pay.</p></details>
@@ -8837,7 +8935,7 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
     <div class="wrap">
       <p class="eyebrow">Plans</p>
       <h1 style="font-size:clamp(36px,5.5vw,60px);margin-top:6px">Every world, every day</h1>
-      <p class="lead" style="margin-top:10px">Level 1 of every age group is always free. Subscribe to open all 90 levels in every world. You can cancel any time.</p>
+      <p class="lead" style="margin-top:10px">Level 1 of every age group is always free. Subscribe to open every level in every game. You can cancel any time.</p>
       <div class="plans">
         <div class="plan">
           <h3>Monthly</h3>
@@ -8887,7 +8985,7 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
         <label for="fPass">Create a password<input id="fPass" name="password" type="password" autocomplete="new-password" required placeholder="At least 8 characters"></label>
         <div class="two">
           <label for="fKid">Child's first name<input id="fKid" name="kid" required placeholder="Maya"></label>
-          <label for="fAge">Age<select id="fAge" name="age"><option value="2-3">2–3 (Tadpole)</option><option value="4-5" selected>4–5 (Froglet)</option><option value="6-7">6–7 (Jumper)</option></select></label>
+          <label for="fAge">Age<select id="fAge" name="age"><option value="2-3">2–3 (Toddler)</option><option value="3-4">3–4 (Preschool)</option><option value="4-5" selected>4–5 (Pre-K)</option><option value="5-6">5–6 (Kindergarten)</option><option value="6-7">6–7 (Grade 1)</option><option value="7-8">7–8 (Grade 2)</option><option value="8-10">8–10 (Grades 3–4)</option></select></label>
         </div>
         <fieldset style="border:0;padding:0;margin:0;display:grid;gap:8px">
           <legend style="font-weight:600;font-size:15px;margin-bottom:8px">Choose a plan</legend>
@@ -8900,7 +8998,7 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
         <div class="codebox" style="display:grid;gap:8px"><label for="fCode">Discount or gift code (optional)<span class="coderow"><input id="fCode" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type your code"><button class="btn btn-soft btn-sm" type="button" id="codeBtn">Apply</button></span></label><p class="codeok" id="codeOk" hidden></p><p class="err" id="codeErr" hidden></p></div>
         <p class="paytotal" id="payTotal"></p>
         <div class="paybox" id="payBox">Payment details go here. This preview has no checkout connected yet, so no card is collected and nothing is charged.</div>
-        <label for="fGate"><span>Grown-up check: what is <b id="gateQ">7 + 5</b>?</span><input id="fGate" inputmode="numeric" autocomplete="off" placeholder="Type the answer"></label>
+        <label for="fGate"><span>Grown-up check: what is <b id="gateQ">14 × 6</b>?</span><input id="fGate" inputmode="numeric" autocomplete="off" placeholder="Type the answer"></label>
         <label class="agree" for="fAgree"><input type="checkbox" id="fAgree"><span>I am the parent or legal guardian (18+). I have read and agree to the <a href="#terms">Terms of Use</a> and <a href="#privacy">Privacy Policy</a>. I understand games are for general learning, may contain mistakes, and should be checked with parental guidance.</span></label>
         <p class="err" id="formErr" hidden></p>
         <button class="btn btn-go" type="submit">Subscribe</button>
@@ -9129,12 +9227,12 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
       <div id="faqAll">
       <div class="faqcat"><h2>Getting started</h2><div class="faq">
         <details><summary>What is FirstFoundationkids?</summary><p>An early-learning website for children ages 2 to Grade 4. It has 74 game worlds, Pip's Pond School for kindergarten through fourth grade practice, a Fruit &amp; Veggie Book, and a Studio for painting, coloring and first computer skills. Pip the frog reads every question aloud.</p></details>
-        <details><summary>Which ages is it for?</summary><p>Ages 2 to 7, in three groups: Tadpoles (2–3), Froglets (4–5) and Jumpers (6–7). Each group gets its own version of every world, with 30 levels that get a little harder each time.</p></details>
+        <details><summary>Which ages is it for?</summary><p>Ages 2 to about 10. Every game has its own levels for Tadpoles (2–3), Froglets (4–5) and Jumpers (6–7), and 26 games go on to Grades 2, 3 and 4. Parents can also pick one of six learning stages, from 2–3 up to 7–8, so Pip suggests the right games every day.</p></details>
         <details><summary>Does my child need to read?</summary><p>No. Pip reads every question and answer out loud, and kids answer by tapping or by saying the answer. You can switch the voice off at any time.</p></details>
         <details><summary>Which devices work?</summary><p>Any up-to-date web browser on a computer, tablet or phone. The mouse and keyboard worlds work best on a laptop or desktop, but tapping works too.</p></details>
       </div></div>
       <div class="faqcat"><h2>Plans and billing</h2><div class="faq">
-        <details><summary>What is free?</summary><p>Level 1 of every age group in all 74 worlds, the Fruit &amp; Veggie Book, Magic Paint, 3 Color Book pictures, Today's Hop, the School Day and stickers. No account or card needed.</p></details>
+        <details><summary>What is free?</summary><p>Level 1 of every age group in all 92 games, the Fruit &amp; Veggie Book, Magic Paint, 3 Color Book pictures, Today's Hop, the School Day and stickers. No account or card needed.</p></details>
         <details><summary>How much does a plan cost?</summary><p>Monthly is $9.99 a month. Yearly is $79.99 a year, which works out to about $6.67 a month. Family is $99.99 a year for up to 4 child profiles.</p></details>
         <details><summary>Is there a free trial?</summary><p>No trial. Instead, the first level of every age group stays free, so you can try before you pay.</p></details>
         <details><summary>How do I cancel?</summary><p>From My account, any time. Your plan stays open until the end of the period you paid for.</p></details>
@@ -9250,7 +9348,7 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
     <h2 id="bTitle">Time for a break!</h2>
     <p id="bText">That's all the play time for today. Pip is taking a nap. See you tomorrow!</p>
     <div class="row"><a class="btn btn-go" href="#home" data-close>OK, bye Pip!</a></div>
-    <details class="gate"><summary>Grown-ups: add 15 more minutes</summary><label for="bGate"><span>Grown-up check: what is <b id="bGateQ">7 + 8</b>?</span><input id="bGate" inputmode="numeric" autocomplete="off" placeholder="Type the answer"></label><button class="btn btn-soft btn-sm" id="bMore">Add 15 minutes</button><p class="err" id="bErr" hidden></p></details>
+    <details class="gate"><summary>Grown-ups: add 15 more minutes</summary><label for="bGate"><span>Grown-up check: what is <b id="bGateQ">13 × 7</b>?</span><input id="bGate" inputmode="numeric" autocomplete="off" placeholder="Type the answer"></label><button class="btn btn-soft btn-sm" id="bMore">Add 15 minutes</button><p class="err" id="bErr" hidden></p></details>
   </div>
 </div>
 <canvas id="confetti" hidden></canvas>
@@ -9329,7 +9427,7 @@ function hasAccess(a){ return !!a && !!a.plan && (a.status==="active" || ((a.sta
 function unlocked(){ return hasAccess(me()); }
 function newId(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,7); }
 (function(){ var ch = false; Object.keys(ACCTS).forEach(function(em){ var a = ACCTS[em]; if(!a || !Array.isArray(a.kids)) return; a.kids.forEach(function(k){ if(k && !k.id){ k.id = newId(); ch = true; } }); }); if(ch) saveAccts(); })();
-function kidBand(k){ return k && k.age==="2-3" ? 1 : k && k.age==="6-7" ? 3 : 2; }
+function kidBand(k){ var a = k && k.age; return a==="2-3" || a==="3-4" ? 1 : a==="6-7" || a==="7-8" || a==="8-10" ? 3 : 2; }
 function activeKid(){ var a = me(); if(!a || !Array.isArray(a.kids) || !a.kids.length) return null; for(var i=0;i<a.kids.length;i++) if(a.kids[i].id===a.active) return a.kids[i]; return a.kids[0]; }
 function curPid(){ var a = me(), k = activeKid(); return a && k ? a.email+"#"+k.id : "guest"; }
 function useProfile(){ var pid = curPid(); if(pid===PID) return false; if(PID) PROF[PID] = S; var fresh = !PROF[pid]; PID = pid; S = progOf(pid); if(fresh){ var k = activeKid(); if(k) S.band = kidBand(k); } return true; }
@@ -11254,7 +11352,7 @@ function renderAccount(){
   if(!a){
     $("#acctTitle").textContent = "Sign in to your account";
     body.innerHTML = '<div class="acct"><form class="formcard" id="loginForm" novalidate><label for="lEmail">Email<input id="lEmail" type="email" autocomplete="email" placeholder="sam@example.com"></label><label for="lPass">Password<input id="lPass" type="password" autocomplete="current-password" placeholder="Your password"></label><p class="err" id="loginErr" hidden></p><button class="btn btn-go" type="submit">Sign in</button></form>'+
-      '<div class="acard"><h2>New to FirstFoundationkids?</h2><p style="color:var(--ink-soft)">Level 1 of every world is free without an account. Choose a plan to unlock all 90 levels, then sign in here to see your plan and your children.</p><div class="row"><a class="btn btn-go btn-sm" href="#pricing">See plans</a><a class="btn btn-soft btn-sm" href="#lessons">Play free levels</a></div></div></div>';
+      '<div class="acard"><h2>New to FirstFoundationkids?</h2><p style="color:var(--ink-soft)">Level 1 of every world is free without an account. Choose a plan to unlock every level, then sign in here to see your plan and your children.</p><div class="row"><a class="btn btn-go btn-sm" href="#pricing">See plans</a><a class="btn btn-soft btn-sm" href="#lessons">Play free levels</a></div></div></div>';
     $("#loginForm").addEventListener("submit", async function(e){
       e.preventDefault();
       var em = $("#lEmail").value.trim().toLowerCase(), pw = $("#lPass").value, acc = ACCTS[em], er = $("#loginErr");
@@ -11289,7 +11387,7 @@ function renderAccount(){
     '<div class="acard"><h2>Have a code?</h2><p style="font-size:15px;color:var(--ink-soft)">Type a gift code for free time, or a discount code to use when you start a plan.</p><form id="redeemForm" class="coderow" novalidate><input id="rCode" aria-label="Code" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Type your code" style="font:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink)"><button class="btn btn-soft btn-sm" type="submit">Use code</button></form><p class="err" id="rErr" hidden></p></div>'+
     '<div class="acard"><h2>Children</h2><ul class="kids">'+kidsHTML+'</ul>'+
       (rmk ? '<div class="confirm"><p>Remove '+esc(rmk.name)+' and '+esc(rmk.name)+'\'s stars, stickers and prizes from this device? This can\'t be undone.</p><div class="row"><button class="btn btn-danger btn-sm" id="rmYes">Yes, remove</button><button class="btn btn-soft btn-sm" data-keep>Keep</button></div></div>' : '')+
-      (canAdd ? '<form id="kidForm" class="two" novalidate><label for="kName" style="font-weight:600;font-size:15px;display:grid;gap:6px">Child\'s first name<input id="kName" placeholder="Leo" style="font:inherit;padding:10px 12px;border-radius:12px;border:3px solid var(--line)"></label><label for="kAge" style="font-weight:600;font-size:15px;display:grid;gap:6px">Age<select id="kAge" style="font:inherit;padding:10px 12px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink)"><option>2-3</option><option selected>4-5</option><option>6-7</option></select></label><button class="btn btn-soft btn-sm" type="submit">Add child</button></form>'
+      (canAdd ? '<form id="kidForm" class="two" novalidate><label for="kName" style="font-weight:600;font-size:15px;display:grid;gap:6px">Child\'s first name<input id="kName" placeholder="Leo" style="font:inherit;padding:10px 12px;border-radius:12px;border:3px solid var(--line)"></label><label for="kAge" style="font-weight:600;font-size:15px;display:grid;gap:6px">Age<select id="kAge" style="font:inherit;padding:10px 12px;border-radius:12px;border:3px solid var(--line);background:var(--card);color:var(--ink)"><option value="2-3">2–3 (Toddler)</option><option value="3-4">3–4 (Preschool)</option><option value="4-5" selected>4–5 (Pre-K)</option><option value="5-6">5–6 (Kindergarten)</option><option value="6-7">6–7 (Grade 1)</option><option value="7-8">7–8 (Grade 2)</option><option value="8-10">8–10 (Grades 3–4)</option></select></label><button class="btn btn-soft btn-sm" type="submit">Add child</button></form>'
               : '<p style="font-size:14px;color:var(--ink-soft)">'+(P.kids===1?'The '+P.name+' plan includes 1 child profile. The Family plan allows up to 4.':'Your Family plan is full with 4 children.')+'</p>')+
     '</div>'+
     '<div class="acard"><h2>Account details</h2><dl class="kv"><dt>Name</dt><dd>'+esc(a.name)+'</dd><dt>Email</dt><dd>'+esc(maskEmail(a.email))+'</dd><dt>Password</dt><dd>Saved scrambled, never shown</dd><dt>Terms</dt><dd>'+(a.agreed ? 'Agreed to version '+a.agreed.version+' on '+fmtDate(a.agreed.at) : 'Not yet agreed')+' · <a href="#terms">Terms</a> · <a href="#privacy">Privacy</a></dd></dl>'+
@@ -11466,7 +11564,7 @@ function fpAsk(lf, em0){
   }, true);
 }
 function fpLocal(lf, em){
-  var x = 4+Math.floor(Math.random()*6), y = 3+Math.floor(Math.random()*7);
+  var x = 12+Math.floor(Math.random()*8), y = 3+Math.floor(Math.random()*7);
   lf.innerHTML = '<h2 style="font-size:22px">Reset your password</h2><p style="font-size:15px;color:var(--ink-soft)">Your account <b>'+esc(em)+'</b> is saved on this device. A grown-up can set a new password here. Your plan and your children\'s progress stay the same.</p>'+
     '<label for="fpGate"><span>Grown-up check: what is <b>'+x+' × '+y+'</b>?</span><input id="fpGate" inputmode="numeric" autocomplete="off" placeholder="Type the answer"></label>'+
     '<label for="fpNew">New password<input id="fpNew" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>'+
@@ -11783,7 +11881,7 @@ function pushCodes(){
 })();
 /* ---------- trial form ---------- */
 var gateA = 0;
-function newGate(){ var a = rand(4,9), b = rand(3,9); gateA = a+b; $("#gateQ").textContent = a+" + "+b; $("#fGate").value = ""; }
+function newGate(){ var a = rand(12,19), b = rand(3,9); gateA = a*b; $("#gateQ").textContent = a+" × "+b; $("#fGate").value = ""; }
 $("#trialForm").addEventListener("submit", async function(e){
   e.preventDefault();
   var err = $("#formErr"), name = $("#fName").value.trim(), email = $("#fEmail").value.trim().toLowerCase(), kid = $("#fKid").value.trim(), pw = $("#fPass").value;
@@ -11794,7 +11892,7 @@ $("#trialForm").addEventListener("submit", async function(e){
   else if(pw.length < 8) msg = "Use a password with at least 8 characters.";
   else if(!$("#fAgree").checked) msg = "Please tick the box to agree to the Terms of Use and Privacy Policy.";
   else if(!kid) msg = "Add your child's first name so Pip can say hi.";
-  else if(parseInt($("#fGate").value,10) !== gateA){ msg = "The grown-up check answer isn't right. Try the new sum."; newGate(); }
+  else if(parseInt($("#fGate").value,10) !== gateA){ msg = "The grown-up check answer isn't right. Try the new one."; newGate(); }
   if(!msg && $("#fCode").value.trim() && !applyCode(true)) msg = "The code isn't right. Fix it or clear the code box.";
   if(msg){ err.textContent = msg; err.hidden = false; return; }
   err.hidden = true;
@@ -12076,24 +12174,24 @@ function overLimit(){ timeToday(); return TIME.limit>0 && TIME.ms >= (TIME.limit
 var TIME_VIEWS = ["play","paint","color","food"], curView = "home", bGate = 0, tGate = 0;
 setInterval(function(){ if(TIME_VIEWS.indexOf(curView)<0 || document.hidden) return; timeToday(); TIME.ms += 5000; saveTime(); if(overLimit() && $("#breakModal").hidden) takeBreak(); }, 5000);
 function takeBreak(){ runCleanup(); G = null; try{ speechSynthesis.cancel(); }catch(e){} vStop(); stopListen(); showBreak(); }
-function newBreakGate(){ var a = rand(4,9), b = rand(3,9); bGate = a+b; $("#bGateQ").textContent = a+" + "+b; $("#bGate").value = ""; }
+function newBreakGate(){ var a = rand(12,19), b = rand(3,9); bGate = a*b; $("#bGateQ").textContent = a+" × "+b; $("#bGate").value = ""; }
 function showBreak(){ newBreakGate(); $("#bErr").hidden = true; $("#bText").textContent = "That's all the play time for today ("+(TIME.limit+TIME.extra)+" minutes). Pip is taking a nap. See you tomorrow!"; showModal("breakModal"); say("Time for a break! Pip is taking a nap. See you tomorrow!"); }
 $("#bMore").addEventListener("click", function(){
-  if(parseInt($("#bGate").value,10)!==bGate){ var er = $("#bErr"); er.textContent = "That answer isn't right. Try the new sum."; er.hidden = false; newBreakGate(); return; }
+  if(parseInt($("#bGate").value,10)!==bGate){ var er = $("#bErr"); er.textContent = "That answer isn't right. Try the new one."; er.hidden = false; newBreakGate(); return; }
   timeToday(); TIME.extra += 15; saveTime(); $("#breakModal").hidden = true; toast("15 more minutes added for today."); route();
 });
 function renderTimeCard(keepVal, err){
   var box = $("#timeCard"); if(!box) return; timeToday();
-  var used = Math.floor(TIME.ms/60000), lim = TIME.limit, tot = lim + TIME.extra, a = rand(4,9), b = rand(3,9), sel = keepVal!=null ? +keepVal : lim; tGate = a+b;
+  var used = Math.floor(TIME.ms/60000), lim = TIME.limit, tot = lim + TIME.extra, a = rand(12,19), b = rand(3,9), sel = keepVal!=null ? +keepVal : lim; tGate = a*b;
   box.innerHTML = '<h2>Daily play time</h2><p style="color:var(--ink-soft);font-size:15px">Played today on this device: <b style="color:var(--ink)">'+used+' min</b>'+(lim ? ' of '+tot+' min' : '')+'.</p>'+
     (lim ? '<div class="tmeter" aria-hidden="true"><i style="width:'+Math.min(100, used/tot*100)+'%"></i></div>' : '')+
     '<label for="tLimit">Daily limit<select id="tLimit">'+[0,15,20,30,45,60].map(function(m){ return '<option value="'+m+'"'+(m===sel?' selected':'')+'>'+(m ? m+' minutes a day' : 'No limit')+'</option>'; }).join("")+'</select></label>'+
-    '<label for="tGate"><span>Grown-up check: what is <b>'+a+' + '+b+'</b>?</span><input id="tGate" inputmode="numeric" autocomplete="off" placeholder="Type the answer"></label>'+
+    '<label for="tGate"><span>Grown-up check: what is <b>'+a+' × '+b+'</b>?</span><input id="tGate" inputmode="numeric" autocomplete="off" placeholder="Type the answer"></label>'+
     '<p class="err" id="tErr"'+(err?'':' hidden')+'>'+(err||'')+'</p><div class="row"><button class="btn btn-go btn-sm" id="tSave">Save limit</button></div>'+
     '<p style="font-size:13px;color:var(--ink-soft)">Counts time in games, Magic Paint, the Color Book and the Fruit &amp; Veggie Book. It starts again each day.</p>';
   $("#tSave").addEventListener("click", function(){
     var want = $("#tLimit").value;
-    if(parseInt($("#tGate").value,10)!==tGate) return renderTimeCard(want, "The grown-up check answer isn't right. Try the new sum.");
+    if(parseInt($("#tGate").value,10)!==tGate) return renderTimeCard(want, "The grown-up check answer isn't right. Try the new one.");
     TIME.limit = parseInt(want,10)||0; TIME.extra = 0; saveTime(); toast(TIME.limit ? "Daily limit set to "+TIME.limit+" minutes." : "Daily limit turned off."); renderTimeCard();
   });
 }
@@ -27119,7 +27217,7 @@ function saleOn(){
       if(m){ paused = true; if(SOFT[m.id] && Date.now()-touched > 15000) m.hidden = true; return; }
       if(paused){ paused = false; if(left<5){ left = 5; draw(); return; } }
       left--; draw();
-      if(left<=0){ stop(); location.hash = href.slice(1); }
+      if(left<=0){ stop(); location.hash = (go.getAttribute("href") || href).slice(1); }
     }, 1000);
     requestAnimationFrame(draw);
   };
@@ -39024,6 +39122,449 @@ if(window.ffkLearn && ffkLearn.onEvent) ffkLearn.onEvent(function(){ if(q("#v-pa
 V.prefs = prefs; V.picked = picked; V.report = reportHTML; V.paintSetup = paintSetup;
 })();
 /* v180 end */
+/* v190 start */
+/* v190: learning stages + skill map + daily learning journey + skills dashboard + safety switches
+   - 8 learning stages (the 6 early stages 2-3 ... 7-8, plus Grade 3 and Grade 4 that the site already serves).
+     Each stage maps onto the existing level designs (band + level range), so a stage gets different mechanics,
+     not just bigger numbers: quest games introduce a NEW mechanic every few levels.
+   - Skill map: ~30 skills in 7 learning areas, each with an "I can" goal per stage, tied to the games' skill tags.
+   - Skill status comes only from the real learning record (window.ffkLearn): answers, right first try, hints.
+   - Daily journey per child: new skill, practise a weak skill, keep going, a challenge (older), and a calm/creative pick.
+   - Parents page: "What NAME is learning": status per skill with evidence, needs-practice list, ready-for-next-stage.
+   - Safety: "Talk to answer" (microphone) is hidden unless a grown-up turns it on.
+   - Installable app: registers /sw.js and offers an Install button (Android/desktop prompt, iPhone steps).
+   Stored on this device: localStorage "ffk-v190" {st:{pid:stage}, j:{pid:{d,items,done}}}, "ffk-mic" ("1" = on). */
+(function(){
+if(typeof GAMES==="undefined") return;
+var V = window.__v190 = {};
+var KEY = "ffk-v190", DAY = 86400000;
+function q(s, r){ return (r||document).querySelector(s); }
+function qa(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function mk(t, c, h){ var e = document.createElement(t); if(c) e.className = c; if(h!=null) e.innerHTML = h; return e; }
+function E(t){ return String(t==null ? "" : t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function pid(){ return (typeof PID!=="undefined" && PID) || "guest"; }
+function gById(id){ for(var i=0;i<GAMES.length;i++) if(GAMES[i].id===id) return GAMES[i]; return null; }
+function bn(g){ try{ return typeof bandN==="function" ? bandN(g) : 3; }catch(e){ return 3; } }
+function isPaid(){ try{ return typeof unlocked==="function" && unlocked(); }catch(e){ return false; } }
+function kidName(){ try{ var k = typeof realKid==="function" ? realKid() : ""; if(k) return k; }catch(e){} try{ var p = window.__v180 && __v180.prefs && __v180.prefs(); if(p && p.name) return p.name; }catch(e){} return ""; }
+function speak(t){ try{ if(typeof say==="function") say(t); }catch(e){} }
+function dayKey(t){ var d = new Date(t||Date.now()); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function dayStart(t){ var d = new Date(t||Date.now()); d.setHours(0,0,0,0); return d.getTime(); }
+function load(){ try{ var o = JSON.parse(localStorage.getItem(KEY)||"{}"); if(!o || typeof o!=="object") o = {}; o.st = o.st || {}; o.j = o.j || {}; return o; }catch(e){ return {st:{}, j:{}}; } }
+function store(o){ try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+
+/* ---------- 1. learning stages ---------- */
+var STAGES = [
+  {n:1, ages:"2–3", age:"2-3", t:"Toddlers", band:1, daily:3, min:10,
+   goal:"Short, playful turns: tapping, colors, counting to 5, animal sounds and first feelings words.",
+   how:"Pip says every step out loud. Big pictures, one tap answers, lots of cheering."},
+  {n:2, ages:"3–4", age:"3-4", t:"Preschool beginners", band:1, daily:3, min:15,
+   goal:"Counting to 10, naming letters and shapes, matching, simple patterns and taking turns.",
+   how:"Pip shows first, then your child tries. Hints come quickly so nobody gets stuck."},
+  {n:3, ages:"4–5", age:"4-5", t:"Preschool learners", band:2, daily:4, min:15,
+   goal:"Letter sounds, numbers to 20, more and fewer, sorting by rules, and first science ideas.",
+   how:"Short instructions with pictures. Your child drags, builds and sorts, not just taps."},
+  {n:4, ages:"5–6", age:"5-6", t:"Kindergarten", band:2, daily:4, min:20,
+   goal:"Blending sounds into words, first sight words, adding and taking away within 10, telling the time of day.",
+   how:"Two-step tasks. Pip asks your child to explain a choice, then checks it."},
+  {n:5, ages:"6–7", age:"6-7", t:"Early learners · Grade 1", band:3, daily:5, min:20,
+   goal:"Reading short sentences, spelling, adding and subtracting within 20, time to the half hour, first coding.",
+   how:"Your child reads the task, with Pip's voice as backup. Bigger puzzles and multi-step missions."},
+  {n:6, ages:"7–8", age:"7-8", t:"Advanced early learners · Grade 2", band:4, daily:5, min:25,
+   goal:"Longer stories and grammar, numbers to 100, money, time to 5 minutes, word problems and planning ahead.",
+   how:"Reading-first instructions, challenges that need a plan, and fewer hints."},
+  {n:7, ages:"8–9", age:"8-10", t:"Grade 3", band:5, daily:5, min:25,
+   goal:"Reading for meaning, times tables, fractions, time to the minute and science systems.",
+   how:"Independent missions with Pip as a guide, not a helper."},
+  {n:8, ages:"9–10", age:"8-10", t:"Grade 4", band:6, daily:5, min:30,
+   goal:"Big numbers, fractions, longer reading, grammar and multiplication facts.",
+   how:"Independent missions and logic challenges."}];
+function stageOf(n){ return STAGES[Math.max(1, Math.min(8, n||3))-1]; }
+/* the level designs each stage plays, for one game: [[band, fromLevel, toLevel], ...] */
+function ranges(st, g){
+  var n = bn(g);
+  switch(st){
+    case 1: return [[1,1,15]];
+    case 2: return [[1,11,30]];
+    case 3: return [[2,1,20]];
+    case 4: return [[2,16,30],[3,1,10]];
+    case 5: return [[3,1,30]];
+    case 6: return n>=4 ? [[4,1,30]] : [[3,16,30]];
+    case 7: return n>=5 ? [[5,1,30]] : [[3,21,30]];
+    default: return n>=6 ? [[6,1,30]] : n>=5 ? [[5,16,30]] : [[3,21,30]];
+  }
+}
+var AGE2ST = {"2-3":1, "3-4":2, "4-5":3, "5-6":4, "6-7":5, "7-8":6, "8-10":7};
+var BAND2ST = {1:1, 2:3, 3:5, 4:6, 5:7, 6:8};
+function stageNow(){
+  var o = load(), p = pid(); if(o.st[p]) return o.st[p];
+  try{ var k = typeof activeKid==="function" && activeKid(); if(k && AGE2ST[k.age]) return AGE2ST[k.age]; }catch(e){}
+  try{ var pr = window.__v180 && __v180.prefs && __v180.prefs(); if(pr && pr.band) return BAND2ST[pr.band] || 3; }catch(e){}
+  return 0; /* not chosen yet */
+}
+function setStage(n){
+  var o = load(), p = pid(); o.st[p] = n; if(o.j[p]) delete o.j[p]; store(o);
+  var st = stageOf(n);
+  try{ if(typeof S!=="undefined" && S){ S.band = Math.min(3, st.band); if(typeof save==="function") save(); } }catch(e){}
+  try{ sessionStorage.setItem("ffk-grade", String(Math.min(6, st.band))); }catch(e){}
+  /* keep the v180 "picked for you" age in step, so parents aren't asked the age twice */
+  try{ var V18 = {1:1, 2:1, 3:2, 4:2, 5:3, 6:4, 7:5, 8:6}[n], o18 = JSON.parse(localStorage.getItem("ffk-v180")||"{}") || {}, p18 = o18[p];
+    if(!p18) p18 = o18[p] = {band:V18, likes:[], name:"", at:Date.now()}; else p18.band = V18;
+    localStorage.setItem("ffk-v180", JSON.stringify(o18));
+    var ab = q('#v180me [data-v180age="'+V18+'"]'); if(ab) ab.click(); else if(window.__v180 && __v180.paintSetup) __v180.paintSetup(); }catch(e){}
+  /* keep a signed-in child's age group in step */
+  try{ var k = typeof activeKid==="function" && activeKid(); if(k && k.age!==st.age && typeof saveAccts==="function"){ k.age = st.age; saveAccts(); } }catch(e){}
+}
+
+/* ---------- 2. skill map ---------- */
+var AREAS = [
+  {id:"lit", t:"Reading and phonics", c:"#3E9BDB"}, {id:"num", t:"Numbers and math", c:"#4DB35A"},
+  {id:"think", t:"Thinking and logic", c:"#8C5BD6"}, {id:"sci", t:"Science and nature", c:"#1F9E8E"},
+  {id:"art", t:"Creativity and music", c:"#E7466B"}, {id:"sel", t:"Feelings and getting along", c:"#F2A81D"},
+  {id:"hand", t:"Writing and hand skills", c:"#FF7F3F"}];
+/* c: "I can" goal per stage (1-8). A skill counts at a stage only if it has a goal there. */
+var SKILLS = [
+  {id:"letters", a:"lit", n:"Letter names", tg:["read.letters"], g:["letters","t3pop","t3kart","t3snake","iceskate"],
+   c:{1:"Points to a few letters when Pip names them", 2:"Names many capital letters", 3:"Names all capital letters and many small ones", 4:"Matches every capital to its small letter"},
+   home:"Point out the first letter of your child's name on signs and packets."},
+  {id:"phonics", a:"lit", n:"Letter sounds", tg:["read.phonics"], g:["sounds"],
+   c:{2:"Hears the first sound of familiar words", 3:"Matches letters to their sounds", 4:"Blends sounds into short words (c-a-t)", 5:"Hears first, middle and last sounds"},
+   home:"Play I Spy with sounds: I spy something that starts with mmm."},
+  {id:"spell", a:"lit", n:"Building and spelling words", tg:["read.spelling"], g:["words","xwords"],
+   c:{4:"Builds 3-letter words from sounds", 5:"Spells short words with blends (st, fl)", 6:"Spells longer words and word endings", 7:"Spells tricky words and word families", 8:"Spells multi-syllable words"},
+   home:"Make words with magnet letters on the fridge, then swap one letter."},
+  {id:"sight", a:"lit", n:"Sight words", tg:["read.sight"], g:["sightwords","t3words"],
+   c:{4:"Reads first sight words (the, and, is)", 5:"Reads common sight words in short sentences", 6:"Reads Grade 2 sight words quickly", 7:"Reads Grade 3 words fluently", 8:"Reads longer texts fluently"},
+   home:"Put three sight words on sticky notes around the house and read them together."},
+  {id:"story", a:"lit", n:"Listening and reading stories", tg:["read.comprehension"], g:["storytime","adventure","detective"],
+   c:{1:"Listens to a short story and points to the pictures", 2:"Answers who and what about a story", 3:"Retells what happened first and next", 4:"Answers why and guesses what comes next", 5:"Reads short stories and answers questions", 6:"Reads longer stories and finds clues", 7:"Reads for meaning and explains answers", 8:"Reads chapter-length stories and sums them up"},
+   home:"At bedtime, stop before the end of a story and ask what will happen next."},
+  {id:"grammar", a:"lit", n:"Grammar and word skills", tg:["read.grammar","read.words"], g:["grammar","glammakeup","glamhair"],
+   c:{5:"Uses capital letters and full stops", 6:"Knows naming words, doing words and plurals", 7:"Uses past tense and describing words", 8:"Uses grammar rules in longer sentences"},
+   home:"Take turns adding a describing word to a sentence: the dog, the big dog, the big muddy dog."},
+  {id:"count", a:"num", n:"Counting", tg:["math.count","math.counting"], g:["count","t3bath","dice","monster","farmyard","snowmagic"],
+   c:{1:"Counts 1 to 5 things, one tap for each", 2:"Counts up to 10 and knows the last number says how many", 3:"Counts to 20 and sees small amounts without counting", 4:"Counts on and back from any number to 30"},
+   home:"Count stairs, socks and grapes out loud together."},
+  {id:"numbers", a:"num", n:"Numbers and number order", tg:["math.numbers","math.numberline"], g:["numpond","race","nmaze","tractor","xsleigh"],
+   c:{2:"Recognises numbers 1 to 10", 3:"Puts numbers 1 to 20 in order", 4:"Compares numbers on a number line", 5:"Understands tens and ones to 100", 6:"Uses numbers to 100 and counts by 2s, 5s and 10s", 7:"Uses numbers to 1,000", 8:"Uses big numbers and mental math"},
+   home:"Find numbers on doors, buses and price tags and say which is bigger."},
+  {id:"compare", a:"num", n:"More, fewer and measuring", tg:["math.compare","math.measure"], g:["berries","size"],
+   c:{1:"Tells big from small", 2:"Finds more and fewer", 3:"Orders things by size and amount", 4:"Measures length with units"},
+   home:"Line up toys from shortest to tallest."},
+  {id:"add", a:"num", n:"Adding", tg:["math.add"], g:["sums","garage"],
+   c:{3:"Puts two small groups together (to 5)", 4:"Adds within 10", 5:"Adds within 20", 6:"Adds two-digit numbers"},
+   home:"At snack time: 3 crackers and 2 more, how many now?"},
+  {id:"subtract", a:"num", n:"Taking away", tg:["math.subtract"], g:["flies","carwash"],
+   c:{4:"Takes away within 10", 5:"Subtracts within 20", 6:"Subtracts two-digit numbers"},
+   home:"5 grapes, eat 2: how many are left?"},
+  {id:"shapes", a:"num", n:"Shapes", tg:["math.shapes","math.position"], g:["shapes","t3shape","pipworld"],
+   c:{1:"Finds circles, squares and triangles", 2:"Names 6 flat shapes", 3:"Sorts shapes by sides and corners", 4:"Knows cubes, cones and spheres", 5:"Builds shapes and spots symmetry"},
+   home:"Go on a shape hunt in the kitchen: what is round, what is square?"},
+  {id:"money", a:"num", n:"Money", tg:["math.money"], g:["coins","xstock"],
+   c:{5:"Knows coins and counts small amounts", 6:"Counts money and makes change", 7:"Solves shopping problems", 8:"Adds and subtracts money amounts"},
+   home:"Let your child pay for one small thing and count the change."},
+  {id:"time", a:"num", n:"Time and calendar", tg:["math.time","science.calendar"], g:["clock","calendar"],
+   c:{3:"Knows morning, afternoon and night", 4:"Knows the days of the week", 5:"Tells time to the hour and half hour", 6:"Tells time to 5 minutes and reads a calendar", 7:"Tells time to the minute", 8:"Works out how long things take"},
+   home:"Ask what time it is on a clock with hands, at breakfast and bedtime."},
+  {id:"facts", a:"num", n:"Math facts and word problems", tg:["math.facts","math.wordproblems","math.mixed","math.data"], g:["facts","storysums","xsnow"],
+   c:{5:"Solves one-step story problems", 6:"Solves word problems and recalls facts quickly", 7:"Knows times tables and two-step problems", 8:"Multiplies and divides with confidence"},
+   home:"Make up a story problem about your day and solve it together."},
+  {id:"fractions", a:"num", n:"Sharing and fractions", tg:["math.fractions","math.share"], g:["share","t3tea","fractions","glamgown"],
+   c:{2:"Shares things fairly, one for you, one for me", 3:"Shares into equal groups", 5:"Knows halves and quarters", 6:"Names and compares simple fractions", 7:"Finds fractions of shapes and groups", 8:"Compares and adds fractions"},
+   home:"Cut a sandwich or pizza into halves and quarters together."},
+  {id:"patterns", a:"think", n:"Patterns", tg:["logic.patterns"], g:["patterns","xlights"],
+   c:{1:"Notices a repeating pattern", 2:"Finishes AB patterns", 3:"Finishes AB, AAB and ABC patterns", 4:"Makes and extends number patterns"},
+   home:"Make a pattern with spoons and forks and let your child continue it."},
+  {id:"sorting", a:"think", n:"Matching and sorting", tg:["logic.sorting","logic.visual"], g:["odd","shadow"],
+   c:{1:"Matches things that are the same", 2:"Finds the one that is different", 3:"Sorts by color, shape and size", 4:"Explains the sorting rule"},
+   home:"Sort the laundry by color or by who it belongs to."},
+  {id:"memory", a:"think", n:"Memory and attention", tg:["logic.memory"], g:["memory","smoothie","t3copy"],
+   c:{1:"Remembers where 2 pictures are", 2:"Remembers 3 to 4 pairs", 3:"Remembers short sequences", 4:"Remembers longer sequences"},
+   home:"Play: I went to the shop and bought... and add one thing each turn."},
+  {id:"position", a:"think", n:"Position and directions", tg:["logic.position"], g:["hide","treasure"],
+   c:{2:"Understands in, on and under", 3:"Uses behind, next to and between", 4:"Follows left, right and map directions", 5:"Reads and draws simple maps"},
+   home:"Hide a toy and give clues: it's under something next to the sofa."},
+  {id:"coding", a:"think", n:"Planning and coding", tg:["logic.coding"], g:["robot"],
+   c:{4:"Plans steps in order", 5:"Plans a path and fixes mistakes", 6:"Uses repeats (loops) in a plan", 7:"Plans longer paths with loops", 8:"Debugs and improves plans"},
+   home:"Give each other step-by-step directions to walk to the door."},
+  {id:"puzzles", a:"think", n:"Logic puzzles and strategy", tg:["logic.puzzles","logic.strategy","logic.adventure"], g:["sudoku","castle","duel","kingdom"],
+   c:{4:"Solves simple picture puzzles", 5:"Solves small logic grids", 6:"Plans moves ahead", 7:"Solves bigger logic grids", 8:"Uses strategy to win fair games"},
+   home:"Play a board game and talk about why you chose each move."},
+  {id:"animals", a:"sci", n:"Animals", tg:["science.animals"], g:["animals","zoo","babies","wsafari","wjungle","wocean","wfarm"],
+   c:{1:"Names animals and their sounds", 2:"Knows baby animals and their parents", 3:"Knows where animals live in the world", 4:"Groups animals (birds, fish, mammals)"},
+   home:"Talk about animals you see outside: what do they eat, where do they sleep?"},
+  {id:"habitats", a:"sci", n:"Habitats and caring for nature", tg:["science.habitats"], g:["habitat"],
+   c:{3:"Matches animals to their homes", 4:"Knows what animals need to live", 5:"Groups animals by habitat and food", 6:"Explains how to help animals and nature"},
+   home:"Put out water for birds and watch who visits."},
+  {id:"plants", a:"sci", n:"Plants and food", tg:["science.plants","science.food"], g:["garden","fruits","veggies"],
+   c:{2:"Names fruits and vegetables", 3:"Knows what plants need to grow", 4:"Puts a plant's life cycle in order", 5:"Measures and records plant growth"},
+   home:"Plant a bean in a cup and check it every morning."},
+  {id:"science", a:"sci", n:"Experiments and discovery", tg:["science.general"], g:["science"],
+   c:{3:"Guesses and checks (sink or float)", 4:"Observes and sorts materials", 5:"Explains simple experiments", 6:"Understands pushes, pulls and changes", 7:"Plans a fair test", 8:"Explains science systems"},
+   home:"Guess which things will float in the bath, then test them."},
+  {id:"world", a:"sci", n:"Body, space and safety", tg:["science.body","science.space","science.safety"], g:["bodypuzzle","solar","traffic"],
+   c:{2:"Knows stop and go for road safety", 3:"Names body parts and the five senses", 4:"Knows the Sun, Moon and planets", 5:"Knows what is inside the body"},
+   home:"Practise stopping at the curb and looking both ways on walks."},
+  {id:"colors", a:"art", n:"Colors and art", tg:["art.colors"], g:["colors","t3toys","t3dress"],
+   c:{1:"Names red, blue, yellow and green", 2:"Names 8 colors", 3:"Predicts what two colors make", 4:"Mixes and shades colors"},
+   home:"Mix two paint colors and guess the new color first."},
+  {id:"music", a:"art", n:"Music and rhythm", tg:["music.listening","music.listen"], g:["music","musicmaker"],
+   c:{1:"Copies simple sounds", 2:"Claps along to a beat", 3:"Hears high and low, loud and soft", 4:"Reads and claps simple rhythms", 5:"Reads simple music notes"},
+   home:"Clap a short rhythm and let your child clap it back."},
+  {id:"feelings", a:"sel", n:"Feelings and kindness", tg:["sel.feelings"], g:["feelings","together"],
+   c:{1:"Names happy and sad", 2:"Names 6 feelings from faces", 3:"Knows what helps when someone is upset", 4:"Talks about why someone feels a certain way"},
+   home:"Ask: how do you think the character feels? What could help them?"},
+  {id:"hands", a:"hand", n:"Writing readiness and hand skills", tg:["write.handwriting","comp.mouse","comp.drag","comp.keyboard"], g:["trace","bubbles","feed","dots","keys"],
+   c:{1:"Taps and drags with control", 2:"Traces lines and curves", 3:"Traces letters", 4:"Writes letters with the right strokes", 5:"Writes words neatly", 6:"Types and writes short sentences"},
+   home:"Draw letters in sand, flour or shaving foam with a finger."}];
+function skillById(id){ for(var i=0;i<SKILLS.length;i++) if(SKILLS[i].id===id) return SKILLS[i]; return null; }
+function stageSkills(st){ return SKILLS.filter(function(k){ return k.c[st]; }); }
+function tagHit(tags, tg){ tg = String(tg||""); for(var i=0;i<tags.length;i++){ var t = tags[i]; if(tg===t || tg.indexOf(t+".")===0) return true; } return false; }
+function bandsOfStage(st, gid){ var g = gById(gid); if(!g) return []; return ranges(st, g).map(function(r){ return r[0]; }); }
+
+/* status of one skill at one stage, from the last 30 matching answers */
+function skillStat(k, st, evs){
+  var list = [], last = 0, gs = {};
+  for(var i=evs.length-1; i>=0 && list.length<30; i--){ var e = evs[i]; if(!e || e.k!=="q") continue;
+    if(!(tagHit(k.tg, e.tg) || k.g.indexOf(e.g)>=0)) continue;
+    if(bandsOfStage(st, e.g).indexOf(+e.b)<0) continue;
+    list.push(e); if(!last) last = e.at; gs[e.g] = 1; }
+  var n = list.length, f = 0, h = 0; list.forEach(function(e){ if(e.f) f++; if(e.h) h++; });
+  var acc = n ? f/n : 0, hr = n ? h/n : 0, s;
+  if(!n) s = "none"; else if(n<8) s = "start"; else if(acc>=.85 && n>=12 && hr<=.2) s = "secure"; else if(acc>=.6) s = "practise"; else s = "help";
+  return {n:n, f:f, h:h, acc:acc, s:s, last:last, games:Object.keys(gs)};
+}
+var STATUS = {none:{t:"Not started", c:"#8A9AA3"}, start:{t:"Just started", c:"#3E9BDB"}, practise:{t:"Getting there", c:"#C98A12"}, help:{t:"Needs practice", c:"#E04A3F"}, secure:{t:"Got it", c:"#2E9A3F"}};
+function events(){ try{ return window.ffkLearn && ffkLearn.events ? ffkLearn.events() : []; }catch(e){ return []; } }
+function allStats(st){ var evs = events(), out = {}; stageSkills(st).forEach(function(k){ out[k.id] = skillStat(k, st, evs); }); return out; }
+
+/* where to play a skill next: first game of the skill that exists, at the next unplayed level inside the stage */
+function levelDone(g, b, l){ try{ return S && S.lv && S.lv[lvKey(g, b, l)]!=null; }catch(e){ return false; } }
+function nextSpot(gid, st){
+  var g = gById(gid); if(!g) return null;
+  var rs = ranges(st, g), paid = isPaid();
+  for(var i=0;i<rs.length;i++){ var b = rs[i][0], l;
+    if(!paid) return {g:gid, b:b, l:1, lock:false};
+    for(l = rs[i][1]; l<=rs[i][2]; l++) if(!levelDone(gid, b, l)) return {g:gid, b:b, l:l, lock:false};
+  }
+  var r0 = rs[rs.length-1]; return {g:gid, b:r0[0], l:r0[2], lock:false};
+}
+function hrefOf(sp){ return "#play-"+sp.g+"-"+sp.b+"-"+sp.l; }
+
+/* ---------- 3. daily journey ---------- */
+var CALM = [
+  {k:"calm", href:"#books", t:"Story time", why:"Wind down with a picture story", ic:"📚"},
+  {k:"calm", href:"#color", t:"Color Book", why:"Calm coloring to finish", ic:"🎨"},
+  {k:"calm", g:"musicmaker", t:"Music Maker", why:"Make a little song", ic:"🎵"},
+  {k:"calm", g:"feelings", t:"Feelings", why:"Talk about feelings", ic:"💛"}];
+var CHAL = ["robot","sudoku","nmaze","detective","castle","treasure","duel"];
+function playedToday(evs){ var t0 = dayStart(), o = {}; evs.forEach(function(e){ if(e && e.at>=t0 && e.g) o[e.g] = 1; }); return o; }
+function buildJourney(so){
+  var st = so.n, evs = events(), today = playedToday(evs), stats = allStats(st), sk = stageSkills(st), used = {}, items = [], want = so.daily - 1;
+  var o = load(), prev = o.jPrev && o.jPrev[pid()] || [];
+  function okGame(gid){ var g = gById(gid); return g && !used[gid] && !today[gid] && !g.hidden; }
+  function pickGame(k){ var gs = k.g.filter(okGame), fresh = gs.filter(function(id){ return prev.indexOf(id)<0; }); return (fresh[0] || gs[0]) || null; }
+  function has(k){ return items.some(function(x){ return x.sk===k.id; }); }
+  function add(kind, k, gid, why){ if(!gid || items.length>=want) return false; var sp = nextSpot(gid, st); if(!sp) return false; used[gid] = 1;
+    items.push({k:kind, sk:k ? k.id : "", g:gid, b:sp.b, l:sp.l, href:hrefOf(sp), t:gById(gid).name, why:why}); return true; }
+  /* rotate the starting learning area by day, so the journey isn't the same every morning */
+  var ids = AREAS.map(function(x){ return x.id; }), rot = new Date().getDate() % ids.length;
+  function ai(k){ return (ids.indexOf(k.a) - rot + ids.length) % ids.length; }
+  var order = sk.slice().sort(function(a, b){ return ai(a) - ai(b); });
+  /* 1. practise the weakest started skill */
+  var weak = order.filter(function(k){ var s = stats[k.id].s; return s==="help" || s==="practise"; }).sort(function(a, b){ return stats[a.id].acc - stats[b.id].acc; })[0];
+  if(weak) add("practise", weak, pickGame(weak), "Practise: "+weak.c[st]);
+  /* 2. new skills: reading and math come first every day (alternating which leads), then the other areas take turns */
+  var fresh = order.filter(function(k){ return stats[k.id].s==="none"; }), core = new Date().getDate()%2 ? ["num","lit"] : ["lit","num"], i;
+  core.forEach(function(a, ci){ if(ci && want<3) return; if(items.some(function(x){ var kk = skillById(x.sk); return kk && kk.a===a; })) return;
+    for(var j=0;j<fresh.length;j++) if(fresh[j].a===a && !has(fresh[j]) && add("new", fresh[j], pickGame(fresh[j]), "New: "+fresh[j].c[st])) break; });
+  if(!items.length) for(i=0;i<fresh.length;i++) if(add("new", fresh[i], pickGame(fresh[i]), "New: "+fresh[i].c[st])) break;
+  /* 3. keep going on a skill in progress */
+  var going = order.filter(function(k){ var s = stats[k.id].s; return (s==="start" || s==="practise") && !has(k); });
+  for(i=0;i<going.length;i++) if(add("keep", going[i], pickGame(going[i]), "Keep going: "+going[i].c[st])) break;
+  /* 4. a challenge for older children */
+  if(st>=5){ var ch = CHAL.filter(okGame)[0]; if(ch){ var chk = SKILLS.filter(function(k){ return k.g.indexOf(ch)>=0 && k.c[st]; })[0]; add("challenge", chk, ch, "Challenge: "+(chk ? chk.c[st] : "think and plan ahead")); } }
+  /* fill: skills not yet secure, one learning area at a time so the day mixes reading, math, thinking... */
+  var usedA = {}; items.forEach(function(x){ var kk = skillById(x.sk); if(kk) usedA[kk.a] = 1; });
+  for(var pass=0; pass<2 && items.length<want; pass++) for(i=0;i<order.length && items.length<want;i++){ var k = order[i];
+    if(has(k) || stats[k.id].s==="secure" || (pass===0 && usedA[k.a])) continue;
+    if(add(stats[k.id].s==="none" ? "new" : "keep", k, pickGame(k), (stats[k.id].s==="none" ? "New: " : "Keep going: ")+k.c[st])) usedA[k.a] = 1; }
+  for(i=0;i<order.length && items.length<want;i++){ k = order[i]; if(has(k)) continue; add("keep", k, pickGame(k), "Review: "+k.c[st]); }
+  /* 5. always end calm or creative */
+  var calm = CALM.filter(function(c){ return !c.g || okGame(c.g); }), c = calm[new Date().getDate() % calm.length];
+  if(c){ if(c.g){ var sp = nextSpot(c.g, st); items.push({k:"calm", g:c.g, b:sp.b, l:sp.l, href:hrefOf(sp), t:c.t, why:c.why, ic:c.ic}); } else items.push({k:"calm", href:c.href, t:c.t, why:c.why, ic:c.ic}); }
+  return items;
+}
+function journey(make){
+  var stN = stageNow(); if(!stN) return null; var st = stageOf(stN);
+  var o = load(), p = pid(), j = o.j[p], d = dayKey();
+  if(!j || j.d!==d || j.st!==stN){
+    if(!make) return null;
+    if(j && j.d!==d){ o.jPrev = o.jPrev || {}; o.jPrev[p] = (j.items||[]).map(function(x){ return x.g; }).filter(Boolean); }
+    j = o.j[p] = {d:d, st:stN, items:buildJourney(st), done:{}}; store(o);
+  }
+  return j;
+}
+function markDone(gid, href){
+  var o = load(), p = pid(), j = o.j[p]; if(!j || j.d!==dayKey()) return -1;
+  for(var i=0;i<j.items.length;i++){ var it = j.items[i]; if(j.done[i]) continue;
+    if((gid && it.g===gid) || (href && it.href===href)){ j.done[i] = Date.now(); store(o); return i; } }
+  return -1;
+}
+function nextItem(j){ if(!j) return null; for(var i=0;i<j.items.length;i++) if(!j.done[i]) return j.items[i]; return null; }
+function doneCount(j){ return j ? Object.keys(j.done).length : 0; }
+
+/* ---------- home: journey card ---------- */
+var KIND = {practise:{t:"Practise", c:"#E04A3F"}, "new":{t:"New skill", c:"#3E9BDB"}, keep:{t:"Keep going", c:"#C98A12"}, challenge:{t:"Challenge", c:"#8C5BD6"}, calm:{t:"Calm finish", c:"#2E9A3F"}};
+function stagePickHTML(cur){
+  return '<div class="v190-stages">'+STAGES.map(function(s){ return '<button type="button" class="v190-st'+(cur===s.n?' on':'')+'" data-v190st="'+s.n+'"><b>Ages '+s.ages+'</b><span>'+E(s.t)+'</span></button>'; }).join("")+'</div>';
+}
+function cardHTML(){
+  var stN = stageNow(), nm = kidName();
+  if(!stN || V.picking) return '<p class="v190-ey">Daily learning journey</p><h2 id="v190T">'+(nm ? 'Which stage is '+E(nm)+' at?' : 'Which stage is your child at?')+'</h2>'+
+    '<p class="v190-lead">Pick an age. Pip builds a short journey every day from the skills your child is ready for, and changes it as they learn.</p>'+stagePickHTML(stN)+
+    (stN ? '<div class="v190-nav"><button type="button" class="v190-cancel" data-v190cancel="1">Cancel</button></div>' : '');
+  var st = stageOf(stN), j = journey(true), dn = doneCount(j), tot = j.items.length, nx = nextItem(j), all = dn>=tot;
+  var h = '<div class="v190-top"><div><p class="v190-ey">'+(all ? 'Journey complete' : 'Today\'s learning journey')+'</p><h2 id="v190T">'+(all ? (nm ? 'Amazing work, '+E(nm)+'!' : 'Amazing work!') : (nm ? E(nm)+'\'s journey' : 'Your journey today'))+'</h2>'+
+    '<p class="v190-stage">Ages '+st.ages+' · '+E(st.t)+' <button type="button" class="v190-chg" data-v190chg="1">Change</button></p></div>'+
+    '<div class="v190-ring" role="img" aria-label="'+dn+' of '+tot+' done" style="--p:'+(tot ? dn/tot*100 : 0)+'"><b>'+dn+'/'+tot+'</b></div></div>';
+  h += '<ol class="v190-path">'+j.items.map(function(it, i){ var g = it.g && gById(it.g), dnI = !!j.done[i], cur = !dnI && it===nx, kd = KIND[it.k]||KIND.keep;
+    return '<li class="v190-it'+(dnI?' done':'')+(cur?' cur':'')+'"><a href="'+E(it.href)+'" data-v190go="'+i+'" style="--gbg:'+(g && g.bg || "#F3F7FF")+'">'+
+      '<span class="v190-num" aria-hidden="true">'+(dnI ? '✓' : (i+1))+'</span>'+
+      '<span class="v190-art" aria-hidden="true">'+(g ? (g.art||"") : '<span class="v190-ic">'+(it.ic||"⭐")+'</span>')+'</span>'+
+      '<span class="v190-txt"><i style="background:'+kd.c+'">'+kd.t+'</i><b>'+E(it.t)+'</b><small>'+E(it.why)+'</small></span>'+(cur ? '<span class="v190-play">Play</span>' : '')+'</a></li>'; }).join("")+'</ol>';
+  if(all){ var sk = j.items.map(function(it){ var k = skillById(it.sk); return k ? k.n : ""; }).filter(Boolean);
+    h += '<div class="v190-done"><span class="v190-burst" aria-hidden="true">★</span><p>Today '+(nm ? E(nm) : 'your child')+' practised '+E(sk.slice(0,3).join(", ").toLowerCase() || "lots of skills")+'. Come back tomorrow for a new journey!</p></div>';
+  } else h += '<p class="v190-how">'+E(st.how)+' About '+st.min+' minutes a day.</p>';
+  if(!isPaid()) h += '<p class="v190-free">Level 1 of every game is free. A plan opens every level, so the journey can go step by step.</p>';
+  return h;
+}
+function paintCard(){
+  var home = q("#v-home .wrap"); if(!home) return;
+  var sec = q("#v190j");
+  if(!sec){ sec = mk("section", "v190-j"); sec.id = "v190j"; sec.setAttribute("aria-labelledby", "v190T");
+    var anchor = q("#v180me") || q(".h118 .h118b-strip", home) || q(".h118b-strip", home);
+    if(anchor && anchor.id==="v180me") anchor.parentNode.insertBefore(sec, anchor);
+    else if(anchor) anchor.parentNode.insertBefore(sec, anchor.nextSibling); else home.insertBefore(sec, home.firstChild); }
+  else { var v180 = q("#v180me"); if(v180 && sec.nextSibling!==v180 && v180.parentNode) v180.parentNode.insertBefore(sec, v180); }
+  sec.innerHTML = cardHTML();
+}
+document.addEventListener("click", function(e){
+  var t = e.target && e.target.closest ? e.target : null; if(!t) return;
+  var s = t.closest("[data-v190st]"); if(s){ var n = +s.getAttribute("data-v190st"); V.picking = false; setStage(n); paintCard(); paintDash(); var c = q("#v190j"); if(c) c.classList.add("v190-pop"); speak("Great! Here is your journey for today."); return; }
+  if(t.closest("[data-v190chg]")){ V.picking = true; paintCard(); return; }
+  if(t.closest("[data-v190cancel]")){ V.picking = false; paintCard(); return; }
+  var go = t.closest("[data-v190go]"); if(go){ var j = journey(false), it = j && j.items[+go.getAttribute("data-v190go")]; if(it && !it.g) markDone(null, it.href); V.from = true; return; }
+  var dst = t.closest("[data-v190dst]"); if(dst){ setStage(+dst.value || +dst.getAttribute("data-v190dst")); paintDash(); paintCard(); return; }
+});
+
+/* ---------- finish screen: next journey step ---------- */
+if(window.ffkLearn && ffkLearn.onEvent) ffkLearn.onEvent(function(e){ if(e && e.k==="game" && e.g){ markDone(e.g); } });
+if(typeof finishGame==="function"){ var FIN190 = finishGame; finishGame = function(){
+  var me = typeof G!=="undefined" ? G : null, gid = me && me.id;
+  var r = FIN190.apply(this, arguments);
+  try{ if(gid) finishNote(gid); }catch(x){}
+  return r; }; }
+function finishNote(gid){
+  var j = journey(false); if(!j) return;
+  var inJ = j.items.some(function(it){ return it.g===gid; }); if(!inJ) return;
+  markDone(gid); j = journey(false);
+  var f = q("#board .finish"); if(!f) return;
+  var dn = doneCount(j), tot = j.items.length, nx = nextItem(j), old = q(".v190-fin", f); if(old) old.remove();
+  var p = mk("div", "v190-fin");
+  p.innerHTML = '<span class="v190-dots" aria-hidden="true">'+j.items.map(function(x, i){ return '<i class="'+(j.done[i]?'on':'')+'"></i>'; }).join("")+'</span>'+
+    (nx ? '<b>Journey: '+dn+' of '+tot+' done</b>' : '<b>Today\'s journey is complete!</b>');
+  var row = q(".row", f); if(row) row.parentNode.insertBefore(p, row); else f.appendChild(p);
+  if(!nx){ speak("You finished today's journey! Super learning!"); return; }
+  var go = row && (q("a.v60go", row) || q("a.btn-go", row)); if(!go) return;
+  go.setAttribute("href", nx.href);
+  for(var i=0;i<go.childNodes.length;i++){ var c = go.childNodes[i]; if(c.nodeType===3){ c.textContent = "Next: "+nx.t+" "; break; } }
+  if(!go.childNodes.length || go.childNodes[0].nodeType!==3){ go.insertBefore(document.createTextNode("Next: "+nx.t+" "), go.firstChild); }
+}
+
+/* ---------- parents page: what your child is learning ---------- */
+function ago(t){ if(!t) return ""; var d = Math.floor((dayStart() - dayStart(t))/DAY); return d<=0 ? "today" : d===1 ? "yesterday" : d+" days ago"; }
+function dashHTML(){
+  var stN = stageNow(), nm = kidName(), who = nm ? E(nm) : "your child";
+  var h = '<p class="v190-ey">Skills, not just stars</p><h2 id="v190dT">What '+who+' is learning</h2>';
+  h += '<label class="v190-sel">Learning stage <select id="v190stage">'+(stN ? '' : '<option value="">Choose a stage</option>')+STAGES.map(function(s){ return '<option value="'+s.n+'"'+(s.n===stN?' selected':'')+'>Ages '+s.ages+' · '+E(s.t)+'</option>'; }).join("")+'</select></label>';
+  if(!stN) return h+'<p class="v190-lead">Choose a stage to see the skills your child is working on.</p>';
+  var st = stageOf(stN), stats = allStats(stN), sk = stageSkills(stN), cnt = {secure:0, practise:0, help:0, start:0, none:0};
+  sk.forEach(function(k){ cnt[stats[k.id].s]++; });
+  h += '<p class="v190-goal"><b>Goals at this stage:</b> '+E(st.goal)+'</p>';
+  h += '<div class="v190-sum"><span style="--c:'+STATUS.secure.c+'"><b>'+cnt.secure+'</b> got it</span><span style="--c:'+STATUS.practise.c+'"><b>'+(cnt.practise+cnt.start)+'</b> learning now</span><span style="--c:'+STATUS.help.c+'"><b>'+cnt.help+'</b> need practice</span><span style="--c:'+STATUS.none.c+'"><b>'+cnt.none+'</b> not started</span></div>';
+  var need = sk.filter(function(k){ return stats[k.id].s==="help"; }).sort(function(a, b){ return stats[a.id].acc - stats[b.id].acc; }).slice(0, 3);
+  if(need.length) h += '<div class="v190-need"><h3>Needs more practice</h3>'+need.map(function(k){ var s = stats[k.id], g = k.g.map(gById).filter(Boolean)[0], sp = g && nextSpot(g.id, stN);
+    return '<div class="v190-nrow"><div><b>'+E(k.c[stN])+'</b><small>'+s.f+' of '+s.n+' right first try. At home: '+E(k.home)+'</small></div>'+(sp ? '<a class="v190-btn" href="'+hrefOf(sp)+'">Practise</a>' : '')+'</div>'; }).join("")+'</div>';
+  if(sk.length && cnt.secure/sk.length>=.7 && stN<8) h += '<div class="v190-up"><b>Ready for the next stage?</b> '+who.charAt(0).toUpperCase()+who.slice(1)+' has got most skills here. <button type="button" class="v190-btn" data-v190dst="'+(stN+1)+'">Move to ages '+STAGES[stN].ages+'</button></div>';
+  AREAS.forEach(function(ar){ var ks = sk.filter(function(k){ return k.a===ar.id; }); if(!ks.length) return;
+    h += '<div class="v190-area" style="--ac:'+ar.c+'"><h3>'+E(ar.t)+'</h3><ul>'+ks.map(function(k){ var s = stats[k.id], ss = STATUS[s.s], g = k.g.map(gById).filter(Boolean)[0], sp = g && nextSpot(g.id, stN);
+      var ev = s.n ? s.n+' answers · '+Math.round(s.acc*100)+'% right first try'+(s.h ? ' · '+s.h+' hint'+(s.h===1?'':'s') : '')+' · last '+ago(s.last) : 'Try: '+E(k.g.map(gById).filter(Boolean).slice(0,2).map(function(x){ return x.name; }).join(" or "));
+      return '<li><div class="v190-sk"><b>'+E(k.n)+'</b><span>'+E(k.c[stN])+'</span><small>'+ev+'</small></div><span class="v190-pill" style="--c:'+ss.c+'">'+ss.t+'</span>'+
+        '<span class="v190-bar" aria-hidden="true"><i style="width:'+(s.n ? Math.round(s.acc*100) : 0)+'%;background:'+ss.c+'"></i></span>'+(sp ? '<a class="v190-try" href="'+hrefOf(sp)+'" aria-label="Play '+E(g.name)+' for '+E(k.n)+'">Play</a>' : '')+'</li>'; }).join("")+'</ul></div>'; });
+  h += '<p class="v190-note">How this works: each skill looks at your child\'s last 30 answers at this stage. "Got it" needs at least 12 answers, 85% right on the first try and few hints. Guessing until right doesn\'t count as first try. Saved on this device'+(window.ffkLearn ? ' (and in your account when cloud saving is on)' : '')+'.</p>';
+  return h;
+}
+function safetyHTML(){
+  var mic = micOn(), sr = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  return '<h2>Safety and privacy</h2><ul class="v190-safe"><li><b>No ads, no chat, no strangers.</b> Children can\'t message anyone or see adverts in games.</li>'+
+    '<li><b>First names only.</b> We never ask for a child\'s full name, photo, school or location.</li>'+
+    '<li><b>Talk to answer (microphone):</b> '+(sr ? (mic ? 'On. Your child can say answers out loud. The browser\'s speech service turns speech into text, which may send audio to the browser maker (for example Google in Chrome). Nothing is recorded or stored by us.' : 'Off. When on, your child can say answers out loud. The browser\'s speech service turns speech into text, which may send audio to the browser maker. Nothing is recorded or stored by us.') : 'Not available in this browser.')+
+    (sr ? '<span class="v190-mic"><label for="v190gate">Grown-up check: what is <b id="v190gq"></b>?<input id="v190gate" inputmode="numeric" autocomplete="off" placeholder="Answer"></label><button type="button" class="v190-btn" id="v190mic">'+(mic ? 'Turn microphone off' : 'Turn microphone on')+'</button><span class="v190-err" id="v190merr" hidden></span></span>' : '')+'</li></ul>';
+}
+var gateAns = 0;
+function newGate(){ var a = 12+Math.floor(Math.random()*8), b = 3+Math.floor(Math.random()*7); gateAns = a*b; var g = q("#v190gq"); if(g) g.textContent = a+" × "+b; var i = q("#v190gate"); if(i) i.value = ""; }
+function paintDash(){
+  var pg = q("#v-parents .wrap"); if(!pg) return;
+  var d = q("#v190dash");
+  if(!d){ d = mk("div", "acard v190-dash"); d.id = "v190dash"; d.setAttribute("aria-labelledby", "v190dT");
+    var anchor = q("#v180rep") || q("#parentsWho"); if(anchor) anchor.parentNode.insertBefore(d, anchor); else pg.appendChild(d); }
+  d.innerHTML = dashHTML();
+  var sf = q("#v190safe"); if(!sf){ sf = mk("div", "acard v190-safecard"); sf.id = "v190safe"; pg.appendChild(sf); }
+  sf.innerHTML = safetyHTML() + installHTML(); newGate();
+}
+document.addEventListener("change", function(e){ if(e.target && e.target.id==="v190stage" && e.target.value){ setStage(+e.target.value); paintDash(); } });
+document.addEventListener("click", function(e){ var b = e.target && e.target.closest && e.target.closest("#v190mic"); if(!b) return;
+  var i = q("#v190gate"), er = q("#v190merr");
+  if(!i || parseInt(i.value, 10)!==gateAns){ if(er){ er.textContent = "That answer isn't right. Try the new one."; er.hidden = false; } newGate(); return; }
+  setMic(!micOn()); paintDash(); if(typeof toast==="function") toast(micOn() ? "Talk to answer is on." : "Talk to answer is off."); });
+
+/* ---------- microphone: parent switch (off unless a grown-up turns it on) ---------- */
+function micOn(){ try{ return localStorage.getItem("ffk-mic")==="1"; }catch(e){ return false; } }
+function setMic(on){ try{ localStorage.setItem("ffk-mic", on ? "1" : "0"); }catch(e){} applyMic(); }
+function applyMic(){ var t = q("#talkBtn"); if(!t) return; var sr = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+  if(!micOn() || !sr){ try{ if(typeof listening!=="undefined" && listening && typeof stopListen==="function") stopListen(); }catch(e){} t.hidden = true; } else t.hidden = false; }
+applyMic();
+
+/* ---------- installable app (PWA) ---------- */
+var BIP = null, standalone = false;
+try{ standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone===true || /[?&]source=android/.test(location.search) || (typeof APP_MODE!=="undefined" && APP_MODE); }catch(e){}
+var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+window.addEventListener("beforeinstallprompt", function(e){ e.preventDefault(); BIP = e; paintInstall(); });
+window.addEventListener("appinstalled", function(){ BIP = null; standalone = true; paintInstall(); });
+function installHTML(){
+  if(standalone) return '<div class="v190-inst" id="v190inst"><h3>App</h3><p>You are using FirstFoundationkids as an app on this device.</p></div>';
+  return '<div class="v190-inst" id="v190inst"><h3>Install the app</h3>'+
+    (BIP ? '<p>Add FirstFoundationkids to this device\'s home screen. It opens full screen, like an app, and games you have played load faster.</p><button type="button" class="v190-btn" id="v190install">Install the app</button>'
+     : IOS ? '<p>On iPhone or iPad: open this site in Safari, tap the Share button, then <b>Add to Home Screen</b>. It opens full screen, like an app.</p>'
+     : '<p>In Chrome or Edge, open the browser menu and choose <b>Install app</b> or <b>Add to Home screen</b>. On Android you can also get the app from Google Play when it is released.</p>')+'</div>';
+}
+function paintInstall(){ var b = q("#v190inst"); if(b) b.outerHTML = installHTML(); }
+document.addEventListener("click", function(e){ var b = e.target && e.target.closest && e.target.closest("#v190install"); if(!b || !BIP) return;
+  BIP.prompt(); try{ BIP.userChoice.then(function(){ BIP = null; paintInstall(); }); }catch(x){} });
+if("serviceWorker" in navigator && (location.protocol==="https:" || location.hostname==="localhost")){
+  window.addEventListener("load", function(){ setTimeout(function(){ try{ navigator.serviceWorker.register("/sw.js").catch(function(){}); }catch(e){} }, 3000); });
+}
+
+/* ---------- hooks ---------- */
+if(typeof renderHome==="function"){ var rh190 = renderHome; renderHome = function(){ var r = rh190.apply(this, arguments); try{ paintCard(); }catch(e){} return r; }; }
+if(typeof renderParents==="function"){ var rp190 = renderParents; renderParents = function(){ var r = rp190.apply(this, arguments); try{ paintDash(); }catch(e){} return r; }; }
+if(typeof useProfile==="function"){ var up190 = useProfile; useProfile = function(){ var r = up190.apply(this, arguments); if(r){ try{ paintCard(); }catch(e){} } return r; }; }
+window.addEventListener("hashchange", function(){ var h = location.hash; if(h==="" || h==="#" || h==="#home") setTimeout(function(){ try{ paintCard(); }catch(e){} }, 60); });
+var tries = 0, bt = setInterval(function(){ try{ paintCard(); applyMic(); }catch(e){} if(q("#v190j") || ++tries>40) clearInterval(bt); }, 300);
+V.STAGES = STAGES; V.SKILLS = SKILLS; V.ranges = ranges; V.stage = stageNow; V.setStage = setStage; V.journey = journey; V.stats = allStats; V.markDone = markDone; V.paintCard = paintCard; V.paintDash = paintDash; V.micOn = micOn; V.setMic = setMic;
+})();
+/* v190 end */
 
 })();
 </script>
@@ -39519,7 +40060,7 @@ if(POP.length){
 var grown = el("div", "h118-grown");
 var left = el("div", "", '<p class="eyebrow">For grown-ups</p>');
 var h1 = wrap.querySelector(".hero h1"); if(h1) left.appendChild(h1); else left.appendChild(el("h1", "", "Little minds jump into big ideas."));
-left.insertAdjacentHTML("beforeend", '<ul class="h118-facts"><li>80+ learning games, ages 2 to Grade 4</li><li>Every question is read out loud</li><li>Pip\'s Path shows what they learned</li><li>Level 1 of every game is free</li></ul>' +
+left.insertAdjacentHTML("beforeend", '<ul class="h118-facts"><li>92 learning games, ages 2 to Grade 4</li><li>Every question is read out loud</li><li>Pip\'s Path shows what they learned</li><li>Level 1 of every game is free</li></ul>' +
   '<div class="h118-links"><a href="#parents">Progress and settings</a><a href="#printables">Printables</a><a href="#faq">Questions</a></div>');
 var right2 = el("div", "h118-prices", '<div>Monthly <b>$9.99</b></div><div>Yearly <b>$79.99</b></div><div>Family, up to 4 kids <b>$99.99</b></div>' +
   '<p><a class="btn btn-go" href="#pricing">See plans</a><a class="btn btn-soft" href="#account">Sign in</a></p>');
