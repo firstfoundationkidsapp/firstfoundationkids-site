@@ -7747,6 +7747,126 @@ button.f130chip:hover{border-color:#E7466B}
 .f5-ticket .f5-fr{font-size:clamp(36px,5vw,48px)}
 @media (max-width:640px){.f5-tray,.f5-row.low{padding-left:6px;max-width:96%}}
 /* v165 css end */
+
+
+
+/* v180 css start */
+/* v180: personal setup, picked-for-you row, learning map, weekly report, free vs plan table */
+.v180-me{margin:22px 0 0;background:linear-gradient(180deg,#FFFDF4,#FFF6DA);border:3px solid #FFE08A;border-radius:28px;padding:22px 20px;box-shadow:0 10px 26px rgba(201,138,18,.12);color:#1c3340}
+.v180-me.done{background:#fff;border-color:#DDF0D6}
+.v180-me h2{margin:2px 0 4px;font-family:Grandstander,system-ui,sans-serif;font-size:clamp(24px,4vw,34px);line-height:1.1}
+.v180-me p{margin:0;font:500 16px/1.45 Lexend,system-ui,sans-serif;color:#40525c}
+.v180-ey{margin:0;font:800 12px/1.2 Lexend,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C98A12}
+.v180-h{display:flex;align-items:center;gap:14px}
+.v180-h > div{flex:1;min-width:0}
+.v180-pip{flex:0 0 auto;width:74px;height:62px;display:block}
+.v180-pip svg{width:100%;height:100%}
+.v180-q{margin:16px 0 10px!important;font-weight:700!important;color:#1c3340!important}
+.v180-ages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.v180-age{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:68px;justify-content:center;border:3px solid #FFE08A;background:#fff;border-radius:20px;cursor:pointer;font:800 18px/1.1 Lexend,system-ui,sans-serif;color:#1c3340;padding:8px}
+.v180-age span{font:600 13px/1.2 Lexend,sans-serif;color:#62737b}
+.v180-age:hover,.v180-age:focus-visible{border-color:#F2A81D;transform:translateY(-2px)}
+.v180-likes{display:flex;flex-wrap:wrap;gap:10px}
+.v180-like{display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:8px 16px;border-radius:999px;border:3px solid #E5ECEF;background:#fff;cursor:pointer;font:700 16px/1 Lexend,system-ui,sans-serif;color:#1c3340}
+.v180-like span{font-size:24px}
+.v180-like.on{border-color:#43AE4F;background:#EAF8E4;box-shadow:0 4px 0 #9ED494}
+.v180-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.v180-next,.v180-back,.v180-skip,.v180-edit{min-height:52px;padding:0 24px;border-radius:999px;cursor:pointer;font:800 17px/1 Lexend,system-ui,sans-serif}
+.v180-next{border:0;background:linear-gradient(180deg,#FF8E4F,#F26A23);color:#fff;box-shadow:0 5px 0 #C9501A}
+.v180-next:disabled{opacity:.45;cursor:not-allowed}
+.v180-back,.v180-skip,.v180-edit{background:#fff;border:3px solid #DCE6EA;color:#1c3340}
+.v180-edit{min-height:44px;padding:0 16px;font-size:15px;flex:0 0 auto}
+.v180-name{display:flex;gap:10px;flex-wrap:wrap}
+.v180-name input{flex:1 1 220px;min-height:54px;border-radius:16px;border:3px solid #DCE6EA;padding:0 16px;font:600 18px Lexend,system-ui,sans-serif}
+.v180-name input:focus{outline:none;border-color:#43AE4F}
+.v180-row{display:flex;gap:12px;overflow-x:auto;padding:14px 2px 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.v180-g{position:relative;flex:0 0 172px;scroll-snap-align:start;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#1c3340;background:var(--gbg,#EEF6FF);border-radius:22px;padding:10px 12px 12px;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+.v180-g .art{display:block;height:104px}
+.v180-g .art svg{width:100%;height:100%}
+.v180-g b{font:800 16px/1.2 Lexend,system-ui,sans-serif}
+.v180-g small{font:600 13px/1.25 Lexend,sans-serif;color:#4c5d66}
+.v180-g:hover{transform:translateY(-3px)}
+.v180-free{position:absolute;top:8px;right:8px;background:#43AE4F;color:#fff;border-radius:999px;padding:3px 9px;font:800 11px/1.2 Lexend,sans-serif}
+.v180-pop{animation:v180pop .8s ease}
+@keyframes v180pop{0%{transform:scale(.96)}40%{transform:scale(1.03)}100%{transform:none}}
+.v180-map{margin:22px 0 0;background:#fff;border-radius:28px;padding:24px 22px;border:3px solid #E4F1FB;box-shadow:0 10px 30px rgba(40,90,140,.08);color:#1c3340}
+.v180-map .v180-ey{color:#2E9A3F}
+.v180-map h2{margin:8px 0 6px;font-family:Grandstander,system-ui,sans-serif;font-size:clamp(24px,4vw,36px);line-height:1.1}
+.v180-lead{margin:0 0 14px;font:500 16px/1.45 Lexend,system-ui,sans-serif;color:#40525c}
+.v180-tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.v180-tab{flex:0 0 auto;min-height:46px;padding:0 16px;border-radius:999px;border:3px solid #DCE6EA;background:#fff;cursor:pointer;font:800 15px/1 Lexend,system-ui,sans-serif;color:#1c3340}
+.v180-tab.on{background:#3E9BDB;border-color:#3E9BDB;color:#fff}
+.v180-panel{margin-top:14px;background:#F4FAFE;border-radius:20px;padding:16px}
+.v180-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0;padding:0;list-style:none}
+.v180-skills li{font:700 16px/1.35 Lexend,system-ui,sans-serif;padding-left:30px;position:relative}
+.v180-skills li::before{content:"\2605";position:absolute;left:0;top:-1px;color:#F2A81D;font-size:20px}
+.v180-try{margin:14px 0 8px;font:700 15px Lexend,sans-serif;color:#40525c}
+.v180-chips{display:flex;flex-wrap:wrap;gap:8px}
+.v180-chips a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border-radius:999px;background:#fff;border:2px solid #CFE5F4;text-decoration:none;color:#1c3340;font:700 15px Lexend,sans-serif}
+.v180-path{margin:12px 0 0;font:500 14px/1.4 Lexend,sans-serif;color:#62737b}
+.v180-rep{color:#1c3340}
+.v180-rh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.v180-rep h3{margin:2px 0 0;font-family:Grandstander,system-ui,sans-serif;font-size:28px}
+.v180-rep .v180-ey{color:#8C5BD6}
+.v180-dates{margin:2px 0 0;font:600 14px Lexend,sans-serif;color:#62737b}
+.v180-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.v180-tiles > div{background:#F6F2FE;border-radius:18px;padding:12px;display:flex;flex-direction:column;gap:2px}
+.v180-tiles b{font:900 30px/1 Grandstander,system-ui,sans-serif;color:#5B3BB0}
+.v180-tiles b small{font-size:16px;color:#8a78bf}
+.v180-tiles span{font:600 14px/1.25 Lexend,sans-serif;color:#40525c}
+.v180-tr{font:700 12px/1.2 Lexend,sans-serif;color:#62737b}
+.v180-tr.up{color:#2E9A3F}.v180-tr.dn{color:#C2551D}
+.v180-days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;align-items:end;height:110px;margin:0 0 16px;padding:10px;background:#FBFAFF;border-radius:16px}
+.v180-day{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.v180-day i{display:block;width:70%;max-width:34px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#A98BEA,#7C55D6)}
+.v180-day i.off{height:4px!important;background:#E4DEF3}
+.v180-day span{font:700 12px Lexend,sans-serif;color:#62737b}
+.v180-rep h4{margin:14px 0 8px;font:800 17px Lexend,system-ui,sans-serif}
+.v180-subj{display:flex;flex-direction:column;gap:8px}
+.v180-srow{display:grid;grid-template-columns:120px 1fr 48px 48px;align-items:center;gap:10px;font:700 15px Lexend,sans-serif}
+.v180-srow .bar{height:14px;border-radius:999px;background:#EEF1F4;overflow:hidden}
+.v180-srow .bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#6CC36F,#2E9A3F)}
+.v180-srow small{font:600 12px Lexend,sans-serif;color:#62737b}
+.v180-note{margin:6px 0 0;font:500 13px/1.4 Lexend,sans-serif;color:#62737b}
+.v180-two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.v180-sk{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.v180-sk li{border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;font:500 14px/1.35 Lexend,sans-serif}
+.v180-sk.ok li{background:#EAF8E4}.v180-sk.try li{background:#FFF1E6}
+.v180-sk b{font-size:15px}
+.v180-sk span{color:#4c5d66}
+.v180-sk a{font-weight:800;color:#C2551D}
+.v180-new,.v180-tip{margin:14px 0 0;font:500 15px/1.45 Lexend,sans-serif;color:#40525c}
+.v180-tip{background:#FFF8E1;border-radius:14px;padding:10px 12px}
+.v180-empty{margin-top:12px;background:#F6F2FE;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font:500 15px/1.45 Lexend,sans-serif}
+.v180-empty p{margin:0}
+.v180-cmp{margin:26px 0 8px;background:#fff;border-radius:24px;padding:20px;box-shadow:0 8px 24px rgba(40,60,90,.08)}
+.v180-cmp h2{color:#1c3340;margin:0 0 12px;font-family:Grandstander,system-ui,sans-serif;font-size:clamp(22px,3.6vw,30px)}
+.v180-cmp table{width:100%;border-collapse:collapse;font:600 15px/1.35 Lexend,system-ui,sans-serif}
+.v180-cmp th,.v180-cmp td{padding:10px 8px;border-bottom:2px solid #EEF1F4;text-align:center}
+.v180-cmp tbody th{text-align:left;font-weight:600}
+.v180-cmp thead th{font:800 15px Lexend,sans-serif}
+.v180-cmp td.p{background:#F2FBEE;font-weight:800}
+.v180-cmp .y{color:#2E9A3F;font-weight:900;font-size:18px}.v180-cmp .n{color:#9aa7ad}
+.v180-cmp .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.v180-printing > *:not(#v180print){display:none!important}
+body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 auto;padding:20px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.v180-printbox{display:none}
+.v180-brand{margin:0 0 8px;font:900 20px Grandstander,sans-serif;color:#2E9A3F}
+@media (max-width:760px){
+  .v180-me,.v180-map{padding:18px 14px;border-radius:24px}
+  .v180-ages{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v180-pip{width:58px;height:48px}
+  .v180-skills{grid-template-columns:1fr}
+  .v180-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .v180-two{grid-template-columns:1fr}
+  .v180-srow{grid-template-columns:90px 1fr 42px;}
+  .v180-srow small{display:none}
+  .v180-cmp{padding:16px 10px}
+  .v180-cmp table{font-size:14px}
+  .v180-g{flex-basis:150px}
+}
+@media (prefers-reduced-motion:reduce){.v180-pop{animation:none}.v180-g:hover,.v180-age:hover{transform:none}}
+/* v180 css end */
 </style>
 </head>
 <body>
@@ -8741,7 +8861,7 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
       </div>
       <div class="faq">
         <details><summary>What do we get without paying?</summary><p>Level 1 of every age group in all <span data-count="worlds">46</span> worlds, plus Magic Paint, the Fruit &amp; Veggie Book and the first Color Book picture, with no account. Levels 2 to 30 and the rest of the Color Book unlock when you subscribe.</p></details>
-        <details><summary>Which ages is FirstFoundationkids for?</summary><p>Ages 2 to 7. Rounds get harder as your child answers correctly, so older kids stay challenged.</p></details>
+        <details><summary>Which ages is FirstFoundationkids for?</summary><p>Ages 2 to Grade 4 (about 2 to 10). Each age group has its own levels, and rounds get harder as your child answers correctly, so older kids stay challenged.</p></details>
         <details><summary>Are there ads or in-game purchases?</summary><p>No. Plans are the only purchase, and they sit behind a grown-up check.</p></details>
         <details><summary>How do I cancel?</summary><p>From your account page, any time. Your plan stays open until the end of the period you paid for.</p></details>
       </div>
@@ -38677,6 +38797,233 @@ Q.reg("fractions", {bands:[1,2,3], pal:"leo", plan:{1:P1, 2:P2, 3:P3},
 /* desc */ try{ var gdD = typeof gameById==="function" && gameById("fractions"); if(gdD) gdD.about = "Leo's Pizza Kitchen: whole or half, fair shares, cut pizzas and cakes into equal pieces, share slices with friends, add toppings to part of a pizza and name halves, thirds, fourths and more. Older grades keep the fraction challenges."; if(typeof AGE_TXT!=="undefined" && AGE_TXT.fractions){ ["Whole or half, fair shares, share with friends","Cut in half and fourths, name the part, toppings","Thirds to eighths, what's left, bigger or smaller"].forEach(function(t, i){ AGE_TXT.fractions[i] = t; }); } }catch(e){}
 })();
 /* v165 end */
+/* v180 start */
+/* v180: ideas learned from top kids learning sites (private inspiration only, nothing copied)
+   1. "Make it just for your child": age + favorite things + first name -> "Picked for Mia" games on home
+   2. Weekly learning report on the parents page, from the real learning record (window.ffkLearn)
+   3. "What your child learns" map by age on home
+   4. Free vs plan table on the plans page
+   Settings are stored on this device only (localStorage "ffk-v180", per child profile). */
+(function(){
+if(typeof GAMES==="undefined") return;
+var V = window.__v180 = {};
+var KEY = "ffk-v180";
+function q(s, r){ return (r||document).querySelector(s); }
+function mk(t, c, h){ var e = document.createElement(t); if(c) e.className = c; if(h!=null) e.innerHTML = h; return e; }
+function E(t){ return String(t==null ? "" : t).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function pid(){ return (typeof PID!=="undefined" && PID) || "guest"; }
+function allG(){ var l = GAMES.slice(); try{ if(window.__v62 && window.__v62.BONUS) window.__v62.BONUS.forEach(function(g){ if(l.indexOf(g)<0) l.push(g); }); }catch(e){} return l.filter(function(g){ return g && !g.hidden && !g.big; }); }
+function byId(id){ var l = allG(); for(var i=0;i<l.length;i++) if(l[i].id===id) return l[i]; return null; }
+function bn(g){ try{ return typeof bandN==="function" ? bandN(g) : 3; }catch(e){ return 3; } }
+function isPaid(){ try{ return typeof unlocked==="function" && unlocked(); }catch(e){ return false; } }
+function kidName(){ try{ var k = typeof realKid==="function" ? realKid() : ""; if(k) return k; }catch(e){} var p = prefs(); return p && p.name || ""; }
+function speak(t){ try{ if(typeof say==="function") say(t); }catch(e){} }
+
+/* ---------- 1. personal setup ---------- */
+function loadAll(){ try{ var o = JSON.parse(localStorage.getItem(KEY)||"{}"); return o && typeof o==="object" ? o : {}; }catch(e){ return {}; } }
+function prefs(){ var o = loadAll(); return o[pid()] || null; }
+function savePrefs(p){ var o = loadAll(); o[pid()] = p; try{ localStorage.setItem(KEY, JSON.stringify(o)); }catch(e){} }
+var AGES = [
+  {n:1, t:"Ages 2–3", s:"Preschool"}, {n:2, t:"Ages 4–5", s:"Kindergarten"}, {n:3, t:"Ages 6–7", s:"Grade 1"},
+  {n:4, t:"Grade 2", s:"Ages 7–8"}, {n:5, t:"Grade 3", s:"Ages 8–9"}, {n:6, t:"Grade 4", s:"Ages 9–10"}];
+var LIKES = [
+  {id:"animals", e:"🐘", t:"Animals", g:["zoo","babies","animals","wsafari","wjungle","wocean","habitat","wfarm","farmyard","flies"]},
+  {id:"princess", e:"👑", t:"Princesses", g:["t3dress","glammakeup","glamhair","t3tea","glamgown","snowmagic","iceskate","glamrunway"]},
+  {id:"cars", e:"🚗", t:"Cars and trucks", g:["t3kart","garage","race","carwash","traffic","tractor"]},
+  {id:"numbers", e:"🔢", t:"Numbers", g:["count","t3bath","sums","numpond","dice","coins","facts","fractions","nmaze"]},
+  {id:"letters", e:"🔤", t:"Letters and words", g:["t3pop","letters","t3snake","sounds","words","sightwords","t3words","grammar"]},
+  {id:"stories", e:"📚", t:"Stories", g:["adventure","storytime","detective","storysums"]},
+  {id:"puzzles", e:"🧩", t:"Puzzles", g:["shadow","patterns","odd","memory","castle","treasure","sudoku","robot","duel","kingdom"]},
+  {id:"science", e:"🚀", t:"Space and science", g:["solar","science","garden","bodypuzzle","calendar"]},
+  {id:"music", e:"🎵", t:"Music", g:["music","musicmaker","t3copy"]},
+  {id:"art", e:"🎨", t:"Colors and art", g:["colors","t3toys","monster","dots"]},
+  {id:"food", e:"🍓", t:"Food and cooking", g:["fruits","veggies","smoothie","share","berries"]}];
+function likeById(id){ for(var i=0;i<LIKES.length;i++) if(LIKES[i].id===id) return LIKES[i]; return null; }
+function curBand(){ var p = prefs(); if(p && p.band) return p.band; try{ return S && S.band || 2; }catch(e){ return 2; } }
+function picked(p){
+  var band = p.band || 2, played = (typeof S!=="undefined" && S && S.runs) || {}, lists = [], out = [], seen = {};
+  (p.likes && p.likes.length ? p.likes : ["numbers","letters","puzzles"]).forEach(function(id){ var L = likeById(id); if(!L) return;
+    var gs = L.g.map(byId).filter(Boolean);
+    /* games made for this age first, then ones not played yet */
+    gs.sort(function(a, b){ return ((bn(b)>=band?1:0) - (bn(a)>=band?1:0)) || ((played[a.id]?1:0) - (played[b.id]?1:0)); });
+    lists.push({L:L, gs:gs}); });
+  for(var round=0; out.length<8 && round<10; round++) lists.forEach(function(x){ var g = x.gs[round]; if(g && !seen[g.id] && out.length<8){ seen[g.id] = 1; out.push({g:g, L:x.L, b:Math.min(band, bn(g))}); } });
+  return out;
+}
+var step = 0, draft = null;
+function setupHTML(){
+  var d = draft;
+  if(step===0) return '<div class="v180-h"><span class="v180-pip" aria-hidden="true">'+(typeof pipSVG==="function" ? pipSVG() : "")+'</span><div><p class="v180-ey">3 quick taps</p><h2 id="v180T">Make it just for your child</h2><p>Tell Pip a little about your child and we pick games they will love, at the right level.</p></div></div>'+
+    '<p class="v180-q">How old is your child?</p><div class="v180-ages">'+AGES.map(function(a){ return '<button type="button" class="v180-age" data-v180age="'+a.n+'"><b>'+a.t+'</b><span>'+a.s+'</span></button>'; }).join("")+'</div>';
+  if(step===1) return '<p class="v180-ey">Step 2 of 3</p><h2 id="v180T">What do they love?</h2><p class="v180-q">Pick as many as you like.</p><div class="v180-likes">'+LIKES.map(function(L){ var on = d.likes.indexOf(L.id)>=0; return '<button type="button" class="v180-like'+(on?' on':'')+'" aria-pressed="'+on+'" data-v180like="'+L.id+'"><span aria-hidden="true">'+L.e+'</span>'+E(L.t)+'</button>'; }).join("")+'</div>'+
+    '<div class="v180-nav"><button type="button" class="v180-back" data-v180go="0">Back</button><button type="button" class="v180-next" data-v180go="2"'+(d.likes.length?'':' disabled')+'>Next</button></div>';
+  return '<p class="v180-ey">Step 3 of 3</p><h2 id="v180T">What is their first name?</h2><p class="v180-q">Pip will cheer for them by name. This is optional and stays on this device.</p>'+
+    '<form class="v180-name" novalidate><input type="text" id="v180Name" maxlength="20" autocomplete="off" placeholder="First name (optional)" value="'+E(d.name||"")+'"><button type="submit" class="v180-next">Show my games</button></form>'+
+    '<div class="v180-nav"><button type="button" class="v180-back" data-v180go="1">Back</button><button type="button" class="v180-skip" data-v180done="1">Skip</button></div>';
+}
+function pickedHTML(p){
+  var nm = kidName(), list = picked(p), paid = isPaid(), age = AGES[(p.band||2)-1];
+  return '<div class="v180-h"><span class="v180-pip" aria-hidden="true">'+(typeof pipSVG==="function" ? pipSVG() : "")+'</span><div><h2 id="v180T">Picked for '+(nm ? E(nm) : "your child")+'</h2><p>'+E(age ? age.t : "")+' · '+(p.likes||[]).map(function(id){ var L = likeById(id); return L ? L.e+" "+E(L.t) : ""; }).join(", ")+'</p></div><button type="button" class="v180-edit" data-v180edit="1">Change</button></div>'+
+    '<div class="v180-row">'+list.map(function(x){ return '<a class="v180-g" href="#play-'+x.g.id+'-'+x.b+'-1" style="--gbg:'+(x.g.bg||"#EEF6FF")+'"><span class="art" aria-hidden="true">'+(x.g.art||"")+'</span>'+(paid ? '' : '<span class="v180-free">Level 1 free</span>')+'<b>'+E(x.g.name)+'</b><small>'+E(x.g.skill||"")+'</small></a>'; }).join("")+'</div>';
+}
+function paintSetup(){
+  var home = q("#v-home .wrap"); if(!home) return;
+  var sec = q("#v180me"), p = prefs();
+  if(sec && !sec.parentNode.classList.contains("h118") && q(".h118 .h118b-strip", home)){ sec.remove(); sec = null; }
+  if(!sec){ sec = mk("section", "v180-me"); sec.id = "v180me"; sec.setAttribute("aria-labelledby", "v180T");
+    var strip = q(".h118 .h118b-strip", home) || q(".h118b-strip", home);
+    if(strip) strip.parentNode.insertBefore(sec, strip.nextSibling); else home.insertBefore(sec, home.firstChild); }
+  if(p && !draft){ sec.classList.add("done"); sec.innerHTML = pickedHTML(p); }
+  else { sec.classList.remove("done"); if(!draft) draft = {band:0, likes:[], name:""}; sec.innerHTML = setupHTML(); }
+}
+function finish(){
+  var nmEl = q("#v180Name"), nm = nmEl ? nmEl.value.replace(/[<>]/g, "").trim().slice(0, 20) : (draft.name||"");
+  var p = {band:draft.band||curBand(), likes:draft.likes.slice(), name:nm, at:Date.now()};
+  savePrefs(p); draft = null; step = 0;
+  try{ if(p.band>=1 && p.band<=3 && S){ S.band = p.band; save(); } }catch(e){}
+  try{ sessionStorage.setItem("ffk-grade", String(p.band)); }catch(e){}
+  paintSetup();
+  var sec = q("#v180me"); if(sec){ sec.classList.add("v180-pop"); setTimeout(function(){ sec.classList.remove("v180-pop"); }, 900); }
+  speak(nm ? "Yay! Let's play, "+nm+"!" : "Yay! Let's play!");
+}
+document.addEventListener("click", function(e){
+  var t = e.target && e.target.closest ? e.target : null; if(!t) return;
+  var a = t.closest("[data-v180age]"); if(a){ draft.band = +a.getAttribute("data-v180age"); step = 1; paintSetup(); return; }
+  var l = t.closest("[data-v180like]"); if(l){ var id = l.getAttribute("data-v180like"), i = draft.likes.indexOf(id); if(i>=0) draft.likes.splice(i, 1); else draft.likes.push(id);
+    l.classList.toggle("on", i<0); l.setAttribute("aria-pressed", String(i<0)); var nx = q("#v180me .v180-next"); if(nx) nx.disabled = !draft.likes.length; return; }
+  var g = t.closest("[data-v180go]"); if(g){ step = +g.getAttribute("data-v180go"); paintSetup(); return; }
+  if(t.closest("[data-v180done]")){ finish(); return; }
+  if(t.closest("[data-v180edit]")){ var p = prefs() || {}; draft = {band:p.band||0, likes:(p.likes||[]).slice(), name:p.name||""}; step = 0; paintSetup(); var s = q("#v180me"); if(s) s.scrollIntoView({behavior:"smooth", block:"start"}); return; }
+});
+document.addEventListener("submit", function(e){ if(e.target && e.target.classList && e.target.classList.contains("v180-name")){ e.preventDefault(); finish(); } });
+
+/* ---------- 3. what your child learns, by age ---------- */
+var MAP = [
+  {n:1, t:"Ages 2–3", s:["Colors and shapes","Counting 1 to 10","Animal names and sounds","First letters","Feelings words","Tap, drag and point"], g:["colors","count","zoo","t3pop"]},
+  {n:2, t:"Ages 4–5", s:["Capital and small letters","Letter sounds","Counting and comparing","Adding small numbers","Patterns and sorting","Plants and animal homes"], g:["letters","sounds","sums","patterns"]},
+  {n:3, t:"Ages 6–7", s:["Sight words and spelling","Adding and taking away","Telling time","Coins and money","Reading short stories","Step-by-step coding paths"], g:["sightwords","flies","clock","robot"]},
+  {n:4, t:"Grade 2", s:["Longer stories","Numbers to 100","Time to 5 minutes","Word problems","Spelling and grammar","Science experiments"], g:["storytime","storysums","clock","grammar"]},
+  {n:5, t:"Grade 3", s:["Reading for meaning","Times tables","Time to the minute","Fractions","Word problems","How living things grow"], g:["storytime","facts","fractions","science"]},
+  {n:6, t:"Grade 4", s:["Big numbers","Fractions","Longer reading","Grammar","Multiplication facts","Science systems: body and space"], g:["fractions","facts","grammar","science"]}];
+var mapTab = 0;
+function mapHTML(){
+  var m = MAP[mapTab];
+  return '<p class="v170-ey v180-ey">For grown-ups</p><h2 id="v180mT">What your child learns at each age</h2><p class="v180-lead">Every game has its own levels for each age group, and rounds get harder as your child gets them right. Here is what each stage covers.</p>'+
+    '<div class="v180-tabs" role="tablist">'+MAP.map(function(x, i){ return '<button type="button" role="tab" aria-selected="'+(i===mapTab)+'" class="v180-tab'+(i===mapTab?' on':'')+'" data-v180tab="'+i+'">'+x.t+'</button>'; }).join("")+'</div>'+
+    '<div class="v180-panel" role="tabpanel"><ul class="v180-skills">'+m.s.map(function(s){ return '<li>'+E(s)+'</li>'; }).join("")+'</ul>'+
+    '<p class="v180-try">Try a game for '+E(m.t.toLowerCase())+':</p><div class="v180-chips">'+m.g.map(byId).filter(Boolean).map(function(g){ return '<a href="#play-'+g.id+'-'+Math.min(m.n, bn(g))+'-1">'+E(g.name)+'</a>'; }).join("")+'</div>'+
+    '<p class="v180-path">See every step on <a href="#path">Pip\'s Path</a>, or check progress on the <a href="#parents">parents page</a>.</p></div>';
+}
+function paintMap(){
+  var home = q("#v-home .wrap"); if(!home) return;
+  var sec = q("#v180map");
+  if(!sec){ var off = q("#v170offer"); if(!off) return;
+    sec = mk("section", "v180-map"); sec.id = "v180map"; sec.setAttribute("aria-labelledby", "v180mT"); off.parentNode.insertBefore(sec, off.nextSibling);
+    var p = prefs(); if(p && p.band) mapTab = p.band - 1; }
+  sec.innerHTML = mapHTML();
+}
+document.addEventListener("click", function(e){ var t = e.target && e.target.closest && e.target.closest("[data-v180tab]"); if(!t) return; mapTab = +t.getAttribute("data-v180tab"); paintMap(); var b = q('#v180map [data-v180tab="'+mapTab+'"]'); if(b) b.focus(); });
+
+/* ---------- 2. weekly learning report (parents page) ---------- */
+var SUBJ = {math:"Math", read:"Reading", write:"Writing", science:"Science", logic:"Thinking", art:"Art", music:"Music", sel:"Feelings", comp:"Computer skills"};
+var DAY = 86400000;
+function dayStart(t){ var d = new Date(t); d.setHours(0,0,0,0); return d.getTime(); }
+function weekData(evs, from, to){
+  var r = {q:0, ok:0, first:0, ms:0, games:0, stars:0, days:{}, subj:{}, skills:{}, played:{}};
+  evs.forEach(function(e){ if(!e || e.at<from || e.at>=to) return; var d = dayStart(e.at);
+    if(e.k==="game"){ r.games++; r.stars += e.st||0; r.played[e.g] = 1; r.days[d] = r.days[d] || 0; return; }
+    if(e.k!=="q") return;
+    var ms = Math.min(+e.ms||0, 120000); r.q++; r.ms += ms; if(e.ok) r.ok++; if(e.f) r.first++; r.days[d] = (r.days[d]||0) + ms; r.played[e.g] = 1;
+    var tg = String(e.tg||""), sub = tg.split(".")[0];
+    if(SUBJ[sub]){ var s = r.subj[sub] || (r.subj[sub] = {n:0, f:0}); s.n++; if(e.f) s.f++; }
+    if(tg && SUBJ[sub]){ var k = r.skills[tg] || (r.skills[tg] = {tag:tg, name:e.sk||tg, n:0, f:0, g:e.g, b:e.b}); k.n++; if(e.f) k.f++; k.g = e.g; k.b = e.b; }
+  });
+  return r;
+}
+function pct(a, b){ return b ? Math.round(a/b*100) : 0; }
+function gameFor(tag, fallback){ var l = allG(), tagOf = window.__v69 && window.__v69.tagOf;
+  for(var i=0;i<l.length;i++){ var t = tagOf ? tagOf(l[i]) : l[i].tag; if(t===tag) return l[i]; } return byId(fallback); }
+function reportHTML(forPrint){
+  var L = window.ffkLearn; if(!L || !L.events) return "";
+  var evs = L.events(), now = Date.now(), today = dayStart(now), from = today - 6*DAY;
+  var w = weekData(evs, from, now + 1), pw = weekData(evs, from - 7*DAY, from);
+  var nm = kidName(), who = nm ? E(nm) : "Your child";
+  var mins = Math.round(w.ms/60000), pmins = Math.round(pw.ms/60000);
+  var days = []; for(var i=0;i<7;i++){ var d = from + i*DAY; days.push({d:d, m:w.days[d]}); }
+  var maxM = Math.max.apply(null, days.map(function(x){ return x.m||0; }).concat([60000]));
+  var active = days.filter(function(x){ return x.m!=null; }).length;
+  var head = '<div class="v180-rh"><div><p class="v180-ey">Weekly learning report</p><h3>'+who+'\'s week</h3><p class="v180-dates">'+new Date(from).toLocaleDateString(undefined,{month:"short",day:"numeric"})+' to '+new Date(now).toLocaleDateString(undefined,{month:"short",day:"numeric"})+'</p></div>'+(forPrint ? '' : '<button type="button" class="btn btn-soft btn-sm" data-v180print="1">Print report</button>')+'</div>';
+  if(!w.q && !w.games){
+    return head + '<div class="v180-empty"><p><b>No learning yet this week.</b> Play any game and this report fills in by itself: minutes played, right answers, strong skills and what to practice next.</p>'+(forPrint ? '' : '<a class="btn btn-go btn-sm" href="#home">Pick a game</a>')+'</div>';
+  }
+  var trend = function(a, b, unit){ if(!b) return ''; var d = a - b; if(!d) return '<small class="v180-tr">same as last week</small>'; return '<small class="v180-tr '+(d>0?'up':'dn')+'">'+(d>0?'▲ ':'▼ ')+Math.abs(d)+unit+' vs last week</small>'; };
+  var tiles = '<div class="v180-tiles">'+
+    '<div><b>'+active+'<small>/7</small></b><span>days played</span></div>'+
+    '<div><b>'+mins+'</b><span>minutes learning</span>'+trend(mins, pmins, " min")+'</div>'+
+    '<div><b>'+w.q+'</b><span>questions answered</span>'+trend(w.q, pw.q, "")+'</div>'+
+    '<div><b>'+pct(w.first, w.q)+'%</b><span>right on the first try</span></div></div>';
+  var bars = '<div class="v180-days" aria-label="Minutes each day">'+days.map(function(x){ var h = x.m==null ? 0 : Math.max(8, Math.round((x.m||0)/maxM*100));
+    return '<div class="v180-day"><i style="height:'+h+'%"'+(x.m==null?' class="off"':'')+'></i><span>'+new Date(x.d).toLocaleDateString(undefined,{weekday:"narrow"})+'</span></div>'; }).join("")+'</div>';
+  var subs = Object.keys(w.subj).sort(function(a, b){ return w.subj[b].n - w.subj[a].n; });
+  var subjHTML = subs.length ? '<h4>Subjects this week</h4><div class="v180-subj">'+subs.map(function(k){ var s = w.subj[k], p = pct(s.f, s.n);
+    return '<div class="v180-srow"><span>'+SUBJ[k]+'</span><div class="bar"><i style="width:'+Math.max(4, p)+'%"></i></div><b>'+p+'%</b><small>'+s.n+' q</small></div>'; }).join("")+'</div><p class="v180-note">Bars show answers right on the first try.</p>' : '';
+  var sk = Object.keys(w.skills).map(function(k){ var s = w.skills[k]; s.acc = s.f/s.n; return s; }).filter(function(s){ return s.n>=4; });
+  var strong = sk.filter(function(s){ return s.acc>=0.75; }).sort(function(a, b){ return b.acc - a.acc || b.n - a.n; }).slice(0, 3);
+  var weak = sk.filter(function(s){ return s.acc<0.75; }).sort(function(a, b){ return a.acc - b.acc; }).slice(0, 2);
+  var list = function(arr, cls, practice){ return '<ul class="v180-sk '+cls+'">'+arr.map(function(s){ var g = practice ? gameFor(s.tag, s.g) : null;
+    return '<li><b>'+E(s.name)+'</b><span>'+pct(s.f, s.n)+'% first try · '+s.n+' questions</span>'+(g && !forPrint ? '<a href="#world-'+g.id+'-'+Math.min(s.b||curBand(), bn(g))+'">Practice in '+E(g.name)+'</a>' : '')+'</li>'; }).join("")+'</ul>'; };
+  var two = '<div class="v180-two"><div><h4>Doing great at</h4>'+(strong.length ? list(strong, "ok", false) : '<p class="v180-note">Keep playing: strong skills show up after a few rounds.</p>')+'</div>'+
+    '<div><h4>Practice next</h4>'+(weak.length ? list(weak, "try", true) : '<p class="v180-note">Nothing tricky this week. Try a harder level or a new game.</p>')+'</div></div>';
+  var newG = Object.keys(w.played).filter(function(id){ return !pw.played[id]; }).map(byId).filter(Boolean).slice(0, 6);
+  var newHTML = newG.length ? '<p class="v180-new"><b>Played this week:</b> '+newG.map(function(g){ return E(g.name); }).join(", ")+'</p>' : '';
+  var tip = '<p class="v180-tip"><b>Tip for grown-ups:</b> '+(weak.length ? 'ask '+(nm ? E(nm) : "your child")+' to show you '+E(weak[0].name.toLowerCase())+' in a game, and cheer each try. Short daily play works better than one long session.' : 'ten minutes a day keeps the streak going. Ask '+(nm ? E(nm) : "them")+' to teach you a game they like.')+'</p>';
+  return head + tiles + bars + subjHTML + two + newHTML + tip;
+}
+function paintReport(){
+  var who = q("#parentsWho"); if(!who) return;
+  var c = q("#v180rep"); if(!c){ c = mk("div", "acard v180-rep"); c.id = "v180rep"; who.parentNode.insertBefore(c, who.nextSibling); }
+  c.innerHTML = reportHTML(false);
+}
+document.addEventListener("click", function(e){
+  var t = e.target && e.target.closest && e.target.closest("[data-v180print]"); if(!t) return;
+  var box = mk("div", "v180-rep v180-printbox"); box.id = "v180print"; box.innerHTML = '<p class="v180-brand">FirstFoundationkids</p>' + reportHTML(true);
+  document.body.appendChild(box); document.body.classList.add("v180-printing");
+  var done = function(){ document.body.classList.remove("v180-printing"); var b = q("#v180print"); if(b) b.remove(); window.removeEventListener("afterprint", done); };
+  window.addEventListener("afterprint", done);
+  try{ window.print(); }catch(x){}
+  setTimeout(done, 1500);
+});
+
+/* ---------- 4. free vs plan table (plans page) ---------- */
+function paintCompare(){
+  var plans = q("#v-pricing .plans"); if(!plans || q("#v180cmp")) return;
+  var Y = '<span class="y" aria-label="yes">✓</span>', N = '<span class="n" aria-label="no">–</span>';
+  var rows = [
+    ["Level 1 of every game, every age", Y, Y],
+    ["All 30 levels in every age group", N, Y],
+    ["Story books read out loud", "First of each shelf", "All"],
+    ["Color Book pictures", "First one", "All 100"],
+    ["Printable worksheets", "First of each kind", "All"],
+    ["Medals, trophies and certificates", N, Y],
+    ["Weekly learning report for parents", Y, Y],
+    ["Ads or in-game purchases", "None", "None"],
+    ["Child profiles", "1", "1, or 4 with Family"]];
+  var t = mk("div", "v180-cmp"); t.id = "v180cmp";
+  t.innerHTML = '<h2>Free or a plan: what you get</h2><table><thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col">Free</th><th scope="col">With a plan</th></tr></thead><tbody>'+
+    rows.map(function(r){ return '<tr><th scope="row">'+r[0]+'</th><td>'+r[1]+'</td><td class="p">'+r[2]+'</td></tr>'; }).join("")+'</tbody></table>'+
+    '<p class="v180-note">Cancel any time from My account. Prices in US dollars.</p>';
+  plans.parentNode.insertBefore(t, plans.nextSibling);
+}
+
+/* ---------- hooks ---------- */
+if(typeof renderHome==="function"){ var rh180 = renderHome; renderHome = function(){ var r = rh180.apply(this, arguments); try{ paintSetup(); paintMap(); }catch(e){} return r; }; }
+if(typeof renderParents==="function"){ var rp180 = renderParents; renderParents = function(){ var r = rp180.apply(this, arguments); try{ paintReport(); }catch(e){} return r; }; }
+function boot(){ try{ paintCompare(); }catch(e){} try{ paintSetup(); }catch(e){} try{ paintMap(); }catch(e){} }
+var tries = 0, bt = setInterval(function(){ boot(); if(q("#v180map") || ++tries>40) clearInterval(bt); }, 300);
+if(window.ffkLearn && ffkLearn.onEvent) ffkLearn.onEvent(function(){ if(q("#v-parents.on, #v-parents.active") ) try{ paintReport(); }catch(e){} });
+V.prefs = prefs; V.picked = picked; V.report = reportHTML; V.paintSetup = paintSetup;
+})();
+/* v180 end */
 
 })();
 </script>
