@@ -1,7 +1,7 @@
 {
  "name": "FirstFoundationkids",
  "short_name": "FFkids",
- "description": "Learning games for kids ages 2 to 7 with Pip the frog.",
+ "description": "Learning games for kids ages 2 to 10 with Pip the frog: reading, math, science, music and more.",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
