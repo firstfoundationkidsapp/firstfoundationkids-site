@@ -54,3 +54,6 @@ footer ul{list-style:none;padding:0;margin:0}footer li{margin:6px 0}
 .fcols{display:grid;gap:24px;grid-template-columns:2fr 1fr 1fr 1fr}
 footer .logo{color:#fff}.fbottom{font-size:14px;opacity:.8;margin-top:28px}
 @media(max-width:760px){.fcols{grid-template-columns:1fr 1fr}.fcols>div:first-child{grid-column:1/-1}.links{margin-left:0;order:3;width:100%}header.top .btn{margin-left:auto}}
+
+/* v200 SEO link blocks */
+.linkgrid{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 16px}.linkgrid a{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;text-decoration:none;color:var(--ink)}.linkgrid a:hover{background:var(--pond-deep)}.ftopics{margin-top:24px;font-size:14px;line-height:1.9}.ftopics p{margin:.3em 0}.ftopics a{color:inherit}
