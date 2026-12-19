@@ -37,3 +37,5 @@ body.wl-embed .game-window{width:100%;height:100%;border:0;border-radius:0;box-s
   .wl-embed .game-back{padding:9px 12px;font-size:14px}
   .wl-embed .task-icon{width:40px;height:40px}
 }
+
+.wl-embed .action.cert{background:linear-gradient(180deg,#B892FF,#8A5CE6);color:#fff;box-shadow:0 5px 0 #5B3DA8}

@@ -16,6 +16,13 @@
   document.getElementById('finishExit').onclick = back;
   var nx = document.getElementById('nextGame');
   if(nx){ if(P && P.next) nx.onclick = function(){ try{ stopGame(); }catch(e){} P.next(gameOpenID || id); }; else nx.hidden = true; }
+  var cb = document.getElementById('certBtn');
+  if(cb && P && P.cert){ cb.hidden = false; cb.onclick = function(){ try{ P.cert(gameOpenID || id, progress.age); }catch(e){} }; }
   document.addEventListener('keydown', function(e){ if(e.key==='Escape' && document.getElementById('finish').hidden===false) back(); });
+  /* v211: the 7 unicorn games run on the new Unicorn Dreamland engine (unicorn/u2-*.js) */
+  try{ if(window.U2){ var sg0 = startGame, st0 = stopGame;
+    startGame = function(gid){ if(window.U2.games[gid]){ try{ st0(); }catch(e){} try{ gameOpenID = gid; }catch(e){} window.U2.start(gid); return; } window.U2.stop(); sg0(gid); };
+    stopGame = function(){ try{ window.U2.stop(); }catch(e){} st0(); };
+  } }catch(e){}
   if(id) startGame(id);
 })();
