@@ -1,0 +1,39 @@
+/* v210: Wonderland games inside the main site, in the main site's look (Grandstander + Lexend, pastel sky, clay buttons). */
+:root{--display:"Grandstander","Comic Sans MS","Chalkboard SE",system-ui,sans-serif;--body:"Lexend",ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;--ink:#2C2A5A}
+html,body{height:100%;margin:0;background:transparent;overflow:hidden}
+body.wl-embed{font-family:var(--body);color:var(--ink)}
+body.wl-embed #gameOverlay{position:fixed;inset:0;background:transparent;padding:0;backdrop-filter:none;display:block}
+body.wl-embed #gameOverlay[hidden]{display:none}
+body.wl-embed .game-window{width:100%;height:100%;border:0;border-radius:0;box-shadow:none;background:linear-gradient(180deg,#B8E0FF,#E9DDFD)}
+.wl-embed .game-header{gap:10px;padding:10px 14px;min-height:64px;background:rgba(255,255,255,.92);border-bottom:3px solid #EFE6FF}
+.wl-embed .game-name{min-width:0;flex:1 1 auto}
+.wl-embed .game-header strong{font:900 clamp(17px,2.2vw,23px)/1.1 var(--display);color:#3B2C7A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wl-embed .game-header small{font:600 13px/1.3 var(--body);color:#6A6390}
+.wl-embed .game-back{background:linear-gradient(180deg,#A27BFF,#7A4FD0);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:800 15px/1 var(--display);box-shadow:0 4px 0 #5B3DA8;white-space:nowrap}
+.wl-embed .icon-btn,.wl-embed .small-btn{background:#fff;border:2px solid #E6DCFF;border-radius:14px;padding:8px 11px;font:800 15px/1 var(--display);color:#4B3A8C;box-shadow:0 3px 0 #E0D4FF}
+.wl-embed .game-score{margin-left:0;background:linear-gradient(180deg,#FFE680,#FFC83A);color:#6B4A00;border-radius:999px;padding:9px 14px;font:900 16px/1 var(--display);box-shadow:0 3px 0 #D9A21A}
+.wl-embed .stage{background:#B8E0FF}
+.wl-embed .task{border-radius:22px;border:3px solid #fff;background:rgba(255,255,255,.96);box-shadow:0 5px 0 rgba(122,79,208,.18),0 10px 26px rgba(60,40,120,.22);padding:9px 12px 9px 9px}
+.wl-embed .task-icon{width:52px;height:52px;flex:none;border-radius:50%;background:#DFF5D8 url(/icon-192.png) center/cover;box-shadow:0 0 0 3px #fff,0 3px 0 3px #B5E3A8}
+.wl-embed .task b{font:900 clamp(17px,2.3vw,24px)/1.12 var(--display);color:#3B2C7A}
+.wl-embed .task small{font:600 13.5px/1.35 var(--body);color:#5F5A86}
+.wl-embed .task button{background:#F1ECFF;border-radius:14px;font-size:18px}
+.wl-embed .toast{background:linear-gradient(180deg,#A27BFF,#7A4FD0);font:900 19px/1.2 var(--display);box-shadow:0 4px 0 #5B3DA8;top:96px}
+.wl-embed .control{font:800 16px/1.1 var(--display);color:#3B2C7A;border-radius:18px;box-shadow:0 4px 0 #C9B8F2;border:2px solid #fff}
+.wl-embed .control.selected{outline:4px solid #FFC83A}
+.wl-embed .game-footer{background:rgba(255,255,255,.92);font:600 14px/1.3 var(--body);color:#5F5A86;min-height:52px;padding:8px 14px;border-top:3px solid #EFE6FF}
+.wl-embed .loading{background:linear-gradient(180deg,#B8E0FF,#E9DDFD);font:900 22px/1.2 var(--display);color:#5B3DA8}
+.wl-embed .finish{background:rgba(59,44,122,.45)}
+.wl-embed .finish-card{border-radius:32px;border:4px solid #fff;background:linear-gradient(180deg,#FFFFFF,#F6F1FF);box-shadow:0 12px 0 rgba(91,61,168,.25);padding:26px 26px 20px}
+.wl-embed .finish-card h2{font:900 36px/1.05 var(--display);color:#7A4FD0}
+.wl-embed .finish-card p{font:600 16px/1.4 var(--body);color:#5F5A86}
+.wl-embed .action{font:900 18px/1 var(--display);border-radius:999px;padding:14px 20px;border:0}
+.wl-embed .action.gold{background:linear-gradient(180deg,#FF9A5C,#F27636);color:#fff;box-shadow:0 5px 0 #D65B25}
+.wl-embed .action.green{background:linear-gradient(180deg,#7BD86E,#3FAE4C);color:#fff;box-shadow:0 5px 0 #2F8A3C}
+.wl-embed .action.blue{background:#fff;color:#4B3A8C;box-shadow:0 5px 0 #DCCFFF;border:2px solid #E6DCFF}
+@media(max-width:620px){
+  .wl-embed .game-header{flex-wrap:wrap;gap:8px;padding:8px 10px}
+  .wl-embed .game-name{order:5;flex-basis:100%}
+  .wl-embed .game-back{padding:9px 12px;font-size:14px}
+  .wl-embed .task-icon{width:40px;height:40px}
+}

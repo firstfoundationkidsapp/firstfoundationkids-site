@@ -6,9 +6,9 @@ const magicA=()=>progress.age==='2-3'?0:progress.age==='6-8'?2:1;
 function magicScene(kind,preview=false){
  const F=FFK3D,night=kind==='u-treasure',sky=night?0x473e91:kind==='u-bridge'?0x8dd7ff:kind==='u-potion'?0xc3adf4:0xd6bbff;
  const scene=new T.Scene();scene.background=new T.Color(sky);scene.fog=new T.Fog(sky,30,65);let camera=new T.PerspectiveCamera(43,1,.1,120);camera.position.set(0,11.8,18.6);camera.lookAt(0,1.1,0);
- scene.add(new T.HemisphereLight(0xfff8ee,0xa0a2f5,1.65));let sun=new T.DirectionalLight(0xfff1dc,2.4);sun.position.set(-8,15,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-13;sun.shadow.camera.right=13;sun.shadow.camera.top=13;sun.shadow.camera.bottom=-13;sun.shadow.bias=-.0005;scene.add(sun);
- let fill=new T.DirectionalLight(0xffd5f0,.75);fill.position.set(6,6,-7);scene.add(fill);
- let ground=F.island(scene,0,-.1,0,10,night?0x9588c8:kind==='u-potion'?0xc2c2ee:kind==='u-style'?0xffcfe7:kind==='u-bridge'?0x98d9df:0x9ae38d,night?0x6c62a5:0xb992d2);
+ scene.add(new T.HemisphereLight(0xfff8ee,0x8a7fd0,1.25));let sun=new T.DirectionalLight(0xfff1dc,2.0);sun.position.set(-8,15,9);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-13;sun.shadow.camera.right=13;sun.shadow.camera.top=13;sun.shadow.camera.bottom=-13;sun.shadow.bias=-.0005;scene.add(sun);
+ let fill=new T.DirectionalLight(0xffd5f0,.5);fill.position.set(6,6,-7);scene.add(fill);
+ let ground=F.island(scene,0,-.1,0,10,night?0x7f6fc4:kind==='u-potion'?0xa99be8:kind==='u-style'?0xf8a9cf:kind==='u-bridge'?0x6cccd6:0x78d462,night?0x6c62a5:0xb992d2);
  let props=[];for(let i=0;i<12;i++){let angle=Math.PI+i/11*Math.PI;let x=Math.cos(angle)*8.7,z=Math.sin(angle)*8.7;F.tree(scene,x,z,.8+(i%3)*.19,night?0x8274b9:[0xd993d8,0x8ad5a0,0x79d2c5,0xb0a0ea][i%4])}
  for(let i=0;i<25;i++){let a=i*2.399,r=7.8+(i%4)*.38;F.bloom(scene,Math.cos(a)*r,Math.sin(a)*r,magicPalette[i%6][1],.6+(i%3)*.16)}
  for(let i=0;i<8;i++){let x=(i-3.5)*4.6,z=-14-i%2*4;let c=F.cloud(scene,x,4+(i%3)*1.15,z,1.25);props.push({o:c,base:c.position.x,phase:i})}

@@ -7979,6 +7979,111 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
 }
 /* v181 css end */
 </style>
+<style id="v210css">
+/* v210 start */
+/* v210 (2026-12-19): Wonderland 3D lives inside the main site (#wonder), a "Pick a friend" row and hero friends on home. */
+.v210-img{width:100%;height:100%;object-fit:cover;display:block}
+.gcard .art .v210-img{border-radius:inherit}
+
+/* ---------- hero friends (inside the v118b stage, next to Pip) ---------- */
+.v210-cast{position:absolute;inset:0;z-index:3;pointer-events:none}
+.v210-cast a{position:absolute;pointer-events:auto;display:block;text-decoration:none;transition:transform .25s cubic-bezier(.3,1.6,.5,1);filter:drop-shadow(0 10px 10px rgba(80,60,140,.25))}
+.v210-cast a:hover,.v210-cast a:focus-visible{transform:translateY(-6px) scale(1.04)}
+.v210-cast img{display:block;width:100%;height:auto}
+.v210-cast .pr{left:2%;bottom:12%;width:15%}
+.v210-cast .un{right:0;bottom:12%;width:25%}
+.v210-cast .kt{left:30%;bottom:0;width:30%;animation:v210drive 9s ease-in-out infinite}
+.v210-cast .tag{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);white-space:nowrap;background:#fff;border-radius:999px;padding:3px 10px;font:800 12.5px/1.2 var(--display);color:#3B2C7A;box-shadow:0 3px 0 rgba(122,79,208,.18)}
+@keyframes v210drive{0%,100%{transform:translateX(0)}45%{transform:translateX(30%)}55%{transform:translateX(30%)}}
+@media (max-width:980px){.v210-cast .pr{width:12%;bottom:6%}.v210-cast .un{width:20%;bottom:6%}.v210-cast .kt{display:none}}
+@media (max-width:520px){.v210-cast .tag{display:none}}
+@media (prefers-reduced-motion:reduce){.v210-cast .kt{animation:none}}
+
+/* ---------- home: pick a friend ---------- */
+.v210-fr{margin:18px 0 0;padding:20px 20px 18px;border-radius:30px;background:linear-gradient(180deg,#FFFFFF,#F6F1FF);box-shadow:var(--clay)}
+.v210-h{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 4px 14px}
+.v210-h h2{margin:0;font:900 clamp(24px,2.6vw,32px)/1.1 var(--display);color:#3B2C7A}
+.v210-h p{margin:4px 0 0;font:600 15px/1.4 var(--body);color:var(--ink-soft)}
+.v210-b{display:inline-block;background:#FFD43B;color:#6B4A00;border-radius:999px;padding:3px 11px;font:800 12px/1.3 var(--display);letter-spacing:.3px;margin-bottom:6px}
+.v210-frs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.v210-f{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;border:0;border-radius:26px;padding:12px 10px 14px;background:var(--fb);cursor:pointer;font:inherit;color:inherit;text-align:center;box-shadow:0 6px 0 var(--fs),0 16px 22px -14px rgba(60,40,120,.45);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.v210-f:hover{transform:translateY(-4px)}
+.v210-f[aria-expanded="true"]{outline:4px solid var(--fc);outline-offset:3px}
+.v210-f .pics{position:relative;width:100%;height:170px;display:flex;align-items:flex-end;justify-content:center}
+.v210-f .pics img{height:100%;width:auto;max-width:60%;object-fit:contain;object-position:bottom;filter:drop-shadow(0 8px 8px rgba(60,40,120,.22))}
+.v210-f .pics img:first-child:not(:last-child){max-width:40%;height:84%}
+.v210-f .pics img+img{margin-left:-6%;height:92%;position:relative;z-index:1}
+.v210-f .pics img+img+img{margin-left:-6%;height:80%;max-width:36%;z-index:0}
+.v210-f b{font:900 19px/1.15 var(--display);color:var(--fc)}
+.v210-f small{font:600 13px/1.3 var(--body);color:#4A4A6A}
+.v210-f .go{margin-top:4px;background:#fff;color:var(--fc);border-radius:999px;padding:6px 14px;font:800 14px/1 var(--display);box-shadow:0 3px 0 var(--fs)}
+.v210-pan{margin:16px 0 0}
+.v210-pan[hidden]{display:none}
+.v210-pan h3{margin:0 4px 10px;font:900 21px/1.2 var(--display);color:#3B2C7A}
+.v210-gs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.v210-g{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:#fff;text-decoration:none;color:var(--ink);box-shadow:var(--clay-sm);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.v210-g:hover{transform:translateY(-3px)}
+.v210-g .a{aspect-ratio:1.45;display:block;overflow:hidden;background:var(--gb,#EEF3FF)}
+.v210-g .a svg,.v210-g .a img{width:100%;height:100%;display:block;object-fit:cover}
+.v210-g b{display:block;padding:8px 10px 10px;font:800 14.5px/1.2 var(--display)}
+@media (max-width:860px){.v210-frs{grid-template-columns:repeat(2,minmax(0,1fr))}.v210-f .pics{height:130px}}
+
+/* ---------- home: Wonderland worlds ---------- */
+.v210-wl{margin:18px 0 0;padding:20px;border-radius:30px;background:linear-gradient(160deg,#DFF2FF 0%,#EBDDFF 55%,#FFE3F2 100%);box-shadow:var(--clay);position:relative;overflow:hidden}
+.v210-wl .luna{position:absolute;right:18px;top:8px;height:120px;filter:drop-shadow(0 8px 8px rgba(80,60,140,.25))}
+.v210-ws{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.v210-w{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;background:var(--wc);box-shadow:0 5px 0 var(--wd),0 14px 20px -12px rgba(40,30,90,.4);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.v210-w:hover{transform:translateY(-4px)}
+.v210-w .a{aspect-ratio:1.5;overflow:hidden}
+.v210-w .a img{width:100%;height:100%;object-fit:cover;display:block}
+.v210-w b{display:flex;align-items:center;gap:6px;padding:9px 10px 2px;color:#fff;font:900 16px/1.15 var(--display);text-shadow:0 2px 0 rgba(0,0,0,.15)}
+.v210-w small{padding:0 10px 10px;color:#fff;font:700 12.5px/1.2 var(--body);opacity:.95}
+@media (max-width:980px){.v210-ws{grid-template-columns:repeat(3,minmax(0,1fr))}.v210-wl .luna{height:90px}}
+@media (max-width:560px){.v210-ws{grid-template-columns:repeat(2,minmax(0,1fr))}.v210-wl .luna{display:none}}
+
+/* ---------- the Wonderland screen (#wonder) ---------- */
+.v210 .wrap{padding-top:6px}
+.v210-top{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;border-radius:32px;padding:26px 30px;overflow:hidden;
+  background:radial-gradient(40% 60% at 85% 40%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%),linear-gradient(180deg,#B8E0FF 0%,#D3D8FF 45%,#F3DCFB 100%);box-shadow:0 8px 0 rgba(140,91,214,.13),0 26px 40px -20px rgba(80,60,140,.38)}
+.v210-top h1{margin:6px 0 6px;font:900 clamp(34px,4vw,54px)/1.04 var(--display);color:#7A4FD0;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 5px 0 rgba(110,70,190,.22))}
+.v210-top p{margin:0;max-width:34em;font:600 clamp(15px,1.3vw,18px)/1.45 var(--body);color:#2C3A66}
+.v210-top .pics{display:flex;align-items:flex-end;gap:4px}
+.v210-top .pics img{height:170px;width:auto;filter:drop-shadow(0 10px 10px rgba(80,60,140,.25))}
+.v210-top .pics img+img{height:110px}
+.v210-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0 0;padding:12px 16px;background:#fff;border-radius:24px;box-shadow:var(--clay-sm)}
+.v210-bar b{font:800 17px/1.2 var(--display);color:#3B2C7A;margin-right:4px}
+.v210-chip{border:0;cursor:pointer;border-radius:999px;padding:9px 16px;font:800 15px/1 var(--display);background:#F1ECFF;color:#4B3A8C;box-shadow:0 3px 0 rgba(122,79,208,.18)}
+.v210-chip[aria-pressed="true"]{background:linear-gradient(180deg,#A27BFF,#7A4FD0);color:#fff;box-shadow:0 3px 0 #5B3DA8}
+.v210-chip.w[aria-pressed="true"]{background:var(--wc);box-shadow:0 3px 0 var(--wd)}
+.v210-sep{flex:1 1 20px}
+.v210-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;margin:16px 0 0}
+.v210-c{display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:#fff;box-shadow:var(--clay);border:0;padding:0;text-align:left;cursor:pointer;font:inherit;color:var(--ink);transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.v210-c:hover{transform:translateY(-4px)}
+.v210-c .a{position:relative;aspect-ratio:1.55;overflow:hidden;background:var(--wc)}
+.v210-c .a img{width:100%;height:100%;object-fit:cover;display:block}
+.v210-c .wt{position:absolute;left:10px;top:10px;background:rgba(255,255,255,.92);border-radius:999px;padding:4px 10px;font:800 12px/1.2 var(--display);color:var(--wd)}
+.v210-c .fr{position:absolute;right:10px;top:10px;background:#FFD43B;color:#6B4A00;border-radius:999px;padding:4px 10px;font:800 12px/1.2 var(--display)}
+.v210-c .lk{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.95);display:grid;place-items:center;font-size:17px;box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.v210-c .tx{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
+.v210-c .tx b{font:900 19px/1.15 var(--display);color:#2C2A5A}
+.v210-c .tx small{font:600 13.5px/1.4 var(--body);color:var(--ink-soft)}
+.v210-c .tx .ty{font:800 12px/1.2 var(--display);color:var(--wd);text-transform:uppercase;letter-spacing:.5px}
+.v210-c .tx .st{margin-top:auto;padding-top:6px;font:800 13px/1.2 var(--display);color:#C98A12}
+.v210-c .pl{margin:0 14px 14px;text-align:center;border-radius:999px;padding:11px 0;font:900 16px/1 var(--display);color:#fff;background:linear-gradient(180deg,#FF9A5C,#F27636);box-shadow:0 4px 0 #D65B25}
+.v210-c.lock .pl{background:linear-gradient(180deg,#B9A6F5,#8F74E0);box-shadow:0 4px 0 #6B52BE}
+.v210-note{margin:14px 4px 30px;font:600 14px/1.45 var(--body);color:var(--ink-soft)}
+.v210-play{margin:4px 0 24px}
+.v210-play[hidden]{display:none}
+.v210-frame{display:block;width:100%;height:min(calc(100vh - 110px),820px);min-height:440px;border:0;border-radius:28px;background:#EAF6FF;box-shadow:0 8px 0 rgba(140,91,214,.14),0 26px 40px -20px rgba(80,60,140,.38)}
+@media (max-width:760px){
+  .v210-top{grid-template-columns:1fr;padding:20px}
+  .v210-top .pics{justify-content:center}
+  .v210-top .pics img{height:120px}.v210-top .pics img+img{height:80px}
+  .v210-frame{height:calc(100svh - 200px);min-height:400px;border-radius:18px}
+  .v210-play{margin:0 -8px 16px}
+}
+/* v210 end */
+</style>
 </head>
 <body>
 <noscript><p style="padding:16px;font-size:18px">FirstFoundationkids is a set of learning games for children ages 2 to 8 (preschool to Grade 4) and needs JavaScript to play. Read our <a href="/blog/">parent guides</a>, see <a href="/learning-games/">all learning games</a>, <a href="/plans/">plans</a> and <a href="/faq/">questions</a>.</p></noscript>
@@ -8339,17 +8444,6 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
         <a class="ef-tile t-path" href="#path" style="--i:7" data-hsay="Follow Pip's path!"><span class="art" aria-hidden="true"><svg viewBox="0 0 160 100"><rect width="160" height="100" fill="#C9F1EA"/><path d="M8 88C40 88 34 58 66 58S100 30 150 24" stroke="#fff" stroke-width="12" fill="none" stroke-linecap="round"/><path class="draw" d="M8 88C40 88 34 58 66 58S100 30 150 24" stroke="#FFC83A" stroke-width="4" fill="none" stroke-linecap="round" stroke-dasharray="6 8"/><circle cx="30" cy="84" r="7" fill="#4DB35A"/><circle cx="66" cy="58" r="7" fill="#4DB35A"/><circle cx="104" cy="38" r="7" fill="#FF7F3F"/><circle cx="146" cy="24" r="7" fill="#E5E5E5"/><g class="spin"><path d="M146 6l3 6 6.5 1-4.7 4.5 1.1 6.5-5.9-3.1-5.9 3.1 1.1-6.5-4.7-4.5 6.5-1z" fill="#FFC83A" transform="translate(0 -2)"/></g><g class="hop"><use href="#pip" x="86" y="16" width="34" height="28"/></g></svg></span><b>Pip's Path</b><small>One step at a time</small></a>
       </div>
     </section>
-
-
-    <!-- FFK-WONDERLAND-SHORTCUT:BEGIN -->
-    <section aria-label="New 3D learning adventures" style="margin:16px 0">
-      <a href="/wonderland/frontpage.html" style="display:flex;align-items:center;gap:16px;padding:15px 20px;border:2px solid #ded2ff;border-radius:20px;background:linear-gradient(115deg,#f8edff,#e6f7ff);color:#30224e;text-decoration:none;box-shadow:0 4px 0 #e8defb">
-        <img src="/wonderland/assets/wonderland.png" alt="" width="84" height="68" loading="lazy" style="flex:none;object-fit:cover;object-position:65% center;border-radius:13px">
-        <span style="min-width:0;flex:1"><strong style="display:block;font-size:1.15em">Wonderland 3D</strong><small style="display:block;margin-top:4px">16 new adventures, including Unicorn Dreamland</small></span>
-        <span aria-hidden="true" style="font-size:1.5em">➜</span>
-      </a>
-    </section>
-    <!-- FFK-WONDERLAND-SHORTCUT:END -->
     <!-- v51: pick your age or grade -->
     <section class="ef ef-ages" aria-labelledby="efAgeTitle">
       <h2 id="efAgeTitle">How old are you? Pick your age or grade</h2>
@@ -26688,6 +26782,248 @@ window.addEventListener("hashchange", function(){ if(/#(world|play)-(farmyard)/.
 window.__v130 = {G:function(){ return G; }, FA:FA, GOOD:GOOD, CROP:CROP, plan:plan, model:model, FACT:FACT};
 })();
 /* v130 end */
+/* v210 start */
+/* v210 (2026-12-19, owner: "main site and other games should not be two different things"): Wonderland 3D is part of the main site.
+   - #wonder screen with the 5 worlds and 16 3D games, in the main site's look; a game plays in /wonderland/play.html inside the page.
+   - The 16 games are in GAMES (ids wl...), so they show in Games, search and Picked for you; #world-wl... and #play-wl... open them.
+   - The first game of each world is free, the rest need a plan (same paywall). Finishing a game saves stars (S.v210, S.stars) and ffkLearn.
+   - Home: friends next to Pip in the first screen, a "Pick a friend" row (princesses, Luna, Pip's race car, animal friends) and a Wonderland worlds row.
+   Test hooks: window.__v210 {play, back, done, say, worlds, games}. */
+(function(){
+if(typeof GAMES==="undefined") return;
+function q1(s, r){ return (r||document).querySelector(s); }
+function mkEl(tag, cls, html){ var e = document.createElement(tag); if(cls) e.className = cls; if(html!=null) e.innerHTML = html; return e; }
+function talk(t){ try{ say(t); }catch(e){} }
+
+var WORLDS = [
+  {id:"unicorn", n:"Unicorn Dreamland", e:"🦄", c:"#E86DB7", d:"#A83D93", about:"Fly with Luna, build rainbow bridges, mix potions and design a dream castle."},
+  {id:"numbers", n:"Number Kingdom", e:"⭐", c:"#16A0EE", d:"#0068BD", about:"Count stars in the castle garden and build towers from 3D shapes."},
+  {id:"reading", n:"Reading Forest", e:"📚", c:"#3DBE3F", d:"#219130", about:"Catch letter butterflies and find sounds in the treehouse."},
+  {id:"science", n:"Science Planet", e:"🚀", c:"#9A55EE", d:"#6E2ABE", about:"Fuel a rocket, clean the ocean and dig up dinosaur fossils."},
+  {id:"creative", n:"Creative Corner", e:"🎨", c:"#FF9D1F", d:"#D56506", about:"Paint a rainbow garden and play melodies on glowing stones."}
+];
+/* [id, name, world, type, about, area, tag] — the first game of each world is the free one */
+var WG = [
+  ["u-flight", "Luna's Rainbow Flight", "unicorn", "Counting", "Guide Luna through a sparkling meadow and collect rainbow stars.", "Numbers", "math.counting"],
+  ["u-bridge", "Rainbow Bridge Builder", "unicorn", "Patterns", "Fill in the missing colours to build a magic rainbow bridge.", "Logic", "logic.patterns"],
+  ["u-potion", "Sparkle Potion Lab", "unicorn", "Sequencing", "Follow colourful recipes in the right order and mix bubbling potions.", "Logic", "logic.sequence"],
+  ["u-style", "Unicorn Style Studio", "unicorn", "Colours", "Choose Luna's mane, tail, blanket and crown colours in 3D.", "Art", "art.colors"],
+  ["u-care", "Luna's Care Cottage", "unicorn", "Kindness", "Feed, brush, wash and tuck your unicorn in with kindness.", "Feelings", "life.care"],
+  ["u-treasure", "Crystal Treasure Trail", "unicorn", "Number order", "Open the numbered treasure chests in order in a twilight crystal garden.", "Numbers", "math.order"],
+  ["u-castle", "Dream Castle Designer", "unicorn", "Building", "Place fountains, flower beds, rainbow arches and lanterns in your own castle garden.", "Building", "art.build"],
+  ["stars", "Castle Star Quest", "numbers", "Counting", "Walk Pip through the castle garden and collect the glowing stars.", "Numbers", "math.counting"],
+  ["shapes", "Shape Castle Builder", "numbers", "Shapes", "Pick the right 3D blocks and build a tall castle tower.", "Math", "math.shapes"],
+  ["letters", "Butterfly Letter Safari", "reading", "Letters", "Catch the butterflies that carry the matching letters.", "Reading", "read.letters"],
+  ["words", "Word Treehouse", "reading", "Phonics", "Find the letter or missing sound to open the treehouse treasure.", "Reading", "read.phonics"],
+  ["space", "Rocket Fuel Mission", "science", "Math in space", "Solve number puzzles to fuel the rocket and blast off.", "Math", "math.add"],
+  ["ocean", "Ocean Rescue", "science", "Nature", "Pick up the litter and keep the fish and coral safe.", "Science", "science.nature"],
+  ["dino", "Dinosaur Fossil Dig", "science", "Memory", "Dig up fossil tiles and find the matching pairs.", "Logic", "logic.memory"],
+  ["paint", "Rainbow Garden", "creative", "Colours", "Pick a colour and paint the flowers in a blooming 3D garden.", "Art", "art.colors"],
+  ["music", "Melody Meadow", "creative", "Music", "Watch, listen and repeat the tune on glowing stepping stones.", "Music", "music.patterns"]
+].map(function(a){ return {id:a[0], n:a[1], w:a[2], t:a[3], d:a[4], area:a[5], tag:a[6], gid:"wl"+a[0].replace(/-/g, "")}; });
+function W(id){ for(var i=0;i<WORLDS.length;i++) if(WORLDS[i].id===id) return WORLDS[i]; return WORLDS[0]; }
+function byId(id){ for(var i=0;i<WG.length;i++) if(WG[i].id===id || WG[i].gid===id) return WG[i]; return null; }
+function isFree(g){ for(var i=0;i<WG.length;i++) if(WG[i].w===g.w) return WG[i]===g; return false; }
+function paid(){ try{ return typeof unlocked==="function" && !!unlocked(); }catch(e){ return false; } }
+function canPlay(g){ return isFree(g) || paid(); }
+function thumb(g){ return "/wonderland/thumbs/"+g.id+".webp"; }
+function st(){ try{ if(!S.v210 || typeof S.v210!=="object") S.v210 = {}; if(!S.v210.done || typeof S.v210.done!=="object") S.v210.done = {}; return S.v210; }catch(e){ return {done:{}}; } }
+function persist(){ try{ save(); }catch(e){} }
+function bandNow(){ var b = 2; try{ b = S.band || 2; }catch(e){} return b; }
+function ageNow(){ var v = st(); if(v.age==="2-3" || v.age==="4-5" || v.age==="6-8") return v.age; var b = bandNow(); return b<=1 ? "2-3" : b===2 ? "4-5" : "6-8"; }
+function bandOfAge(a){ return a==="2-3" ? 1 : a==="4-5" ? 2 : 3; }
+
+/* ---------- the 16 games join the site's game list ---------- */
+WG.forEach(function(g){
+  var w = W(g.w);
+  GAMES.push({id:g.gid, name:g.n, skill:g.t+" in 3D", area:g.area, age:"2–8", bg:w.c, color:w.d, tag:g.tag, wl:1,
+    about:g.d+" A Wonderland 3D game in "+w.n+".", art:'<img class="v210-img" src="'+thumb(g)+'" alt="" loading="lazy" decoding="async">'});
+  try{ if(typeof AGE_TXT!=="undefined") AGE_TXT[g.gid] = ["Big, simple targets and gentle help", "More to find and a little more thinking", "Harder rounds and more steps"]; }catch(e){}
+});
+/* game cards: Wonderland games have no 30 levels, so they get their own card */
+try{
+  var card0 = cardHTML;
+  cardHTML = function(g){
+    if(!g || !g.wl) return card0.apply(this, arguments);
+    var x = byId(g.gid || g.id) || byId(g.id), w = W(x.w), n = st().done[x.id] || 0, href = "#world-"+g.id+"-"+bandNow();
+    return '<div class="gcard"><a class="art" href="'+href+'" style="background:'+w.c+'" tabindex="-1" aria-hidden="true">'+g.art+'</a><div class="info"><h3><a href="'+href+'">'+g.name+'</a></h3><p>'+x.d+'</p>'+
+      (n ? '<span class="best">Finished '+n+' time'+(n===1?'':'s')+' ⭐</span>' : '')+
+      '<div class="tags"><span class="tag">'+w.e+' '+w.n+'</span><span class="tag">3D · ages 2 to 8</span>'+(isFree(x) ? '<span class="tag">Free</span>' : '')+'</div></div></div>';
+  };
+}catch(e){}
+
+/* ---------- the Wonderland screen ---------- */
+var VIEW = null, FILTER = "all", PEND = null, NOW = null;
+function ensureView(){
+  VIEW = document.getElementById("v-wonder"); if(VIEW) return VIEW;
+  var home = document.getElementById("v-home"); if(!home) return null;
+  VIEW = mkEl("div", "view v210", '<div class="wrap"><div class="v210-list"></div><div class="v210-play" hidden></div></div>');
+  VIEW.id = "v-wonder"; home.parentNode.appendChild(VIEW);
+  VIEW.addEventListener("click", onClick);
+  return VIEW;
+}
+function cardFor(g){
+  var w = W(g.w), ok = canPlay(g), n = st().done[g.id] || 0;
+  return '<button type="button" class="v210-c'+(ok ? '' : ' lock')+'" data-wplay="'+g.id+'" style="--wc:'+w.c+';--wd:'+w.d+'">'+
+    '<span class="a"><img src="'+thumb(g)+'" alt="" loading="lazy" decoding="async"><span class="wt">'+w.e+' '+w.n+'</span>'+(isFree(g) ? '<span class="fr">Free</span>' : ok ? '' : '<span class="lk" aria-label="Needs a plan">🔒</span>')+'</span>'+
+    '<span class="tx"><span class="ty">'+g.t+'</span><b>'+g.n+'</b><small>'+g.d+'</small>'+(n ? '<span class="st">⭐⭐⭐ Finished '+n+' time'+(n===1?'':'s')+'</span>' : '')+'</span>'+
+    '<span class="pl">'+(ok ? '▶ Play in 3D' : '🔒 Ask a grown-up')+'</span></button>';
+}
+function showList(){
+  if(!ensureView()) return;
+  stopPlay();
+  var age = ageNow(), list = WG.filter(function(g){ return FILTER==="all" || g.w===FILTER; });
+  var h = '<section class="v210-top"><div><span class="v210-b">New · Real 3D</span><h1>Wonderland 3D</h1><p>Five magic worlds and 16 adventures with Luna the unicorn and Pip. Count stars, catch letter butterflies, fuel a rocket and design a dream castle. The first game in every world is free.</p></div>'+
+    '<div class="pics" aria-hidden="true"><img src="/assets/friends/luna.webp" alt=""><img src="/assets/friends/kart.webp" alt=""></div></section>'+
+    '<div class="v210-bar" role="group" aria-label="Age"><b>How old?</b>'+["2-3", "4-5", "6-8"].map(function(a){ return '<button type="button" class="v210-chip" data-wage="'+a+'" aria-pressed="'+(a===age)+'">Ages '+a.replace("-", " to ")+'</button>'; }).join("")+
+    '<span class="v210-sep"></span></div>'+
+    '<div class="v210-bar" role="group" aria-label="Worlds"><b>Worlds</b><button type="button" class="v210-chip" data-wworld="all" aria-pressed="'+(FILTER==="all")+'">All 16 games</button>'+
+    WORLDS.map(function(w){ return '<button type="button" class="v210-chip w" data-wworld="'+w.id+'" style="--wc:'+w.c+';--wd:'+w.d+'" aria-pressed="'+(FILTER===w.id)+'">'+w.e+' '+w.n+'</button>'; }).join("")+'</div>'+
+    '<div class="v210-grid">'+list.map(cardFor).join("")+'</div>'+
+    '<p class="v210-note">'+(paid() ? 'Your plan opens every Wonderland game. ' : 'The first game in each world is free. A plan opens all 16 Wonderland games and every game on the site. ')+
+    'Wonderland games need a tablet or computer that can show 3D.</p>';
+  q1(".v210-list", VIEW).innerHTML = h; q1(".v210-list", VIEW).hidden = false;
+}
+function lockPop(g){
+  var t = document.getElementById("pwTitle"), p = document.getElementById("pwText");
+  if(t) t.textContent = g.n+" needs a grown-up";
+  if(p) p.textContent = "The first game in every Wonderland world is free. Ask a grown-up to pick a plan to open all 16 Wonderland 3D games, plus every level of every game on the site.";
+  try{ showModal("paywall"); }catch(e){} talk("Ask a grown-up to unlock this one!");
+}
+function soundOn(){ try{ if(typeof muted!=="undefined" && muted) return false; if(typeof voiceOn!=="undefined" && !voiceOn) return false; }catch(e){} return true; }
+function play(id){
+  var g = byId(id); if(!g || !ensureView()) return;
+  if(!canPlay(g)){ showList(); lockPop(g); return; }
+  NOW = g;
+  var list = q1(".v210-list", VIEW), box = q1(".v210-play", VIEW);
+  list.hidden = true; box.hidden = false;
+  box.innerHTML = '<iframe class="v210-frame" title="'+g.n+' (3D game)" allow="autoplay; fullscreen" src="/wonderland/play.html?g='+encodeURIComponent(g.id)+'&age='+ageNow()+'&snd='+(soundOn() ? 1 : 0)+'"></iframe>';
+  try{ var f = q1("iframe", box); setTimeout(function(){ try{ f.focus(); }catch(e){} }, 400); }catch(e){}
+  try{ window.scrollTo({top:0, behavior:"instant"}); }catch(e){ window.scrollTo(0, 0); }
+}
+function stopPlay(){
+  NOW = null; if(!VIEW) return; var box = q1(".v210-play", VIEW); if(!box) return;
+  var f = q1("iframe", box); if(f){ try{ f.src = "about:blank"; }catch(e){} }
+  box.innerHTML = ""; box.hidden = true;
+}
+function back(){ showList(); try{ window.scrollTo({top:0, behavior:"instant"}); }catch(e){ window.scrollTo(0, 0); } }
+function next(id){ var i = WG.indexOf(byId(id)); for(var k=1;k<=WG.length;k++){ var n = WG[(i+k)%WG.length]; if(canPlay(n)) return n; } return null; }
+function done(id, age){
+  var g = byId(id); if(!g) return;
+  var v = st(); v.done[g.id] = (v.done[g.id]||0) + 1;
+  try{ S.stars[g.gid] = 5; }catch(e){}
+  persist();
+  try{ if(window.ffkLearn && ffkLearn.log) ffkLearn.log({k:"game", g:g.gid, b:bandOfAge(age || ageNow()), l:1, r:0, sk:g.t, ar:g.area, tg:g.tag, st:5, n:5, ok:1}); }catch(e){}
+}
+function onClick(e){
+  var a = e.target.closest("[data-wage]"); if(a){ st().age = a.getAttribute("data-wage"); persist(); showList(); return; }
+  var w = e.target.closest("[data-wworld]"); if(w){ FILTER = w.getAttribute("data-wworld"); showList(); return; }
+  var p = e.target.closest("[data-wplay]"); if(p){ play(p.getAttribute("data-wplay")); }
+}
+
+/* ---------- in the site's router ---------- */
+try{ if(TIME_VIEWS.indexOf("wonder")<0) TIME_VIEWS.push("wonder"); }catch(e){}
+try{ NAV_OF.wonder = "wonder"; }catch(e){}
+try{ VIEW_TITLES.wonder = "Wonderland 3D: unicorn, castle, space and garden learning games for kids"; }catch(e){}
+ensureView();
+var route210 = route;
+route = function(){
+  var h = (location.hash||"").replace("#", ""), m = /^(?:world|play)-wl([a-z]+)/.exec(h);
+  if(m){ var g = byId("wl"+m[1]); if(g) PEND = g.id; location.replace("#wonder"); return; }
+  var r = route210.apply(this, arguments);
+  if(curView==="wonder"){
+    try{ if(overLimit()) return r; }catch(e){}
+    showList(); if(PEND){ var p = PEND; PEND = null; play(p); }
+  } else stopPlay();
+  return r;
+};
+/* a Wonderland link in the top menu, right after Games */
+function navLink(){ var nav = q1("nav.links"); if(!nav || q1('[data-nav="wonder"]', nav)) return; var g = q1('[data-nav="lessons"]', nav); var a = mkEl("a", "", "Wonderland"); a.href = "#wonder"; a.setAttribute("data-nav", "wonder"); if(g && g.nextSibling) nav.insertBefore(a, g.nextSibling); else nav.appendChild(a); }
+navLink();
+
+/* ---------- home: friends in the first screen, "Pick a friend" and the Wonderland worlds ---------- */
+var FRIENDS = [
+  {id:"princess", n:"Princesses", who:"Marina, Stella and Amara", pics:["/assets/friends/marina.webp", "/assets/friends/stella.webp", "/assets/friends/amara.webp"], b:"linear-gradient(180deg,#FFE6F3,#F9C9E3)", c:"#B8327F", s:"#E59AC4",
+    games:["glammakeup", "glamhair", "glamgown", "glamrunway", "t3dress", "t3tea", "snowmagic", "iceskate"]},
+  {id:"unicorn", n:"Luna the unicorn", who:"Unicorn Dreamland in 3D", pics:["/assets/friends/luna.webp"], b:"linear-gradient(180deg,#EFE4FF,#DCCBFF)", c:"#7A4FD0", s:"#B9A0F0",
+    games:WG.filter(function(g){ return g.w==="unicorn"; }).map(function(g){ return g.gid; })},
+  {id:"cars", n:"Pip's race car", who:"Karts, cars and tractors", pics:["/assets/friends/kart.webp"], b:"linear-gradient(180deg,#FFEBD9,#FFD3B4)", c:"#D4511F", s:"#F2A77E",
+    games:["t3kart", "race", "garage", "traffic", "carwash", "tractor"]},
+  {id:"animals", n:"Animal friends", who:"Lion, elephant and many more", pics:["/assets/friends/lion.webp", "/assets/friends/elephant.webp"], b:"linear-gradient(180deg,#E6F7DA,#CBEDB8)", c:"#3A8A35", s:"#9ED38B",
+    games:["wsafari", "wjungle", "wocean", "wfarm", "zoo", "babies", "habitat", "farmyard"]}
+];
+function gameById(id){ for(var i=0;i<GAMES.length;i++) if(GAMES[i].id===id) return GAMES[i]; return null; }
+function friendGames(f){ return f.games.map(gameById).filter(Boolean); }
+function friendRow(){
+  var sec = mkEl("section", "v210-fr");
+  sec.setAttribute("aria-labelledby", "v210FrT");
+  sec.innerHTML = '<div class="v210-h"><div><span class="v210-b">Meet the friends</span><h2 id="v210FrT">Who do you want to play with?</h2><p>Pick a friend to see their games.</p></div></div>'+
+    '<div class="v210-frs">'+FRIENDS.map(function(f){ var n = friendGames(f).length;
+      return '<button type="button" class="v210-f" data-friend="'+f.id+'" aria-expanded="false" aria-controls="v210Pan" style="--fb:'+f.b+';--fc:'+f.c+';--fs:'+f.s+'">'+
+        '<span class="pics" aria-hidden="true">'+f.pics.map(function(p){ return '<img src="'+p+'" alt="" loading="lazy" decoding="async">'; }).join("")+'</span>'+
+        '<b>'+f.n+'</b><small>'+f.who+'</small><span class="go">'+n+' games ›</span></button>'; }).join("")+'</div>'+
+    '<div class="v210-pan" id="v210Pan" hidden></div>';
+  return sec;
+}
+function openFriend(id, scroll){
+  var sec = q1(".v210-fr"); if(!sec) return; var f = null; FRIENDS.forEach(function(x){ if(x.id===id) f = x; }); if(!f) return;
+  var pan = q1(".v210-pan", sec), btn = q1('[data-friend="'+id+'"]', sec), open = btn && btn.getAttribute("aria-expanded")==="true";
+  Array.prototype.forEach.call(sec.querySelectorAll("[data-friend]"), function(b){ b.setAttribute("aria-expanded", "false"); });
+  if(open && !scroll){ pan.hidden = true; return; }
+  btn.setAttribute("aria-expanded", "true");
+  var b = bandNow();
+  pan.innerHTML = '<h3>Play with '+f.n+'</h3><div class="v210-gs">'+friendGames(f).map(function(g){
+    var bb = Math.min(b, (typeof bandN==="function" ? bandN(g) : 3)) || 2;
+    return '<a class="v210-g" href="#world-'+g.id+'-'+bb+'" style="--gb:'+(g.bg||"#EEF3FF")+'"><span class="a">'+(g.art||"")+'</span><b>'+g.name+'</b></a>'; }).join("")+'</div>';
+  pan.hidden = false;
+  talk(f.id==="princess" ? "Let's play with the princesses!" : f.id==="unicorn" ? "Let's play with Luna the unicorn!" : f.id==="cars" ? "Let's race!" : "Let's meet the animals!");
+  if(scroll) try{ btn.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){}
+}
+function worldsRow(){
+  var sec = mkEl("section", "v210-wl");
+  sec.setAttribute("aria-labelledby", "v210WlT");
+  sec.innerHTML = '<img class="luna" src="/assets/friends/luna.webp" alt="" aria-hidden="true" loading="lazy">'+
+    '<div class="v210-h"><div><span class="v210-b">New · Real 3D</span><h2 id="v210WlT">Wonderland 3D</h2><p>16 new 3D adventures in 5 magic worlds. The first game in every world is free.</p></div></div>'+
+    '<div class="v210-ws">'+WORLDS.map(function(w){ var gs = WG.filter(function(g){ return g.w===w.id; });
+      return '<a class="v210-w" href="#wonder" data-wgo="'+w.id+'" style="--wc:'+w.c+';--wd:'+w.d+'"><span class="a"><img src="'+thumb(gs[0])+'" alt="" loading="lazy" decoding="async"></span><b><span aria-hidden="true">'+w.e+'</span>'+w.n+'</b><small>'+gs.length+' games</small></a>'; }).join("")+'</div>';
+  return sec;
+}
+function heroCast(){
+  var stage = q1("#v-home .h118b-stage"); if(!stage) return false; if(q1(".v210-cast", stage)) return true;
+  var c = mkEl("div", "v210-cast",
+    '<a class="pr" href="#home" data-hfriend="princess" aria-label="Princess games"><img src="/assets/friends/stella.webp" alt="" decoding="async"><span class="tag">Princesses</span></a>'+
+    '<a class="un" href="#wonder" data-wgo="unicorn" aria-label="Luna the unicorn: Unicorn Dreamland 3D"><img src="/assets/friends/luna.webp" alt="" decoding="async"><span class="tag">Luna</span></a>'+
+    '<a class="kt" href="#home" data-hfriend="cars" aria-label="Car games"><img src="/assets/friends/kart.webp" alt="" decoding="async"><span class="tag">Race cars</span></a>');
+  /* the friends are their own links: handle them here and keep their taps away from Pip's stage */
+  c.addEventListener("click", function(e){ var a = e.target.closest("a"); if(!a) return; e.stopPropagation();
+    if(a.hasAttribute("data-hfriend")){ e.preventDefault(); openFriend(a.getAttribute("data-hfriend"), true); }
+    else if(a.hasAttribute("data-wgo")) FILTER = a.getAttribute("data-wgo"); });
+  ["pointerdown", "mousedown", "touchstart"].forEach(function(t){ c.addEventListener(t, function(e){ if(e.target.closest("a")) e.stopPropagation(); }); });
+  stage.appendChild(c); return true;
+}
+function homeRows(){
+  var home = document.getElementById("v-home"); if(!home) return;
+  heroCast();
+  var hero = q1(".h118b", home);
+  if(hero && !q1(".v210-fr", home)){ var strip = q1(".h118b-strip", home); var fr = friendRow(); if(strip) strip.parentNode.insertBefore(fr, strip); else hero.parentNode.insertBefore(fr, hero.nextSibling); }
+  if(!q1(".v210-wl", home)){ var at = q1(".k117home", home) || q1(".h118-pop", home) || q1(".h118-grown", home); if(at) at.parentNode.insertBefore(worldsRow(), at); }
+}
+document.addEventListener("click", function(e){
+  var f = e.target.closest("[data-friend]"); if(f && f.closest(".v210-fr")){ openFriend(f.getAttribute("data-friend")); return; }
+  var hf = e.target.closest("[data-hfriend]"); if(hf){ e.preventDefault(); openFriend(hf.getAttribute("data-hfriend"), true); return; }
+  var wg = e.target.closest("[data-wgo]"); if(wg){ FILTER = wg.getAttribute("data-wgo"); if(curView==="wonder"){ e.preventDefault(); showList(); } }
+});
+[0, 700, 2000, 4500, 8000].forEach(function(t){ setTimeout(homeRows, t); });
+window.addEventListener("hashchange", function(){ if(/^#?(home)?$/.test(location.hash)) setTimeout(homeRows, 60); });
+/* the old separate Wonderland link on home is not needed any more */
+function dropOld(){ var o = document.querySelector('section[aria-label="New 3D learning adventures"]'); if(o) o.parentNode.removeChild(o); }
+dropOld(); setTimeout(dropOld, 1500);
+
+window.__v210 = {play:play, back:back, done:done, list:showList, worlds:WORLDS, games:WG, friend:openFriend,
+  say:function(t){ if(!soundOn()) return true; talk(t); return true; },
+  next:function(id){ var n = next(id); if(n) play(n.id); else back(); }, canPlay:function(id){ var g = byId(id); return !!(g && canPlay(g)); }};
+})();
+/* v210 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();

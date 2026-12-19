@@ -9,7 +9,7 @@
   try { var c = document.createElement('canvas'); gl = !!(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) {}
   if (!gl) return;
   T.__ffkColorFix = true;
-  var K = 0.45;
+  var K = window.__ffkK || 0.4;
   ['HemisphereLight', 'DirectionalLight', 'AmbientLight', 'PointLight', 'SpotLight'].forEach(function (n) {
     var O = T[n]; if (!O) return;
     T[n] = class extends O { constructor() { super(...arguments); this.intensity *= K; } };
