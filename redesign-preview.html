@@ -67,7 +67,7 @@
   var renderer,scene,camera,model,mixer,clock=new THREE.Clock(),raf=0,alive=true;
   try{
     renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);renderer.outputEncoding=THREE.sRGBEncoding;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-    scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,2.5,7.7);
+    scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(34,canvas.clientWidth/canvas.clientHeight,.1,100);camera.position.set(0,2.5,7.7);camera.lookAt(0,-.3,0);
     scene.add(new THREE.HemisphereLight(0xffffff,0x6eaa8b,1.15));var key=new THREE.DirectionalLight(0xffffff,1.35);key.position.set(-3,7,5);key.castShadow=true;scene.add(key);var fill=new THREE.DirectionalLight(0xffe4b8,.7);fill.position.set(4,3,-3);scene.add(fill);
     var island=new THREE.Group();scene.add(island);
     var base=new THREE.Mesh(new THREE.CylinderGeometry(2.35,2.65,.48,64),new THREE.MeshStandardMaterial({color:0x57b96d,roughness:.85}));base.position.y=-.95;base.receiveShadow=true;base.castShadow=true;island.add(base);
