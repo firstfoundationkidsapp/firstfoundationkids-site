@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#B8E0FF">
+<title>Wonderland 3D game | FirstFoundationkids</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Grandstander:wght@600;800;900&family=Lexend:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="play.css">
+<script>/* opened on its own (not inside the site): go to the Wonderland screen of the main site */
+if(window.top===window.self && !/[?&]solo=1/.test(location.search)) location.replace("/#wonder");</script>
+</head>
+<body class="wl-embed">
+<div hidden aria-hidden="true"><nav></nav><button id="menu" type="button"></button><main id="app"></main></div>
+<div id="gameOverlay" hidden role="dialog" aria-modal="true" aria-label="3D learning game"><div class="game-window"><div class="game-header"><button class="game-back" id="exitGame">‹ All games</button><div class="game-name"><strong id="gameTitle"></strong><small id="gameWorld"></small></div><div class="game-score">⭐ <span id="gamePoints">0 / 5</span></div><button id="gameSound" class="icon-btn" aria-label="Sound on or off">🔊</button><button id="resetGame" class="icon-btn" aria-label="Start again">↻</button></div><div class="stage" id="stage"><canvas id="gameCanvas"></canvas><div class="task" id="task"><span class="task-icon" aria-hidden="true"></span><div><b id="taskText"></b><small id="taskHelp"></small></div><button id="repeatTask" aria-label="Hear it again">🔊</button></div><div class="toast" id="toast" role="status"></div><div id="gameControls" class="game-controls"></div><div class="loading" id="loading">Getting Wonderland ready…</div><div id="finish" class="finish" hidden><div class="finish-card"><div class="big-star">⭐⭐⭐</div><h2>Wonderful work!</h2><p id="finishText">You earned 3 stars!</p><button id="certBtn" class="action cert" type="button" hidden>🎓 My certificate</button><button id="nextGame" class="action gold" type="button">Next game ▶</button><button id="playAgain" class="action green">Play again</button><button id="finishExit" class="action blue">All Wonderland games</button></div></div></div><div class="game-footer"><span id="gameTip"></span><button class="small-btn" id="hint">💡 Hint</button></div></div></div>
+<script src="assets/vendor/three-r128.min.js"></script><script src="assets/vendor/GLTFLoader-r128.js"></script><script src="color-fix.js"></script><script src="app.js"></script><script src="software.js"></script><script src="magic-model.js"></script><script src="magic-games.js"></script><script src="worlds.js"></script><script src="unicorn/u2-core.js"></script><script src="unicorn/u2-games-a.js"></script><script src="unicorn/u2-games-b.js"></script><script src="bridge.js"></script>
+</body>
+</html>
