@@ -8118,6 +8118,59 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
 #printArea .v212-paper{aspect-ratio:1.414/1}
 #printArea .v212-in{position:absolute;inset:30px;padding:0}
 @media print{@page{size:landscape;margin:8mm}}
+
+
+
+
+
+/* v230 css start */
+/* ---------- v230: 3D picture games + home section ---------- */
+.p230box{min-height:300px}
+.p230box.p230-meadow{background:linear-gradient(#D7F1FF,#EAF8E0)}
+.p230box.p230-park{background:linear-gradient(#BFE6FF,#E9F8FF)}
+.p230box.p230-sea{background:linear-gradient(#59B8EC,#BDE6FF)}
+.p230flat{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;min-height:300px;padding:10px}
+.p230card{display:inline-flex;align-items:center;justify-content:center;width:100px;height:100px}
+.p230card img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(23,59,64,.18))}
+.p230card.big{width:200px;height:200px}.p230card.xs{width:64px;height:64px}
+.p230row .choice{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 6px 6px}
+.p230nm{font:800 16px/1.1 var(--display,var(--body,system-ui));color:var(--ink,#173B40)}
+.p230ov .choice{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.p230ov .choice .p230card{opacity:0}
+.p230ov .choice::before,.p230ov .choice::after{display:none!important}
+.p230ov .choice .p230nm{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);background:#fff;border-radius:999px;padding:4px 10px;box-shadow:0 3px 0 rgba(23,59,64,.15);white-space:nowrap}
+.p230ov .choice.right{outline:5px solid #4DB35A;outline-offset:-5px;border-radius:24px}
+.p230ov .choice.wrong{outline:5px solid #F2A23A;outline-offset:-5px;border-radius:24px}
+.p230signf{display:flex;justify-content:center;margin:0 0 6px}
+.p230sign{display:inline-block;background:#FFF6DF;border:4px solid #C9733A;border-radius:18px;padding:8px 22px;font:900 clamp(30px,6vw,48px)/1 var(--display,system-ui);letter-spacing:.16em;color:#173B40;box-shadow:0 5px 0 rgba(122,62,22,.25)}
+@media (max-width:600px){.p230box,.p230flat{min-height:290px}.p230card{width:74px;height:74px}.p230card.big{width:150px;height:150px}.p230nm{font-size:14px}}
+/* home */
+.p230home{margin:0 0 24px;background:linear-gradient(160deg,#FFF6E3,#E6F6FF);border-radius:30px;padding:22px 20px 20px;box-shadow:0 14px 30px -18px rgba(23,59,64,.35)}
+.p230home-h{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;margin:0 0 10px}
+.p230home-h h2{margin:0;font-size:clamp(24px,3vw,34px);color:var(--ink,#173B40)}
+.p230home-h p{margin:0;color:var(--ink-soft,#4b6b70);font-size:16px;flex-basis:100%}
+.p230badge{background:#1E5FD1;color:#fff;font:900 13px/1 var(--body,system-ui);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:999px;box-shadow:0 3px 0 rgba(23,59,64,.18)}
+.p230tabs{display:flex;gap:8px;margin:0 0 10px;flex-wrap:wrap}
+.p230tab{border:0;cursor:pointer;font:800 16px/1 var(--display,system-ui);padding:10px 18px;border-radius:999px;background:#fff;color:var(--ink,#173B40);box-shadow:0 3px 0 rgba(23,59,64,.14)}
+.p230tab.on{background:#FF8A2A;color:#fff}
+.p230wall{display:flex;gap:12px;overflow-x:auto;padding:6px 4px 14px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+.p230w{flex:0 0 auto;width:132px;scroll-snap-align:start;border:0;cursor:pointer;background:#fff;border-radius:22px;padding:8px 6px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;box-shadow:0 8px 16px -10px rgba(23,59,64,.45);transition:transform .15s}
+.p230w img{width:112px;height:112px;object-fit:contain}
+.p230w b{font:800 16px/1.1 var(--display,system-ui);color:var(--ink,#173B40)}
+.p230w:hover,.p230w:focus-visible{transform:translateY(-3px)}
+.p230w.p230pop{animation:p230pop .5s}
+@keyframes p230pop{30%{transform:scale(1.12) rotate(-4deg)}60%{transform:scale(.96) rotate(3deg)}}
+.p230games{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+.p230g{display:flex;flex-direction:column;text-decoration:none;color:var(--ink,#173B40);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 0 0 4px var(--bg),0 12px 22px -14px rgba(23,59,64,.4);transition:transform .2s}
+.p230g:hover,.p230g:focus-visible{transform:translateY(-4px) rotate(-1deg)}
+.p230g-art{position:relative;display:block;aspect-ratio:4/3;background:var(--bg)}
+.p230g-art img{position:absolute;object-fit:contain;filter:drop-shadow(0 6px 6px rgba(23,59,64,.2))}
+.p230g-art .p0{left:4%;bottom:4%;width:50%;height:80%}.p230g-art .p1{right:4%;bottom:8%;width:46%;height:74%}.p230g-art .p2{left:34%;top:4%;width:34%;height:46%}
+.p230g-art i{position:absolute;top:8px;right:8px;background:var(--c);color:#fff;font:900 12px/1 var(--body,system-ui);font-style:normal;padding:5px 8px;border-radius:999px}
+.p230g b{font:800 18px/1.15 var(--display,system-ui);padding:10px 12px 2px}
+.p230g small{color:var(--ink-soft,#4b6b70);font-size:14px;padding:0 12px 12px}
+@media (max-width:760px){.p230games{grid-template-columns:repeat(2,1fr)}.p230home{padding:16px 12px}.p230w{width:112px}.p230w img{width:94px;height:94px}}
+/* v230 css end */
 </style>
 </head>
 <body>
@@ -27059,6 +27112,549 @@ window.__v210 = {play:play, back:back, done:done, list:showList, worlds:WORLDS, 
   next:function(id){ var n = next(id); if(n) play(n.id); else back(); }, canPlay:function(id){ var g = byId(id); return !!(g && canPlay(g)); }};
 })();
 /* v210 end */
+/* v230 start */
+/* v230 models: original clay 3D birds, fish and sea friends built from T3 shapes (three.js r128), plus the list of every creature.
+   window.__m230 = {C:creatures, make(name, X) -> THREE.Group about 2 units tall, standing on y=0, facing the camera (+z)} */
+(function(){
+var DEG = Math.PI/180;
+/* ===== every creature in the picture games =====
+   k: animal | bird | fish | sea (lives in water but is not a fish).  g: glb file for Meshy models.  pl: plural.  r: riddle (Who am I?).  f: fact said after a find. h: home for animals */
+var C = {};
+function add(k, rows){ rows.forEach(function(r){ C[r[0]] = {n:r[0], k:k, g:r[1]||"", pl:r[2]||r[0]+"s", r:r[3]||"", h:r[4]||""}; }); }
+add("animal", [
+  ["lion","meshy/animals/lion.glb","lions","I have a big fluffy mane and a loud roar.","wild"],
+  ["elephant","meshy/animals/elephant.glb","elephants","I have big ears and a very long trunk.","wild"],
+  ["giraffe","meshy/animals/giraffe.glb","giraffes","I have a very long neck and eat leaves from tall trees.","wild"],
+  ["zebra","meshy/animals/zebra.glb","zebras","I look like a horse with black and white stripes.","wild"],
+  ["hippo","meshy/animals/hippo.glb","hippos","I am big and round, and I love to sit in the river.","wild"],
+  ["rhino","meshy/animals/rhino.glb","rhinos","I have a big horn on my nose.","wild"],
+  ["tiger","meshy/animals/tiger.glb","tigers","I have orange fur with black stripes.","wild"],
+  ["monkey","meshy/animals/monkey.glb","monkeys","I swing from tree to tree and love bananas.","wild"],
+  ["panda","meshy/animals/panda.glb","pandas","I am a black and white bear who eats bamboo.","wild"],
+  ["sloth","meshy/animals/sloth.glb","sloths","I hang in the trees and move very, very slowly.","wild"],
+  ["kangaroo","meshy/animals/kangaroo.glb","kangaroos","I hop on big feet and carry my baby in a pouch.","wild"],
+  ["koala","meshy/animals/koala.glb","koalas","I have fluffy ears and sleep in eucalyptus trees.","wild"],
+  ["bear","meshy/animals/bear.glb","bears","I am big and furry, and I sleep all winter.","wild"],
+  ["polar bear","meshy/animals/polarbear.glb","polar bears","I have thick white fur and live on the snow and ice.","wild"],
+  ["fox","meshy/animals/fox.glb","foxes","I have orange fur and a bushy tail with a white tip.","wild"],
+  ["frog","meshy/animals/frog.glb","frogs","I am green, I hop, and I say ribbit.","wild"],
+  ["cow","meshy/animals/cow.glb","cows","I say moo and give us milk.","farm"],
+  ["pig","meshy/animals/pig.glb","pigs","I am pink, I say oink, and I have a curly tail.","farm"],
+  ["horse","meshy/farm/horse.glb","horses","I say neigh and I love to gallop.","farm"],
+  ["sheep","meshy/farm/sheep.glb","sheep","I say baa and my wool keeps you warm.","farm"],
+  ["goat","meshy/farm/goat.glb","goats","I have a little beard and I love to climb.","farm"]
+]);
+add("bird", [
+  ["parrot","","parrots","I am a colorful bird who can copy what you say.",""],
+  ["toucan","meshy/animals/toucan.glb","toucans","I have a giant, colorful beak.",""],
+  ["penguin","meshy/animals/penguin.glb","penguins","I am a bird who cannot fly, but I swim very well.",""],
+  ["chicken","meshy/farm/chicken.glb","chickens","I live on the farm, say cluck cluck, and lay eggs.",""],
+  ["owl","","owls","I stay awake at night and say hoo hoo.",""],
+  ["duck","","ducks","I swim in the pond and say quack quack.",""],
+  ["flamingo","","flamingos","I am pink and I like to stand on one leg.",""],
+  ["peacock","","peacocks","I open my big, beautiful tail like a fan.",""],
+  ["eagle","","eagles","I am a strong bird with sharp eyes, and I fly very high.",""],
+  ["swan","","swans","I am a white bird with a long, curvy neck.",""],
+  ["ostrich","","ostriches","I am the biggest bird. I cannot fly, but I run very fast.",""],
+  ["hummingbird","","hummingbirds","I am a tiny bird who drinks from flowers.",""],
+  ["woodpecker","","woodpeckers","I tap, tap, tap on trees with my beak.",""],
+  ["pelican","","pelicans","I scoop up fish in my big beak pouch.",""],
+  ["robin","","robins","I am a little bird with an orange chest.",""],
+  ["cardinal","","cardinals","I am a bright red bird with a pointy crest.",""],
+  ["seagull","","seagulls","I fly over the beach and the sea.",""]
+]);
+add("fish", [
+  ["clownfish","","clownfish","I am orange with white stripes and I hide in a sea anemone.",""],
+  ["goldfish","","goldfish","I am a little orange fish who lives in a fish bowl.",""],
+  ["shark","","sharks","I have a big fin on my back and I swim very fast.",""],
+  ["pufferfish","","pufferfish","I puff up like a round, spiky ball.",""],
+  ["angelfish","","angelfish","I am a tall fish with stripes and long fins.",""],
+  ["swordfish","","swordfish","I have a long, pointy nose like a sword.",""],
+  ["seahorse","","seahorses","I swim standing up and curl my tail.",""],
+  ["stingray","","stingrays","I am flat like a kite and glide along the sand.",""],
+  ["catfish","","catfish","I have long whiskers like a cat.",""],
+  ["salmon","","salmon","I am a pink fish who swims up the river.",""],
+  ["blue tang","","blue tangs","I am a bright blue fish with a yellow tail.",""],
+  ["betta","","bettas","I have long, flowing fins like a dress.",""],
+  ["anglerfish","","anglerfish","I have a little light on my head in the deep, dark sea.",""]
+]);
+add("sea", [
+  ["whale","meshy/animals/whale.glb","whales","",""],
+  ["dolphin","meshy/animals/dolphin.glb","dolphins","",""],
+  ["octopus","meshy/animals/octopus.glb","octopuses","",""],
+  ["turtle","meshy/animals/turtle.glb","turtles","",""],
+  ["crab","","crabs","",""],
+  ["jellyfish","","jellyfish","",""],
+  ["starfish","","starfish","",""]
+]);
+/* why a sea friend is not a fish */
+var NOTFISH = {whale:"A whale is not a fish. It breathes air!", dolphin:"A dolphin is not a fish. It breathes air!", octopus:"An octopus is not a fish. It has eight arms!",
+  turtle:"A turtle is not a fish. It has a shell!", crab:"A crab is not a fish. It has claws and legs!", jellyfish:"A jellyfish is not a fish. It has no bones!", starfish:"A starfish is not a fish. It has five arms!"};
+
+/* ===== building blocks ===== */
+function B(X){
+  var T = X.T(), M = X.M, S = X.S, mat = X.mat, grp = X.grp;
+  function m(c, r){ return mat(c, {r:r==null ? .55 : r}); }
+  function sph(g, c, x, y, z, sx, sy, sz, r){ var o = M(S(), m(c, r), x, y, z, sx, sy==null ? sx : sy, sz==null ? sx : sz); g.add(o); return o; }
+  function cone(g, c, r, h, x, y, z, rx, ry, rz, seg){ var o = M(new T.ConeGeometry(r, h, seg||20), m(c), x, y, z); o.rotation.set(rx||0, ry||0, rz||0); g.add(o); return o; }
+  function cyl(g, c, r1, r2, h, x, y, z, rx, ry, rz){ var o = M(new T.CylinderGeometry(r1, r2, h, 16), m(c), x, y, z); o.rotation.set(rx||0, ry||0, rz||0); g.add(o); return o; }
+  function tube(g, c, pts, r){ var cv = new T.CatmullRomCurve3(pts.map(function(p){ return new T.Vector3(p[0], p[1], p[2]); })); var o = new T.Mesh(new T.TubeGeometry(cv, 40, r, 14, false), m(c)); o.castShadow = true; g.add(o);
+    var e = pts[0], f = pts[pts.length-1]; sph(g, c, e[0], e[1], e[2], r); sph(g, c, f[0], f[1], f[2], r); return o; }
+  /* friendly eyes: white, dark pupil, sparkle, pink cheek */
+  function eyes(g, x, y, z, s, sep, cheek, ry){ var f = grp(); s = s || 1; sep = sep==null ? .2 : sep;
+    [-1, 1].forEach(function(k){ var e = grp(); e.add(M(S(), mat(0xffffff, {r:.2}), 0, 0, 0, .13*s, .15*s, .08*s));
+      var p = M(S(), mat(0x173B40, {r:.25}), 0, -.01*s, .055*s, .08*s, .095*s, .045*s); p.name = "pupil"; e.add(p);
+      e.add(M(S(), mat(0xffffff, {r:.2}), .028*s, .04*s, .095*s, .028*s, .028*s, .02*s));
+      if(cheek!==false) e.add(M(S(), mat(0xFF8FA8, {r:.6}), k*.1*s, -.17*s, -.02*s, .075*s, .045*s, .03*s));
+      e.position.set(k*sep*s, 0, 0); f.add(e); });
+    f.position.set(x, y, z); if(ry) f.rotation.y = ry; g.add(f); return f; }
+  /* one eye on the side of a fish (faces the camera) */
+  function sideEye(g, x, y, z, s){ var e = grp(); s = s || 1; e.add(M(S(), mat(0xffffff, {r:.2}), 0, 0, 0, .15*s, .16*s, .07*s));
+    var p = M(S(), mat(0x173B40, {r:.25}), -.02*s, -.01*s, .05*s, .095*s, .105*s, .04*s); p.name = "pupil"; e.add(p);
+    e.add(M(S(), mat(0xffffff, {r:.2}), .01*s, .045*s, .085*s, .03*s, .03*s, .02*s)); e.position.set(x, y, z); g.add(e); return e; }
+  function smile(g, x, y, z, s, c){ var o = new T.Mesh(new T.TorusGeometry(.09*(s||1), .022*(s||1), 8, 18, Math.PI), mat(c || 0x173B40, {r:.3})); o.position.set(x, y, z); o.rotation.z = Math.PI; g.add(o); return o; }
+  function legs(g, c, y0, h, sep, foot){ [-1, 1].forEach(function(k){ cyl(g, c, .035, .035, h, k*sep, y0 + h/2, 0);
+    [-.5, 0, .5].forEach(function(a){ var t = cyl(g, c, .028, .028, .2, k*sep + Math.sin(a)*.09, .03, Math.cos(a)*.09); t.rotation.set(Math.PI/2, 0, -a); }); }); }
+  function flat(g, c, x, y, z, sx, sy, sz, rz, ry){ var o = sph(g, c, x, y, z, sx, sy, sz); if(rz) o.rotation.z = rz; if(ry) o.rotation.y = ry; return o; }
+  return {T:T, M:M, S:S, mat:mat, grp:grp, m:m, sph:sph, cone:cone, cyl:cyl, tube:tube, eyes:eyes, sideEye:sideEye, smile:smile, legs:legs, flat:flat};
+}
+
+/* a chubby bird from the front: o = {body, belly, wing, head, beak, beakLen, feet, tail, extra(b,g)} */
+function birdF(b, o){ var g = b.grp(), body = o.body;
+  b.legs(g, o.feet || 0xF2A23A, 0, .34, .2);
+  b.sph(g, body, 0, .86, 0, .6, .62, .55);
+  b.sph(g, o.belly || 0xFFFFFF, 0, .8, .24, .42, .46, .34);
+  [-1, 1].forEach(function(k){ var w = b.sph(g, o.wing || body, k*.56, .9, -.02, .17, .42, .32); w.rotation.z = k*.28; });
+  if(o.tail!==false){ var t = b.sph(g, o.tail || o.wing || body, 0, .6, -.5, .3, .1, .3); t.rotation.x = -.6; }
+  b.sph(g, o.head || body, 0, 1.56, .04, .46, .44, .42);
+  b.eyes(g, 0, 1.62, .4, 1.05, .18);
+  var bl = o.beakLen || .28; b.cone(g, o.beak || 0xFFB23D, .1, bl, 0, 1.47, .44 + bl/2, Math.PI/2, 0, 0, 14);
+  if(o.extra) o.extra(b, g);
+  return g; }
+/* a fish from the side (head to the left), turned a little toward the camera: o = {body, belly, fin, tail, len, h, extra} */
+function fishS(b, o){ var g = b.grp(), f = b.grp(), L = o.len || .95, H = o.h || .58, W = o.w || .34;
+  b.sph(f, o.body, 0, 0, 0, L, H, W);
+  if(o.belly) b.sph(f, o.belly, -.05, -.18*H/.58, .04, L*.86, H*.62, W*.95);
+  var tl = b.sph(f, o.tail || o.fin || o.body, L + .22, 0, 0, .34, .42*(o.tailH||1), .05); /* tail fan */
+  if(o.fork!==false){ [-1, 1].forEach(function(k){ var t2 = b.sph(f, o.tail || o.fin || o.body, L + .3, k*.24*(o.tailH||1), 0, .3, .14, .045); t2.rotation.z = k*.6; }); }
+  if(o.dorsal!==false){ var d = b.sph(f, o.fin || o.body, .05, H*.9, 0, .38, .26, .04); d.rotation.z = -.35; }
+  var p = b.sph(f, o.fin || o.body, -.15, -H*.35, W*.85, .2, .1, .04); p.rotation.z = .5;
+  b.sideEye(f, -L*.55, H*.22, W*.72, 1.1);
+  b.smile(f, -L*.86, -H*.1, W*.45, .7);
+  if(o.extra) o.extra(b, f, L, H, W);
+  f.position.y = 1.05; f.rotation.y = .42; g.add(f); return g; }
+/* a band of color around a fish body at x (for stripes) */
+function band(b, f, c, x, L, H, W, th){ var k = Math.sqrt(Math.max(.02, 1 - (x/L)*(x/L))); var o = b.M(new b.T.CylinderGeometry(1, 1, th || .12, 28), b.m(c), x, 0, 0, 1, 1, 1);
+  o.rotation.z = Math.PI/2; o.scale.set(H*k*1.03, 1, W*k*1.05); f.add(o); return o; }
+
+var MAKE = {
+/* ---------------- birds ---------------- */
+parrot:function(b){ return birdF(b, {body:0xE5413B, belly:0xF46A4E, wing:0x2F8BE0, beak:0xF3E6C9, feet:0x6B5A4E, extra:function(b, g){
+  [-1, 1].forEach(function(k){ b.sph(g, 0xFFC23D, k*.58, 1.12, .06, .14, .14, .14); });
+  var t1 = b.sph(g, 0x2F8BE0, -.08, .3, -.5, .09, .42, .06); t1.rotation.x = .5; var t2 = b.sph(g, 0xFFC23D, .08, .3, -.5, .09, .42, .06); t2.rotation.x = .5;
+  b.sph(g, 0xFFFFFF, -.2, 1.6, .3, .14, .13, .1); b.sph(g, 0xFFFFFF, .2, 1.6, .3, .14, .13, .1); }}); },
+owl:function(b){ return birdF(b, {body:0x9A6A44, belly:0xE9D2B0, wing:0x7E5434, head:0xA8764E, beak:0xF2A23A, beakLen:.18, feet:0xE0A040, extra:function(b, g){
+  [-1, 1].forEach(function(k){ b.sph(g, 0xF4E6CC, k*.19, 1.62, .3, .19, .2, .12); b.cone(g, 0x9A6A44, .1, .26, k*.3, 1.98, 0, 0, 0, -k*.35, 10); }); }}); },
+duck:function(b){ return birdF(b, {body:0xFFD23D, belly:0xFFE27A, wing:0xF5C21E, beak:0xFF8A2A, beakLen:.22, feet:0xFF8A2A, tail:0xF5C21E, extra:function(b, g){
+  b.sph(g, 0xFF8A2A, 0, 1.44, .5, .17, .05, .14); b.sph(g, 0xFFD23D, 0, 2.02, .02, .06, .12, .06); }}); },
+eagle:function(b){ return birdF(b, {body:0x7A4A2A, belly:0x8E5A35, wing:0x653B20, head:0xFAF7F0, beak:0xFFC23D, beakLen:.24, feet:0xFFC23D, extra:function(b, g){ b.sph(g, 0xFFC23D, 0, 1.38, .56, .07, .09, .06); }}); },
+robin:function(b){ return birdF(b, {body:0x8A6A55, belly:0xF27B35, wing:0x6E5242, beak:0xF2C14A, beakLen:.2, feet:0xC48A6A}); },
+crow:function(b){ return birdF(b, {body:0x2B2F3C, belly:0x3A4050, wing:0x232633, beak:0x4A4E5C, beakLen:.26, feet:0x3A3A42}); },
+cardinal:function(b){ return birdF(b, {body:0xD92B3A, belly:0xEE4A52, wing:0xB91F2E, beak:0xFF9A2B, beakLen:.2, feet:0x9A6A55, extra:function(b, g){
+  b.cone(g, 0xD92B3A, .16, .5, 0, 2.08, -.08, -.5, 0, 0, 14); b.sph(g, 0x2B2F3C, 0, 1.46, .34, .2, .14, .1); }}); },
+seagull:function(b){ return birdF(b, {body:0xFAFAF7, belly:0xFFFFFF, wing:0xA9B6C0, beak:0xFFD23D, beakLen:.26, feet:0xF7B04A, tail:0x2E3440}); },
+woodpecker:function(b){ return birdF(b, {body:0x2B2F3C, belly:0xFAF7F0, wing:0x23252E, beak:0x5E6472, beakLen:.4, feet:0x6B6B6B, extra:function(b, g){
+  var c = b.sph(g, 0xE5413B, 0, 1.86, -.04, .34, .2, .34); [-1, 1].forEach(function(k){ [0, 1, 2].forEach(function(j){ b.sph(g, 0xFFFFFF, k*.66, .74 + j*.16, .1, .05, .03, .05); }); }); }}); },
+peacock:function(b){ return birdF(b, {body:0x1F6FD1, belly:0x3A8FE8, wing:0x1958A8, beak:0xC9B48A, beakLen:.2, feet:0x8C8C8C, tail:false, extra:function(b, g){
+  for(var i=0;i<11;i++){ var a = (-75 + i*15)*DEG, x = Math.sin(a)*1.05, y = .95 + Math.cos(a)*1.05;
+    var fe = b.sph(g, 0x2FAE6B, x, y, -.5, .2, .4, .04); fe.rotation.z = -a; var e1 = b.sph(g, 0x1E8C9A, x*1.08, .95 + Math.cos(a)*1.14, -.46, .1, .13, .03); var e2 = b.sph(g, 0x2B2F7A, x*1.08, .95 + Math.cos(a)*1.14, -.43, .05, .065, .02); }
+  [-.12, 0, .12].forEach(function(x){ b.cyl(g, 0x1F6FD1, .015, .015, .24, x, 2.05, 0, 0, 0, -x*2); b.sph(g, 0x1F6FD1, x*1.5, 2.18, 0, .05); }); }}); },
+hummingbird:function(b){ var g = b.grp(), h = b.grp();
+  b.sph(h, 0x2FBF84, 0, 0, 0, .42, .3, .3); b.sph(h, 0xE9F7EE, .02, -.1, .12, .3, .18, .2); b.sph(h, 0x2FBF84, -.42, .2, 0, .26); b.sph(h, 0xE5413B, -.42, .04, .12, .17, .1, .14);
+  b.cyl(h, 0x3B3B44, .02, .012, .5, -.88, .18, 0, 0, 0, Math.PI/2 - .1); var t = b.sph(h, 0x2E9C70, .5, -.05, 0, .26, .08, .14); t.rotation.z = -.4;
+  [-1, 1].forEach(function(k){ var w = b.M(b.S(), b.mat(0xBFEFD6, {r:.3, op:.55}), .02, .3, k*.18, .12, .42, .03); w.rotation.x = k*.5; h.add(w); });
+  b.eyes(h, -.48, .26, .2, .7, .16, true, -.6);
+  h.position.set(0, 1.25, 0); h.rotation.y = .5; g.add(h);
+  b.cyl(g, 0x4DB35A, .03, .03, .9, .7, .45, .1); b.sph(g, 0xFF6FAE, .7, .95, .1, .2, .14, .2); b.sph(g, 0xFFD23D, .7, 1.02, .1, .07);
+  return g; },
+flamingo:function(b){ var g = b.grp(), pk = 0xFF8DB4;
+  b.cyl(g, 0xF06D9C, .035, .035, 1.1, .05, .55, 0); var u = b.cyl(g, 0xF06D9C, .035, .035, .5, .2, .78, 0, 0, 0, 1.1); b.sph(g, 0xF06D9C, .1, .02, .08, .1, .03, .14);
+  b.sph(g, pk, .1, 1.22, -.05, .55, .36, .36); var w = b.sph(g, 0xFF6FA2, .22, 1.26, .2, .34, .2, .12); w.rotation.z = -.2;
+  b.tube(g, pk, [[-.3, 1.3, 0], [-.45, 1.7, .05], [-.25, 2.05, .1], [-.3, 2.35, .1]], .085);
+  b.sph(g, pk, -.3, 2.45, .12, .3);
+  b.eyes(g, -.3, 2.52, .36, .9, .17);
+  var bk = b.cone(g, 0xF8F3E3, .09, .34, -.3, 2.3, .46, Math.PI/2 + .7, 0, 0, 12); b.sph(g, 0x2B2F3C, -.3, 2.16, .56, .06);
+  return g; },
+swan:function(b){ var g = b.grp(), wh = 0xFAFAF7;
+  var wt = b.M(new b.T.CylinderGeometry(.95, .95, .05, 40), b.mat(0x9ED8F0, {r:.2, op:.8}), 0, .03, 0); g.add(wt);
+  b.sph(g, wh, .15, .5, -.05, .7, .4, .45); var wi = b.sph(g, 0xEEF1F2, .3, .62, .2, .45, .26, .2); wi.rotation.z = .3; b.cone(g, wh, .2, .4, .8, .78, -.05, 0, 0, -1.0, 12);
+  b.tube(g, wh, [[-.35, .6, .05], [-.55, 1.0, .1], [-.3, 1.4, .1], [-.35, 1.7, .1]], .13);
+  b.sph(g, wh, -.36, 1.8, .14, .3);
+  b.eyes(g, -.36, 1.88, .4, .88, .17);
+  b.cone(g, 0xFF8A2A, .1, .3, -.36, 1.7, .56, Math.PI/2, 0, 0, 12); b.sph(g, 0x2B2F3C, -.36, 1.74, .42, .1, .07, .07);
+  return g; },
+ostrich:function(b){ var g = b.grp(), sk = 0xF4B8B0;
+  [-1, 1].forEach(function(k){ b.cyl(g, 0xF0A6A0, .05, .04, .9, k*.18, .45, 0); b.sph(g, 0xF0A6A0, k*.18, .03, .08, .1, .04, .14); });
+  b.sph(g, 0x3A3640, 0, 1.15, -.05, .62, .44, .48); b.sph(g, 0xFAF7F0, .05, 1.25, -.5, .32, .26, .2);
+  [-1, 1].forEach(function(k){ b.sph(g, 0x4A4550, k*.5, 1.18, .05, .18, .3, .3); });
+  b.tube(g, sk, [[0, 1.4, .3], [0, 1.8, .35], [0, 2.2, .3]], .07);
+  b.sph(g, sk, 0, 2.34, .32, .28, .27, .27); b.sph(g, 0x5A5560, 0, 2.58, .3, .18, .07, .18);
+  b.eyes(g, 0, 2.4, .56, .88, .17);
+  b.sph(g, 0xE9C48A, 0, 2.22, .62, .13, .06, .15);
+  return g; },
+pelican:function(b){ var g = birdF(b, {body:0xFAF7F0, belly:0xFFFFFF, wing:0xE2E6E8, beak:0xFFB23D, beakLen:.1, feet:0xF7B04A});
+  var bk = b.sph(g, 0xFFB23D, 0, 1.36, .78, .13, .07, .46); var pouch = b.sph(g, 0xFF9E3D, 0, 1.2, .72, .12, .15, .38); b.sph(g, 0xFFE9A8, 0, 2.0, 0, .1, .05, .16); return g; },
+/* ---------------- fish ---------------- */
+clownfish:function(b){ return fishS(b, {body:0xFF7A1F, fin:0xFF7A1F, tail:0xFF7A1F, extra:function(b, f, L, H, W){
+  band(b, f, 0xFFFFFF, -.45, L, H, W, .14); band(b, f, 0xFFFFFF, .15, L, H, W, .16); band(b, f, 0xFFFFFF, .72, L, H, W, .1); }}); },
+goldfish:function(b){ return fishS(b, {body:0xFF8A1F, belly:0xFFB766, fin:0xFFA94D, tail:0xFFA94D, len:.8, h:.6, tailH:1.5, extra:function(b, f){
+  var t = b.sph(f, 0xFFC27A, 1.1, .1, 0, .42, .5, .04); t.rotation.z = .3; }}); },
+shark:function(b){ return fishS(b, {body:0x8EA6B7, belly:0xF4F7F8, fin:0x7F97A8, tail:0x7F97A8, len:1.15, h:.45, w:.38, dorsal:false, extra:function(b, f, L, H){
+  b.cone(f, 0x7F97A8, .22, .55, 0, H + .2, 0, 0, 0, -.35, 4).scale.z = .25; [0.1, .22, .34].forEach(function(x){ b.cyl(f, 0x6D8495, .012, .012, .2, -.35 + x, 0, .33); }); }}); },
+pufferfish:function(b){ var g = b.grp(), f = b.grp();
+  b.sph(f, 0xF7D56A, 0, 0, 0, .66); b.sph(f, 0xFFF2C4, -.05, -.22, .2, .5, .38, .46);
+  for(var i=0;i<26;i++){ var u = Math.acos(1 - 2*(i+.5)/26), v = i*2.4; var x = Math.sin(u)*Math.cos(v), y = Math.cos(u), z = Math.sin(u)*Math.sin(v); if(z>.55 && Math.abs(x)<.5 && y>-.2 && y<.5) continue;
+    var s = b.cone(f, 0xC99A3A, .05, .2, x*.72, y*.72, z*.72, 0, 0, 0, 8); s.lookAt(x*3, y*3, z*3); s.rotateX(Math.PI/2); }
+  b.sph(f, 0xF2C85A, .72, 0, 0, .2, .26, .04); b.eyes(f, -.12, .18, .56, .95, .22, false); b.sph(f, 0xE07A5A, -.12, -.12, .64, .08, .07, .05);
+  f.position.y = 1.0; g.add(f); return g; },
+angelfish:function(b){ return fishS(b, {body:0xFFF1A8, fin:0xF2D24A, tail:0xF2D24A, len:.62, h:.72, w:.2, dorsal:false, extra:function(b, f, L, H, W){
+  var d = b.sph(f, 0xF2D24A, .2, .85, 0, .16, .55, .03); d.rotation.z = -.5; var a = b.sph(f, 0xF2D24A, .2, -.85, 0, .16, .55, .03); a.rotation.z = .5;
+  band(b, f, 0x2B2F3C, -.12, L, H, W, .1); band(b, f, 0x2B2F3C, .26, L, H, W, .1); }}); },
+swordfish:function(b){ return fishS(b, {body:0x4F86C6, belly:0xDDE8F2, fin:0x3E6EA8, tail:0x3E6EA8, len:1.05, h:.42, extra:function(b, f, L){
+  b.cyl(f, 0x5D7FA8, .035, .01, .7, -L - .3, .05, 0, 0, 0, Math.PI/2); var d = b.sph(f, 0x3E6EA8, -.05, .55, 0, .2, .32, .03); d.rotation.z = -.4; }}); },
+seahorse:function(b){ var g = b.grp(), c = 0xFFB23D;
+  b.tube(g, c, [[0, 1.95, 0], [.12, 1.6, 0], [.05, 1.2, 0], [-.1, .85, 0], [-.05, .5, 0], [.15, .35, 0], [.25, .5, 0], [.12, .6, 0]], .14);
+  b.sph(g, c, .1, 1.45, .02, .24, .34, .2); b.sph(g, 0xFFD27A, .02, 1.4, .12, .14, .26, .12);
+  b.sph(g, c, 0, 2.02, 0, .24); b.cyl(g, c, .05, .07, .4, -.3, 1.95, 0, 0, 0, Math.PI/2 + .2);
+  [0, 1, 2].forEach(function(j){ b.cone(g, 0xE08A1F, .05, .16, .04 - j*.08, 2.24 - j*.03, -.05, 0, 0, .3*j - .3, 8); });
+  var fin = b.sph(g, 0xFFD27A, .32, 1.3, -.05, .14, .2, .03); b.eyes(g, -.04, 2.06, .2, .7, .15);
+  g.rotation.y = .3; return g; },
+stingray:function(b){ var g = b.grp(), f = b.grp(), c = 0x9A86C2;
+  var body = b.M(b.S(), b.m(c), 0, 0, 0, 1.0, .16, .78); body.rotation.y = Math.PI/4; body.scale.set(.82, .16, .82); f.add(body);
+  b.sph(f, 0xAE9BD4, 0, .06, .05, .5, .12, .52); b.tube(f, 0x7A6A9A, [[0, 0, -.6], [.1, 0, -1.1], [.3, .05, -1.5]], .03);
+  b.eyes(f, 0, .2, .3, .8, .2, true); b.smile(f, 0, .12, .62, .7);
+  f.position.y = .8; f.rotation.x = .95; g.add(f); return g; },
+catfish:function(b){ return fishS(b, {body:0x9C8A6A, belly:0xE9DFC8, fin:0x8A7A5E, tail:0x8A7A5E, len:1.0, h:.42, extra:function(b, f, L, H, W){
+  [-1, 1].forEach(function(k){ b.tube(f, 0x5A4C38, [[-L*.9, -H*.2, k*W*.6], [-L - .2, -H*.4, k*W*.9], [-L - .35, -H*.8, k*W]], .018); b.tube(f, 0x5A4C38, [[-L*.92, H*.05, k*W*.6], [-L - .3, H*.2, k*W*.9]], .015); }); }}); },
+salmon:function(b){ return fishS(b, {body:0xC9D3DC, belly:0xF28A7A, fin:0xB9C4CE, tail:0xE87A6A, len:1.0, h:.44, extra:function(b, f){
+  [[.1, .25], [.3, .22], [.45, .18], [.2, .32]].forEach(function(p){ b.sph(f, 0x4A5560, p[0], p[1], .3, .03, .03, .02); }); }}); },
+"blue tang":function(b){ return fishS(b, {body:0x2F7DF0, fin:0x1E5FD1, tail:0xFFD23D, len:.82, h:.6, w:.26, extra:function(b, f){
+  var s = b.sph(f, 0x16233A, .1, .14, .14, .5, .16, .16); s.rotation.z = -.25; }}); },
+betta:function(b){ return fishS(b, {body:0x7B3AC4, fin:0xB05AE0, tail:0x9A4AD6, len:.72, h:.42, tailH:2.2, extra:function(b, f){
+  var t = b.sph(f, 0xC690F0, 1.05, 0, 0, .5, .7, .03); var d = b.sph(f, 0xB05AE0, .2, .55, 0, .3, .3, .03); d.rotation.z = -.5; var a = b.sph(f, 0xB05AE0, .2, -.55, 0, .3, .35, .03); a.rotation.z = .5; }}); },
+anglerfish:function(b){ var g = b.grp(), f = b.grp();
+  b.sph(f, 0x56679A, 0, 0, 0, .62, .58, .5); b.sph(f, 0x7A8BC0, -.05, -.22, .14, .45, .3, .38);
+  b.sph(f, 0x4A5A80, .7, 0, 0, .22, .34, .04); b.tube(f, 0x3F4C6E, [[-.1, .5, 0], [-.2, .9, 0], [-.6, .95, 0], [-.75, .7, 0]], .025);
+  f.add(b.M(b.S(), b.mat(0xFFE45A, {r:.3, e:.9}), -.75, .62, 0, .1, .1, .1));
+  b.sideEye(f, -.3, .18, .42, 1.3); b.smile(f, -.48, -.2, .3, 1.1);
+  f.position.y = 1.0; f.rotation.y = .42; g.add(f); return g; },
+/* ---------------- sea friends that are not fish ---------------- */
+crab:function(b){ var g = b.grp(), c = 0xFF6B4A;
+  b.sph(g, c, 0, .55, 0, .7, .4, .5);
+  [-1, 1].forEach(function(k){ [0, 1, 2].forEach(function(j){ var l = b.cyl(g, 0xE5513A, .045, .035, .6, k*(.7 + j*.02), .3, -.2 + j*.2, 0, 0, k*.9); });
+    b.cyl(g, 0xE5513A, .05, .05, .5, k*.72, .9, .2, 0, 0, -k*.7); var cl = b.sph(g, c, k*.92, 1.15, .25, .24, .2, .16); b.cone(g, c, .08, .2, k*.98, 1.32, .25, 0, 0, -k*.4, 10);
+    b.cyl(g, 0xE5513A, .03, .03, .3, k*.18, .95, .2); });
+  b.eyes(g, 0, 1.12, .25, .9, .2, false); b.smile(g, 0, .55, .5, 1.1);
+  return g; },
+jellyfish:function(b){ var g = b.grp(), pk = 0xF2A8E6;
+  var bell = b.M(new b.T.SphereGeometry(1, 32, 20, 0, Math.PI*2, 0, Math.PI*.55), b.mat(pk, {r:.25, op:.9}), 0, 1.3, 0, .62, .62, .62); g.add(bell);
+  for(var i=0;i<6;i++){ var a = i/6*Math.PI*2, x = Math.cos(a)*.35, z = Math.sin(a)*.35; b.tube(g, 0xE890D8, [[x, 1.2, z], [x*1.2, .9, z*1.2], [x*.8, .6, z*.8], [x*1.1, .3, z*1.1]], .03); }
+  b.eyes(g, 0, 1.55, .5, .9, .2); b.smile(g, 0, 1.4, .56, .8);
+  return g; },
+starfish:function(b){ var g = b.grp(), c = 0xFF8A4A, st = b.grp();
+  for(var i=0;i<5;i++){ var a = i/5*Math.PI*2, arm = b.M(new b.T.ConeGeometry(.22, .8, 14), b.m(c), Math.sin(a)*.38, Math.cos(a)*.38, 0); arm.rotation.z = -a; arm.scale.z = .45; st.add(arm); }
+  b.sph(st, c, 0, 0, 0, .34, .34, .18); b.eyes(st, 0, .06, .14, .7, .16); b.smile(st, 0, -.1, .16, .7);
+  st.position.y = 1.0; st.rotation.x = -.15; g.add(st); return g; }
+};
+function make(name, X){ var f = MAKE[name]; if(!f) return null; var g = f(B(X)); g.userData.cr = name; return g; }
+window.__m230 = {C:C, NOTFISH:NOTFISH, make:make, has:function(n){ return !!MAKE[n]; }, list:Object.keys(MAKE)};
+})();
+/* ---------- v230: 3D picture games: Animal Names, Find the Animal, Find the Bird, Find the Fish (owner 2026-12-20: "animal names with pictures, find animals, birds and fish, 100% 3D").
+   Every creature is real 3D: Meshy animals (meshy/*.glb) + original clay 3D birds, fish and sea friends from window.__m230 (built from T3 shapes).
+   Pictures (cards, home strip, no-WebGL fallback) are renders of the same 3D models: assets/p230/<name>.webp.
+   Answer buttons are see-through overlays that ride on the 3D creatures (same as v56). Installed with patchnew.py VER g230 (before the app starts). ---------- */
+(function(){
+if(typeof GAMES==="undefined" || typeof ENGINES==="undefined") return;
+if(typeof T3==="undefined" && !(window.__v53 && window.__v53.T3)) return;
+var T3x = (typeof T3!=="undefined") ? T3 : window.__v53.T3;
+var MD = window.__m230; if(!MD) return;
+var C = MD.C, PIC = "assets/p230/";
+var KIND = {animal:[], bird:[], fish:[], sea:[]}; Object.keys(C).forEach(function(n){ KIND[C[n].k].push(n); });
+var EASY = {animal:["lion","elephant","giraffe","zebra","monkey","tiger","cow","pig","horse","sheep","panda","frog","bear","kangaroo"],
+  bird:["parrot","penguin","owl","duck","flamingo","chicken","peacock","eagle","swan","toucan"],
+  fish:["clownfish","goldfish","shark","pufferfish","seahorse","swordfish","blue tang","angelfish"]};
+function cap(s){ s = String(s); return s.charAt(0).toUpperCase()+s.slice(1); }
+function file(n){ return n.replace(/ /g, ""); }
+function img(n){ return PIC+file(n)+".webp"; }
+function A(n){ return /^[aeiou]/.test(n) ? "an "+n : "a "+n; }
+function kOf(c, lo, hi){ return c.t<.34 ? lo : c.t<.67 ? Math.min(hi, lo+1) : hi; }
+function fresh(key, list){ return scFresh("v230"+key, list); }
+function others(t, pool, k){ return shuffle(pool.filter(function(x){ return x!==t; })).slice(0, k-1); }
+function best(list){ try{ if(typeof vOn==="function" && vOn()) for(var i=0;i<list.length;i++) if(vPlan(vSegs(list[i]))) return list[i]; }catch(e){} return list[0]; }
+function ask(q, small, alt){ setPrompt(esc(q), small ? esc(small) : ""); say(best([q].concat(alt || []))); }
+function talk(t){ try{ say(t); }catch(e){} }
+function pool(kind, c){ var all = KIND[kind]; if(c.a===1 && c.t<.5 && EASY[kind]) return EASY[kind]; return all; }
+
+/* ===== pictures ===== */
+function card(n, cls){ return '<span class="p230card'+(cls ? " "+cls : "")+'"><img alt="" draggable="false" decoding="async" src="'+img(n)+'"></span>'; }
+
+/* ===== 3D models: Meshy files or clay models, loaded once and copied for each round ===== */
+var GL = {}, GLL = null, GURL = "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js";
+function TT(){ return T3x.T(); }
+function gltf(){ var T = TT(); if(T.GLTFLoader) return Promise.resolve();
+  if(!GLL) GLL = new Promise(function(res, rej){ var old = document.querySelector('script[src="'+GURL+'"]'), done = function(){ T.GLTFLoader ? res() : rej(); };
+    if(old){ old.addEventListener("load", done); old.addEventListener("error", function(){ GLL = null; rej(); }); setTimeout(function(){ if(T.GLTFLoader) res(); }, 60); return; }
+    var s = document.createElement("script"); s.src = GURL; s.async = true; s.onload = done; s.onerror = function(){ GLL = null; rej(); }; document.head.appendChild(s); });
+  return GLL; }
+function norm(m){ var T = TT(), b = new T.Box3().setFromObject(m), s = b.getSize(new T.Vector3()), k = 2/Math.max(s.y, s.x*.62, s.z*.62, .01); m.scale.multiplyScalar(k);
+  b.setFromObject(m); var c = b.getCenter(new T.Vector3()); m.position.x -= c.x; m.position.z -= c.z; m.position.y -= b.min.y; var w = new T.Group(); w.add(m); return w; }
+function keep(m){ var T = TT(); m.traverse(function(o){ if(o.isMesh){ o.castShadow = true; if(o.geometry) o.geometry.userData.keep = 1; [].concat(o.material).forEach(function(mt){ mt.userData.keep = 1; if(mt.map){ mt.map.encoding = T.sRGBEncoding; mt.map.anisotropy = 4; mt.roughness = Math.max(.55, mt.roughness||.6); mt.metalness = 0; } }); } }); }
+function getM(n){
+  if(!GL[n]) GL[n] = T3x.load().then(function(){
+    var cr = C[n];
+    if(!cr.g){ var g = MD.make(n, T3x); keep(g); return norm(g); }
+    return gltf().then(function(){ return new Promise(function(res, rej){ new (TT().GLTFLoader)().load(cr.g, function(x){ keep(x.scene); res(norm(x.scene)); }, undefined, function(){ GL[n] = null; rej(); }); }); });
+  });
+  return GL[n]; }
+function inst(n, h){ return getM(n).then(function(src){ var g = src.clone(true); g.userData = {cr:n}; g.scale.setScalar((h || 2.2)/2); return g; }); }
+
+/* ===== the three worlds: meadow, bird park, under the sea ===== */
+var LOOK = {meadow:{top:0x8CCF5E, side:0x8C5A3C}, park:{top:0x9AD66A, side:0x8C5A3C}, sea:{top:0xF3DB9A, side:0xD9B56A}};
+function island(sc, w, r){ var T = TT(), L = LOOK[w], g = T3x.grp(); r = r || 7.4;
+  var base = T3x.M(new T.CylinderGeometry(r, r*.92, .9, 56), T3x.mat(L.side, {r:.85}), 0, -.46, 0); base.castShadow = false; g.add(base);
+  var top = T3x.M(new T.CylinderGeometry(r+.06, r+.06, .12, 56), T3x.mat(L.top, {r:.85}), 0, -.04, 0); top.castShadow = false; top.receiveShadow = true; g.add(top);
+  sc.add(g); return g; }
+function tree(g, x, z, k){ var T = TT(), t = T3x.grp(); t.add(T3x.M(new T.CylinderGeometry(.18, .26, 2.0, 10), T3x.mat(0x7E5634, {r:.8}), 0, 1.0, 0));
+  t.add(T3x.M(T3x.S(), T3x.mat(0x4DB35A, {r:.8}), 0, 2.5, 0, 1.25, 1.05, 1.1)); t.add(T3x.M(T3x.S(), T3x.mat(0x5DBE62, {r:.8}), .8, 2.1, .3, .8)); t.add(T3x.M(T3x.S(), T3x.mat(0x45A852, {r:.8}), -.8, 2.2, .1, .75));
+  t.position.set(x, 0, z); t.scale.setScalar(k || 1); g.add(t); return t; }
+function bush(g, x, z, k, col){ var b = T3x.grp(), m = T3x.mat(col || 0x4DB35A, {r:.8}); b.add(T3x.M(T3x.S(), m, 0, .55, 0, .95, .72, .62)); b.add(T3x.M(T3x.S(), m, -.62, .4, .08, .62, .5, .48)); b.add(T3x.M(T3x.S(), m, .62, .42, .05, .64, .5, .48));
+  b.position.set(x, 0, z); b.scale.setScalar(k || 1); g.add(b); return b; }
+function flower(g, x, z, col){ var T = TT(), f = T3x.grp(); f.add(T3x.M(new T.CylinderGeometry(.03, .03, .4, 6), T3x.mat(0x3E9B47, {r:.8}), 0, .2, 0)); for(var i=0;i<5;i++) f.add(T3x.M(T3x.S(), T3x.mat(col, {r:.6}), Math.cos(i*1.26)*.1, .42, Math.sin(i*1.26)*.1, .08, .05, .08)); f.add(T3x.M(T3x.S(), T3x.mat(0xFFD23D, {r:.5}), 0, .43, 0, .06)); f.position.set(x, 0, z); g.add(f); }
+function fence(g){ var T = TT(), m = T3x.mat(0xF2E3C6, {r:.8}); for(var i=0;i<7;i++) g.add(T3x.M(new T.BoxGeometry(.16, .9, .16), m, -4.5+i*1.5, .45, -4.8)); [.35, .7].forEach(function(y){ g.add(T3x.M(new T.BoxGeometry(9.2, .12, .08), m, 0, y, -4.8)); }); }
+function weed(g, x, z, h, col){ var T = TT(), pts = [], i; for(i=0;i<6;i++) pts.push(new T.Vector3(Math.sin(i*.9)*.18, i*h/5, 0)); var w = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 20, .07, 8, false), T3x.mat(col || 0x3FAF6A, {r:.7})); w.position.set(x, 0, z); w.userData.weed = 1; g.add(w); return w; }
+function coral(g, x, z, col){ var c = T3x.grp(), m = T3x.mat(col, {r:.6}); [[0, .35, 0, .3], [.25, .6, .05, .2], [-.22, .55, 0, .2], [.05, .85, 0, .16]].forEach(function(p){ c.add(T3x.M(T3x.S(), m, p[0], p[1], p[2], p[3])); }); c.position.set(x, 0, z); g.add(c); return c; }
+function shells(g){ [[-3.6, 3.0, 0xFFD3C2], [3.4, 3.2, 0xFFFFFF], [-1.8, 3.6, 0xFFB8A0], [2.2, -3.6, 0xFFE0B0]].forEach(function(p){ g.add(T3x.M(T3x.S(), T3x.mat(p[2], {r:.5}), p[0], .08, p[1], .22, .1, .18)); }); }
+function decor(g, w){
+  if(w==="meadow"){ tree(g, -5.6, -3.4, 1.15); tree(g, 5.6, -3.8, 1.0); bush(g, -5.8, 1.4, .7); fence(g); flower(g, 4.8, 2.4, 0xFF6FAE); flower(g, 5.3, 1.8, 0xFFFFFF); flower(g, -4.6, 2.8, 0xFFC23D); }
+  else if(w==="park"){ tree(g, -5.4, -3.6, 1.35); tree(g, 5.2, -3.9, 1.2); var T = TT(); var pond = T3x.M(new T.CylinderGeometry(1.5, 1.5, .05, 36), T3x.mat(0x7CC8EE, {r:.2}), 4.6, .03, 2.2); pond.castShadow = false; g.add(pond); flower(g, -4.8, 2.6, 0xFF6FAE); flower(g, -5.3, 2.0, 0xFFC23D); }
+  else { weed(g, -5.6, -2.6, 2.2); weed(g, -5.0, -3.4, 1.7, 0x2E9C5A); weed(g, 5.4, -3.0, 2.0); weed(g, 5.9, -2.0, 1.5, 0x2E9C5A); coral(g, -4.6, 2.2, 0xFF7FA8); coral(g, 5.0, 2.0, 0xFF9A4A); coral(g, 0, -4.6, 0xB57FE0); shells(g); }
+}
+function aim(cam, wd, opt){ var d = (wd*.5)/Math.tan(cam.fov*Math.PI/360)/cam.aspect + 2.0; d = Math.max(d, opt.minD || 7.2); cam.position.set(0, (opt.camY || 1.9) + d*.17, d); cam.lookAt(0, opt.lookY || 1.15, 0); }
+/* place the creatures. opt: {fly, swim, hide:[i...], perch, turn, gap}. Each creature sits in a slot (with its post or bush);
+   slots line up in one row on wide screens and in two rows on phones, and move again if the screen turns */
+function slotsOf(g, models, w, opt){ var T = TT();
+  return models.map(function(m, i){ var sl = T3x.grp(), cr = C[m.userData.cr];
+    if(opt.swim && (cr.k==="fish" || /whale|dolphin|jellyfish/.test(cr.n))) m.position.y = .45 + (i%3)*.4;
+    if(opt.perch){ var h = (i%2 ? .9 : .4); sl.add(T3x.M(new T.CylinderGeometry(.42, .5, h, 16), T3x.mat(0x9A6A44, {r:.85}), 0, h/2, 0)); m.position.y = h; }
+    if(opt.hide && opt.hide.indexOf(i)>=0) sl.userData.cover = w==="sea" ? coral(sl, 0, 1.0, 0xFF7FA8) : bush(sl, 0, 1.0, 1.05, 0x3E9B47);
+    m.userData.home = {y:m.position.y, ph:Math.random()*6.28};
+    sl.add(m); g.add(sl); return sl; }); }
+function layRow(slots, asp, opt){ var n = slots.length, narrow = asp<1.25 && n>2, gap, wd;
+  if(!narrow){ gap = opt.gap || (n>4 ? 2.1 : n>3 ? 2.4 : 2.8); slots.forEach(function(sl, i){ sl.position.set((i-(n-1)/2)*gap, 0, n>3 ? (i%2 ? -.5 : .3) : 0); sl.rotation.y = (i-(n-1)/2)*-.1; }); wd = Math.max(n*gap, opt.minW || 6.4); }
+  else { gap = 1.6; slots.forEach(function(sl, i){ sl.position.set((i-(n-1)/2)*gap, 0, i%2 ? -1.1 : .8); sl.rotation.y = (i-(n-1)/2)*-.08; }); wd = Math.max((n-1)*gap + 2.0, 4.4); }
+  return {wd:wd, narrow:narrow}; }
+function build(w, opt){ opt = opt || {};
+  return function(models){ return function(sc, cam){ var g = island(sc, w); decor(g, w);
+    var slots = slotsOf(g, models, w, opt), items = models, asp = -1, L = null;
+    function relay(){ asp = cam.aspect; L = layRow(slots, asp, opt); aim(cam, L.wd, L.narrow ? {minD:opt.minD || 7.0, lookY:.85, camY:3.4} : opt); }
+    relay();
+    return {items:items, tick:function(t){ if(cam.aspect!==asp) relay();
+      items.forEach(function(m, i){ var H = m.userData.home;
+        if(opt.turn){ T3x.idle(m, t, i, .8); m.rotation.y = t*.7; return; }
+        if(opt.fly){ /* birds fly a slow loop above the park */
+          if(m.userData.act){ T3x.idle(m, t, i, .6); return; }
+          var a = t*.45*(opt.fast ? 1.5 : 1) + H.ph; m.position.x = Math.sin(a)*.8; m.position.y = 1.0 + Math.sin(a*2)*.35 + (i%2)*.5; m.position.z = Math.cos(a)*.35; m.rotation.z = Math.sin(a)*.12; m.rotation.y = Math.cos(a) > 0 ? .5 : -.5; return; }
+        if(opt.swim && C[m.userData.cr].k==="fish"){ /* fish swim back and forth and turn around */
+          if(m.userData.act){ T3x.idle(m, t, i, .5); return; }
+          var ph = t*(opt.fast ? .9 : .5) + H.ph, vx = Math.cos(ph); m.position.x = Math.sin(ph)*.7; m.position.y = H.y + Math.sin(t*1.7 + H.ph)*.12;
+          var s = Math.abs(m.scale.y); m.scale.x = vx>0 ? -s : s; m.rotation.z = Math.sin(t*3 + H.ph)*.05; return; }
+        T3x.idle(m, t, i, .85); if(opt.swim) m.rotation.z = Math.sin(t*1.6 + i)*.08; });
+      slots.forEach(function(sl, j){ if(sl.userData.cover) sl.userData.cover.rotation.z = Math.sin(t*1.4 + j)*.04; });
+    }};
+  }; }; }
+/* a little group to count: a grid (3 across on phones) */
+function herd(w, opt){ opt = opt || {};
+  return function(models){ return function(sc, cam){ var g = island(sc, w), n = models.length; decor(g, w);
+    var slots = models.map(function(m, i){ var sl = T3x.grp(); m.scale.multiplyScalar(.78); if(opt.swim && C[m.userData.cr].k==="fish") m.position.y = .5 + (i%2)*.3; m.rotation.y = (Math.random()-.5)*.6; sl.add(m); g.add(sl); return sl; });
+    var asp = -1, cols, rows, wd;
+    function relay(){ asp = cam.aspect; cols = Math.min(asp<1.25 ? 3 : 4, n); rows = Math.ceil(n/cols); wd = cols*2.0 + .8;
+      slots.forEach(function(sl, i){ var r = Math.floor(i/cols), ci = i%cols, inRow = r===rows-1 ? n - r*cols : cols; sl.position.set((ci-(inRow-1)/2)*2.0 + (r%2 ? .45 : 0), 0, -r*2.1 + (rows-1)*1.0); });
+      var d = Math.max(6.6, (wd*.5)/Math.tan(cam.fov*Math.PI/360)/cam.aspect + 2.2); cam.position.set(0, 2.6 + rows*1.1, d); cam.lookAt(0, .8, -(rows-1)*.4); }
+    relay();
+    return {items:models, tick:function(t){ if(cam.aspect!==asp) relay(); models.forEach(function(m, i){ T3x.idle(m, t, i, .6); }); }};
+  }; }; }
+
+/* ===== the stage: pictures first, 3D as soon as it has loaded ===== */
+function stage(area, w, flat){ var f = textField(area, ""); f.classList.add("t3field", "p230field"); var b = el("div", "t3box p230box p230-"+w); b.innerHTML = '<div class="p230flat">'+(flat||"")+'</div>'; f.appendChild(b); return b; }
+function go3D(box, names, builder, row){
+  if(!T3x.gl()) return;
+  var me = G, rd = G && G.round;
+  Promise.all(names.map(function(n){ return inst(n); })).then(function(models){
+    if(!box.isConnected || G!==me || (G && G.round!==rd)) return;
+    if(T3x.live(box, builder(models))){ var fp = box.querySelector(".p230flat"); if(fp) fp.remove(); box.classList.add("p230on"); if(row) overlay(box, row, T3x.LV.items); }
+  }, function(){});
+}
+/* tappable 3D creatures: the answer buttons ride on top of them */
+function overlay(box, row, items){
+  var T = TT(), cam = T3x.LV.cam, btns = $$(".choice", row), v = new T.Vector3(), bb = new T.Box3();
+  row.classList.add("t3ov", "p230ov"); box.appendChild(row);
+  var place = function(){ if(!row.isConnected || T3x.LV.cam!==cam) return; var cv = T3x.LV.cv, ox = cv.offsetLeft || 0, w = cv.clientWidth || box.clientWidth, h = cv.clientHeight || box.clientHeight;
+    items.forEach(function(m, i){ var b = btns[i]; if(!b) return; bb.setFromObject(m); var c = bb.getCenter(new T.Vector3()), s = bb.getSize(new T.Vector3());
+      v.copy(c).project(cam); var x = (v.x*.5+.5)*w, y = (-v.y*.5+.5)*h; var top = new T.Vector3(c.x, bb.max.y, c.z).project(cam), bot = new T.Vector3(c.x, bb.min.y, c.z).project(cam);
+      var ph = Math.max(64, Math.abs(top.y-bot.y)*.5*h*1.05), pw = Math.max(64, Math.min(w/items.length - 6, ph*Math.max(.8, s.x/Math.max(s.y, .1))));
+      b.style.left = (ox+x-pw/2)+"px"; b.style.top = (y-ph/2)+"px"; b.style.width = pw+"px"; b.style.height = ph+"px"; });
+    requestAnimationFrame(place); };
+  requestAnimationFrame(place);
+}
+/* answer buttons (same markup as choiceRow, so read-out and taps work like every game); a right answer makes the 3D creature jump */
+function row(area, list, cls, after){
+  var ch = el("div", "choices cz-toy p230row"+(cls ? " "+cls : ""));
+  list.forEach(function(it, i){ var b = el("button", "choice", it.html); b.type = "button"; if(it.label) b.setAttribute("aria-label", it.label); if(it.say) b.dataset.say = it.say;
+    b.addEventListener("click", function(){ if(G && G.locked) return; answer(it.ok, b, it.ok && after ? after : undefined); setTimeout(function(){ if(b.classList.contains("right")) T3x.react(it.ix==null ? i : it.ix, true); else if(!it.ok) T3x.react(it.ix==null ? i : it.ix, false); }, 0); });
+    ch.appendChild(b); });
+  area.appendChild(ch); return ch; }
+function picRow(area, names, t, opt){ opt = opt || {}; return row(area, names.map(function(n){ return {html:card(n)+(opt.names ? '<span class="p230nm">'+esc(cap(n))+'</span>' : ""), label:n, say:n, ok:n===t}; }), opt.cls, opt.after); }
+function wordRow(area, words, t, ix){ return row(area, shuffle(words.slice()).map(function(v){ return {html:'<span class="wordopt">'+esc(cap(v))+'</span>', label:v, say:v, ok:v===t, ix:ix||0}; }), "p230words"); }
+function numRow(area, n, k, lo, hi){ var o = [n], g = 0; while(o.length<k && g++<99){ var v = n + pick([-2,-1,1,2,3]); if(v>=lo && v<=hi && o.indexOf(v)<0) o.push(v); }
+  return row(area, shuffle(o).map(function(v){ return {html:String(v), label:String(v), say:numSay(v), ok:v===n, ix:-1}; }), "p230nums"); }
+
+/* ===== the rounds ===== */
+var WORLD = {animal:"meadow", bird:"park", fish:"sea", sea:"sea"};
+var KWORD = {animal:"animal", bird:"bird", fish:"fish"};
+/* FIND: Pip names one, tap it */
+function findRound(area, c, kind, names, opt){ opt = opt || {}; var w = WORLD[kind], k = opt.k || kOf(c, 3, 4), P = names || pool(kind, c), t = fresh(kind+"f"+c.a, P), set = shuffle([t].concat(others(t, P, k)));
+  var hide = opt.hide ? [set.indexOf(t)].concat(rand(0, 1) ? [ (set.indexOf(t)+1)%set.length ] : []) : null;
+  ask("Find the "+t+"!", opt.small || "Tap the "+t+".", ["Find the "+t+"."]);
+  var box = stage(area, w, set.map(function(n){ return card(n); }).join("")), r = picRow(area, set, t, {names:opt.names});
+  go3D(box, set, build(w, {fly:opt.fly, fast:opt.fast, swim:w==="sea", perch:opt.perch, hide:hide}), r); return r; }
+/* WHAT: one creature turns around; pick its name */
+function whatRound(area, c, kind, words){ var P = KIND[kind], t = fresh(kind+"w"+c.a, P), opts = [t].concat(others(t, P, kOf(c, 3, 4)));
+  ask("What is this "+KWORD[kind]+"?", "Read the names. Which one is it?");
+  var box = stage(area, WORLD[kind], card(t, "big")), r = wordRow(area, opts, t, 0);
+  go3D(box, [t], build(WORLD[kind], {turn:1, minW:3.6, minD:5.6, lookY:1.2}), null); return r; }
+/* READ: a word on the sign; find that creature (Pip does not say the word) */
+function readRound(area, c, kind){ var P = KIND[kind], t = fresh(kind+"r"+c.a, P.filter(function(n){ return n.length<=9; })), set = shuffle([t].concat(others(t, P, kOf(c, 3, 4))));
+  ask("Read the word, then find it!", "", ["Read the word."]);
+  var f = textField(area, '<b class="p230sign">'+esc(t.toUpperCase())+'</b>'); f.classList.add("p230signf");
+  var box = stage(area, WORLD[kind], set.map(function(n){ return card(n); }).join("")), r = picRow(area, set, t);
+  go3D(box, set, build(WORLD[kind], {swim:WORLD[kind]==="sea"}), r); return r; }
+/* SPELL: which letter is missing */
+function spellRound(area, c, kind){ var P = KIND[kind].filter(function(n){ return /^[a-z]{3,8}$/.test(n); }), t = fresh(kind+"s"+c.a, P), i = rand(0, t.length-1), L = t.charAt(i).toUpperCase();
+  var opts = [L].concat(others(L, "ABCDEFGHIJKLMNOPRSTUWZ".split(""), kOf(c, 3, 4))), shown = t.toUpperCase().split(""); shown[i] = "_";
+  ask("Which letter is missing from "+t+"?", shown.join(" "), ["Which letter is missing?"]);
+  var box = stage(area, WORLD[kind], card(t, "big")); var f = textField(area, '<b class="p230sign">'+shown.join("")+'</b>'); f.classList.add("p230signf");
+  var r = row(area, shuffle(opts).map(function(v){ return {html:'<span class="wordopt">'+v+'</span>', label:v, say:(typeof LETTER_SAY!=="undefined" && LETTER_SAY[v]) || v.toLowerCase(), ok:v===L, ix:0}; }), "p230words");
+  go3D(box, [t], build(WORLD[kind], {turn:1, minW:3.6, minD:5.6, lookY:1.2}), null); return r; }
+/* COUNT: how many of one creature */
+function countRound(area, c, kind, P){ P = P || pool(kind, c); var t = fresh(kind+"c"+c.a, P), max = c.a===1 ? (c.t<.5 ? 3 : 4) : c.a===2 ? 5 : 6, n = rand(c.a===1 ? 1 : 2, max), extra = c.a===1 ? 0 : rand(1, 2), o = others(t, P, 2)[0];
+  var list = []; for(var i=0;i<n;i++) list.push(t); for(var j=0;j<extra;j++) list.push(o); list = shuffle(list);
+  ask("How many "+C[t].pl+"?", extra ? "Count only the "+C[t].pl+"." : "Count them all.", ["How many "+C[t].pl+" can you see?"]);
+  var box = stage(area, WORLD[kind], list.map(function(n){ return card(n, "xs"); }).join("")), r = numRow(area, n, 3, 1, max+2);
+  go3D(box, list, herd(WORLD[kind], {swim:WORLD[kind]==="sea"}), null); return r; }
+/* RIDDLE: Who am I? */
+function riddleRound(area, c, kind){ var P = KIND[kind].filter(function(n){ return C[n].r; }), t = fresh(kind+"q", P), set = shuffle([t].concat(others(t, P, 4)));
+  ask(C[t].r+" Who am I?", "Listen to the riddle, then tap the right one.");
+  var box = stage(area, WORLD[kind], set.map(function(n){ return card(n); }).join("")), r = picRow(area, set, t);
+  go3D(box, set, build(WORLD[kind], {swim:WORLD[kind]==="sea", fly:false}), r); return r; }
+/* NOT: which one is not a fish / which one is a bird */
+function notFishRound(area, c){ var t = fresh("nf", KIND.sea), set = shuffle([t].concat(shuffle(KIND.fish).slice(0, 3)));
+  ask("Which one is not a fish?", "Fish live in water and breathe with gills.");
+  var box = stage(area, "sea", set.map(function(n){ return card(n); }).join(""));
+  var r = picRow(area, set, t, {after:function(){ setTimeout(function(){ if(G){ setPrompt(esc(MD.NOTFISH[t])); talk(MD.NOTFISH[t]); } }, 1000); return 2600; }});
+  go3D(box, set, build("sea", {swim:true}), r); return r; }
+var NOTBIRD = ["frog","monkey","cow","pig","fox","koala","lion","sheep"];
+function isBirdRound(area, c){ var t = fresh("ib", KIND.bird), set = shuffle([t].concat(shuffle(NOTBIRD).slice(0, 3)));
+  ask("Which one is a bird?", "Birds have feathers, wings and a beak.");
+  var box = stage(area, "park", set.map(function(n){ return card(n); }).join(""));
+  var r = picRow(area, set, t, {after:function(){ var l = t==="penguin" || t==="ostrich" ? "Yes! A "+t+" is a bird, even though it cannot fly!" : "Yes! A "+t+" has feathers and a beak!"; setTimeout(function(){ if(G){ setPrompt(esc(l)); talk(l); } }, 1000); return 2600; }});
+  go3D(box, set, build("park", {}), r); return r; }
+var HOMEQ = {farm:"Which animal lives on a farm?", wild:"Which animal lives in the wild?"};
+function homeRound(area, c){ var h = pick(["farm","wild"]), right = KIND.animal.filter(function(n){ return C[n].h===h; }), wrong = KIND.animal.filter(function(n){ return C[n].h && C[n].h!==h; });
+  var t = fresh("h"+h, right), set = shuffle([t].concat(shuffle(wrong).slice(0, 3)));
+  ask(HOMEQ[h], h==="farm" ? "Farm animals live with people on a farm." : "Wild animals live in jungles, forests and grasslands.");
+  var box = stage(area, "meadow", set.map(function(n){ return card(n); }).join("")), r = picRow(area, set, t);
+  go3D(box, set, build("meadow", {}), r); return r; }
+
+/* ===== the engines (each age group plays differently) ===== */
+ENGINES.p230names = function(area, c){ /* Animal Names: picture words for animals, birds and fish */
+  var kind = ["animal","bird","fish"][c.round % 3];
+  if(c.a===1) return findRound(area, c, kind, pool(kind, c), {names:true, k:kOf(c, 2, 3), small:"Look at the names. Tap the "+"one Pip says."});
+  if(c.a===2){ var m2 = scModes(c, ["what","read","what","read","find"]); if(m2==="what") return whatRound(area, c, kind); if(m2==="read") return readRound(area, c, kind); return findRound(area, c, kind, KIND[kind], {names:true}); }
+  var m3 = scModes(c, ["spell","read","spell","what","spell"]); if(m3==="spell") return spellRound(area, c, kind); if(m3==="read") return readRound(area, c, kind); return whatRound(area, c, kind);
+};
+ENGINES.p230animal = function(area, c){
+  if(c.a===1){ var m1 = scModes(c, ["find","find","count","find","find"]); return m1==="count" ? countRound(area, c, "animal") : findRound(area, c, "animal"); }
+  if(c.a===2){ var m2 = scModes(c, ["hide","find","count","hide","find"]); if(m2==="count") return countRound(area, c, "animal"); return findRound(area, c, "animal", KIND.animal, {k:kOf(c, 4, 5), hide:m2==="hide", small:m2==="hide" ? "Some animals are hiding behind the bushes!" : ""}); }
+  var m3 = scModes(c, ["riddle","home","riddle","count","riddle"]); if(m3==="home") return homeRound(area, c); if(m3==="count") return countRound(area, c, "animal", KIND.animal); return riddleRound(area, c, "animal");
+};
+ENGINES.p230bird = function(area, c){
+  if(c.a===1){ var m1 = scModes(c, ["perch","find","perch","count","find"]); return m1==="count" ? countRound(area, c, "bird") : findRound(area, c, "bird", null, {perch:m1==="perch"}); }
+  if(c.a===2){ var m2 = scModes(c, ["fly","fly","count","perch","fly"]); if(m2==="count") return countRound(area, c, "bird"); return findRound(area, c, "bird", KIND.bird, {k:kOf(c, 4, 5), fly:m2==="fly", fast:c.t>.5, perch:m2==="perch", small:m2==="fly" ? "The birds are flying! Tap the right one." : ""}); }
+  var m3 = scModes(c, ["riddle","isbird","riddle","count","riddle"]); if(m3==="isbird") return isBirdRound(area, c); if(m3==="count") return countRound(area, c, "bird", KIND.bird); return riddleRound(area, c, "bird");
+};
+ENGINES.p230fish = function(area, c){
+  if(c.a===1){ var m1 = scModes(c, ["find","find","count","find","find"]); return m1==="count" ? countRound(area, c, "fish") : findRound(area, c, "fish"); }
+  if(c.a===2){ var m2 = scModes(c, ["find","hide","count","find","hide"]); if(m2==="count") return countRound(area, c, "fish"); return findRound(area, c, "fish", KIND.fish, {k:kOf(c, 4, 5), fast:c.t>.5, hide:m2==="hide", small:m2==="hide" ? "Some fish are hiding behind the coral!" : "The fish are swimming! Tap the right one."}); }
+  var m3 = scModes(c, ["riddle","notfish","riddle","count","notfish"]); if(m3==="notfish") return notFishRound(area, c); if(m3==="count") return countRound(area, c, "fish", KIND.fish); return riddleRound(area, c, "fish");
+};
+
+/* ===== the four games ===== */
+function art(a, b2, bg){ return '<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="16" fill="'+bg+'"/><image href="'+img(a)+'" x="2" y="12" width="84" height="104"/><image href="'+img(b2)+'" x="62" y="6" width="88" height="110"/></svg>'; }
+var NEWG = [
+  {id:"p230names", name:"Animal Names 3D", skill:"Names of animals, birds and fish", area:"Nature", age:"2–7", bg:"#FFF1D6", color:"#E08A12", tag:"science.animals", pics:["lion","parrot","clownfish"],
+   about:"Learns the names of 3D animals, birds and fish: tap the one Pip says, read the name on the sign, and spell the missing letter.", art:art("lion","parrot","#FFE7B8")},
+  {id:"p230animal", name:"Find the Animal 3D", skill:"Find and name animals", area:"Nature", age:"2–7", bg:"#E5F6D8", color:"#4E8F2E", tag:"science.animals", pics:["elephant","giraffe","zebra"],
+   about:"Finds 3D animals in the meadow: some hide behind bushes, some come in herds to count, and big kids solve Who am I? riddles.", art:art("elephant","zebra","#D6F0C4")},
+  {id:"p230bird", name:"Find the Bird 3D", skill:"Find and name birds", area:"Nature", age:"2–7", bg:"#DDF3FB", color:"#2479B8", tag:"science.animals", pics:["parrot","flamingo","owl"],
+   about:"Finds 3D birds in the bird park: parrots, owls, flamingos and peacocks, perched on posts or flying around, plus bird riddles.", art:art("flamingo","parrot","#CDEBFA")},
+  {id:"p230fish", name:"Find the Fish 3D", skill:"Find and name fish and sea friends", area:"Nature", age:"2–7", bg:"#DCEFFF", color:"#1E5FD1", tag:"science.animals", pics:["clownfish","pufferfish","shark"],
+   about:"Finds 3D fish swimming under the sea: clownfish, sharks, pufferfish and seahorses. Big kids find out which sea friends are not fish.", art:art("clownfish","pufferfish","#C6E6FF")}
+];
+NEWG.forEach(function(g){ GAMES.push(g); });
+if(typeof AGE_TXT!=="undefined"){
+  AGE_TXT.p230names = ["Tap the animal, bird or fish Pip names", "What is it? Read the name and find it", "Spell the missing letter in each name"];
+  AGE_TXT.p230animal = ["Find the lion, the cow and the giraffe", "Animals hiding in the bushes and herds to count", "Who am I? riddles, farm or wild"];
+  AGE_TXT.p230bird = ["Find the parrot, the owl and the duck", "Find the birds as they fly around", "Bird riddles: which one is a bird?"];
+  AGE_TXT.p230fish = ["Find the clownfish, the shark and the goldfish", "Swimming fish, fish hiding in the coral", "Fish riddles: which one is not a fish?"];
+}
+if(typeof MUSIC_OF!=="undefined"){ var mz = MUSIC_OF.zoo || "nature"; MUSIC_OF.p230names = mz; MUSIC_OF.p230animal = mz; MUSIC_OF.p230bird = mz; MUSIC_OF.p230fish = MUSIC_OF.t3bath || MUSIC_OF.wocean || mz; }
+/* the variety layer's play lines don't fit tapping 3D creatures */
+var PLAYL = ["Pop the right balloon!","Pop the right bubble!","Open the right present!","Pick the right train car!","Tap the right boat!","Tap the right cloud!","Peekaboo! Tap a bush to look behind it!","Launch the right rocket!","Catch the right fish!","Put the right one in the basket!","Tap it when it pops up!","Catch the right one as it falls!"];
+if(typeof introLine==="function"){ var BASE_INTRO = introLine; introLine = function(){ var l = BASE_INTRO(); if(!G || !/^p230/.test(G.id) || !l) return l; PLAYL.forEach(function(p){ l = l.split(" "+p).join("").split(p).join(""); }); return l.replace(/^\s*Ooh!\s*$/, "").trim(); }; }
+/* warm up 3D as soon as one of these games is opened */
+function warm(){ var m = /^#(?:world|play)-p230(names|animal|bird|fish)\b/.exec(location.hash); if(!m || !T3x.gl()) return; T3x.load().then(function(){ var g = NEWG.filter(function(x){ return x.id==="p230"+m[1]; })[0]; if(g) g.pics.forEach(function(n){ getM(n).catch(function(){}); }); }, function(){}); }
+window.addEventListener("hashchange", warm); setTimeout(warm, 0);
+
+/* ===== main page: "Animals, birds and fish" — the four games + a 3D picture word wall (tap a picture, Pip says its name) ===== */
+var WALL = {animal:KIND.animal, bird:KIND.bird, fish:KIND.fish.concat(KIND.sea)};
+function wallHTML(k){ return WALL[k].map(function(n){ return '<button type="button" class="p230w" data-p230say="'+esc(n)+'" aria-label="'+esc(cap(n))+'"><img src="'+img(n)+'" alt="" loading="lazy" decoding="async"><b>'+esc(cap(n))+'</b></button>'; }).join(""); }
+function homeSec(){
+  var home = document.getElementById("v-home"); if(!home) return;
+  var have = home.querySelector(".p230home"), at = home.querySelector(".v170-offer") || home.querySelector("#v170offer");
+  /* right under the big hero, so it is the first thing after it (owner: "on main page mostly") */
+  var hero = home.querySelector(".h118b"), fr = home.querySelector(".v210-fr"), strip = home.querySelector(".h118b-strip");
+  var before = fr || strip; if(!before && !at) return;
+  if(have){ if(before && have.nextElementSibling!==before) before.parentNode.insertBefore(have, before); return; }
+  var sec = document.createElement("section"); sec.className = "p230home"; sec.setAttribute("aria-labelledby", "p230T");
+  sec.innerHTML = '<div class="p230home-h"><span class="p230badge">New 3D</span><h2 id="p230T">Animals, birds and fish</h2><p>Tap a picture to hear its name. Then play the 3D finding games.</p></div>'+
+    '<div class="p230tabs" role="tablist">'+[["animal","Animals"],["bird","Birds"],["fish","Fish and sea"]].map(function(t, i){ return '<button type="button" role="tab" class="p230tab'+(i ? "" : " on")+'" aria-selected="'+(i ? "false" : "true")+'" data-p230tab="'+t[0]+'">'+t[1]+'</button>'; }).join("")+'</div>'+
+    '<div class="p230wall" role="tabpanel">'+wallHTML("animal")+'</div>'+
+    '<div class="p230games">'+NEWG.map(function(g, i){ return '<a class="p230g" href="#world-'+g.id+'-1" style="--bg:'+g.bg+';--c:'+g.color+'"><span class="p230g-art">'+g.pics.map(function(n, j){ return '<img class="p'+j+'" src="'+img(n)+'" alt="" loading="lazy" decoding="async">'; }).join("")+'<i>3D</i></span><b>'+esc(g.name.replace(/ 3D$/, ""))+'</b><small>'+esc(g.skill)+'</small></a>'; }).join("")+'</div>';
+  if(before && before.parentNode) before.parentNode.insertBefore(sec, before); else at.parentNode.insertBefore(sec, at);
+}
+document.addEventListener("click", function(e){
+  var t = e.target.closest && e.target.closest("[data-p230tab]");
+  if(t){ var sec = t.closest(".p230home"); $$(".p230tab", sec).forEach(function(b){ var on = b===t; b.classList.toggle("on", on); b.setAttribute("aria-selected", on ? "true" : "false"); }); var w = sec.querySelector(".p230wall"); w.innerHTML = wallHTML(t.getAttribute("data-p230tab")); w.scrollLeft = 0; return; }
+  var p = e.target.closest && e.target.closest("[data-p230say]");
+  if(p){ var n = p.getAttribute("data-p230say"); p.classList.remove("p230pop"); void p.offsetWidth; p.classList.add("p230pop"); try{ sfx.pop(1); }catch(x){} talk(cap(n)+"!"); }
+});
+[0, 700, 2000, 4500, 8000].forEach(function(t){ setTimeout(homeSec, t); });
+window.addEventListener("hashchange", function(){ if(/^#?(home)?$/.test(location.hash)) setTimeout(homeSec, 80); });
+/* the guy voice for the word wall lives in its own small pack, loaded with the other guy-voice packs */
+if(typeof vPacks==="function"){ var VP230 = vPacks; vPacks = function(g){ var o = VP230(g); try{ if(o[0]==="y_shared" && VP.man && VP.man.packs && VP.man.packs.y_p230home && o.indexOf("y_p230home")<0) o.push("y_p230home"); }catch(e){} return o; }; }
+window.__v230 = {C:C, KIND:KIND, getM:getM, games:NEWG, WALL:WALL};
+})();
+/* v230 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
