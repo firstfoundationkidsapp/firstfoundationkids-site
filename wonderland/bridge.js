@@ -24,5 +24,8 @@
     startGame = function(gid){ if(window.U2.games[gid]){ try{ st0(); }catch(e){} try{ gameOpenID = gid; }catch(e){} window.U2.start(gid); return; } window.U2.stop(); sg0(gid); };
     stopGame = function(){ try{ window.U2.stop(); }catch(e){} st0(); };
   } }catch(e){}
+  /* v213: on touch screens the tap that wins a classic game opened the finish card under the finger, and the same tap then pressed
+     "Play again" and restarted the game. Games take taps on pointerdown, so the click that follows a canvas tap is not needed. */
+  try{ document.getElementById('gameCanvas').addEventListener('touchend', function(e){ if(e.cancelable) e.preventDefault(); }, {passive:false}); }catch(e){}
   if(id) startGame(id);
 })();
