@@ -8123,6 +8123,15 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
 
 
 
+
+
+
+
+
+
+
+
+
 /* v230 css start */
 /* ---------- v230: 3D picture games + home section ---------- */
 .p230box{min-height:300px}
@@ -9502,7 +9511,7 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
       <div><h4>Play</h4><ul><li><a href="#lessons">All worlds</a></li><li><a href="#school">Pip's Pond School</a></li><li><a href="#studio">Studio</a></li><li><a href="#food">Fruit &amp; Veggie Book</a></li><li><a href="#books">Story books</a></li><li><a href="#path">Pip's Path</a></li><li><a href="#printables">Printables</a></li><li><a href="#prizes">My prizes</a></li></ul></div>
       <div><h4>Parents</h4><ul><li><a href="#parents">Progress and screen time</a></li><li><a href="#pricing">Plans</a></li><li><a href="#account">My account</a></li><li><a href="#faq">Questions</a></li></ul></div>
       <div><h4>Company</h4><ul><li><a href="#about">About us</a></li><li><a href="#reviews">Reviews</a></li><li><a href="#contact">Contact</a></li></ul></div>
-      <div><h4>Learn more</h4><ul><li><a href="/learning-games/">All learning games</a></li><li><a href="/school/">School practice</a></li><li><a href="/blog/">Parent guides</a></li><li><a href="/plans/">Plans and prices</a></li><li><a href="/faq/">All questions</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="#terms">Terms of Use</a></li><li><a href="#privacy">Privacy Policy</a></li></ul></div>
+      <div><h4>Learn more</h4><ul><li><a href="/learning-games/">All learning games</a></li><li><a href="/school/">School practice</a></li><li><a href="/blog/">Parent guides</a></li><li><a href="/plans/">Plans and prices</a></li><li><a href="/faq/">All questions</a></li></ul></div><div><h4>Legal</h4><ul><li><a href="#terms">Terms of Use</a></li><li><a href="#privacy">Privacy Policy</a></li><li><a href="/credits/">3D model credits</a></li></ul></div>
     </div>
     <div class="v200ft" style="font-size:14px;line-height:1.9;margin:18px 0 0;opacity:.95"><b>Games by age:</b> <a href="/learning-games/toddler-games/" style="color:inherit">Ages 2 and 3</a> · <a href="/learning-games/preschool-games/" style="color:inherit">Preschool</a> · <a href="/learning-games/kindergarten-games/" style="color:inherit">Kindergarten</a> · <a href="/learning-games/first-grade-games/" style="color:inherit">Grade 1</a> · <a href="/learning-games/second-grade-games/" style="color:inherit">Grade 2</a> · <a href="/learning-games/third-grade-games/" style="color:inherit">Grade 3</a> · <a href="/learning-games/fourth-grade-games/" style="color:inherit">Grade 4</a><br><b>Games by topic:</b> <a href="/learning-games/counting-and-math-games/" style="color:inherit">Counting and math</a> · <a href="/learning-games/alphabet-and-phonics-games/" style="color:inherit">Alphabet and phonics</a> · <a href="/learning-games/reading-and-sight-word-games/" style="color:inherit">Sight words and reading</a> · <a href="/learning-games/science-and-animal-games/" style="color:inherit">Science and animals</a> · <a href="/learning-games/logic-and-coding-games/" style="color:inherit">Logic and coding</a> · <a href="/learning-games/princess-games/" style="color:inherit">Princess games</a> · <a href="/learning-games/car-and-truck-games/" style="color:inherit">Cars and trucks</a> · <a href="/learning-games/computer-skills-games/" style="color:inherit">Mouse and keyboard</a> · <a href="/learning-games/music-art-and-feelings-games/" style="color:inherit">Music, art and feelings</a> · <a href="/learning-games/3d-learning-games/" style="color:inherit">3D games</a> · <a href="/learning-games/christmas-games/" style="color:inherit">Christmas games</a></div>
     <div class="fbottom"><span>© 2026 FirstFoundationkids. All rights reserved.</span></div>
@@ -27113,276 +27122,100 @@ window.__v210 = {play:play, back:back, done:done, list:showList, worlds:WORLDS, 
 })();
 /* v210 end */
 /* v230 start */
-/* v230 models: original clay 3D birds, fish and sea friends built from T3 shapes (three.js r128), plus the list of every creature.
-   window.__m230 = {C:creatures, make(name, X) -> THREE.Group about 2 units tall, standing on y=0, facing the camera (+z)} */
+/* v231 creatures: real-looking 3D animals, birds, fish and sea friends (owner 2026-12-20: "should look like real birds not like cartoon, and all animals as well").
+   Models: assets/real/<name without spaces>.glb (free CC BY 4.0 / CC0 models, made smaller and turned to face +z, feet on y=0, max(h, w*.62, d*.62) = 2; artists on /credits/).
+   window.__m230 = {C:creatures, NOTFISH} */
 (function(){
-var DEG = Math.PI/180;
-/* ===== every creature in the picture games =====
-   k: animal | bird | fish | sea (lives in water but is not a fish).  g: glb file for Meshy models.  pl: plural.  r: riddle (Who am I?).  f: fact said after a find. h: home for animals */
+/* k: animal | bird | fish | sea (lives in water but is not a fish).  g: model file.  pl: plural.  r: riddle (Who am I?).  h: farm | wild (blank = neither).
+   sz: model size [w, h, d].  vy: best turn to show it (radians).  an: its clip, 0 none, 1 loops, 2 plays back and forth.
+   mv: "" stands | stand (has its own rock or branch) | fly (in flight) | swim | glide (flat swimmer) | float */
 var C = {};
-function add(k, rows){ rows.forEach(function(r){ C[r[0]] = {n:r[0], k:k, g:r[1]||"", pl:r[2]||r[0]+"s", r:r[3]||"", h:r[4]||""}; }); }
+function add(k, rows){ rows.forEach(function(r){ C[r[0]] = {n:r[0], k:k, g:"assets/real/"+r[0].replace(/ /g, "")+".glb", pl:r[1], r:r[2]||"", h:r[3]||"", sz:r[4], vy:r[5], an:r[6]||0, mv:r[7]||""}; }); }
 add("animal", [
-  ["lion","meshy/animals/lion.glb","lions","I have a big fluffy mane and a loud roar.","wild"],
-  ["elephant","meshy/animals/elephant.glb","elephants","I have big ears and a very long trunk.","wild"],
-  ["giraffe","meshy/animals/giraffe.glb","giraffes","I have a very long neck and eat leaves from tall trees.","wild"],
-  ["zebra","meshy/animals/zebra.glb","zebras","I look like a horse with black and white stripes.","wild"],
-  ["hippo","meshy/animals/hippo.glb","hippos","I am big and round, and I love to sit in the river.","wild"],
-  ["rhino","meshy/animals/rhino.glb","rhinos","I have a big horn on my nose.","wild"],
-  ["tiger","meshy/animals/tiger.glb","tigers","I have orange fur with black stripes.","wild"],
-  ["monkey","meshy/animals/monkey.glb","monkeys","I swing from tree to tree and love bananas.","wild"],
-  ["panda","meshy/animals/panda.glb","pandas","I am a black and white bear who eats bamboo.","wild"],
-  ["sloth","meshy/animals/sloth.glb","sloths","I hang in the trees and move very, very slowly.","wild"],
-  ["kangaroo","meshy/animals/kangaroo.glb","kangaroos","I hop on big feet and carry my baby in a pouch.","wild"],
-  ["koala","meshy/animals/koala.glb","koalas","I have fluffy ears and sleep in eucalyptus trees.","wild"],
-  ["bear","meshy/animals/bear.glb","bears","I am big and furry, and I sleep all winter.","wild"],
-  ["polar bear","meshy/animals/polarbear.glb","polar bears","I have thick white fur and live on the snow and ice.","wild"],
-  ["fox","meshy/animals/fox.glb","foxes","I have orange fur and a bushy tail with a white tip.","wild"],
-  ["frog","meshy/animals/frog.glb","frogs","I am green, I hop, and I say ribbit.","wild"],
-  ["cow","meshy/animals/cow.glb","cows","I say moo and give us milk.","farm"],
-  ["pig","meshy/animals/pig.glb","pigs","I am pink, I say oink, and I have a curly tail.","farm"],
-  ["horse","meshy/farm/horse.glb","horses","I say neigh and I love to gallop.","farm"],
-  ["sheep","meshy/farm/sheep.glb","sheep","I say baa and my wool keeps you warm.","farm"],
-  ["goat","meshy/farm/goat.glb","goats","I have a little beard and I love to climb.","farm"]
+  ["lion","lions","I have a big fluffy mane and a loud roar.","wild",[2.37,2,2.36],.6],
+  ["elephant","elephants","I have big ears and a very long trunk.","wild",[1.06,2,2.53],.6],
+  ["giraffe","giraffes","I have a very long neck and eat leaves from tall trees.","wild",[.38,2,1.54],.7,2],
+  ["zebra","zebras","I look like a horse with black and white stripes.","wild",[.5,2,2.81],.8],
+  ["hippo","hippos","I am big and round, and I love to sit in the river.","wild",[1.07,1.5,3.23],.7],
+  ["rhino","rhinos","I have a big horn on my nose.","wild",[.7,1.78,3.23],.8,2],
+  ["tiger","tigers","I have orange fur with black stripes.","wild",[.68,1.79,3.23],.8,2],
+  ["monkey","monkeys","I swing from tree to tree and love bananas.","wild",[1.25,2,2.02],.4],
+  ["gorilla","gorillas","I am a big, strong ape and I beat my chest.","wild",[1.07,2,1.27],.4],
+  ["panda","pandas","I am a black and white bear who eats bamboo.","wild",[1.27,2,3.19],.6],
+  ["bear","bears","I am big and furry, and I sleep all winter.","wild",[1.04,2,2.8],.7,2],
+  ["polar bear","polar bears","I have thick white fur and live on the snow and ice.","wild",[.81,1.52,3.23],.5],
+  ["fox","foxes","I have orange fur and a bushy tail with a white tip.","wild",[1.47,1.95,3.23],.7],
+  ["frog","frogs","I am green, I hop, and I say ribbit.","wild",[2.53,1.63,3.23],.5,2],
+  ["cow","cows","I say moo and give us milk.","farm",[.97,1.83,3.23],.8,2],
+  ["pig","pigs","I am pink, I say oink, and I have a curly tail.","farm",[.9,1.59,3.23],.8],
+  ["horse","horses","I say neigh and I love to gallop.","farm",[.6,2,2.65],.8],
+  ["rabbit","rabbits","I have long ears and a fluffy tail, and I love carrots.","",[1.24,2,1.92],.6,0,"stand"],
+  ["dog","dogs","I wag my tail, say woof woof, and love to play fetch.","",[1.01,2,2.3],.6,2],
+  ["crocodile","crocodiles","I have lots of sharp teeth and a long tail, and I swim in rivers.","wild",[.8,.55,3.23],1.0],
+  ["camel","camels","I have a hump on my back and walk across the hot desert.","",[.7,2,2.45],.9]
 ]);
 add("bird", [
-  ["parrot","","parrots","I am a colorful bird who can copy what you say.",""],
-  ["toucan","meshy/animals/toucan.glb","toucans","I have a giant, colorful beak.",""],
-  ["penguin","meshy/animals/penguin.glb","penguins","I am a bird who cannot fly, but I swim very well.",""],
-  ["chicken","meshy/farm/chicken.glb","chickens","I live on the farm, say cluck cluck, and lay eggs.",""],
-  ["owl","","owls","I stay awake at night and say hoo hoo.",""],
-  ["duck","","ducks","I swim in the pond and say quack quack.",""],
-  ["flamingo","","flamingos","I am pink and I like to stand on one leg.",""],
-  ["peacock","","peacocks","I open my big, beautiful tail like a fan.",""],
-  ["eagle","","eagles","I am a strong bird with sharp eyes, and I fly very high.",""],
-  ["swan","","swans","I am a white bird with a long, curvy neck.",""],
-  ["ostrich","","ostriches","I am the biggest bird. I cannot fly, but I run very fast.",""],
-  ["hummingbird","","hummingbirds","I am a tiny bird who drinks from flowers.",""],
-  ["woodpecker","","woodpeckers","I tap, tap, tap on trees with my beak.",""],
-  ["pelican","","pelicans","I scoop up fish in my big beak pouch.",""],
-  ["robin","","robins","I am a little bird with an orange chest.",""],
-  ["cardinal","","cardinals","I am a bright red bird with a pointy crest.",""],
-  ["seagull","","seagulls","I fly over the beach and the sea.",""]
+  ["parrot","parrots","I am a colorful bird who can copy what you say.","",[.57,2,1.89],.4],
+  ["penguin","penguins","I am a bird who cannot fly, but I swim very well.","",[1.03,2,1.2],.5],
+  ["chicken","chickens","I live on the farm, say cluck cluck, and lay eggs.","",[.97,2,1.96],.7],
+  ["owl","owls","I stay awake at night and say hoo hoo.","",[1.32,2,.84],.4,0,"stand"],
+  ["duck","ducks","I swim in the pond and say quack quack.","",[1.18,2,2.58],.7],
+  ["flamingo","flamingos","I am pink and I like to stand on one leg.","",[.56,2,1.18],.8],
+  ["peacock","peacocks","I open my big, beautiful tail like a fan.","",[.76,1.07,3.23],1.0],
+  ["eagle","eagles","I am a strong bird with sharp eyes, and I fly very high.","",[1.56,2,1.85],.5,0,"stand"],
+  ["swan","swans","I am a white bird with a long, curvy neck.","",[.78,2,1.58],.8],
+  ["hummingbird","hummingbirds","I am a tiny bird who drinks from flowers.","",[1.08,2,2.53],1.1,0,"fly"],
+  ["woodpecker","woodpeckers","I tap, tap, tap on trees with my beak.","",[.69,2,2.1],1.0],
+  ["seagull","seagulls","I fly over the beach and the sea.","",[.82,2,1.95],.7],
+  ["crow","crows","I am a big black bird. Caw! Caw!","",[1.09,1.97,3.23],.8],
+  ["goose","geese","I honk loudly and fly in a V shape.","",[1.14,2,2.88],.8],
+  ["puffin","puffins","I have a bright orange beak and live by the cold sea.","",[.87,2,1.27],.5,0,"stand"],
+  ["kingfisher","kingfishers","I dive into the water to catch little fish.","",[.97,2,.69],.8,0,"stand"],
+  ["dove","doves","I am a soft white bird who says coo, coo.","",[3.11,2,1.68],.3,0,"fly"]
 ]);
 add("fish", [
-  ["clownfish","","clownfish","I am orange with white stripes and I hide in a sea anemone.",""],
-  ["goldfish","","goldfish","I am a little orange fish who lives in a fish bowl.",""],
-  ["shark","","sharks","I have a big fin on my back and I swim very fast.",""],
-  ["pufferfish","","pufferfish","I puff up like a round, spiky ball.",""],
-  ["angelfish","","angelfish","I am a tall fish with stripes and long fins.",""],
-  ["swordfish","","swordfish","I have a long, pointy nose like a sword.",""],
-  ["seahorse","","seahorses","I swim standing up and curl my tail.",""],
-  ["stingray","","stingrays","I am flat like a kite and glide along the sand.",""],
-  ["catfish","","catfish","I have long whiskers like a cat.",""],
-  ["salmon","","salmon","I am a pink fish who swims up the river.",""],
-  ["blue tang","","blue tangs","I am a bright blue fish with a yellow tail.",""],
-  ["betta","","bettas","I have long, flowing fins like a dress.",""],
-  ["anglerfish","","anglerfish","I have a little light on my head in the deep, dark sea.",""]
+  ["clownfish","clownfish","I am orange with white stripes and I hide in a sea anemone.","",[.86,1.74,3.23],1.3,1,"swim"],
+  ["goldfish","goldfish","I am a little orange fish who lives in a fish bowl.","",[1.17,1.67,3.23],1.3,0,"swim"],
+  ["shark","sharks","I have a big fin on my back and I swim very fast.","",[1.19,1.03,3.23],1.3,1,"swim"],
+  ["pufferfish","pufferfish","I puff up like a round, spiky ball.","",[2.0,1.28,3.23],.9,0,"swim"],
+  ["sailfish","sailfish","I have a tall fin on my back like a sail.","",[.99,1.63,3.23],1.35,1,"swim"],
+  ["seahorse","seahorses","I swim standing up and curl my tail.","",[.31,2,.69],1.4,0,"swim"],
+  ["manta ray","manta rays","I am flat with big wings and glide through the sea.","",[2.98,.38,3.23],.5,0,"glide"],
+  ["trout","trout","I have pretty spots and swim in cold rivers.","",[.42,.84,3.23],1.35,0,"swim"],
+  ["blue tang","blue tangs","I am a bright blue fish with a yellow fin on my back.","",[1.64,2,2.64],1.3,0,"swim"],
+  ["betta","bettas","I have long, flowing fins like a dress.","",[.47,2,2.46],1.35,1,"swim"],
+  ["bass","bass","I have a very big mouth and live in lakes.","",[.8,1.3,3.23],1.3,1,"swim"],
+  ["barracuda","barracudas","I am long and silver with sharp teeth.","",[.48,.85,3.23],1.35,1,"swim"],
+  ["neon tetra","neon tetras","I am a tiny fish with a bright blue and red stripe.","",[.92,1.5,3.23],1.3,1,"swim"]
 ]);
 add("sea", [
-  ["whale","meshy/animals/whale.glb","whales","",""],
-  ["dolphin","meshy/animals/dolphin.glb","dolphins","",""],
-  ["octopus","meshy/animals/octopus.glb","octopuses","",""],
-  ["turtle","meshy/animals/turtle.glb","turtles","",""],
-  ["crab","","crabs","",""],
-  ["jellyfish","","jellyfish","",""],
-  ["starfish","","starfish","",""]
+  ["whale","whales","","",[1.39,.84,3.23],1.25,1,"swim"],
+  ["dolphin","dolphins","","",[.93,.78,3.23],1.25,1,"swim"],
+  ["octopus","octopuses","","",[.82,2,2.97],.9,1,"swim"],
+  ["turtle","turtles","","",[2.64,.73,3.23],.8,0,"swim"],
+  ["crab","crabs","","",[2.25,2,1.82],.4,1],
+  ["jellyfish","jellyfish","","",[.84,2,.84],0,0,"float"],
+  ["starfish","starfish","","",[1.96,2,.73],0]
 ]);
 /* why a sea friend is not a fish */
 var NOTFISH = {whale:"A whale is not a fish. It breathes air!", dolphin:"A dolphin is not a fish. It breathes air!", octopus:"An octopus is not a fish. It has eight arms!",
   turtle:"A turtle is not a fish. It has a shell!", crab:"A crab is not a fish. It has claws and legs!", jellyfish:"A jellyfish is not a fish. It has no bones!", starfish:"A starfish is not a fish. It has five arms!"};
-
-/* ===== building blocks ===== */
-function B(X){
-  var T = X.T(), M = X.M, S = X.S, mat = X.mat, grp = X.grp;
-  function m(c, r){ return mat(c, {r:r==null ? .55 : r}); }
-  function sph(g, c, x, y, z, sx, sy, sz, r){ var o = M(S(), m(c, r), x, y, z, sx, sy==null ? sx : sy, sz==null ? sx : sz); g.add(o); return o; }
-  function cone(g, c, r, h, x, y, z, rx, ry, rz, seg){ var o = M(new T.ConeGeometry(r, h, seg||20), m(c), x, y, z); o.rotation.set(rx||0, ry||0, rz||0); g.add(o); return o; }
-  function cyl(g, c, r1, r2, h, x, y, z, rx, ry, rz){ var o = M(new T.CylinderGeometry(r1, r2, h, 16), m(c), x, y, z); o.rotation.set(rx||0, ry||0, rz||0); g.add(o); return o; }
-  function tube(g, c, pts, r){ var cv = new T.CatmullRomCurve3(pts.map(function(p){ return new T.Vector3(p[0], p[1], p[2]); })); var o = new T.Mesh(new T.TubeGeometry(cv, 40, r, 14, false), m(c)); o.castShadow = true; g.add(o);
-    var e = pts[0], f = pts[pts.length-1]; sph(g, c, e[0], e[1], e[2], r); sph(g, c, f[0], f[1], f[2], r); return o; }
-  /* friendly eyes: white, dark pupil, sparkle, pink cheek */
-  function eyes(g, x, y, z, s, sep, cheek, ry){ var f = grp(); s = s || 1; sep = sep==null ? .2 : sep;
-    [-1, 1].forEach(function(k){ var e = grp(); e.add(M(S(), mat(0xffffff, {r:.2}), 0, 0, 0, .13*s, .15*s, .08*s));
-      var p = M(S(), mat(0x173B40, {r:.25}), 0, -.01*s, .055*s, .08*s, .095*s, .045*s); p.name = "pupil"; e.add(p);
-      e.add(M(S(), mat(0xffffff, {r:.2}), .028*s, .04*s, .095*s, .028*s, .028*s, .02*s));
-      if(cheek!==false) e.add(M(S(), mat(0xFF8FA8, {r:.6}), k*.1*s, -.17*s, -.02*s, .075*s, .045*s, .03*s));
-      e.position.set(k*sep*s, 0, 0); f.add(e); });
-    f.position.set(x, y, z); if(ry) f.rotation.y = ry; g.add(f); return f; }
-  /* one eye on the side of a fish (faces the camera) */
-  function sideEye(g, x, y, z, s){ var e = grp(); s = s || 1; e.add(M(S(), mat(0xffffff, {r:.2}), 0, 0, 0, .15*s, .16*s, .07*s));
-    var p = M(S(), mat(0x173B40, {r:.25}), -.02*s, -.01*s, .05*s, .095*s, .105*s, .04*s); p.name = "pupil"; e.add(p);
-    e.add(M(S(), mat(0xffffff, {r:.2}), .01*s, .045*s, .085*s, .03*s, .03*s, .02*s)); e.position.set(x, y, z); g.add(e); return e; }
-  function smile(g, x, y, z, s, c){ var o = new T.Mesh(new T.TorusGeometry(.09*(s||1), .022*(s||1), 8, 18, Math.PI), mat(c || 0x173B40, {r:.3})); o.position.set(x, y, z); o.rotation.z = Math.PI; g.add(o); return o; }
-  function legs(g, c, y0, h, sep, foot){ [-1, 1].forEach(function(k){ cyl(g, c, .035, .035, h, k*sep, y0 + h/2, 0);
-    [-.5, 0, .5].forEach(function(a){ var t = cyl(g, c, .028, .028, .2, k*sep + Math.sin(a)*.09, .03, Math.cos(a)*.09); t.rotation.set(Math.PI/2, 0, -a); }); }); }
-  function flat(g, c, x, y, z, sx, sy, sz, rz, ry){ var o = sph(g, c, x, y, z, sx, sy, sz); if(rz) o.rotation.z = rz; if(ry) o.rotation.y = ry; return o; }
-  return {T:T, M:M, S:S, mat:mat, grp:grp, m:m, sph:sph, cone:cone, cyl:cyl, tube:tube, eyes:eyes, sideEye:sideEye, smile:smile, legs:legs, flat:flat};
-}
-
-/* a chubby bird from the front: o = {body, belly, wing, head, beak, beakLen, feet, tail, extra(b,g)} */
-function birdF(b, o){ var g = b.grp(), body = o.body;
-  b.legs(g, o.feet || 0xF2A23A, 0, .34, .2);
-  b.sph(g, body, 0, .86, 0, .6, .62, .55);
-  b.sph(g, o.belly || 0xFFFFFF, 0, .8, .24, .42, .46, .34);
-  [-1, 1].forEach(function(k){ var w = b.sph(g, o.wing || body, k*.56, .9, -.02, .17, .42, .32); w.rotation.z = k*.28; });
-  if(o.tail!==false){ var t = b.sph(g, o.tail || o.wing || body, 0, .6, -.5, .3, .1, .3); t.rotation.x = -.6; }
-  b.sph(g, o.head || body, 0, 1.56, .04, .46, .44, .42);
-  b.eyes(g, 0, 1.62, .4, 1.05, .18);
-  var bl = o.beakLen || .28; b.cone(g, o.beak || 0xFFB23D, .1, bl, 0, 1.47, .44 + bl/2, Math.PI/2, 0, 0, 14);
-  if(o.extra) o.extra(b, g);
-  return g; }
-/* a fish from the side (head to the left), turned a little toward the camera: o = {body, belly, fin, tail, len, h, extra} */
-function fishS(b, o){ var g = b.grp(), f = b.grp(), L = o.len || .95, H = o.h || .58, W = o.w || .34;
-  b.sph(f, o.body, 0, 0, 0, L, H, W);
-  if(o.belly) b.sph(f, o.belly, -.05, -.18*H/.58, .04, L*.86, H*.62, W*.95);
-  var tl = b.sph(f, o.tail || o.fin || o.body, L + .22, 0, 0, .34, .42*(o.tailH||1), .05); /* tail fan */
-  if(o.fork!==false){ [-1, 1].forEach(function(k){ var t2 = b.sph(f, o.tail || o.fin || o.body, L + .3, k*.24*(o.tailH||1), 0, .3, .14, .045); t2.rotation.z = k*.6; }); }
-  if(o.dorsal!==false){ var d = b.sph(f, o.fin || o.body, .05, H*.9, 0, .38, .26, .04); d.rotation.z = -.35; }
-  var p = b.sph(f, o.fin || o.body, -.15, -H*.35, W*.85, .2, .1, .04); p.rotation.z = .5;
-  b.sideEye(f, -L*.55, H*.22, W*.72, 1.1);
-  b.smile(f, -L*.86, -H*.1, W*.45, .7);
-  if(o.extra) o.extra(b, f, L, H, W);
-  f.position.y = 1.05; f.rotation.y = .42; g.add(f); return g; }
-/* a band of color around a fish body at x (for stripes) */
-function band(b, f, c, x, L, H, W, th){ var k = Math.sqrt(Math.max(.02, 1 - (x/L)*(x/L))); var o = b.M(new b.T.CylinderGeometry(1, 1, th || .12, 28), b.m(c), x, 0, 0, 1, 1, 1);
-  o.rotation.z = Math.PI/2; o.scale.set(H*k*1.03, 1, W*k*1.05); f.add(o); return o; }
-
-var MAKE = {
-/* ---------------- birds ---------------- */
-parrot:function(b){ return birdF(b, {body:0xE5413B, belly:0xF46A4E, wing:0x2F8BE0, beak:0xF3E6C9, feet:0x6B5A4E, extra:function(b, g){
-  [-1, 1].forEach(function(k){ b.sph(g, 0xFFC23D, k*.58, 1.12, .06, .14, .14, .14); });
-  var t1 = b.sph(g, 0x2F8BE0, -.08, .3, -.5, .09, .42, .06); t1.rotation.x = .5; var t2 = b.sph(g, 0xFFC23D, .08, .3, -.5, .09, .42, .06); t2.rotation.x = .5;
-  b.sph(g, 0xFFFFFF, -.2, 1.6, .3, .14, .13, .1); b.sph(g, 0xFFFFFF, .2, 1.6, .3, .14, .13, .1); }}); },
-owl:function(b){ return birdF(b, {body:0x9A6A44, belly:0xE9D2B0, wing:0x7E5434, head:0xA8764E, beak:0xF2A23A, beakLen:.18, feet:0xE0A040, extra:function(b, g){
-  [-1, 1].forEach(function(k){ b.sph(g, 0xF4E6CC, k*.19, 1.62, .3, .19, .2, .12); b.cone(g, 0x9A6A44, .1, .26, k*.3, 1.98, 0, 0, 0, -k*.35, 10); }); }}); },
-duck:function(b){ return birdF(b, {body:0xFFD23D, belly:0xFFE27A, wing:0xF5C21E, beak:0xFF8A2A, beakLen:.22, feet:0xFF8A2A, tail:0xF5C21E, extra:function(b, g){
-  b.sph(g, 0xFF8A2A, 0, 1.44, .5, .17, .05, .14); b.sph(g, 0xFFD23D, 0, 2.02, .02, .06, .12, .06); }}); },
-eagle:function(b){ return birdF(b, {body:0x7A4A2A, belly:0x8E5A35, wing:0x653B20, head:0xFAF7F0, beak:0xFFC23D, beakLen:.24, feet:0xFFC23D, extra:function(b, g){ b.sph(g, 0xFFC23D, 0, 1.38, .56, .07, .09, .06); }}); },
-robin:function(b){ return birdF(b, {body:0x8A6A55, belly:0xF27B35, wing:0x6E5242, beak:0xF2C14A, beakLen:.2, feet:0xC48A6A}); },
-crow:function(b){ return birdF(b, {body:0x2B2F3C, belly:0x3A4050, wing:0x232633, beak:0x4A4E5C, beakLen:.26, feet:0x3A3A42}); },
-cardinal:function(b){ return birdF(b, {body:0xD92B3A, belly:0xEE4A52, wing:0xB91F2E, beak:0xFF9A2B, beakLen:.2, feet:0x9A6A55, extra:function(b, g){
-  b.cone(g, 0xD92B3A, .16, .5, 0, 2.08, -.08, -.5, 0, 0, 14); b.sph(g, 0x2B2F3C, 0, 1.46, .34, .2, .14, .1); }}); },
-seagull:function(b){ return birdF(b, {body:0xFAFAF7, belly:0xFFFFFF, wing:0xA9B6C0, beak:0xFFD23D, beakLen:.26, feet:0xF7B04A, tail:0x2E3440}); },
-woodpecker:function(b){ return birdF(b, {body:0x2B2F3C, belly:0xFAF7F0, wing:0x23252E, beak:0x5E6472, beakLen:.4, feet:0x6B6B6B, extra:function(b, g){
-  var c = b.sph(g, 0xE5413B, 0, 1.86, -.04, .34, .2, .34); [-1, 1].forEach(function(k){ [0, 1, 2].forEach(function(j){ b.sph(g, 0xFFFFFF, k*.66, .74 + j*.16, .1, .05, .03, .05); }); }); }}); },
-peacock:function(b){ return birdF(b, {body:0x1F6FD1, belly:0x3A8FE8, wing:0x1958A8, beak:0xC9B48A, beakLen:.2, feet:0x8C8C8C, tail:false, extra:function(b, g){
-  for(var i=0;i<11;i++){ var a = (-75 + i*15)*DEG, x = Math.sin(a)*1.05, y = .95 + Math.cos(a)*1.05;
-    var fe = b.sph(g, 0x2FAE6B, x, y, -.5, .2, .4, .04); fe.rotation.z = -a; var e1 = b.sph(g, 0x1E8C9A, x*1.08, .95 + Math.cos(a)*1.14, -.46, .1, .13, .03); var e2 = b.sph(g, 0x2B2F7A, x*1.08, .95 + Math.cos(a)*1.14, -.43, .05, .065, .02); }
-  [-.12, 0, .12].forEach(function(x){ b.cyl(g, 0x1F6FD1, .015, .015, .24, x, 2.05, 0, 0, 0, -x*2); b.sph(g, 0x1F6FD1, x*1.5, 2.18, 0, .05); }); }}); },
-hummingbird:function(b){ var g = b.grp(), h = b.grp();
-  b.sph(h, 0x2FBF84, 0, 0, 0, .42, .3, .3); b.sph(h, 0xE9F7EE, .02, -.1, .12, .3, .18, .2); b.sph(h, 0x2FBF84, -.42, .2, 0, .26); b.sph(h, 0xE5413B, -.42, .04, .12, .17, .1, .14);
-  b.cyl(h, 0x3B3B44, .02, .012, .5, -.88, .18, 0, 0, 0, Math.PI/2 - .1); var t = b.sph(h, 0x2E9C70, .5, -.05, 0, .26, .08, .14); t.rotation.z = -.4;
-  [-1, 1].forEach(function(k){ var w = b.M(b.S(), b.mat(0xBFEFD6, {r:.3, op:.55}), .02, .3, k*.18, .12, .42, .03); w.rotation.x = k*.5; h.add(w); });
-  b.eyes(h, -.48, .26, .2, .7, .16, true, -.6);
-  h.position.set(0, 1.25, 0); h.rotation.y = .5; g.add(h);
-  b.cyl(g, 0x4DB35A, .03, .03, .9, .7, .45, .1); b.sph(g, 0xFF6FAE, .7, .95, .1, .2, .14, .2); b.sph(g, 0xFFD23D, .7, 1.02, .1, .07);
-  return g; },
-flamingo:function(b){ var g = b.grp(), pk = 0xFF8DB4;
-  b.cyl(g, 0xF06D9C, .035, .035, 1.1, .05, .55, 0); var u = b.cyl(g, 0xF06D9C, .035, .035, .5, .2, .78, 0, 0, 0, 1.1); b.sph(g, 0xF06D9C, .1, .02, .08, .1, .03, .14);
-  b.sph(g, pk, .1, 1.22, -.05, .55, .36, .36); var w = b.sph(g, 0xFF6FA2, .22, 1.26, .2, .34, .2, .12); w.rotation.z = -.2;
-  b.tube(g, pk, [[-.3, 1.3, 0], [-.45, 1.7, .05], [-.25, 2.05, .1], [-.3, 2.35, .1]], .085);
-  b.sph(g, pk, -.3, 2.45, .12, .3);
-  b.eyes(g, -.3, 2.52, .36, .9, .17);
-  var bk = b.cone(g, 0xF8F3E3, .09, .34, -.3, 2.3, .46, Math.PI/2 + .7, 0, 0, 12); b.sph(g, 0x2B2F3C, -.3, 2.16, .56, .06);
-  return g; },
-swan:function(b){ var g = b.grp(), wh = 0xFAFAF7;
-  var wt = b.M(new b.T.CylinderGeometry(.95, .95, .05, 40), b.mat(0x9ED8F0, {r:.2, op:.8}), 0, .03, 0); g.add(wt);
-  b.sph(g, wh, .15, .5, -.05, .7, .4, .45); var wi = b.sph(g, 0xEEF1F2, .3, .62, .2, .45, .26, .2); wi.rotation.z = .3; b.cone(g, wh, .2, .4, .8, .78, -.05, 0, 0, -1.0, 12);
-  b.tube(g, wh, [[-.35, .6, .05], [-.55, 1.0, .1], [-.3, 1.4, .1], [-.35, 1.7, .1]], .13);
-  b.sph(g, wh, -.36, 1.8, .14, .3);
-  b.eyes(g, -.36, 1.88, .4, .88, .17);
-  b.cone(g, 0xFF8A2A, .1, .3, -.36, 1.7, .56, Math.PI/2, 0, 0, 12); b.sph(g, 0x2B2F3C, -.36, 1.74, .42, .1, .07, .07);
-  return g; },
-ostrich:function(b){ var g = b.grp(), sk = 0xF4B8B0;
-  [-1, 1].forEach(function(k){ b.cyl(g, 0xF0A6A0, .05, .04, .9, k*.18, .45, 0); b.sph(g, 0xF0A6A0, k*.18, .03, .08, .1, .04, .14); });
-  b.sph(g, 0x3A3640, 0, 1.15, -.05, .62, .44, .48); b.sph(g, 0xFAF7F0, .05, 1.25, -.5, .32, .26, .2);
-  [-1, 1].forEach(function(k){ b.sph(g, 0x4A4550, k*.5, 1.18, .05, .18, .3, .3); });
-  b.tube(g, sk, [[0, 1.4, .3], [0, 1.8, .35], [0, 2.2, .3]], .07);
-  b.sph(g, sk, 0, 2.34, .32, .28, .27, .27); b.sph(g, 0x5A5560, 0, 2.58, .3, .18, .07, .18);
-  b.eyes(g, 0, 2.4, .56, .88, .17);
-  b.sph(g, 0xE9C48A, 0, 2.22, .62, .13, .06, .15);
-  return g; },
-pelican:function(b){ var g = birdF(b, {body:0xFAF7F0, belly:0xFFFFFF, wing:0xE2E6E8, beak:0xFFB23D, beakLen:.1, feet:0xF7B04A});
-  var bk = b.sph(g, 0xFFB23D, 0, 1.36, .78, .13, .07, .46); var pouch = b.sph(g, 0xFF9E3D, 0, 1.2, .72, .12, .15, .38); b.sph(g, 0xFFE9A8, 0, 2.0, 0, .1, .05, .16); return g; },
-/* ---------------- fish ---------------- */
-clownfish:function(b){ return fishS(b, {body:0xFF7A1F, fin:0xFF7A1F, tail:0xFF7A1F, extra:function(b, f, L, H, W){
-  band(b, f, 0xFFFFFF, -.45, L, H, W, .14); band(b, f, 0xFFFFFF, .15, L, H, W, .16); band(b, f, 0xFFFFFF, .72, L, H, W, .1); }}); },
-goldfish:function(b){ return fishS(b, {body:0xFF8A1F, belly:0xFFB766, fin:0xFFA94D, tail:0xFFA94D, len:.8, h:.6, tailH:1.5, extra:function(b, f){
-  var t = b.sph(f, 0xFFC27A, 1.1, .1, 0, .42, .5, .04); t.rotation.z = .3; }}); },
-shark:function(b){ return fishS(b, {body:0x8EA6B7, belly:0xF4F7F8, fin:0x7F97A8, tail:0x7F97A8, len:1.15, h:.45, w:.38, dorsal:false, extra:function(b, f, L, H){
-  b.cone(f, 0x7F97A8, .22, .55, 0, H + .2, 0, 0, 0, -.35, 4).scale.z = .25; [0.1, .22, .34].forEach(function(x){ b.cyl(f, 0x6D8495, .012, .012, .2, -.35 + x, 0, .33); }); }}); },
-pufferfish:function(b){ var g = b.grp(), f = b.grp();
-  b.sph(f, 0xF7D56A, 0, 0, 0, .66); b.sph(f, 0xFFF2C4, -.05, -.22, .2, .5, .38, .46);
-  for(var i=0;i<26;i++){ var u = Math.acos(1 - 2*(i+.5)/26), v = i*2.4; var x = Math.sin(u)*Math.cos(v), y = Math.cos(u), z = Math.sin(u)*Math.sin(v); if(z>.55 && Math.abs(x)<.5 && y>-.2 && y<.5) continue;
-    var s = b.cone(f, 0xC99A3A, .05, .2, x*.72, y*.72, z*.72, 0, 0, 0, 8); s.lookAt(x*3, y*3, z*3); s.rotateX(Math.PI/2); }
-  b.sph(f, 0xF2C85A, .72, 0, 0, .2, .26, .04); b.eyes(f, -.12, .18, .56, .95, .22, false); b.sph(f, 0xE07A5A, -.12, -.12, .64, .08, .07, .05);
-  f.position.y = 1.0; g.add(f); return g; },
-angelfish:function(b){ return fishS(b, {body:0xFFF1A8, fin:0xF2D24A, tail:0xF2D24A, len:.62, h:.72, w:.2, dorsal:false, extra:function(b, f, L, H, W){
-  var d = b.sph(f, 0xF2D24A, .2, .85, 0, .16, .55, .03); d.rotation.z = -.5; var a = b.sph(f, 0xF2D24A, .2, -.85, 0, .16, .55, .03); a.rotation.z = .5;
-  band(b, f, 0x2B2F3C, -.12, L, H, W, .1); band(b, f, 0x2B2F3C, .26, L, H, W, .1); }}); },
-swordfish:function(b){ return fishS(b, {body:0x4F86C6, belly:0xDDE8F2, fin:0x3E6EA8, tail:0x3E6EA8, len:1.05, h:.42, extra:function(b, f, L){
-  b.cyl(f, 0x5D7FA8, .035, .01, .7, -L - .3, .05, 0, 0, 0, Math.PI/2); var d = b.sph(f, 0x3E6EA8, -.05, .55, 0, .2, .32, .03); d.rotation.z = -.4; }}); },
-seahorse:function(b){ var g = b.grp(), c = 0xFFB23D;
-  b.tube(g, c, [[0, 1.95, 0], [.12, 1.6, 0], [.05, 1.2, 0], [-.1, .85, 0], [-.05, .5, 0], [.15, .35, 0], [.25, .5, 0], [.12, .6, 0]], .14);
-  b.sph(g, c, .1, 1.45, .02, .24, .34, .2); b.sph(g, 0xFFD27A, .02, 1.4, .12, .14, .26, .12);
-  b.sph(g, c, 0, 2.02, 0, .24); b.cyl(g, c, .05, .07, .4, -.3, 1.95, 0, 0, 0, Math.PI/2 + .2);
-  [0, 1, 2].forEach(function(j){ b.cone(g, 0xE08A1F, .05, .16, .04 - j*.08, 2.24 - j*.03, -.05, 0, 0, .3*j - .3, 8); });
-  var fin = b.sph(g, 0xFFD27A, .32, 1.3, -.05, .14, .2, .03); b.eyes(g, -.04, 2.06, .2, .7, .15);
-  g.rotation.y = .3; return g; },
-stingray:function(b){ var g = b.grp(), f = b.grp(), c = 0x9A86C2;
-  var body = b.M(b.S(), b.m(c), 0, 0, 0, 1.0, .16, .78); body.rotation.y = Math.PI/4; body.scale.set(.82, .16, .82); f.add(body);
-  b.sph(f, 0xAE9BD4, 0, .06, .05, .5, .12, .52); b.tube(f, 0x7A6A9A, [[0, 0, -.6], [.1, 0, -1.1], [.3, .05, -1.5]], .03);
-  b.eyes(f, 0, .2, .3, .8, .2, true); b.smile(f, 0, .12, .62, .7);
-  f.position.y = .8; f.rotation.x = .95; g.add(f); return g; },
-catfish:function(b){ return fishS(b, {body:0x9C8A6A, belly:0xE9DFC8, fin:0x8A7A5E, tail:0x8A7A5E, len:1.0, h:.42, extra:function(b, f, L, H, W){
-  [-1, 1].forEach(function(k){ b.tube(f, 0x5A4C38, [[-L*.9, -H*.2, k*W*.6], [-L - .2, -H*.4, k*W*.9], [-L - .35, -H*.8, k*W]], .018); b.tube(f, 0x5A4C38, [[-L*.92, H*.05, k*W*.6], [-L - .3, H*.2, k*W*.9]], .015); }); }}); },
-salmon:function(b){ return fishS(b, {body:0xC9D3DC, belly:0xF28A7A, fin:0xB9C4CE, tail:0xE87A6A, len:1.0, h:.44, extra:function(b, f){
-  [[.1, .25], [.3, .22], [.45, .18], [.2, .32]].forEach(function(p){ b.sph(f, 0x4A5560, p[0], p[1], .3, .03, .03, .02); }); }}); },
-"blue tang":function(b){ return fishS(b, {body:0x2F7DF0, fin:0x1E5FD1, tail:0xFFD23D, len:.82, h:.6, w:.26, extra:function(b, f){
-  var s = b.sph(f, 0x16233A, .1, .14, .14, .5, .16, .16); s.rotation.z = -.25; }}); },
-betta:function(b){ return fishS(b, {body:0x7B3AC4, fin:0xB05AE0, tail:0x9A4AD6, len:.72, h:.42, tailH:2.2, extra:function(b, f){
-  var t = b.sph(f, 0xC690F0, 1.05, 0, 0, .5, .7, .03); var d = b.sph(f, 0xB05AE0, .2, .55, 0, .3, .3, .03); d.rotation.z = -.5; var a = b.sph(f, 0xB05AE0, .2, -.55, 0, .3, .35, .03); a.rotation.z = .5; }}); },
-anglerfish:function(b){ var g = b.grp(), f = b.grp();
-  b.sph(f, 0x56679A, 0, 0, 0, .62, .58, .5); b.sph(f, 0x7A8BC0, -.05, -.22, .14, .45, .3, .38);
-  b.sph(f, 0x4A5A80, .7, 0, 0, .22, .34, .04); b.tube(f, 0x3F4C6E, [[-.1, .5, 0], [-.2, .9, 0], [-.6, .95, 0], [-.75, .7, 0]], .025);
-  f.add(b.M(b.S(), b.mat(0xFFE45A, {r:.3, e:.9}), -.75, .62, 0, .1, .1, .1));
-  b.sideEye(f, -.3, .18, .42, 1.3); b.smile(f, -.48, -.2, .3, 1.1);
-  f.position.y = 1.0; f.rotation.y = .42; g.add(f); return g; },
-/* ---------------- sea friends that are not fish ---------------- */
-crab:function(b){ var g = b.grp(), c = 0xFF6B4A;
-  b.sph(g, c, 0, .55, 0, .7, .4, .5);
-  [-1, 1].forEach(function(k){ [0, 1, 2].forEach(function(j){ var l = b.cyl(g, 0xE5513A, .045, .035, .6, k*(.7 + j*.02), .3, -.2 + j*.2, 0, 0, k*.9); });
-    b.cyl(g, 0xE5513A, .05, .05, .5, k*.72, .9, .2, 0, 0, -k*.7); var cl = b.sph(g, c, k*.92, 1.15, .25, .24, .2, .16); b.cone(g, c, .08, .2, k*.98, 1.32, .25, 0, 0, -k*.4, 10);
-    b.cyl(g, 0xE5513A, .03, .03, .3, k*.18, .95, .2); });
-  b.eyes(g, 0, 1.12, .25, .9, .2, false); b.smile(g, 0, .55, .5, 1.1);
-  return g; },
-jellyfish:function(b){ var g = b.grp(), pk = 0xF2A8E6;
-  var bell = b.M(new b.T.SphereGeometry(1, 32, 20, 0, Math.PI*2, 0, Math.PI*.55), b.mat(pk, {r:.25, op:.9}), 0, 1.3, 0, .62, .62, .62); g.add(bell);
-  for(var i=0;i<6;i++){ var a = i/6*Math.PI*2, x = Math.cos(a)*.35, z = Math.sin(a)*.35; b.tube(g, 0xE890D8, [[x, 1.2, z], [x*1.2, .9, z*1.2], [x*.8, .6, z*.8], [x*1.1, .3, z*1.1]], .03); }
-  b.eyes(g, 0, 1.55, .5, .9, .2); b.smile(g, 0, 1.4, .56, .8);
-  return g; },
-starfish:function(b){ var g = b.grp(), c = 0xFF8A4A, st = b.grp();
-  for(var i=0;i<5;i++){ var a = i/5*Math.PI*2, arm = b.M(new b.T.ConeGeometry(.22, .8, 14), b.m(c), Math.sin(a)*.38, Math.cos(a)*.38, 0); arm.rotation.z = -a; arm.scale.z = .45; st.add(arm); }
-  b.sph(st, c, 0, 0, 0, .34, .34, .18); b.eyes(st, 0, .06, .14, .7, .16); b.smile(st, 0, -.1, .16, .7);
-  st.position.y = 1.0; st.rotation.x = -.15; g.add(st); return g; }
-};
-function make(name, X){ var f = MAKE[name]; if(!f) return null; var g = f(B(X)); g.userData.cr = name; return g; }
-window.__m230 = {C:C, NOTFISH:NOTFISH, make:make, has:function(n){ return !!MAKE[n]; }, list:Object.keys(MAKE)};
+window.__m230 = {C:C, NOTFISH:NOTFISH};
 })();
 /* ---------- v230: 3D picture games: Animal Names, Find the Animal, Find the Bird, Find the Fish (owner 2026-12-20: "animal names with pictures, find animals, birds and fish, 100% 3D").
-   Every creature is real 3D: Meshy animals (meshy/*.glb) + original clay 3D birds, fish and sea friends from window.__m230 (built from T3 shapes).
-   Pictures (cards, home strip, no-WebGL fallback) are renders of the same 3D models: assets/p230/<name>.webp.
-   Answer buttons are see-through overlays that ride on the 3D creatures (same as v56). Installed with patchnew.py VER g230 (before the app starts). ---------- */
+   v231: every creature is a real-looking 3D model (owner: "should look like real birds not like cartoon, and all animals as well"): window.__m230.C + assets/real/*.glb
+   (meshopt-compressed; some play an idle, swim or dance clip). Pictures (cards, home wall, no-WebGL fallback) are renders of the same models: assets/real/<name>.webp.
+   Answer buttons are see-through overlays that ride on the 3D creatures (same as v56). Installed with patch230.py (before the app starts). ---------- */
 (function(){
 if(typeof GAMES==="undefined" || typeof ENGINES==="undefined") return;
 if(typeof T3==="undefined" && !(window.__v53 && window.__v53.T3)) return;
 var T3x = (typeof T3!=="undefined") ? T3 : window.__v53.T3;
 var MD = window.__m230; if(!MD) return;
-var C = MD.C, PIC = "assets/p230/";
+var C = MD.C, PIC = "assets/real/";
 var KIND = {animal:[], bird:[], fish:[], sea:[]}; Object.keys(C).forEach(function(n){ KIND[C[n].k].push(n); });
-var EASY = {animal:["lion","elephant","giraffe","zebra","monkey","tiger","cow","pig","horse","sheep","panda","frog","bear","kangaroo"],
-  bird:["parrot","penguin","owl","duck","flamingo","chicken","peacock","eagle","swan","toucan"],
-  fish:["clownfish","goldfish","shark","pufferfish","seahorse","swordfish","blue tang","angelfish"]};
+var EASY = {animal:["lion","elephant","giraffe","zebra","monkey","tiger","cow","pig","horse","dog","panda","frog","bear","rabbit"],
+  bird:["parrot","penguin","owl","duck","flamingo","chicken","peacock","eagle","swan","crow"],
+  fish:["clownfish","goldfish","shark","pufferfish","seahorse","sailfish","blue tang","betta"]};
 function cap(s){ s = String(s); return s.charAt(0).toUpperCase()+s.slice(1); }
 function file(n){ return n.replace(/ /g, ""); }
 function img(n){ return PIC+file(n)+".webp"; }
@@ -27398,25 +27231,56 @@ function pool(kind, c){ var all = KIND[kind]; if(c.a===1 && c.t<.5 && EASY[kind]
 /* ===== pictures ===== */
 function card(n, cls){ return '<span class="p230card'+(cls ? " "+cls : "")+'"><img alt="" draggable="false" decoding="async" src="'+img(n)+'"></span>'; }
 
-/* ===== 3D models: Meshy files or clay models, loaded once and copied for each round ===== */
-var GL = {}, GLL = null, GURL = "https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js";
+/* ===== 3D models: real-looking creatures (assets/real/*.glb), loaded once and copied for each round ===== */
+var GL = {}, ANIM = {}, USED = [], LIBS = null, ENV = null, VEN = "/assets/vendor/", SY = Math.PI/2 - .25;
 function TT(){ return T3x.T(); }
-function gltf(){ var T = TT(); if(T.GLTFLoader) return Promise.resolve();
-  if(!GLL) GLL = new Promise(function(res, rej){ var old = document.querySelector('script[src="'+GURL+'"]'), done = function(){ T.GLTFLoader ? res() : rej(); };
-    if(old){ old.addEventListener("load", done); old.addEventListener("error", function(){ GLL = null; rej(); }); setTimeout(function(){ if(T.GLTFLoader) res(); }, 60); return; }
-    var s = document.createElement("script"); s.src = GURL; s.async = true; s.onload = done; s.onerror = function(){ GLL = null; rej(); }; document.head.appendChild(s); });
-  return GLL; }
-function norm(m){ var T = TT(), b = new T.Box3().setFromObject(m), s = b.getSize(new T.Vector3()), k = 2/Math.max(s.y, s.x*.62, s.z*.62, .01); m.scale.multiplyScalar(k);
-  b.setFromObject(m); var c = b.getCenter(new T.Vector3()); m.position.x -= c.x; m.position.z -= c.z; m.position.y -= b.min.y; var w = new T.Group(); w.add(m); return w; }
-function keep(m){ var T = TT(); m.traverse(function(o){ if(o.isMesh){ o.castShadow = true; if(o.geometry) o.geometry.userData.keep = 1; [].concat(o.material).forEach(function(mt){ mt.userData.keep = 1; if(mt.map){ mt.map.encoding = T.sRGBEncoding; mt.map.anisotropy = 4; mt.roughness = Math.max(.55, mt.roughness||.6); mt.metalness = 0; } }); } }); }
+/* a vendor script, once (another game may have added the same tag already) */
+function need(src, ok){ if(ok()) return Promise.resolve();
+  return new Promise(function(res, rej){ var s = document.querySelector('script[src="'+src+'"]'), mine = !s, to = setTimeout(function(){ ok() ? res() : rej(); }, 20000);
+    var done = function(){ clearTimeout(to); ok() ? res() : rej(); };
+    if(mine){ s = document.createElement("script"); s.src = src; s.async = true; }
+    s.addEventListener("load", done); s.addEventListener("error", function(){ clearTimeout(to); if(mine && s.parentNode) s.parentNode.removeChild(s); rej(); });
+    if(mine) document.head.appendChild(s); else setTimeout(function(){ if(ok()) done(); }, 60); }); }
+function libs(){ var T = TT();
+  if(!LIBS) LIBS = Promise.all([need(VEN+"GLTFLoader-r128.js", function(){ return !!T.GLTFLoader; }), need(VEN+"meshopt_decoder-r128.js", function(){ return !!window.MeshoptDecoder; }),
+    need(VEN+"SkeletonUtils-r128.js", function(){ return !!T.SkeletonUtils; }), need(VEN+"RoomEnvironment-r128.js", function(){ return !!T.RoomEnvironment; }).catch(function(){})])
+    .then(function(){ return window.MeshoptDecoder.ready; }).catch(function(e){ LIBS = null; throw e; });
+  return LIBS; }
+/* soft room light for the real materials (made once with the stage's renderer) */
+function envTex(){ var T = TT(), r = T3x.LV && T3x.LV.r; if(!r || !T.RoomEnvironment || !T.PMREMGenerator) return null; if(ENV && ENV.r===r) return ENV.tex;
+  try{ var pm = new T.PMREMGenerator(r), tex = pm.fromScene(new T.RoomEnvironment(), .04).texture; pm.dispose(); ENV = {r:r, tex:tex}; return tex; }catch(e){ return null; } }
+function lit(m){ var e = envTex(); if(!e) return; m.traverse(function(o){ if(!o.isMesh) return; [].concat(o.material).forEach(function(mt){ if(mt.isMeshStandardMaterial && mt.envMap!==e){ mt.envMap = e; mt.envMapIntensity = .75; mt.needsUpdate = true; } }); }); }
+function keep(root){ var sk = false; root.traverse(function(o){ if(o.isSkinnedMesh) sk = true; if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; if(o.geometry) o.geometry.userData.keep = 1;
+  [].concat(o.material).forEach(function(mt){ mt.userData.keep = 1; if(mt.map) mt.map.anisotropy = 4; }); } }); root.userData.sk = sk; }
+/* forget models that have not been used for a while (phones have little graphics memory) */
+function drop(n){ var p = GL[n]; delete GL[n]; delete ANIM[n]; if(p) p.then(function(src){ src.traverse(function(o){ if(!o.isMesh) return; if(o.geometry) o.geometry.dispose();
+  [].concat(o.material).forEach(function(mt){ for(var k in mt){ var v = mt[k]; if(v && v.isTexture && v!==(ENV && ENV.tex)) v.dispose(); } mt.dispose(); }); }); }, function(){}); }
+function use(names){ names.forEach(function(n){ var i = USED.indexOf(n); if(i>=0) USED.splice(i, 1); USED.push(n); });
+  while(USED.length>18){ var old = USED.shift(); if(names.indexOf(old)<0) drop(old); else { USED.push(old); break; } } }
 function getM(n){
-  if(!GL[n]) GL[n] = T3x.load().then(function(){
-    var cr = C[n];
-    if(!cr.g){ var g = MD.make(n, T3x); keep(g); return norm(g); }
-    return gltf().then(function(){ return new Promise(function(res, rej){ new (TT().GLTFLoader)().load(cr.g, function(x){ keep(x.scene); res(norm(x.scene)); }, undefined, function(){ GL[n] = null; rej(); }); }); });
-  });
+  if(!GL[n]) GL[n] = T3x.load().then(libs).then(function(){ return new Promise(function(res, rej){ var L = new (TT().GLTFLoader)(); L.setMeshoptDecoder(window.MeshoptDecoder);
+    L.load(C[n].g, function(x){ keep(x.scene); ANIM[n] = (x.animations || [])[0] || null; res(x.scene); }, undefined, rej); }); }).catch(function(e){ delete GL[n]; throw e; });
   return GL[n]; }
-function inst(n, h){ return getM(n).then(function(src){ var g = src.clone(true); g.userData = {cr:n}; g.scale.setScalar((h || 2.2)/2); return g; }); }
+function swims(cr){ return cr.mv==="swim" || cr.mv==="glide"; }
+/* shown size: long creatures turned sideways are made a little smaller so they fit next to each other */
+function yawOf(cr){ return cr.mv==="glide" ? .5 : swims(cr) ? SY : cr.vy; }
+function dsOf(cr){ var s = cr.sz, y = yawOf(cr), pw = Math.abs(s[0]*Math.cos(y)) + Math.abs(s[2]*Math.sin(y)); return Math.max(.7, Math.min(1, 3.0/(pw*1.1))); }
+function inst(n, h){ return getM(n).then(function(src){ var T = TT(), cr = C[n], g = src.userData.sk && T.SkeletonUtils ? T.SkeletonUtils.clone(src) : src.clone(true);
+  g.userData = {cr:n}; g.scale.setScalar((h || 2.2)/2*dsOf(cr));
+  var clip = ANIM[n]; if(clip && cr.an){ var mx = new T.AnimationMixer(g), ac = mx.clipAction(clip); ac.setLoop(cr.an===2 ? T.LoopPingPong : T.LoopRepeat, Infinity); ac.timeScale = cr.an===2 ? .8 : 1; ac.play(); mx.setTime(Math.random()*clip.duration*(cr.an===2 ? 2 : 1)); g.userData.mx = mx; }
+  return g; }); }
+/* calm, real-animal idle: a slow look around and breathing; a right answer still jumps and spins, a wrong one shakes */
+function actOf(m, rt){ var a = m.userData.act, o = {y:0, ry:0}; if(!a) return o; var k = rt - a.t;
+  if(a.ok && k<1.3){ o.y = Math.sin(Math.min(1, Math.max(0, k)/.6)*Math.PI)*.9; o.ry = Math.min(1, Math.max(0, k)/.6)*Math.PI*2; }
+  else if(!a.ok && k<.5){ o.ry = Math.sin(k*40)*.25*(1-k/.5); }
+  else m.userData.act = null;
+  return o; }
+function calm(m, t, rt, i){ var B = m.userData.base || (m.userData.base = {y:m.position.y, ry:m.rotation.y, s:m.scale.x}), o = actOf(m, rt);
+  m.position.y = B.y + o.y; m.rotation.y = B.ry + Math.sin(t*.6 + i*1.7)*.12 + o.ry; m.scale.set(B.s, B.s*(1 + Math.sin(t*1.8 + i)*.012), B.s); }
+/* glide forward and turn around at the ends (the models look along +z: turning by +y makes them look right) */
+function cruise(m, t, rt, i, sp, amp, yawMax, bob){ var H = m.userData.home, o = actOf(m, rt), ph = t*sp + H.ph, vx = Math.cos(ph);
+  m.position.x = Math.sin(ph)*amp; m.position.y = H.y + bob(t, H) + o.y; m.rotation.y = yawMax*Math.max(-1, Math.min(1, vx*2.5)) + o.ry; }
+function clip(m, dt){ if(m.userData.mx && dt>0) m.userData.mx.update(dt); }
 
 /* ===== the three worlds: meadow, bird park, under the sea ===== */
 var LOOK = {meadow:{top:0x8CCF5E, side:0x8C5A3C}, park:{top:0x9AD66A, side:0x8C5A3C}, sea:{top:0xF3DB9A, side:0xD9B56A}};
@@ -27440,48 +27304,78 @@ function decor(g, w){
   else { weed(g, -5.6, -2.6, 2.2); weed(g, -5.0, -3.4, 1.7, 0x2E9C5A); weed(g, 5.4, -3.0, 2.0); weed(g, 5.9, -2.0, 1.5, 0x2E9C5A); coral(g, -4.6, 2.2, 0xFF7FA8); coral(g, 5.0, 2.0, 0xFF9A4A); coral(g, 0, -4.6, 0xB57FE0); shells(g); }
 }
 function aim(cam, wd, opt){ var d = (wd*.5)/Math.tan(cam.fov*Math.PI/360)/cam.aspect + 2.0; d = Math.max(d, opt.minD || 7.2); cam.position.set(0, (opt.camY || 1.9) + d*.17, d); cam.lookAt(0, opt.lookY || 1.15, 0); }
+/* phones: move the camera back just enough that every creature (and the room it moves in) is in view, looking down at the given pitch */
+function fitCam(cam, slots, models, opt, P, dmin){ var T = TT(), pts = [], lo = new T.Vector3(1e9, 1e9, 1e9), hi = new T.Vector3(-1e9, -1e9, -1e9), c = new T.Vector3(), v = new T.Vector3();
+  slots.forEach(function(sl, i){ var m = models[i], cr = C[m.userData.cr], s = m.scale.y, z = cr.sz, y = Math.abs(m.rotation.y), H = m.userData.home || {y:0};
+    var moving = (opt.swim && swims(cr)) || (opt.fly && cr.mv!=="stand"), hw = (moving ? Math.max(z[0], z[2]) : Math.abs(z[0]*Math.cos(y)) + Math.abs(z[2]*Math.sin(y)))*s/2 + (moving ? .4 : .05);
+    var hd = (Math.abs(z[0]*Math.sin(y)) + Math.abs(z[2]*Math.cos(y)))*s/2, y0 = sl.position.y + m.position.y - .1, y1 = sl.position.y + m.position.y + z[1]*s + (moving ? .3 : .1);
+    for(var k=0;k<8;k++) pts.push(new T.Vector3(sl.position.x + (k&1 ? hw : -hw), k&2 ? y1 : y0, sl.position.z + (k&4 ? hd : -hd))); });
+  pts.forEach(function(p){ lo.min(p); hi.max(p); }); c.addVectors(lo, hi).multiplyScalar(.5);
+  for(var D = dmin || 5; D<40; D += .25){ cam.position.set(c.x, c.y + D*Math.sin(P), c.z + D*Math.cos(P)); cam.lookAt(c); cam.updateMatrixWorld();
+    var ok = true; for(var i=0;i<pts.length && ok;i++){ v.copy(pts[i]).project(cam); if(Math.abs(v.x)>.97 || Math.abs(v.y)>.94) ok = false; }
+    if(ok) return; } }
 /* place the creatures. opt: {fly, swim, hide:[i...], perch, turn, gap}. Each creature sits in a slot (with its post or bush);
    slots line up in one row on wide screens and in two rows on phones, and move again if the screen turns */
-function slotsOf(g, models, w, opt){ var T = TT();
-  return models.map(function(m, i){ var sl = T3x.grp(), cr = C[m.userData.cr];
-    if(opt.swim && (cr.k==="fish" || /whale|dolphin|jellyfish/.test(cr.n))) m.position.y = .45 + (i%3)*.4;
-    if(opt.perch){ var h = (i%2 ? .9 : .4); sl.add(T3x.M(new T.CylinderGeometry(.42, .5, h, 16), T3x.mat(0x9A6A44, {r:.85}), 0, h/2, 0)); m.position.y = h; }
+function slotsOf(g, models, w, opt){ var T = TT(), n = models.length;
+  return models.map(function(m, i){ var sl = T3x.grp(), cr = C[m.userData.cr], side = i<(n-1)/2 ? 1 : i>(n-1)/2 ? -1 : (Math.random()<.5 ? 1 : -1);
+    m.userData.side = side; m.rotation.y = side*cr.vy; /* creatures look a little toward the middle */
+    if(opt.swim && (swims(cr) || cr.mv==="float")) m.position.y = .45 + (i%3)*.4;
+    if(cr.mv==="glide") m.rotation.x = .5; /* a flat manta ray tips its back toward us */
+    if(opt.fly && cr.mv==="fly") m.position.y = 1.0 + (i%2)*.4; /* birds in flight fly above the grass */
+    if(opt.perch && cr.mv!=="stand"){ var h = (i%2 ? .9 : .4); sl.add(T3x.M(new T.CylinderGeometry(.42, .5, h, 16), T3x.mat(0x9A6A44, {r:.85}), 0, h/2, 0)); m.position.y = h + (cr.mv==="fly" ? .3 : 0); }
     if(opt.hide && opt.hide.indexOf(i)>=0) sl.userData.cover = w==="sea" ? coral(sl, 0, 1.0, 0xFF7FA8) : bush(sl, 0, 1.0, 1.05, 0x3E9B47);
-    m.userData.home = {y:m.position.y, ph:Math.random()*6.28};
-    sl.add(m); g.add(sl); return sl; }); }
+    m.userData.home = {y:m.position.y, ph:Math.random()*6.28, y0:m.position.y};
+    sl.userData.m = m; sl.add(m); g.add(sl); return sl; }); }
+/* swimmers: on phones the front row swims low and the back row (already higher) a little above it */
+function swimY(sl, y){ var m = sl.userData.m, H = m && m.userData.home; if(!H) return; var cr = C[m.userData.cr]; if(!(swims(cr) || cr.mv==="float") || H.y0===0) return;
+  H.y = y==null ? H.y0 : y; m.position.y = H.y; if(m.userData.base) m.userData.base.y = H.y; }
 function layRow(slots, asp, opt){ var n = slots.length, narrow = asp<1.25 && n>2, gap, wd;
   if(!narrow){ gap = opt.gap || (n>4 ? 2.1 : n>3 ? 2.4 : 2.8); slots.forEach(function(sl, i){ sl.position.set((i-(n-1)/2)*gap, 0, n>3 ? (i%2 ? -.5 : .3) : 0); sl.rotation.y = (i-(n-1)/2)*-.1; }); wd = Math.max(n*gap, opt.minW || 6.4); }
+  else if(n>3){ /* phones: two rows; the back row stands on a little hill (or swims higher), between the front ones, so every creature shows */
+    slots.forEach(function(sl, i){ var back = i%2===1, x = (i-(n-1)/2)*1.1; sl.position.set(x, back ? hillY(x) : 0, back ? -1.6 : 1.3); sl.rotation.y = 0;
+      if(sl.userData.cover) sl.userData.cover.position.y = back ? -.3 : 0; swimY(sl, back ? .5 : .3); });
+    if(slots.hill) slots.hill.visible = true;
+    return {wd:0, narrow:true, grid:true}; }
   else { gap = 1.6; slots.forEach(function(sl, i){ sl.position.set((i-(n-1)/2)*gap, 0, i%2 ? -1.1 : .8); sl.rotation.y = (i-(n-1)/2)*-.08; }); wd = Math.max((n-1)*gap + 2.0, 4.4); }
+  if(slots.hill) slots.hill.visible = false; slots.forEach(function(sl){ if(sl.userData.cover) sl.userData.cover.position.y = 0; swimY(sl); });
   return {wd:wd, narrow:narrow}; }
+var HILL = [4.4, 1.0, 1.45]; /* half-width, height, half-depth of the hill behind (phones only) */
+function hillY(x){ return HILL[1]*Math.sqrt(Math.max(0, 1 - (x/HILL[0])*(x/HILL[0]))) - .06; }
+function hill(g, w){ var m = T3x.M(T3x.S(), T3x.mat(LOOK[w].top, {r:.85}), 0, 0, -1.6, HILL[0], HILL[1], HILL[2]); m.castShadow = false; m.receiveShadow = true; m.visible = false; g.add(m); return m; }
 function build(w, opt){ opt = opt || {};
-  return function(models){ return function(sc, cam){ var g = island(sc, w); decor(g, w);
-    var slots = slotsOf(g, models, w, opt), items = models, asp = -1, L = null;
-    function relay(){ asp = cam.aspect; L = layRow(slots, asp, opt); aim(cam, L.wd, L.narrow ? {minD:opt.minD || 7.0, lookY:.85, camY:3.4} : opt); }
+  return function(models){ return function(sc, cam){ var g = island(sc, w); decor(g, w); models.forEach(lit);
+    var slots = slotsOf(g, models, w, opt), items = models, asp = -1, L = null, last = -1, lap = .7; slots.hill = hill(g, w);
+    function relay(){ asp = cam.aspect; L = layRow(slots, asp, opt);
+      /* phones: creatures face us a little more (narrower), swim shorter laps, and the camera comes as close as it can */
+      models.forEach(function(m){ var ry = m.userData.side*C[m.userData.cr].vy*(L.narrow ? .55 : 1); if(m.userData.base) m.userData.base.ry = ry; else m.rotation.y = ry; });
+      lap = L.narrow ? .35 : .7;
+      if(L.narrow) fitCam(cam, slots, models, opt, L.grid ? .3 : .42); else aim(cam, L.wd, opt); }
     relay();
-    return {items:items, tick:function(t){ if(cam.aspect!==asp) relay();
-      items.forEach(function(m, i){ var H = m.userData.home;
-        if(opt.turn){ T3x.idle(m, t, i, .8); m.rotation.y = t*.7; return; }
-        if(opt.fly){ /* birds fly a slow loop above the park */
-          if(m.userData.act){ T3x.idle(m, t, i, .6); return; }
-          var a = t*.45*(opt.fast ? 1.5 : 1) + H.ph; m.position.x = Math.sin(a)*.8; m.position.y = 1.0 + Math.sin(a*2)*.35 + (i%2)*.5; m.position.z = Math.cos(a)*.35; m.rotation.z = Math.sin(a)*.12; m.rotation.y = Math.cos(a) > 0 ? .5 : -.5; return; }
-        if(opt.swim && C[m.userData.cr].k==="fish"){ /* fish swim back and forth and turn around */
-          if(m.userData.act){ T3x.idle(m, t, i, .5); return; }
-          var ph = t*(opt.fast ? .9 : .5) + H.ph, vx = Math.cos(ph); m.position.x = Math.sin(ph)*.7; m.position.y = H.y + Math.sin(t*1.7 + H.ph)*.12;
-          var s = Math.abs(m.scale.y); m.scale.x = vx>0 ? -s : s; m.rotation.z = Math.sin(t*3 + H.ph)*.05; return; }
-        T3x.idle(m, t, i, .85); if(opt.swim) m.rotation.z = Math.sin(t*1.6 + i)*.08; });
+    var sp = opt.fast ? 1.5 : 1, bob = function(t, H){ return Math.sin(t*1.7 + H.ph)*.12; }, hop = function(t, H){ return Math.abs(Math.sin(t*5 + H.ph))*.14; }, wing = function(t, H){ return Math.sin(t*1.3 + H.ph)*.3; };
+    return {items:items, tick:function(t, rt){ if(cam.aspect!==asp) relay(); var dt = last<0 ? 0 : Math.min(.1, rt - last); last = rt; if(!t) dt = 0;
+      items.forEach(function(m, i){ var cr = C[m.userData.cr]; clip(m, dt);
+        if(opt.turn){ calm(m, t, rt, i); m.rotation.y = cr.vy + t*.7 + actOf(m, rt).ry; return; }
+        if(opt.fly && cr.mv==="fly"){ cruise(m, t, rt, i, .45*sp, lap*1.15, Math.PI/2 - .4, wing); m.rotation.z = Math.sin(t*.9 + i)*.08; return; } /* birds in flight fly to and fro */
+        if(opt.fly && !cr.mv){ cruise(m, t, rt, i, .35*sp, lap*.85, Math.PI/2 - .5, hop); return; } /* the others hop about; birds on their own branch or rock stay put */
+        if(opt.swim && swims(cr)){ cruise(m, t, rt, i, .5*(opt.fast ? 1.8 : 1), lap, cr.mv==="glide" ? .5 : SY, bob); return; }
+        if(cr.mv==="float"){ var H = m.userData.home; calm(m, t, rt, i); m.position.y += Math.sin(t*1.1 + H.ph)*.22; return; }
+        calm(m, t, rt, i); });
       slots.forEach(function(sl, j){ if(sl.userData.cover) sl.userData.cover.rotation.z = Math.sin(t*1.4 + j)*.04; });
     }};
   }; }; }
 /* a little group to count: a grid (3 across on phones) */
 function herd(w, opt){ opt = opt || {};
-  return function(models){ return function(sc, cam){ var g = island(sc, w), n = models.length; decor(g, w);
-    var slots = models.map(function(m, i){ var sl = T3x.grp(); m.scale.multiplyScalar(.78); if(opt.swim && C[m.userData.cr].k==="fish") m.position.y = .5 + (i%2)*.3; m.rotation.y = (Math.random()-.5)*.6; sl.add(m); g.add(sl); return sl; });
-    var asp = -1, cols, rows, wd;
+  return function(models){ return function(sc, cam){ var g = island(sc, w), n = models.length; decor(g, w); models.forEach(lit);
+    var slots = models.map(function(m, i){ var sl = T3x.grp(), cr = C[m.userData.cr]; m.scale.multiplyScalar(.78);
+      if(opt.swim && (swims(cr) || cr.mv==="float")){ m.position.y = .5 + (i%2)*.3; m.rotation.y = (i%2 ? -1 : 1)*yawOf(cr); } else m.rotation.y = (i%2 ? -1 : 1)*cr.vy + (Math.random()-.5)*.3;
+      if(cr.mv==="glide") m.rotation.x = .5; sl.add(m); g.add(sl); return sl; });
+    var asp = -1, cols, rows, wd, last = -1;
     function relay(){ asp = cam.aspect; cols = Math.min(asp<1.25 ? 3 : 4, n); rows = Math.ceil(n/cols); wd = cols*2.0 + .8;
       slots.forEach(function(sl, i){ var r = Math.floor(i/cols), ci = i%cols, inRow = r===rows-1 ? n - r*cols : cols; sl.position.set((ci-(inRow-1)/2)*2.0 + (r%2 ? .45 : 0), 0, -r*2.1 + (rows-1)*1.0); });
-      var d = Math.max(6.6, (wd*.5)/Math.tan(cam.fov*Math.PI/360)/cam.aspect + 2.2); cam.position.set(0, 2.6 + rows*1.1, d); cam.lookAt(0, .8, -(rows-1)*.4); }
+      fitCam(cam, slots, models, {}, .48, 6.5); } /* as close as the whole group allows, so every one is easy to count */
     relay();
-    return {items:models, tick:function(t){ if(cam.aspect!==asp) relay(); models.forEach(function(m, i){ T3x.idle(m, t, i, .6); }); }};
+    return {items:models, tick:function(t, rt){ if(cam.aspect!==asp) relay(); var dt = last<0 ? 0 : Math.min(.1, rt - last); last = rt; if(!t) dt = 0;
+      models.forEach(function(m, i){ clip(m, dt); calm(m, t, rt, i); }); }};
   }; }; }
 
 /* ===== the stage: pictures first, 3D as soon as it has loaded ===== */
@@ -27491,18 +27385,19 @@ function go3D(box, names, builder, row){
   var me = G, rd = G && G.round;
   Promise.all(names.map(function(n){ return inst(n); })).then(function(models){
     if(!box.isConnected || G!==me || (G && G.round!==rd)) return;
-    if(T3x.live(box, builder(models))){ var fp = box.querySelector(".p230flat"); if(fp) fp.remove(); box.classList.add("p230on"); if(row) overlay(box, row, T3x.LV.items); }
+    if(T3x.live(box, builder(models))){ var fp = box.querySelector(".p230flat"); if(fp) fp.remove(); box.classList.add("p230on"); if(row) overlay(box, row, T3x.LV.items); use(names); }
   }, function(){});
 }
-/* tappable 3D creatures: the answer buttons ride on top of them */
+/* tappable 3D creatures: the answer buttons ride on top of them (each button covers its creature's box on screen) */
 function overlay(box, row, items){
-  var T = TT(), cam = T3x.LV.cam, btns = $$(".choice", row), v = new T.Vector3(), bb = new T.Box3();
+  var T = TT(), cam = T3x.LV.cam, btns = $$(".choice", row), v = new T.Vector3();
   row.classList.add("t3ov", "p230ov"); box.appendChild(row);
   var place = function(){ if(!row.isConnected || T3x.LV.cam!==cam) return; var cv = T3x.LV.cv, ox = cv.offsetLeft || 0, w = cv.clientWidth || box.clientWidth, h = cv.clientHeight || box.clientHeight;
-    items.forEach(function(m, i){ var b = btns[i]; if(!b) return; bb.setFromObject(m); var c = bb.getCenter(new T.Vector3()), s = bb.getSize(new T.Vector3());
-      v.copy(c).project(cam); var x = (v.x*.5+.5)*w, y = (-v.y*.5+.5)*h; var top = new T.Vector3(c.x, bb.max.y, c.z).project(cam), bot = new T.Vector3(c.x, bb.min.y, c.z).project(cam);
-      var ph = Math.max(64, Math.abs(top.y-bot.y)*.5*h*1.05), pw = Math.max(64, Math.min(w/items.length - 6, ph*Math.max(.8, s.x/Math.max(s.y, .1))));
-      b.style.left = (ox+x-pw/2)+"px"; b.style.top = (y-ph/2)+"px"; b.style.width = pw+"px"; b.style.height = ph+"px"; });
+    items.forEach(function(m, i){ var b = btns[i]; if(!b) return; var s = C[m.userData.cr].sz, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; m.updateMatrixWorld();
+      for(var k=0;k<8;k++){ v.set((k&1 ? .5 : -.5)*s[0], (k&2 ? s[1] : 0), (k&4 ? .5 : -.5)*s[2]).applyMatrix4(m.matrixWorld).project(cam);
+        var x = (v.x*.5+.5)*w, y = (-v.y*.5+.5)*h; if(x<x0) x0 = x; if(x>x1) x1 = x; if(y<y0) y0 = y; if(y>y1) y1 = y; }
+      var pw = Math.max(64, Math.min(w/items.length - 6, (x1-x0)*.92)), ph = Math.max(64, (y1-y0)*.95), cx = (x0+x1)/2, cy = (y0+y1)/2;
+      b.style.left = (ox+cx-pw/2)+"px"; b.style.top = (cy-ph/2)+"px"; b.style.width = pw+"px"; b.style.height = ph+"px"; });
     requestAnimationFrame(place); };
   requestAnimationFrame(place);
 }
@@ -27562,11 +27457,11 @@ function notFishRound(area, c){ var t = fresh("nf", KIND.sea), set = shuffle([t]
   var box = stage(area, "sea", set.map(function(n){ return card(n); }).join(""));
   var r = picRow(area, set, t, {after:function(){ setTimeout(function(){ if(G){ setPrompt(esc(MD.NOTFISH[t])); talk(MD.NOTFISH[t]); } }, 1000); return 2600; }});
   go3D(box, set, build("sea", {swim:true}), r); return r; }
-var NOTBIRD = ["frog","monkey","cow","pig","fox","koala","lion","sheep"];
+var NOTBIRD = ["frog","monkey","cow","pig","fox","dog","lion","rabbit"];
 function isBirdRound(area, c){ var t = fresh("ib", KIND.bird), set = shuffle([t].concat(shuffle(NOTBIRD).slice(0, 3)));
   ask("Which one is a bird?", "Birds have feathers, wings and a beak.");
   var box = stage(area, "park", set.map(function(n){ return card(n); }).join(""));
-  var r = picRow(area, set, t, {after:function(){ var l = t==="penguin" || t==="ostrich" ? "Yes! A "+t+" is a bird, even though it cannot fly!" : "Yes! A "+t+" has feathers and a beak!"; setTimeout(function(){ if(G){ setPrompt(esc(l)); talk(l); } }, 1000); return 2600; }});
+  var r = picRow(area, set, t, {after:function(){ var l = t==="penguin" ? "Yes! A penguin is a bird, even though it cannot fly!" : "Yes! "+cap(A(t))+" has feathers and a beak!"; setTimeout(function(){ if(G){ setPrompt(esc(l)); talk(l); } }, 1000); return 2600; }});
   go3D(box, set, build("park", {}), r); return r; }
 var HOMEQ = {farm:"Which animal lives on a farm?", wild:"Which animal lives in the wild?"};
 function homeRound(area, c){ var h = pick(["farm","wild"]), right = KIND.animal.filter(function(n){ return C[n].h===h; }), wrong = KIND.animal.filter(function(n){ return C[n].h && C[n].h!==h; });
@@ -27589,7 +27484,7 @@ ENGINES.p230animal = function(area, c){
 };
 ENGINES.p230bird = function(area, c){
   if(c.a===1){ var m1 = scModes(c, ["perch","find","perch","count","find"]); return m1==="count" ? countRound(area, c, "bird") : findRound(area, c, "bird", null, {perch:m1==="perch"}); }
-  if(c.a===2){ var m2 = scModes(c, ["fly","fly","count","perch","fly"]); if(m2==="count") return countRound(area, c, "bird"); return findRound(area, c, "bird", KIND.bird, {k:kOf(c, 4, 5), fly:m2==="fly", fast:c.t>.5, perch:m2==="perch", small:m2==="fly" ? "The birds are flying! Tap the right one." : ""}); }
+  if(c.a===2){ var m2 = scModes(c, ["fly","fly","count","perch","fly"]); if(m2==="count") return countRound(area, c, "bird"); return findRound(area, c, "bird", KIND.bird, {k:kOf(c, 4, 5), fly:m2==="fly", fast:c.t>.5, perch:m2==="perch", small:m2==="fly" ? "The birds are on the move! Tap the right one." : ""}); }
   var m3 = scModes(c, ["riddle","isbird","riddle","count","riddle"]); if(m3==="isbird") return isBirdRound(area, c); if(m3==="count") return countRound(area, c, "bird", KIND.bird); return riddleRound(area, c, "bird");
 };
 ENGINES.p230fish = function(area, c){
