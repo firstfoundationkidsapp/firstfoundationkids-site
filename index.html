@@ -5045,6 +5045,7 @@ button.f130chip:hover{border-color:#E7466B}
 /* v132: level theme banner in Tractor Harvest */
 .f130theme{position:absolute;left:50%;top:54px;transform:translateX(-50%);z-index:4;padding:8px 16px;border-radius:999px;background:rgba(255,255,255,.94);border:3px solid #173B40;font:900 16px/1.2 var(--display,system-ui);color:#173B40;white-space:nowrap;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis;box-shadow:0 4px 0 rgba(23,59,64,.18);transition:opacity .6s;pointer-events:none;animation:k117pop .5s cubic-bezier(.3,1.6,.5,1)}
 .f130theme.f130gone{opacity:0}
+.f130real{width:100%;height:100%;object-fit:contain;display:block}
 /* v130 css end */
 
 /* v140 css start */
@@ -21239,11 +21240,11 @@ var WORLD = {
 };
 function inWorld(w){ return ALL.filter(function(n){ return AN[n].w===w; }); }
 function file(n){ return n.replace(/ /g, ""); }
-function img(n){ return BASE+file(n)+".webp"; }
+function img(n){ var R = window.__real; return R && R.has(n) ? R.pic(n) : BASE+file(n)+".webp"; }
 
 /* ===== animal pictures (3D animals use their Meshy picture, the rest a big friendly picture) ===== */
 function cardHTML(n, cls){ var a = AN[n];
-  return '<span class="a56card'+(cls ? " "+cls : "")+'">'+(a.d3 ? '<img alt="" draggable="false" decoding="async" src="'+img(n)+'">' : '<b class="a56emo" aria-hidden="true">'+a.e+'</b>')+'</span>'; }
+  var R = window.__real; return '<span class="a56card'+(cls ? " "+cls : "")+'">'+(a.d3 || (R && R.has(n)) ? '<img alt="" draggable="false" decoding="async" src="'+img(n)+'">' : '<b class="a56emo" aria-hidden="true">'+a.e+'</b>')+'</span>'; }
 function sayName(n){ return n==="rabbit" ? "rabbit|bunny" : n==="dog" ? "dog|puppy|doggy" : n==="cat" ? "cat|kitty" : n==="tropical fish" ? "tropical fish|fish" : n; }
 function picRow(area, names, t, cls){
   choiceRow(area, names.map(function(v){ return {html:cardHTML(v)+'<span class="a56nm">'+esc(cap(v))+'</span>', label:v, say:sayName(v), ok:v===t}; }));
@@ -21260,6 +21261,7 @@ function gltf(){ var T = TT(); if(T.GLTFLoader) return Promise.resolve();
     var s = document.createElement("script"); s.src = GURL; s.async = true; s.onload = done; s.onerror = function(){ GLL = null; rej(); }; document.head.appendChild(s); });
   return GLL; }
 function getA(n){
+  var R = window.__real; if(R && R.has(n)){ if(!GL[n]) GL[n] = R.src(n, {k:.4}).catch(function(e){ GL[n] = null; throw e; }); return GL[n]; }
   if(!GL[n]) GL[n] = T3x.load().then(gltf).then(function(){ return new Promise(function(res, rej){ var T = TT();
     new T.GLTFLoader().load(BASE+file(n)+".glb", function(g){ var m = g.scene;
       m.traverse(function(o){ if(o.isMesh){ o.castShadow = true; o.receiveShadow = false; if(o.geometry) o.geometry.userData.keep = 1; [].concat(o.material).forEach(function(mt){ mt.userData.keep = 1; if(mt.map){ mt.map.encoding = T.sRGBEncoding; mt.map.anisotropy = 4; } mt.roughness = Math.max(.55, mt.roughness||.6); mt.metalness = 0; }); } });
@@ -21268,7 +21270,7 @@ function getA(n){
       b.setFromObject(m); var c = b.getCenter(new T.Vector3()); m.position.x -= c.x; m.position.z -= c.z; m.position.y -= b.min.y;
       var w = new T.Group(); w.add(m); res(w); }, undefined, function(){ GL[n] = null; rej(); }); }); });
   return GL[n]; }
-function inst(n, h){ return getA(n).then(function(src){ var g = src.clone(true), T = TT(); g.userData = {}; var hh = (h || 2.3)*(AN[n].s>=9 ? 1.18 : AN[n].s<=2 ? .82 : 1); g.scale.setScalar(hh/2); g.userData.an = n; return g; }); }
+function inst(n, h){ return getA(n).then(function(src){ var g = src.clone(true), T = TT(); g.userData = {}; var hh = (h || 2.3)*(AN[n].s>=9 ? 1.18 : AN[n].s<=2 ? .82 : 1)*(src.real ? window.__real.fit(n, .4) : 1); g.scale.setScalar(hh/2); g.userData.an = n; return g; }); }
 function warmWorld(w){ if(!T3x.gl()) return; WORLD[w].heroes.forEach(function(n){ getA(n).catch(function(){}); }); }
 
 /* ===== the habitats: a round clay island for each world ===== */
@@ -21357,7 +21359,7 @@ function overlay(box, row, items){
 }
 /* answers under a one-animal scene: a right answer makes the animal jump */
 /* one animal on the stage: 3D if it has a model, otherwise a 3D friend from this world holds up its picture */
-function oneAnimal(box, w, t){ if(AN[t].d3){ go3D(box, [t], rowBuild(w, [t], {turn:1, minW:3.6, minD:5.6, lookY:1.25}), null); return; }
+function oneAnimal(box, w, t){ if(AN[t].d3 || (window.__real && window.__real.has(t))){ go3D(box, [t], rowBuild(w, [t], {turn:1, minW:3.6, minD:5.6, lookY:1.25}), null); return; }
   box.classList.add("a56keep"); var h = pick(WORLD[w].heroes); go3D(box, [h], rowBuild(w, [h], {minW:5.4, minD:6.4, lookY:1.2}), null); }
 function hookAll(row){ $$(".choice", row).forEach(function(b){ b.addEventListener("click", function(){ setTimeout(function(){ if(b.classList.contains("right")) T3x.react(0, true); else if(b.classList.contains("wrong")) T3x.react(0, false); }, 0); }); }); }
 
@@ -26372,7 +26374,7 @@ var FA = {
   goat:{snd:"maa", h:1.3, m:"meshy/farm/goat.glb", col:0xE9E1D3, legs:4, e:"🐐"}
 };
 var ANS = Object.keys(FA);
-function aPic(n){ try{ if(typeof ANIMALS!=="undefined" && ANIMALS[n] && ANIMALS[n].svg) return ANIMALS[n].svg.replace("<svg", '<svg aria-hidden="true"'); }catch(e){} return '<span class="f130emo" aria-hidden="true">'+FA[n].e+'</span>'; }
+function aPic(n){ try{ if(window.__real && window.__real.has(n)) return '<img class="f130real" alt="" aria-hidden="true" draggable="false" decoding="async" src="'+window.__real.pic(n)+'">'; }catch(e){} try{ if(typeof ANIMALS!=="undefined" && ANIMALS[n] && ANIMALS[n].svg) return ANIMALS[n].svg.replace("<svg", '<svg aria-hidden="true"'); }catch(e){} return '<span class="f130emo" aria-hidden="true">'+FA[n].e+'</span>'; }
 
 /* ===== farm goods (2D icons for the HUD and the no-3D yard) ===== */
 var GOOD = {
@@ -26393,6 +26395,7 @@ function gltf(){ var T = TT(); if(T.GLTFLoader) return Promise.resolve();
   return GLL; }
 /* a model stood on the ground, centred, 1 unit tall (null if it can't load: a clay stand-in is used then) */
 function model(n){
+  var R = window.__real; if(R && R.has(n)){ if(!GLB[n]) GLB[n] = R.src(n, {h:1, k:.8}).catch(function(){ delete GLB[n]; return null; }); return GLB[n]; }
   if(!GLB[n]) GLB[n] = T3x.load().then(gltf).then(function(){ return new Promise(function(res){ var T = TT();
     new T.GLTFLoader().load(FA[n].m, function(g){ var m = g.scene;
       m.traverse(function(o){ if(o.isMesh){ o.castShadow = true; o.receiveShadow = false; if(o.geometry) o.geometry.userData.keep = 1; [].concat(o.material).forEach(function(mt){ mt.userData.keep = 1; if(mt.map){ mt.map.encoding = T.sRGBEncoding; mt.map.anisotropy = 4; } mt.roughness = Math.max(.55, mt.roughness||.6); mt.metalness = 0; }); } });
@@ -27201,6 +27204,68 @@ add("sea", [
 var NOTFISH = {whale:"A whale is not a fish. It breathes air!", dolphin:"A dolphin is not a fish. It breathes air!", octopus:"An octopus is not a fish. It has eight arms!",
   turtle:"A turtle is not a fish. It has a shell!", crab:"A crab is not a fish. It has claws and legs!", jellyfish:"A jellyfish is not a fish. It has no bones!", starfish:"A starfish is not a fish. It has five arms!"};
 window.__m230 = {C:C, NOTFISH:NOTFISH};
+})();
+/* ---------- v232: real-looking 3D animals in more games (owner 2026-12-21: "improve more games to make more real").
+   One shared loader for the real models in assets/real (the same files as the v231 picture games, plus sheep and goat).
+   Used by Animal World Tour (v56), the animal fact cards (v112) and Pip's Busy Farm (v130).
+   window.__real = {has(n), pic(n), load(n) -> Promise, clone(n, {h, yaw}) -> Group (needs load first), src(n) -> Promise<{clone}>, size(n)} */
+(function(){
+function T3x(){ return (typeof T3!=="undefined") ? T3 : (window.__v53 && window.__v53.T3); }
+function TT(){ var t = T3x(); return t && t.T(); }
+/* extra models that are not in the v231 picture games: [file, size [w, h, d], best turn] */
+var EXTRA = {sheep:["sheep", [.63, 2, 2.91], .8], goat:["goat", [.98, 2, 3.14], .8]};
+/* names some games use for a creature that has a model under another name */
+var ALIAS = {"tropical fish":"clownfish"};
+function rec(n){ n = ALIAS[n] || n; var M = window.__m230 && window.__m230.C, c = M && M[n];
+  if(c) return {n:n, g:c.g, sz:c.sz, vy:c.vy, an:c.an, mv:c.mv};
+  var e = EXTRA[n]; return e ? {n:n, g:"assets/real/"+e[0]+".glb", sz:e[1], vy:e[2], an:0, mv:""} : null; }
+function has(n){ return !!rec(n); }
+function pic(n){ var r = rec(n); return r ? r.g.replace(/\.glb$/, ".webp") : ""; }
+var VEN = "/assets/vendor/", LIBS = null, GL = {}, SRC = {}, ANIM = {}, USED = [], ENV = null, LIVE = [], RAF = 0, SY = Math.PI/2 - .25;
+function need(src, ok){ if(ok()) return Promise.resolve();
+  return new Promise(function(res, rej){ var s = document.querySelector('script[src="'+src+'"]'), mine = !s, to = setTimeout(function(){ ok() ? res() : rej(); }, 20000);
+    var done = function(){ clearTimeout(to); ok() ? res() : rej(); };
+    if(mine){ s = document.createElement("script"); s.src = src; s.async = true; }
+    s.addEventListener("load", done); s.addEventListener("error", function(){ clearTimeout(to); if(mine && s.parentNode) s.parentNode.removeChild(s); rej(); });
+    if(mine) document.head.appendChild(s); else setTimeout(function(){ if(ok()) done(); }, 60); }); }
+function libs(){ var T = TT();
+  if(!LIBS) LIBS = Promise.all([need(VEN+"GLTFLoader-r128.js", function(){ return !!T.GLTFLoader; }), need(VEN+"meshopt_decoder-r128.js", function(){ return !!window.MeshoptDecoder; }),
+    need(VEN+"SkeletonUtils-r128.js", function(){ return !!T.SkeletonUtils; }), need(VEN+"RoomEnvironment-r128.js", function(){ return !!T.RoomEnvironment; }).catch(function(){})])
+    .then(function(){ return window.MeshoptDecoder.ready; }).catch(function(e){ LIBS = null; throw e; });
+  return LIBS; }
+/* soft room light so the real fur and feathers look right (made once for the stage's renderer) */
+function envTex(){ var T = TT(), t3 = T3x(), r = t3 && t3.LV && t3.LV.r; if(!r || !T.RoomEnvironment || !T.PMREMGenerator) return null; if(ENV && ENV.r===r) return ENV.tex;
+  try{ var pm = new T.PMREMGenerator(r), tex = pm.fromScene(new T.RoomEnvironment(), .04).texture; pm.dispose(); ENV = {r:r, tex:tex}; return tex; }catch(e){ return null; } }
+function lit(m){ var e = envTex(); if(!e) return false; m.traverse(function(o){ if(!o.isMesh) return; [].concat(o.material).forEach(function(mt){ if(mt.isMeshStandardMaterial && mt.envMap!==e){ mt.envMap = e; mt.envMapIntensity = .75; mt.needsUpdate = true; } }); }); return true; }
+function keep(root){ var sk = false; root.traverse(function(o){ if(o.isSkinnedMesh) sk = true; if(o.isMesh){ o.castShadow = true; o.receiveShadow = false; o.frustumCulled = false; if(o.geometry) o.geometry.userData.keep = 1;
+  [].concat(o.material).forEach(function(mt){ mt.userData.keep = 1; if(mt.map) mt.map.anisotropy = 4; }); } }); root.userData.sk = sk; }
+/* phones have little graphics memory: forget models that have not been used for a while */
+function drop(n){ var p = GL[n]; delete GL[n]; delete SRC[n]; delete ANIM[n]; if(p) p.then(function(src){ src.traverse(function(o){ if(!o.isMesh) return; if(o.geometry) o.geometry.dispose();
+  [].concat(o.material).forEach(function(mt){ for(var k in mt){ var v = mt[k]; if(v && v.isTexture && v!==(ENV && ENV.tex)) v.dispose(); } mt.dispose(); }); }); }, function(){}); }
+function use(n){ var i = USED.indexOf(n); if(i>=0) USED.splice(i, 1); USED.push(n);
+  while(USED.length>16){ var old = USED[0]; if(LIVE.some(function(x){ return x.n===old && onStage(x.g); })) break; USED.shift(); drop(old); } }
+function load(n){ var r = rec(n); if(!r) return Promise.reject(new Error("no model")); var k = r.n; use(k);
+  if(!GL[k]) GL[k] = T3x().load().then(libs).then(function(){ return new Promise(function(res, rej){ var L = new (TT().GLTFLoader)(); L.setMeshoptDecoder(window.MeshoptDecoder);
+    L.load(r.g, function(x){ keep(x.scene); ANIM[k] = (x.animations || [])[0] || null; SRC[k] = x.scene; res(x.scene); }, undefined, rej); }); }).catch(function(e){ delete GL[k]; throw e; });
+  return GL[k]; }
+function yawOf(r, k){ return r.mv==="glide" ? .5 : (r.mv==="swim" ? SY : (r.vy==null ? .7 : r.vy)); }
+/* a copy of a loaded model: feet on y=0, about 2 tall (or opt.h tall), turned to its best side (opt.yaw) inside an outer group the games move and turn */
+function clone(n, opt){ opt = opt || {}; var r = rec(n), src = r && SRC[r.n], T = TT(); if(!src) return null;
+  var m = src.userData.sk && T.SkeletonUtils ? T.SkeletonUtils.clone(src) : src.clone(true), w = new T.Group();
+  m.rotation.y = opt.yaw!=null ? opt.yaw : yawOf(r, opt.k); if(opt.h) m.scale.multiplyScalar(opt.h/r.sz[1]); w.add(m);
+  var clip = ANIM[r.n], mx = null; if(clip && r.an){ mx = new T.AnimationMixer(m); var ac = mx.clipAction(clip); ac.setLoop(r.an===2 ? T.LoopPingPong : T.LoopRepeat, Infinity); ac.timeScale = r.an===2 ? .8 : 1; ac.play(); mx.setTime(Math.random()*clip.duration*(r.an===2 ? 2 : 1)); w.userData.mx = mx; }
+  w.userData.real = r.n; LIVE.push({n:r.n, g:w, mx:mx, lit:lit(w), t0:Date.now()}); tick(); return w; }
+/* how much to shrink a long animal shown from the side so it still fits next to its friends */
+function fit(n, k){ var r = rec(n); if(!r) return 1; var s = r.sz, y = yawOf(r, k), pw = Math.abs(s[0]*Math.cos(y)) + Math.abs(s[2]*Math.sin(y)); return Math.max(.7, Math.min(1, 3.0/(pw*1.1))); }
+function onStage(g){ var o = g; while(o.parent) o = o.parent; return !!o.isScene; }
+var last = 0;
+function tick(){ if(RAF) return; last = performance.now(); RAF = requestAnimationFrame(step); }
+function step(now){ RAF = 0; var dt = Math.min(.1, (now - last)/1000), t = Date.now(); last = now;
+  LIVE = LIVE.filter(function(x){ var on = onStage(x.g); if(on){ x.seen = t; if(!x.lit) x.lit = lit(x.g); if(x.mx) x.mx.update(dt); } return on || t - (x.seen || x.t0) < 4000; });
+  if(LIVE.length) RAF = requestAnimationFrame(step); }
+/* what the older games get from their own model loader: something with a clone() like a three.js object */
+function src(n, opt){ return load(n).then(function(){ return {real:n, clone:function(){ return clone(n, opt); }}; }); }
+window.__real = {has:has, pic:pic, load:load, clone:clone, src:src, fit:fit, size:function(n){ var r = rec(n); return r && r.sz; }};
 })();
 /* ---------- v230: 3D picture games: Animal Names, Find the Animal, Find the Bird, Find the Fish (owner 2026-12-20: "animal names with pictures, find animals, birds and fish, 100% 3D").
    v231: every creature is a real-looking 3D model (owner: "should look like real birds not like cartoon, and all animals as well"): window.__m230.C + assets/real/*.glb
@@ -32175,7 +32240,7 @@ function prof(){ try{ return S; }catch(e){ return null; } }
 function got(){ var s = prof(); return s && s.facts && typeof s.facts==="object" && !Array.isArray(s.facts) ? s.facts : {}; }
 function file(n){ return n.replace(/ /g, ""); }
 function pic(n, cls){ var v = V(), a = v && v.AN[n]; if(!a) return "";
-  return '<span class="a56card'+(cls ? " "+cls : "")+'">'+(a.d3 ? '<img alt="" draggable="false" decoding="async" src="meshy/animals/'+file(n)+'.webp">' : '<b class="a56emo" aria-hidden="true">'+a.e+'</b>')+'</span>'; }
+  return '<span class="a56card'+(cls ? " "+cls : "")+'">'+(a.d3 || (window.__real && window.__real.has(n)) ? '<img alt="" draggable="false" decoding="async" src="'+(window.__real && window.__real.has(n) ? window.__real.pic(n) : 'meshy/animals/'+file(n)+'.webp')+'">' : '<b class="a56emo" aria-hidden="true">'+a.e+'</b>')+'</span>'; }
 function cap(s){ return s.charAt(0).toUpperCase()+s.slice(1); }
 function lives(a){ var c = (a.c||[]).filter(Boolean); return c.length>=5 ? "All over the world" : c.join(", "); }
 function card(n, k, isNew){ var v = V(), a = v && v.AN[n]; if(!a) return "";
