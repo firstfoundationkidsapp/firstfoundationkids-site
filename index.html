@@ -8182,6 +8182,180 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
 .p230g small{color:var(--ink-soft,#4b6b70);font-size:14px;padding:0 12px 12px}
 @media (max-width:760px){.p230games{grid-template-columns:repeat(2,1fr)}.p230home{padding:16px 12px}.p230w{width:112px}.p230w img{width:94px;height:94px}}
 /* v230 css end */
+
+/* v260 css start */
+/* v260 Pip's Business Town */
+.bz{--bz-ink:#173B40;--bz-gold:#F2B92B;--bz-sun:#FFF4C9;color:var(--bz-ink)}
+.bz-map{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
+.bz-head{text-align:center;padding:26px 18px 18px;border-radius:30px;background:radial-gradient(circle at 18% 20%,#FFF7D6 0,transparent 40%),linear-gradient(135deg,#FFE58A,#FFC6DD 55%,#BDE3FF);box-shadow:0 8px 0 rgba(229,167,15,.25),0 18px 40px rgba(23,59,64,.12)}
+.bz-head h1{font:900 clamp(30px,6vw,52px)/1.05 var(--display,system-ui);margin:10px 0 8px;color:#7A3E00;text-shadow:0 3px 0 #FFF2B3}
+.bz-head p{max-width:720px;margin:0 auto;font-size:clamp(15px,2.2vw,18px);line-height:1.5}
+.bz-badge{display:inline-block;padding:6px 14px;border-radius:99px;background:#173B40;color:#FFE24D;font:800 13px/1.2 var(--display,system-ui);letter-spacing:.02em}
+.bz-grades{display:flex;justify-content:center;gap:10px;margin:20px 0 6px;flex-wrap:wrap}
+.bz-grade{border:0;border-radius:18px;padding:12px 22px;font:900 18px var(--display,system-ui);background:#fff;color:var(--bz-ink);box-shadow:0 5px 0 #D8E3E5;cursor:pointer;transition:transform .15s}
+.bz-grade.on{background:#FFC23D;box-shadow:0 5px 0 #C98A12;transform:translateY(-2px)}
+.bz-sum{text-align:center;font-weight:800;margin:8px 0 10px}
+.bz-row{display:flex;justify-content:center;margin:6px 0 16px}
+.bz-go{font-size:19px}
+.bz-ch{margin:18px 0;padding:16px;border-radius:26px;background:#fff;box-shadow:0 6px 0 rgba(23,59,64,.08),0 10px 30px rgba(23,59,64,.08)}
+.bz-ch1{background:linear-gradient(180deg,#FFF8D9,#fff 60%)}.bz-ch2{background:linear-gradient(180deg,#FFE7F2,#fff 60%)}.bz-ch3{background:linear-gradient(180deg,#E3F1FF,#fff 60%)}
+.bz-ch h2{display:flex;align-items:center;gap:10px;margin:2px 4px 12px;font:900 24px var(--display,system-ui)}
+.bz-ch h2 span{font-size:30px}.bz-ch h2 small{margin-left:auto;font:700 14px system-ui;color:#5E7478}
+.bz-lvs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.bz-lv{width:100%;min-height:104px;border:0;border-radius:20px;background:#fff;box-shadow:0 5px 0 #E1E9EB,inset 0 0 0 2px #EEF3F4;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 6px;cursor:pointer;color:var(--bz-ink);transition:transform .15s,box-shadow .15s}
+.bz-lv:hover{transform:translateY(-3px)}
+.bz-lv b{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:#FFC23D;font:900 17px var(--display,system-ui);box-shadow:0 3px 0 #C98A12}
+.bz-lv span{font:800 13px/1.15 system-ui;text-align:center}
+.bz-lv i{font-style:normal;font-size:12px;color:#E5A70F;font-weight:800;min-height:15px}
+.bz-lv.done b{background:#4DB35A;color:#fff;box-shadow:0 3px 0 #2E8A3B}
+.bz-lv.big{background:linear-gradient(160deg,#FFF1B8,#FFD8E8);box-shadow:0 5px 0 #F2B92B}
+.bz-lv.lock{opacity:.72}.bz-lv.lock b{background:#E4ECEE;box-shadow:0 3px 0 #C3CFD2}
+.bz-shop,.bz-how{margin:18px 0;padding:16px;border-radius:26px;background:#fff;box-shadow:0 6px 0 rgba(23,59,64,.08)}
+.bz-shop h2,.bz-how h2{margin:0 0 6px;font:900 22px var(--display,system-ui)}
+.bz-ups{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin-top:10px}
+.bz-up{border:0;border-radius:18px;padding:12px 8px;background:#F7FAFB;box-shadow:0 4px 0 #DDE6E8;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;color:var(--bz-ink)}
+.bz-up .i{font-size:34px}.bz-up b{font:800 14px system-ui}.bz-up em{font-style:normal;font-size:13px;font-weight:800;color:#B7791F}
+.bz-up.have{background:#E9F8EA;box-shadow:0 4px 0 #A9DDB0}.bz-up.have em{color:#2E8A3B}
+.bz-how ul{margin:6px 0 0;padding-left:20px;line-height:1.6}
+
+/* play */
+.bz-play{max-width:1240px;margin:0 auto;padding:6px 8px 24px}
+.bz-hud{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 4px}
+.bz-btn{border:0;border-radius:14px;padding:9px 13px;background:#fff;font:800 15px system-ui;color:var(--bz-ink);box-shadow:0 4px 0 #D8E3E5;cursor:pointer}
+.bz-title{font:900 18px var(--display,system-ui);flex:1 1 200px;min-width:0}
+.bz-coins{font:900 17px var(--display,system-ui);background:#FFF4C9;padding:7px 12px;border-radius:14px;box-shadow:0 4px 0 #F2D27A}
+.bz-dots{display:flex;gap:6px}
+.bz-dots i{width:14px;height:14px;border-radius:50%;background:#DCE6E8}
+.bz-dots i.now{background:#FFC23D;box-shadow:0 0 0 3px #FFE7A3}.bz-dots i.ok{background:#4DB35A}.bz-dots i.no{background:#F3A1A9}
+.bz-wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,1fr);gap:14px;align-items:start}
+.bz-stage{position:relative;height:min(68vh,620px);min-height:360px;border-radius:26px;overflow:hidden;background:linear-gradient(#BFE7FF,#E9F9E2);box-shadow:0 6px 0 rgba(23,59,64,.15);position:sticky;top:8px}
+.bz-cv{display:block;width:100%;height:100%}
+.bz-load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:800 18px var(--display,system-ui);z-index:2;background:linear-gradient(#BFE7FF,#E9F9E2)}
+.bz-load[hidden]{display:none}
+.bz-noGL{font-size:90px}
+.bz-spin{width:46px;height:46px;border-radius:50%;border:6px solid #fff;border-top-color:#FFC23D;animation:bzspin 1s linear infinite}
+@keyframes bzspin{to{transform:rotate(360deg)}}
+.bz-toast{position:absolute;left:50%;top:16px;transform:translateX(-50%);padding:10px 20px;border-radius:99px;background:#fff;font:900 20px var(--display,system-ui);box-shadow:0 6px 18px rgba(23,59,64,.2);z-index:3;white-space:nowrap}
+.bz-toast.pop{animation:bzpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bzpop{from{transform:translateX(-50%) scale(.4);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.bz-panel{background:#fff;border-radius:26px;padding:18px;box-shadow:0 6px 0 rgba(23,59,64,.1),0 14px 36px rgba(23,59,64,.08);min-height:200px}
+.bz-intro,.bz-end{text-align:center;padding:10px 4px}
+.bz-ico{font-size:64px;display:block;animation:bzbob 2s ease-in-out infinite}
+@keyframes bzbob{50%{transform:translateY(-6px)}}
+.bz-intro h2,.bz-end h2{font:900 28px var(--display,system-ui);margin:6px 0}
+.bz-intro p{font-size:17px;line-height:1.5;margin:0 0 16px}
+.bz-kind{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.bz-kind span{background:#173B40;color:#FFE24D;border-radius:99px;padding:5px 12px;font:800 14px var(--display,system-ui)}
+.bz-kind em{font-style:normal;font-weight:700;color:#5E7478;font-size:14px}
+.bz-q{font-size:19px;line-height:1.45;margin:6px 0 12px;font-weight:600}
+.bz-q b{color:#B45309}
+.bz-wx{font-size:34px;vertical-align:middle;margin-right:4px}
+.bz-ledger{border-radius:18px;background:#FFFBEA;box-shadow:inset 0 0 0 2px #F6E3A1;padding:6px 14px;margin:0 0 12px}
+.bz-li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:2px dashed #F1DFA0;font-size:16px}
+.bz-li:last-child{border-bottom:0}.bz-li b{font:900 18px var(--display,system-ui)}
+.bz-in b{color:#2E8A3B}.bz-out b{color:#C0392B}.bz-pr b{color:#7A3E00}
+.bz-opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.bz-opts.long{grid-template-columns:1fr}
+.bz-opts.five{grid-template-columns:repeat(5,1fr)}
+.bz-opt{border:0;border-radius:18px;padding:14px 12px;background:#F4F8F9;box-shadow:0 5px 0 #D8E3E5;font:800 18px system-ui;color:var(--bz-ink);cursor:pointer;text-align:center;transition:transform .12s}
+.bz-opts.long .bz-opt{text-align:left;font-size:17px}
+.bz-opt:hover{transform:translateY(-2px)}
+.bz-opt.tag{background:#FFF4C9;box-shadow:0 5px 0 #F2D27A;font:900 22px var(--display,system-ui)}
+.bz-opt.on{background:#FFC23D;box-shadow:0 5px 0 #C98A12}
+.bz-opt.yes{background:#4DB35A;color:#fff;box-shadow:0 5px 0 #2E8A3B}
+.bz-opt.no{background:#FBD5D9;box-shadow:0 5px 0 #EFA4AD;opacity:.75}
+.bz-entry{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px auto 10px;padding:10px;border-radius:18px;background:#173B40;color:#7CFF6B;max-width:300px;font:900 34px/1 ui-monospace,Menlo,monospace;min-height:58px}
+.bz-val{min-width:90px;text-align:center}.bz-unit{font-size:18px;color:#BFEFC0}
+.bz-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:300px;margin:0 auto 12px}
+.bz-key{border:0;border-radius:16px;padding:12px 0;background:#F4F8F9;box-shadow:0 4px 0 #D8E3E5;font:900 24px var(--display,system-ui);color:var(--bz-ink);cursor:pointer}
+.bz-key:active{transform:translateY(3px);box-shadow:0 1px 0 #D8E3E5}
+.bz-ui .bz-ok,.bz-ui .bz-pay,.bz-ui .bz-give{display:block;margin:0 auto}
+.bz-sort{text-align:center}
+.bz-card{display:inline-flex;flex-direction:column;align-items:center;gap:6px;min-width:220px;padding:16px 20px;border-radius:22px;background:#FFF8E1;box-shadow:0 6px 0 #F2D27A;margin:4px 0 14px}
+.bz-card .e{font-size:54px}.bz-card b{font:900 20px var(--display,system-ui)}
+.bz-card.in{animation:bzin .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes bzin{from{transform:scale(.6) rotate(-6deg);opacity:0}}
+.bz-bins{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.bz-bins.n3{grid-template-columns:repeat(3,1fr)}
+.bz-bin{border:0;border-radius:20px;padding:14px 8px;background:#E7F4FF;box-shadow:0 5px 0 #B9D9F2;cursor:pointer;color:var(--bz-ink);display:flex;flex-direction:column;align-items:center;gap:4px}
+.bz-bin:nth-child(2){background:#FFE9F2;box-shadow:0 5px 0 #F3BDD3}.bz-bin:nth-child(3){background:#E9F8EA;box-shadow:0 5px 0 #A9DDB0}
+.bz-bin span{font-size:30px}.bz-bin b{font:900 19px var(--display,system-ui)}.bz-bin em{font-style:normal;font-weight:800;color:#2E8A3B;min-height:18px}
+.bz-bin.hit{animation:bzhit .4s}
+@keyframes bzhit{40%{transform:scale(1.08)}}
+.bz-left{font-weight:700;color:#5E7478;margin:10px 0 0}
+.bz-reg{border-radius:22px;background:#EEF3F4;padding:12px}
+.bz-regtop{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;font-weight:700}
+.bz-regtop b{font:900 20px var(--display,system-ui)}.bz-chg{color:#2E8A3B}
+.bz-tray{min-height:64px;margin:10px 0;padding:8px;border-radius:16px;background:#fff;box-shadow:inset 0 0 0 2px #DCE6E8;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center}
+.bz-tray em{color:#8AA0A4;font-weight:700}
+.bz-cash{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.bz-cb{border:0;background:none;padding:2px;cursor:pointer}
+.bz-cb:active{transform:scale(.92)}
+.bz-m{display:inline-grid;place-items:center;font:900 15px var(--display,system-ui);color:#5C3D00}
+.bz-m.coin{width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFF6C8,#E3B54A 60%,#B8862A);box-shadow:inset 0 0 0 3px rgba(122,82,0,.35),0 3px 0 rgba(0,0,0,.12)}
+.bz-m.coin.v1{background:radial-gradient(circle at 35% 30%,#FFD9B8,#D2874B 60%,#A35C27)}
+.bz-m.coin.v5,.bz-m.coin.v10,.bz-m.coin.v25{background:radial-gradient(circle at 35% 30%,#FFFFFF,#C7D0D4 60%,#8E9BA0);color:#2F3E42}
+.bz-m.coin.v10{width:42px;height:42px;font-size:13px}.bz-m.coin.v25{width:56px;height:56px}
+.bz-m.bill{min-width:76px;height:42px;padding:0 8px;border-radius:8px;background:linear-gradient(135deg,#BFEFC6,#7BCB8A);color:#11532A;box-shadow:inset 0 0 0 3px rgba(17,83,42,.3),0 3px 0 rgba(0,0,0,.12)}
+.bz-tray .bz-m{transform:scale(.8);margin:-4px}
+.bz-row2{display:flex;justify-content:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.bz-btn2{border:0;border-radius:16px;padding:12px 16px;background:#fff;box-shadow:0 4px 0 #D8E3E5;font:800 16px system-ui;color:var(--bz-ink);cursor:pointer}
+.bz-cart{display:flex;flex-direction:column;gap:8px}
+.bz-crow{display:grid;grid-template-columns:40px 1fr 96px 96px;align-items:center;gap:8px;padding:6px 8px;border-radius:16px;background:#F7FAFB}
+.bz-ci{font-size:28px}.bz-crow b{font:800 16px system-ui}
+.bz-co{border:0;border-radius:14px;padding:6px 4px;background:#fff;box-shadow:0 4px 0 #D8E3E5;font:900 18px var(--display,system-ui);color:var(--bz-ink);cursor:pointer;display:flex;flex-direction:column;align-items:center}
+.bz-co small{font:700 11px system-ui;color:#5E7478}
+.bz-co.on{background:#FFC23D;box-shadow:0 4px 0 #C98A12}
+.bz-total{display:flex;justify-content:space-between;align-items:center;font-weight:700;padding:4px 6px}
+.bz-total b{font:900 26px var(--display,system-ui);color:#2E8A3B}.bz-total.over b{color:#C0392B}
+.bz-meter{height:14px;border-radius:99px;background:#E4ECEE;overflow:hidden;margin-bottom:8px}
+.bz-meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7BD389,#4DB35A);transition:width .3s}
+.bz-meter i.over{background:linear-gradient(90deg,#F59E9E,#E5484D)}
+.bz-tbl{width:100%;border-collapse:separate;border-spacing:4px;margin:0 0 12px;text-align:center}
+.bz-tbl th{text-align:left;font-size:14px;color:#5E7478;padding-right:6px}
+.bz-tbl td{background:#FFF8E1;border-radius:10px;padding:8px 2px;font:900 18px var(--display,system-ui)}
+.bz-chart{display:block;width:100%;max-width:420px;margin:0 auto 12px;font-family:system-ui}
+.bz-teach{margin-top:12px;padding:12px 14px;border-radius:16px;background:#FFF4E0;box-shadow:inset 0 0 0 2px #FFD9A0;font-size:16px;line-height:1.5}
+.bz-teach.show{background:#EEF6FF;box-shadow:inset 0 0 0 2px #B9D9F2}
+.bz-teach.good{background:#E9F8EA;box-shadow:inset 0 0 0 2px #A9DDB0}
+.bz-ans{display:inline-block;margin-top:6px;padding:4px 10px;border-radius:10px;background:#173B40;color:#FFE24D;font:800 16px ui-monospace,Menlo,monospace}
+.bz-next{display:block;margin:14px auto 0}
+.bz-shake{animation:bzshake .4s}
+@keyframes bzshake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.bz-fc{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;background:linear-gradient(135deg,#E3F4FF,#FFF8D9);margin-bottom:8px}
+.bz-fc .bz-wx{font-size:44px}.bz-fc small{display:block;color:#5E7478;font-weight:700}.bz-fc b{font:900 20px var(--display,system-ui)}
+.bz-h3{font:900 17px var(--display,system-ui);margin:12px 0 8px}
+.bz-opts.tags{grid-template-columns:repeat(4,1fr)}
+.bz-tip2{font-size:15px;color:#4A6266;line-height:1.45;margin:12px 0}
+.bz-open{display:block;margin:6px auto 0}
+.bz-live{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.bz-live div{background:#F4F8F9;border-radius:16px;padding:10px 4px}
+.bz-live small{display:block;font-weight:700;color:#5E7478}.bz-live b{font:900 24px var(--display,system-ui)}
+.bz-clock{height:12px;border-radius:99px;background:#E4ECEE;overflow:hidden;margin:12px 0 0}
+.bz-clock i{display:block;height:100%;width:0;background:linear-gradient(90deg,#FFC23D,#FF8A3D);transition:width .3s}
+.bz-stars{font-size:40px;color:#FFC23D;margin:4px 0;letter-spacing:4px}.bz-stars span{color:#DCE6E8}
+.bz-learned{background:#FFF8E1;border-radius:16px;padding:10px 14px;line-height:1.45}
+.bz-endbtns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+@media (max-width:860px){
+  .bz-wrap{grid-template-columns:1fr}
+  .bz-stage{min-height:0;position:relative;top:0;border-radius:20px}
+  .bz-lvs{grid-template-columns:repeat(2,1fr)}
+  .bz-title{order:-1;flex-basis:100%;font-size:16px}
+  .bz-hud{gap:6px;flex-wrap:wrap}.bz-btn{padding:7px 10px;font-size:14px}.bz-coins{padding:6px 9px;font-size:15px}
+  .bz-dots{gap:4px}.bz-dots i{width:11px;height:11px}
+  .bz-play{padding-bottom:96px}
+  .bz-stage{height:clamp(190px,28vh,300px)}
+  .bz-opts.five{grid-template-columns:repeat(3,1fr)}
+}
+@media (max-width:420px){
+  .bz-crow{grid-template-columns:30px 1fr 74px 74px;gap:5px;padding:5px}
+  .bz-ci{font-size:22px}.bz-co{font-size:16px}
+  .bz-opts.tags{grid-template-columns:repeat(2,1fr)}
+  .bz-q{font-size:17px}
+  .bz-m.coin{width:44px;height:44px}.bz-m.coin.v25{width:50px;height:50px}.bz-m.bill{min-width:66px;height:38px}
+}
+@media (prefers-reduced-motion:reduce){.bz-ico,.bz-card.in,.bz-toast.pop,.bz-shake,.bz-bin.hit{animation:none}}
+/* v260 css end */
 </style>
 </head>
 <body>
@@ -27622,6 +27796,775 @@ window.__v230 = {C:C, KIND:KIND, getM:getM, games:NEWG, WALL:WALL};
 })();
 /* v230 end */
 if(typeof vPacks==="function"){ var VP232 = vPacks; vPacks = function(g){ var o = VP232(g); try{ if(o[0]==="y_shared" && VP.man && VP.man.packs && VP.man.packs.y_v232 && o.indexOf("y_v232")<0) o.push("y_v232"); }catch(e){} return o; }; }
+/* v260 start */
+/* v260: Pip's Business Town — business basics for Grades 3, 4 and 5 (owner 2026-12-22: "kids learn about business basics for 3-5 grade, games with fun learning").
+   A full 3D game on its own screen (#business). Pip runs a Lemonade Stand (levels 1-10), a Bakery (11-20) and a Toy Workshop (21-30).
+   Real 3D town (T3.load(), Meshy Pip behind the counter, Meshy girl/boy customers walk up to buy). Every level = 5 rounds of mini-games:
+   sorting (need/want, good/service, producer/consumer, money in/out, resources, fixed/variable costs), cash register change,
+   price tags, profit, budget cart, weather + demand, ads, best deal, cost per item, sales charts, opportunity cost, saving,
+   stock, discounts, interest, loans, business ideas. Levels 10, 20, 30 are a Big Business Day simulation.
+   Grade 5 exists only inside this game (the site's grade bands stop at Grade 4). Level 1 of each grade is free.
+   Coins from stars buy 3D shop upgrades (S.biz). Mistakes teach: the first miss shows how to work it out, the second shows the answer.
+   Test hooks: window.__v260 (start, solve, state, plan). Spoken lines go through talk() and are logged in window.__bizSaid. */
+(function(){
+if(typeof GAMES==="undefined" || typeof T3==="undefined") return;
+var ID = "business";
+window.__bizSaid = window.__bizSaid || {};
+var VPK = ["y_biz", "y_biz-s", "y_biz-q"];
+function vbiz(){ try{ if(typeof VP!=="undefined" && VP.man && VP.man.packs){ var l = VPK.filter(function(p){ return VP.man.packs[p]; }); if(l.length) vNeed(l); } }catch(e){} }
+function talk(t){ if(!t) return; try{ window.__bizSaid[t] = 1; }catch(e){} vbiz(); try{ say(t); }catch(e){} }
+function snd(k, a){ try{ sfx[k](a); }catch(e){} }
+function ching(){ try{ tone(1319, 0, .09, "square", .05); tone(1760, .07, .16, "square", .05); tone(2093, .16, .22, "triangle", .06); }catch(e){} }
+function rnd(a, b){ return a + Math.floor(Math.random()*(b-a+1)); }
+function pk(a){ return a[Math.floor(Math.random()*a.length)]; }
+function shuf(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function q$(s, r){ return (r||document).querySelector(s); }
+function qa(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function mk(tag, cls, html){ var n = document.createElement(tag); if(cls) n.className = cls; if(html!=null) n.innerHTML = html; return n; }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function hasPlan(){ try{ return !!unlocked(); }catch(e){ return false; } }
+function reduced(){ return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
+function persist(){ try{ save(); }catch(e){} }
+
+/* ================= money ================= */
+/* all money is kept in cents */
+function fm(c){ c = Math.round(c); var neg = c<0; c = Math.abs(c); var s = c%100===0 ? "$"+(c/100) : c<100 && GR===3 ? c+"¢" : "$"+(Math.floor(c/100))+"."+("0"+(c%100)).slice(-2); return (neg ? "−" : "")+s; }
+function parseMoney(s){ s = String(s||"").replace(/[$\s,]/g, ""); if(!s || !/^\d*\.?\d*$/.test(s) || s===".") return null; var p = s.split("."); var d = parseInt(p[0]||"0", 10), c = p.length>1 ? parseInt(((p[1]||"")+"00").slice(0, 2), 10) : 0; return d*100 + c; }
+var GR = 3; /* grade being played: 3, 4 or 5 */
+
+/* ================= saved progress ================= */
+function sv(){ if(!S.biz || typeof S.biz!=="object") S.biz = {}; var k = S.biz; if(!k.g || typeof k.g!=="object") k.g = {}; if(!k.up || typeof k.up!=="object") k.up = {}; if(typeof k.coins!=="number") k.coins = 0; return k; }
+function gSave(g){ var k = sv(); if(!k.g[g] || typeof k.g[g]!=="object") k.g[g] = {}; if(!k.g[g].lv) k.g[g].lv = {}; return k.g[g]; }
+function lvStars(g, n){ var l = gSave(g).lv[n]; return l ? (l.st||0) : -1; }
+function lvOpen(n){ return n===1 || hasPlan() || !!window.__bizTest; }
+function defGrade(){ var k = sv(); if(k.grade>=3 && k.grade<=5) return k.grade; var b = 5; try{ b = S.band || 5; }catch(e){} return b>=6 ? 4 : 3; }
+
+/* ================= the 30 levels ================= */
+var CH = [null,
+  {n:"Lemonade Stand", p:"cup of lemonade", ps:"cups", ico:"🍋", item:"cup", shop:"stand", mus:"nature"},
+  {n:"Pip's Bakery", p:"cupcake", ps:"cupcakes", ico:"🧁", item:"cupcake", shop:"bakery", mus:"art"},
+  {n:"Toy Workshop", p:"toy robot", ps:"toy robots", ico:"🤖", item:"robot", shop:"toys", mus:"letters"}];
+function chOf(n){ return n<=10 ? 1 : n<=20 ? 2 : 3; }
+/* [title, what is new, the 5 rounds] */
+var PLAN = [null,
+  ["Needs and Wants", "A need is something you must have to live. A want is something nice to have.", "nw nw nw gs nw"],
+  ["Cost, Price and Profit", "Profit is the money you keep: money in take away money out.", "profit profit price io profit"],
+  ["The Cash Register", "Give change by counting up from the price to the money paid.", "change change change nw profit"],
+  ["Money In, Money Out", "Income is money coming in. Expenses are money going out.", "io io pc pc change"],
+  ["Shopping on a Budget", "A budget is a plan for your money. Don't spend more than you have.", "cart cart cart profit gs"],
+  ["Setting the Price", "Price = cost + profit. The price must be more than the cost.", "price price profit change io"],
+  ["Weather and Customers", "Demand is how much people want something. Hot days mean more lemonade demand!", "demand demand demand cart price"],
+  ["Make a Great Sign", "Advertising tells customers what you sell, where and for how much.", "ad ad ad demand change"],
+  ["Good Business Choices", "Every choice has a cost: what you give up is the opportunity cost.", "idea opp idea profit demand"],
+  ["Big Lemonade Day", "Plan the day, sell to customers, then work out your profit!", "big"],
+  ["Best Deal Hunter", "Compare prices to find the best deal: what does ONE cost?", "deal deal deal change ad"],
+  ["Cost of One Cupcake", "Find what one item costs to make by sharing the total cost.", "cost1 cost1 cost1 profit deal"],
+  ["Busy Bakery Counter", "More practice with change and budgets.", "change change cart cart deal"],
+  ["Price and Demand", "When the price goes up, fewer people buy. Find the best price!", "demand demand demand cost1 io"],
+  ["Read the Sales Chart", "A bar chart shows how many were sold each day.", "chart chart chart deal profit"],
+  ["Choices and Trade-offs", "Opportunity cost is the next best thing you give up.", "opp opp opp chart change"],
+  ["Saving for a Goal", "Save a little every week to reach a big goal.", "save save save opp demand"],
+  ["Keeping Stock", "Stock is what the shop has to sell. Count what's left!", "profit profit stock stock chart"],
+  ["Business Resources", "Natural, human and capital resources help make things.", "res res res save deal"],
+  ["Big Bakery Day", "Plan the day, sell to customers, then work out your profit!", "big"],
+  ["Sale Day Discounts", "A discount takes money off the price.", "disc disc disc change chart"],
+  ["Stock the Shelves", "Keep enough stock so you don't run out.", "stock stock stock disc profit"],
+  ["Money That Grows", "Saved money grows. Banks pay interest for saving.", "interest interest interest save opp"],
+  ["Borrowing and Paying Back", "A loan is borrowed money you must pay back.", "loan loan loan disc cart"],
+  ["Toy Sales Chart", "Use the chart to make smart business choices.", "chart chart chart interest stock"],
+  ["Plan the Toy Price", "Add up every cost, then choose a price that makes a profit.", "price price cost1 profit loan"],
+  ["Be an Entrepreneur", "An entrepreneur starts a business to solve a problem.", "idea idea idea disc chart"],
+  ["Smart Costs", "Some costs stay the same. Some grow with every toy you make.", "fv fv fv profit deal"],
+  ["Business Master Mix", "Use everything you learned!", "deal disc interest chart idea"],
+  ["Big Toy Fair Day", "Plan the day, sell to customers, then work out your profit!", "big"]];
+/* swaps for grades where a topic is too hard */
+function roundsFor(n, g){ return PLAN[n][2].split(" ").map(function(k){ if(g===3 && k==="res") return "pc"; if(g<5 && k==="fv") return "io"; return k; }); }
+var KNAME = {nw:"Need or Want?", gs:"Good or Service?", pc:"Producer or Consumer?", io:"Money In or Out?", res:"Which Resource?", fv:"Fixed or Variable Cost?",
+  profit:"Profit", price:"Price Tag", change:"Cash Register", cart:"Budget Cart", demand:"Demand", ad:"Advertising", idea:"Business Smarts", opp:"Opportunity Cost",
+  deal:"Best Deal", cost1:"Cost of One", chart:"Sales Chart", save:"Piggy Bank", stock:"Stock Count", disc:"Discount", interest:"Interest", loan:"Loans", big:"Big Business Day"};
+
+/* ================= round makers ================= */
+/* each returns {say, html, kind:"pick"|"num"|"sort"|"change"|"cart"|"big", ans, opts, teach, show} */
+function dif(n){ return (n-1)/29; }
+function ctx(n){ var c = CH[chOf(n)]; return {g:GR, n:n, d:dif(n), c:c}; }
+
+var SORTS = {
+  nw:{sb:["a need","a want"], bins:["Need","Want"], ico:["🏠","🎁"], say:"Is it a need or a want?", teach:"A need keeps you alive and safe, like food, water and a home. A want is nice to have.",
+      items:[["water","💧",0],["food","🍎",0],["a home","🏠",0],["a warm coat","🧥",0],["medicine","💊",0],["shoes","👟",0],["bread","🍞",0],["a bed","🛏️",0],
+             ["a video game","🎮",1],["candy","🍬",1],["a toy robot","🤖",1],["a movie ticket","🎟️",1],["a skateboard","🛹",1],["stickers","⭐",1],["ice cream","🍦",1],["a balloon","🎈",1]]},
+  gs:{sb:["a good","a service"], bins:["Good","Service"], ico:["📦","🤝"], say:"Is it a good or a service?", teach:"A good is a thing you can touch and keep. A service is a job someone does for you.",
+      items:[["a bike","🚲",0],["lemonade","🍋",0],["a book","📕",0],["a cupcake","🧁",0],["a teddy bear","🧸",0],["a soccer ball","⚽",0],["a pencil","✏️",0],["a hat","🧢",0],
+             ["a haircut","💇",1],["dog walking","🐕",1],["a doctor checkup","🩺",1],["a car wash","🚿",1],["a music lesson","🎹",1],["a bus ride","🚌",1],["fixing a sink","🔧",1],["mowing a lawn","🌱",1]]},
+  pc:{sb:["a producer","a consumer"], bins:["Producer","Consumer"], ico:["🛠️","🛍️"], say:"Producer or consumer?", teach:"A producer makes goods or gives services. A consumer buys and uses them.",
+      items:[["a baker who bakes bread","👩‍🍳",0],["a farmer who grows apples","👨‍🌾",0],["Pip making lemonade","🐸",0],["a builder who builds a house","👷",0],["a painter who paints a picture","🎨",0],["a tailor who sews a dress","🧵",0],
+             ["a kid who buys a cupcake","🧒",1],["a family eating at a cafe","👪",1],["a girl buying shoes","👧",1],["a man buying a ticket","🎟️",1],["a boy buying a toy car","🚗",1],["a mom buying milk","🥛",1]]},
+  io:{sb:["money in","money out"], bins:["Money In","Money Out"], ico:["⬇️💰","💸⬆️"], say:"Is it money in or money out?", teach:"Money in, or income, is money you get, like sales and tips. Money out, or expenses, is money you spend.",
+      items:[["selling a cup of lemonade","🍋",0],["a tip from a customer","🪙",0],["selling cupcakes","🧁",0],["getting paid to walk a dog","🐕",0],["selling a toy robot","🤖",0],["birthday money","🎂",0],
+             ["buying lemons","🍋",1],["buying paper cups","🥤",1],["paying for a sign","🪧",1],["buying flour and sugar","🌾",1],["paying rent for the stand","🏠",1],["buying paint for toys","🎨",1]]},
+  res:{sb:["a natural resource","a human resource","a capital resource"], bins:["Natural","Human","Capital"], ico:["🌳","🧑‍🔧","🛠️"], say:"Which kind of resource is it?", teach:"Natural resources come from nature. Human resources are people and their work. Capital resources are tools and machines people made.",
+      items:[["water","💧",0],["trees","🌳",0],["lemons growing on a tree","🍋",0],["soil","🟫",0],["sunlight","☀️",0],
+             ["a baker","👩‍🍳",1],["a cashier","🧑‍💼",1],["a toy maker","🧑‍🔧",1],["a delivery driver","🚚",1],
+             ["an oven","🔥",2],["a cash register","🧾",2],["a delivery truck","🚛",2],["a hammer","🔨",2],["a computer","💻",2]]},
+  fv:{sb:["a fixed cost","a variable cost"], bins:["Fixed","Variable"], ico:["📌","📈"], say:"Is it a fixed cost or a variable cost?", teach:"A fixed cost stays the same no matter how many you make, like rent. A variable cost grows with every item you make, like paint for each toy.",
+      items:[["rent for the workshop each month","🏠",0],["the internet bill each month","📶",0],["insurance each year","📄",0],["a website fee each month","🌐",0],
+             ["paint for each toy","🎨",1],["wheels for each toy car","🛞",1],["a box for each toy","📦",1],["batteries for each robot","🔋",1],["wrapping paper for each gift","🎁",1]]}
+};
+function mkSort(k, c){
+  var s = SORTS[k], n = c.g===3 ? 4 : c.g===4 ? 5 : 6; if(k==="res") n = 6;
+  var by = {}; s.items.forEach(function(it){ (by[it[2]] = by[it[2]] || []).push(it); });
+  var pick = []; s.bins.forEach(function(b, i){ pick = pick.concat(shuf(by[i]).slice(0, Math.ceil(n/s.bins.length))); });
+  pick = shuf(pick).slice(0, n);
+  return {kind:"sort", say:s.say, q:s.say, bins:s.bins, sb:s.sb, ico:s.ico, items:pick, teach:s.teach};
+}
+
+function mkProfit(c){
+  var g = c.g, p = c.c, cnt, pr, cost, inn, out, tx;
+  if(g===3){ cnt = rnd(4, 9); pr = 100*rnd(1, 2); inn = cnt*pr; out = 100*rnd(1, Math.max(1, Math.floor(inn/100)-2)); }
+  else if(g===4){ cnt = rnd(6, 15); pr = pk([50, 75, 125, 150]); inn = cnt*pr; out = 25*rnd(4, Math.floor(inn/25)-4); }
+  else { cnt = rnd(12, 30); pr = pk([125, 175, 225, 250]); inn = cnt*pr; out = 5*rnd(Math.floor(inn/20), Math.floor(inn/5*.9)); }
+  var showIn = c.d < .25 && g===3;
+  tx = '<div class="bz-ledger"><div class="bz-li bz-in"><span>Money in</span><b>'+(showIn ? fm(inn) : cnt+' '+p.ps+' × '+fm(pr))+'</b></div><div class="bz-li bz-out"><span>Money out (costs)</span><b>'+fm(out)+'</b></div><div class="bz-li bz-pr"><span>Profit</span><b>?</b></div></div>';
+  return {kind:"num", say:"How much profit did Pip make?", q:"Pip sold "+cnt+" "+p.ps+" for "+fm(pr)+" each. How much profit did Pip make?", body:tx, ans:inn-out, money:true,
+    teach:"Profit = money in − money out. Money in is "+cnt+" × "+fm(pr)+" = "+fm(inn)+".", show:fm(inn)+" − "+fm(out)+" = "+fm(inn-out)};
+}
+function mkPrice(c){
+  var g = c.g, p = c.c, cost, prof, ans, q, teach, sh;
+  if(g===5 && c.d>.5){ cost = 100*rnd(2, 12); var pct = pk([25, 50, 10, 20]); prof = cost*pct/100; ans = cost + prof;
+    q = "One "+p.p+" costs "+fm(cost)+" to make. Pip adds "+pct+"% for profit. What price should Pip charge?"; teach = pct+"% of "+fm(cost)+" is "+fm(prof)+". Price = cost + profit."; sh = fm(cost)+" + "+fm(prof)+" = "+fm(ans); }
+  else { if(g===3){ cost = c.d<.4 ? 100*rnd(1, 4) : 25*rnd(2, 12); prof = c.d<.4 ? 100*rnd(1, 3) : 25*rnd(1, 8); } else if(g===4){ cost = 5*rnd(8, 60); prof = 5*rnd(4, 40); } else { cost = 5*rnd(40, 300); prof = 5*rnd(20, 200); }
+    ans = cost + prof; q = "One "+p.p+" costs "+fm(cost)+" to make. Pip wants "+fm(prof)+" profit on each one. What price should Pip charge?"; teach = "Price = cost + profit."; sh = fm(cost)+" + "+fm(prof)+" = "+fm(ans); }
+  var step = g===3 ? (ans%100===0 ? 100 : 25) : g===4 ? 25 : 50, opts = [ans, ans - prof, ans + step, Math.max(step, ans - step), prof].filter(function(v, i, a){ return v>0 && a.indexOf(v)===i; });
+  opts = shuf([ans].concat(shuf(opts.slice(1)).slice(0, 3)));
+  return {kind:"pick", say:"What price should Pip charge?", q:q, opts:opts.map(function(v){ return {t:fm(v), v:v, tag:1}; }), ans:ans, teach:teach, show:sh};
+}
+var COINS = [1, 5, 10, 25, 100, 500, 1000, 2000];
+function mkChange(c){
+  var g = c.g, pr, paid;
+  if(g===3){ pr = c.d<.15 ? 100*rnd(1, 4) : 25*rnd(4, 19); paid = 500; if(pr>=500) pr = 375; }
+  else if(g===4){ pr = 5*rnd(30, 180); paid = pr>500 ? 1000 : 500; if(paid - pr < 25) paid = 1000; }
+  else { pr = rnd(150, 1850); paid = pr>=1000 ? 2000 : 1000; }
+  var coins = g===3 ? [5, 10, 25, 100] : g===4 ? [5, 10, 25, 100, 500] : [1, 5, 10, 25, 100, 500, 1000];
+  return {kind:"change", say:"Give the customer the right change.", q:"The "+c.c.p+" costs <b>"+fm(pr)+"</b>. The customer pays with <b>"+fm(paid)+"</b>. Tap the coins and bills to give the change.", pr:pr, paid:paid, ans:paid-pr, coins:coins,
+    teach:"Count up from "+fm(pr)+" to "+fm(paid)+". Change = money paid − price.", show:fm(paid)+" − "+fm(pr)+" = "+fm(paid-pr)};
+}
+var SUP = {1:[["lemons","🍋"],["sugar","🍚"],["cups","🥤"],["ice","🧊"]], 2:[["flour","🌾"],["eggs","🥚"],["sprinkles","🍬"],["cupcake cases","🧁"]], 3:[["wood","🪵"],["paint","🎨"],["wheels","🛞"],["boxes","📦"]]};
+function mkCart(c){
+  var g = c.g, rows = g===5 ? 4 : 3, sup = SUP[chOf(c.n)].slice(0, rows), unit = g===3 ? 100 : g===4 ? 25 : 5;
+  var tries = 0, R, budget;
+  while(tries++ < 60){
+    R = sup.map(function(s){ var a = unit*rnd(g===3 ? 1 : 4, g===3 ? 4 : g===4 ? 16 : 70), b = a + unit*rnd(g===3 ? 1 : 2, g===3 ? 3 : g===4 ? 10 : 50); return {n:s[0], i:s[1], o:shuf([{l:"Basic", v:a}, {l:"Fancy", v:b}])}; });
+    var lo = R.reduce(function(t, r){ return t + Math.min(r.o[0].v, r.o[1].v); }, 0), hi = R.reduce(function(t, r){ return t + Math.max(r.o[0].v, r.o[1].v); }, 0);
+    budget = lo + Math.round((hi - lo)*(.35 + Math.random()*.3)/unit)*unit;
+    if(budget>lo && budget<hi) break; }
+  return {kind:"cart", say:"Pick one of each. Stay inside your budget!", q:"Buy one of each thing Pip needs. Your budget is <b>"+fm(budget)+"</b>. Don't spend more!", rows:R, budget:budget,
+    teach:"Add up your picks. If the total is more than "+fm(budget)+", swap something fancy for something basic.", show:"The basic picks always fit the budget."};
+}
+function mkDemand(c){
+  var g = c.g, p = c.c;
+  if(g===3 || (g===4 && c.d<.4)){
+    var W = [{w:"Hot and sunny", i:"☀️🥵", m:3, why:"Hot days bring lots of thirsty customers."}, {w:"Cool and cloudy", i:"⛅", m:2, why:"Some people will still come."}, {w:"Rainy and cold", i:"🌧️🥶", m:1, why:"Few people go out in the rain."}];
+    var wi = pk(W), base = chOf(c.n)===1 ? 10 : 8, opts = [base*3, base*2, base*1];
+    if(chOf(c.n)!==1){ W[0] = {w:"Big holiday weekend", i:"🎉", m:3, why:"Holidays bring lots of shoppers."}; W[1] = {w:"A normal school day", i:"🏫", m:2, why:"Some people will come after school."}; W[2] = {w:"Big snow storm", i:"❄️🌨️", m:1, why:"Few people go shopping in a storm."}; wi = pk(W); }
+    var ans = base*wi.m;
+    return {kind:"pick", say:"How many should Pip make today?", q:'<span class="bz-wx">'+wi.i+'</span> Today: <b>'+wi.w+'</b>. How many '+p.ps+' should Pip make?', opts:shuf(opts).map(function(v){ return {t:v+" "+p.ps, v:v}; }), ans:ans,
+      teach:"Demand means how many people want to buy. "+wi.why, show:"Make "+ans+" "+p.ps+". "+wi.why}; }
+  /* price table: which price makes the most money (grade 5: most profit) */
+  var k = 0, P, C, best, cost = g===5 ? pk([25, 50, 75]) : 0;
+  while(k++ < 80){ var p0 = pk(g===4 ? [50, 100] : [100, 150]), st = g===4 ? 50 : 50; P = [p0, p0+st, p0+2*st, p0+3*st];
+    var c0 = rnd(24, 40); C = P.map(function(_, i){ return Math.max(2, c0 - i*rnd(5, 9)); });
+    var val = P.map(function(pr, i){ return (pr - cost)*C[i]; }), mx = Math.max.apply(null, val);
+    best = val.indexOf(mx); if(val.filter(function(v){ return v===mx; }).length===1 && best>0) break; }
+  var tbl = '<table class="bz-tbl"><tr><th>Price</th>'+P.map(function(v){ return '<td>'+fm(v)+'</td>'; }).join("")+'</tr><tr><th>Customers</th>'+C.map(function(v){ return '<td>'+v+'</td>'; }).join("")+'</tr></table>';
+  var vals = P.map(function(pr, i){ return fm(pr - cost)+" × "+C[i]+" = "+fm((pr - cost)*C[i]); });
+  return {kind:"pick", say:g===5 ? "Which price makes the most profit?" : "Which price brings in the most money?",
+    q:(g===5 ? "Each "+p.p+" costs "+fm(cost)+" to make. Which price makes the most <b>profit</b>?" : "When the price goes up, fewer customers buy. Which price brings in the most <b>money</b>?"), body:tbl,
+    opts:P.map(function(v){ return {t:fm(v), v:v, tag:1}; }), ans:P[best],
+    teach:g===5 ? "For each price, multiply profit per item (price − cost) by the customers." : "For each price, multiply the price by the number of customers.", show:vals.join(" · ")};
+}
+var ADS = [
+  {q:"Which sign will bring the most customers?", o:[["🪧 Big, bright, with the price: LEMONADE 50¢",1],["📝 Tiny sign with no words",0],["⬛ A dark sign nobody can read",0]], t:"A good sign is big, easy to read, and shows what you sell and the price."},
+  {q:"Where should Pip set up the stand?", o:[["🌳 By the busy park",1],["🛣️ On an empty road",0],["🏚️ Behind a closed store",0]], t:"Set up where lots of customers walk by."},
+  {q:"Who is most likely to buy hot cocoa?", o:[["⛸️ Kids at the ice rink",1],["🏖️ People at a hot beach",0],["🏊 Swimmers at the pool",0]], t:"Think about who needs your product. That's your target customer."},
+  {q:"What is the best way to tell people about the bake sale?", o:[["📣 Posters at school and a note to families",1],["🤫 Keep it a secret",0],["🗑️ Put flyers in the trash",0]], t:"Advertising means telling lots of people about what you sell."},
+  {q:"Which words make customers want to buy?", o:[["😋 Fresh, cold and made today!",1],["😐 It's okay I guess",0],["🤢 Old and warm",0]], t:"Good ads tell customers why your product is great."},
+  {q:"When is the best time to sell lemonade at the park?", o:[["☀️ Saturday afternoon",1],["🌙 Midnight",0],["🌧️ During a storm",0]], t:"Sell when lots of customers are around."},
+  {q:"Which logo is best for Pip's Bakery?", o:[["🧁 A cupcake with a smiling frog",1],["🔩 A rusty bolt",0],["❓ A big question mark",0]], t:"A logo should show what your business is about so people remember it."},
+  {q:"A happy customer tells friends about your shop. What is that called?", o:[["🗣️ Word of mouth",1],["💤 Taking a nap",0],["🧾 A receipt",0]], t:"Word of mouth is free advertising from happy customers."}];
+var IDEAS = [
+  {q:"A customer says the lemonade is too sour. What should Pip do?", o:[["🙂 Say sorry and add a little sugar",1],["😠 Tell them to go away",0],["🙈 Ignore them",0]], t:"Good customer service keeps customers happy, so they come back."},
+  {q:"What is an entrepreneur?", o:[["💡 Someone who starts a business",1],["🦖 A kind of dinosaur",0],["🍽️ A type of food",0]], t:"An entrepreneur has an idea, takes a risk and starts a business."},
+  {q:"Many neighbors have dogs but no time to walk them. Which business solves that problem?", o:[["🐕 A dog walking service",1],["🧦 Selling socks to fish",0],["🏔️ Selling snow at the North Pole",0]], t:"Great businesses solve a problem people have."},
+  {q:"Pip's shop is very busy and customers wait too long. What could Pip do?", o:[["🧑‍🍳 Hire a helper",1],["🔒 Close the shop forever",0],["🐢 Work slower",0]], t:"Businesses hire workers when there is more work than one person can do."},
+  {q:"Before starting a business, what should Pip make?", o:[["📋 A plan: what to sell, costs and price",1],["🎲 Nothing, just guess",0],["🛌 A nap schedule",0]], t:"A business plan helps you think about costs, prices and customers."},
+  {q:"Two shops sell the same cupcake. What could make customers pick Pip's?", o:[["⭐ Better taste and friendly service",1],["😾 Being rude",0],["🕸️ A dusty shop",0]], t:"Competition makes businesses work harder to be the best choice."},
+  {q:"Pip earned some money selling lemonade. What is a smart plan?", o:[["🐷 Save some, spend some, share some",1],["🔥 Spend it all right away",0],["🙃 Lose it",0]], t:"Smart money plans save some for later."},
+  {q:"Why do businesses take a risk?", o:[["📈 They hope to earn a profit",1],["🎈 For no reason",0],["😴 To get sleepy",0]], t:"Starting a business is a risk: you spend money first and hope to earn more back."},
+  {q:"Only a few cupcakes are left and lots of people want them. What is that called?", o:[["⏳ Scarcity",1],["🌊 Ocean",0],["🎵 Music",0]], t:"Scarcity means there is not enough for everyone who wants it."},
+  {q:"What does a receipt show?", o:[["🧾 What you bought and how much you paid",1],["🗺️ A treasure map",0],["🌦️ The weather",0]], t:"A receipt is a record of what you bought and what you paid."}];
+function mkBank(bank, c, say){ var it = pk(bank), o = shuf(it.o); return {kind:"pick", say:it.q, q:it.q, opts:o.map(function(x, i){ return {t:x[0], v:i, ok:x[1]}; }), ans:o.findIndex(function(x){ return x[1]; }), teach:it.t, show:it.t, long:1}; }
+function mkOpp(c){
+  var g = c.g, A = [["🪁","a kite"],["📕","a book"],["🧩","a puzzle"],["⚽","a ball"],["🎨","paints"],["🎟️","a movie ticket"]], two = shuf(A).slice(0, 2);
+  if(g>=4 && Math.random()<.6){ var e1 = 100*rnd(5, 15), e2 = e1 - 100*rnd(2, 4), jobs = shuf([["🍋","sell lemonade"],["🐕","walk dogs"],["🚗","wash cars"]]).slice(0, 2);
+    return {kind:"pick", say:"What is the opportunity cost?", q:"On Saturday Pip can <b>"+jobs[0][1]+"</b> and earn "+fm(e1)+", or <b>"+jobs[1][1]+"</b> and earn "+fm(e2)+". Pip picks "+jobs[0][1]+". What is the opportunity cost?",
+      opts:shuf([{t:jobs[1][0]+" Earning "+fm(e2)+" by choosing to "+jobs[1][1], v:1}, {t:jobs[0][0]+" Earning "+fm(e1)+" by choosing to "+jobs[0][1], v:0}, {t:"🙅 Nothing at all", v:2}]), ans:1, long:1,
+      teach:"The opportunity cost is the next best choice you give up.", show:"Pip gave up "+fm(e2)+" from "+jobs[1][1]+"."}; }
+  var pr = g===3 ? 100*rnd(3, 6) : 25*rnd(12, 30);
+  return {kind:"pick", say:"What did Pip give up?", q:"Pip has "+fm(pr)+". "+two[0][0]+" "+two[0][1]+" costs "+fm(pr)+" and "+two[1][0]+" "+two[1][1]+" costs "+fm(pr)+". Pip buys "+two[0][1]+". What did Pip give up?",
+    opts:shuf([{t:two[1][0]+" "+two[1][1], v:1}, {t:two[0][0]+" "+two[0][1], v:0}, {t:"🙅 Nothing", v:2}]), ans:1, long:1, teach:"When you choose one thing, the thing you didn't choose is your opportunity cost.", show:"Pip gave up "+two[1][1]+"."};
+}
+function mkDeal(c){
+  var g = c.g, p = c.c, a, b, ans, q, teach, show, opts;
+  if(g===5 && c.d>.4){ var pr = 100*rnd(2, 8)*5, pct = pk([10, 20, 25, 50]), sale = pr*(100-pct)/100, other = sale + pk([-1, 1])*100*rnd(1, 3);
+    if(other===sale) other += 100;
+    q = "Shop A sells a game for <b>"+fm(pr)+" with "+pct+"% off</b>. Shop B sells it for <b>"+fm(other)+"</b>. Which is the better deal?";
+    ans = sale<other ? 0 : 1; opts = [{t:"🏪 Shop A", v:0}, {t:"🏬 Shop B", v:1}]; teach = pct+"% of "+fm(pr)+" is "+fm(pr - sale)+", so Shop A costs "+fm(sale)+"."; show = "Shop A: "+fm(sale)+" · Shop B: "+fm(other);
+    return {kind:"pick", say:"Which is the better deal?", q:q, opts:opts, ans:ans, teach:teach, show:show}; }
+  if(g===3 && c.d<.45){ var n = rnd(4, 8), x = 100*rnd(2, 6), y = x + 100*rnd(1, 3); var sw = Math.random()<.5;
+    q = "Both packs have <b>"+n+" "+p.ps+"</b>. Pack A costs "+fm(sw ? y : x)+". Pack B costs "+fm(sw ? x : y)+". Which is the better deal?"; ans = sw ? 1 : 0;
+    return {kind:"pick", say:"Which is the better deal?", q:q, opts:[{t:"📦 Pack A", v:0}, {t:"📦 Pack B", v:1}], ans:ans, teach:"Same amount? Then the cheaper pack is the better deal.", show:"Pack "+(ans ? "B" : "A")+" costs less for the same amount."}; }
+  /* unit price */
+  var k = 0, na, nb, ua, ub;
+  while(k++ < 60){ na = pk(g===3 ? [2, 4, 5] : [3, 4, 5, 6, 8]); nb = pk(g===3 ? [6, 8, 10] : [10, 12, 15, 20]); ua = (g===5 ? 5 : g===4 ? 25 : 50)*rnd(2, g===3 ? 4 : 8); ub = ua + pk([-1, 1])*(g===5 ? 5 : 25)*rnd(1, 2); if(ub>0 && ub!==ua) break; }
+  a = na*ua; b = nb*ub; ans = ua<ub ? 0 : 1;
+  q = "Pack A: <b>"+na+" for "+fm(a)+"</b>. Pack B: <b>"+nb+" for "+fm(b)+"</b>. Which pack costs less for each one?";
+  return {kind:"pick", say:"Which pack costs less for each one?", q:q, opts:[{t:"📦 Pack A", v:0}, {t:"📦 Pack B", v:1}], ans:ans, teach:"Find the unit price: divide the price by how many are in the pack.", show:"A: "+fm(a)+" ÷ "+na+" = "+fm(ua)+" each · B: "+fm(b)+" ÷ "+nb+" = "+fm(ub)+" each"};
+}
+function mkCost1(c){
+  var g = c.g, p = c.c, L = chOf(c.n)===1 ? ["lemons","cups of lemonade","bag"] : chOf(c.n)===2 ? ["flour","cupcakes","bag"] : ["paint","toy robots","can"];
+  if(g===5 || (g===4 && c.d>.6)){ var parts = SUP[chOf(c.n)].slice(0, 3).map(function(s){ return [s[0], s[1], 5*rnd(1, g===5 ? 30 : 12)]; }), tot = parts.reduce(function(t, x){ return t + x[2]; }, 0);
+    return {kind:"num", say:"What does it cost to make one?", q:"Here is what goes into one "+p.p+". What does it cost to make one?", body:'<div class="bz-ledger">'+parts.map(function(x){ return '<div class="bz-li"><span>'+x[1]+' '+x[0]+'</span><b>'+fm(x[2])+'</b></div>'; }).join("")+'<div class="bz-li bz-pr"><span>Cost of one</span><b>?</b></div></div>',
+      ans:tot, money:true, teach:"Add the cost of every part.", show:parts.map(function(x){ return fm(x[2]); }).join(" + ")+" = "+fm(tot)}; }
+  var n = pk(g===3 ? [2, 3, 4, 5, 6] : [4, 5, 8, 10, 12]), each = g===3 ? 100*rnd(1, 3) : 25*rnd(1, 8), tot2 = n*each;
+  return {kind:"num", say:"What does it cost for one?", q:"A "+L[2]+" of "+L[0]+" costs <b>"+fm(tot2)+"</b> and makes <b>"+n+" "+L[1]+"</b>. How much does the "+L[0]+" for ONE cost?", ans:each, money:true,
+    teach:"Share the total cost equally: divide by how many it makes.", show:fm(tot2)+" ÷ "+n+" = "+fm(each)};
+}
+var DAYS = ["Mon","Tue","Wed","Thu","Fri"];
+function mkChart(c){
+  var g = c.g, p = c.c, top = g===3 ? 10 : g===4 ? 25 : 50, step = g===3 ? 1 : g===4 ? 5 : 5, k = 0, v;
+  while(k++ < 50){ v = DAYS.map(function(){ return step*rnd(1, top/step); }); var mx = Math.max.apply(null, v), mn = Math.min.apply(null, v); if(v.filter(function(x){ return x===mx; }).length===1 && v.filter(function(x){ return x===mn; }).length===1) break; }
+  var t = pk(g===3 ? ["best", "most", "diff", "total"] : g===4 ? ["diff", "total", "best", "money"] : ["money", "avg", "diff", "total"]), mx2 = Math.max.apply(null, v), mn2 = Math.min.apply(null, v);
+  if(t==="avg"){ var s0 = v.reduce(function(a, b){ return a+b; }, 0); if(s0%5){ v[v[0]>top/2 ? 0 : 1] += v[0]>top/2 ? -(s0%5) : 5 - s0%5; if(v[1]>top) v[1] -= 5; } }
+  var sum = v.reduce(function(a, b){ return a+b; }, 0), chart = barSVG(v, top), say0, q, ans, teach, show, kind = "num", money = false, opts;
+  var i1 = v.indexOf(mx2), i2 = v.indexOf(mn2);
+  if(t==="best" || t==="most"){ var worst = t==="most" ? false : Math.random()<.4; var ix = worst ? i2 : i1;
+    say0 = worst ? "Which day sold the fewest?" : "Which day sold the most?"; q = (worst ? "Which day did Pip sell the <b>fewest</b> " : "Which day did Pip sell the <b>most</b> ")+p.ps+"?";
+    kind = "pick"; opts = DAYS.map(function(d, i){ return {t:d, v:i}; }); ans = ix; teach = worst ? "Find the shortest bar." : "Find the tallest bar."; show = DAYS[ix]+": "+v[ix]+" "+p.ps; }
+  else if(t==="diff"){ say0 = "How many more?"; q = "How many more "+p.ps+" sold on "+DAYS[i1]+" than on "+DAYS[i2]+"?"; ans = mx2 - mn2; teach = "Subtract: the bigger number take away the smaller number."; show = mx2+" − "+mn2+" = "+(mx2 - mn2); }
+  else if(t==="total"){ say0 = "How many sold in all?"; q = "How many "+p.ps+" did Pip sell in all five days?"; ans = sum; teach = "Add the five bars together."; show = v.join(" + ")+" = "+sum; }
+  else if(t==="money"){ var pr = g===4 ? pk([100, 200, 50]) : pk([125, 150, 250]); money = true; say0 = "How much money came in?"; q = "Each "+p.p+" costs "+fm(pr)+". How much money came in on "+DAYS[i1]+"?"; ans = v[i1]*pr; teach = "Multiply the number sold by the price."; show = v[i1]+" × "+fm(pr)+" = "+fm(ans); }
+  else { sum = v.reduce(function(a, b){ return a+b; }, 0); say0 = "What is the average?"; q = "On average, how many "+p.ps+" did Pip sell each day? (Add them all, then divide by 5.)"; ans = sum/5; teach = "Average = total ÷ number of days."; show = sum+" ÷ 5 = "+(sum/5); }
+  return {kind:kind, say:say0, q:q, body:chart, opts:opts, ans:ans, money:money, teach:teach, show:show, bars:v};
+}
+function barSVG(v, top){
+  var W = 300, H = 170, bw = 40, gap = (W - 30 - bw*5)/5, cols = ["#FF8A3D","#4DB35A","#3D8FE0","#E7466B","#8C5BD6"], s = '<svg class="bz-chart" viewBox="0 0 '+W+' '+(H+34)+'" role="img" aria-label="Bar chart: '+DAYS.map(function(d, i){ return d+" "+v[i]; }).join(", ")+'">';
+  for(var gl=0; gl<=5; gl++){ var y = 22 + (H-22)*(1 - gl/5); s += '<line x1="26" x2="'+W+'" y1="'+y+'" y2="'+y+'" stroke="#DCE7E9" stroke-width="1.5"/><text x="22" y="'+(y+4)+'" text-anchor="end" font-size="11" fill="#5E7478">'+Math.round(top*gl/5)+'</text>'; }
+  v.forEach(function(x, i){ var h = (H-22)*x/top, X = 32 + i*(bw+gap) + gap/2; s += '<rect x="'+X+'" y="'+(H-h)+'" width="'+bw+'" height="'+h+'" rx="7" fill="'+cols[i]+'"/><text x="'+(X+bw/2)+'" y="'+(H-h-5)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#173B40">'+x+'</text><text x="'+(X+bw/2)+'" y="'+(H+20)+'" text-anchor="middle" font-size="13" font-weight="800" fill="#173B40">'+DAYS[i]+'</text>'; });
+  return s + '</svg>'; }
+var GOALS = [["🛹","skateboard"],["🎮","video game"],["🚲","bike"],["🎧","headphones"],["🔭","telescope"],["⛺","tent"]];
+function mkSave(c){
+  var g = c.g, gl = pk(GOALS), wk, per, have = 0, cost;
+  if(g===3){ per = 100*rnd(2, 5); wk = rnd(3, 8); cost = per*wk; }
+  else if(g===4){ per = 100*rnd(3, 8); wk = rnd(4, 9); have = 100*rnd(2, 10); cost = per*wk + have; }
+  else { per = 25*rnd(6, 20); wk = rnd(5, 12); have = 25*rnd(4, 30); cost = per*wk + have; }
+  var q = "Pip wants a "+gl[0]+" <b>"+gl[1]+"</b> that costs <b>"+fm(cost)+"</b>. "+(have ? "Pip already saved "+fm(have)+" and" : "Pip")+" saves <b>"+fm(per)+" every week</b>. How many weeks until Pip can buy it?";
+  return {kind:"num", say:"How many weeks will it take?", q:q, ans:wk, unit:"weeks", teach:have ? "First take away what Pip already has. Then divide by the amount saved each week." : "Divide the cost by the amount saved each week.",
+    show:(have ? "("+fm(cost)+" − "+fm(have)+") ÷ "+fm(per) : fm(cost)+" ÷ "+fm(per))+" = "+wk+" weeks"};
+}
+function mkStock(c){
+  var g = c.g, p = c.c;
+  if(g===3){ var a = rnd(15, 40), b = rnd(5, a-3); return {kind:"num", say:"How many are left?", q:"Pip had <b>"+a+" "+p.ps+"</b> and sold <b>"+b+"</b>. How many are left?", ans:a-b, teach:"Stock left = stock you had − stock you sold.", show:a+" − "+b+" = "+(a-b)}; }
+  if(g===4 || Math.random()<.5){ var d1 = rnd(8, 20), d2 = rnd(8, 20), d3 = rnd(5, 15), s = d1 + d2 + d3 + rnd(4, 35), left = s - d1 - d2 - d3;
+    return {kind:"num", say:"How many are left?", q:"Pip started the week with <b>"+s+" "+p.ps+"</b>. Pip sold "+d1+" on Monday, "+d2+" on Tuesday and "+d3+" on Wednesday. How many are left?", ans:left, teach:"Add up everything sold, then take it away from the stock you started with.", show:s+" − "+(d1+d2+d3)+" = "+left}; }
+  var per = rnd(6, 14), days = 5, have = rnd(10, 30), need = per*days - have;
+  return {kind:"num", say:"How many more should Pip make?", q:"Pip sells about <b>"+per+" "+p.ps+" a day</b>. Pip needs enough for <b>5 days</b> and already has <b>"+have+"</b>. How many more should Pip make?", ans:need, teach:"First find how many Pip needs for 5 days. Then take away what Pip already has.", show:per+" × 5 = "+(per*5)+", "+(per*5)+" − "+have+" = "+need};
+}
+function mkDisc(c){
+  var g = c.g, p = c.c, pr, off, ans, q, show, teach;
+  if(g===3){ pr = 100*rnd(5, 15); off = 100*rnd(1, 4); ans = pr - off; q = "A "+p.p+" costs <b>"+fm(pr)+"</b>. Today it is <b>"+fm(off)+" off</b>. What is the sale price?"; teach = "Sale price = price − discount."; show = fm(pr)+" − "+fm(off)+" = "+fm(ans); }
+  else if(g===4){ var f = pk([[2,"half off","½"],[4,"¼ off","¼"],[10,"$1 off every $10","1/10"]]); pr = 100*f[0]*rnd(2, 6); off = pr/f[0]; ans = pr - off;
+    q = "A "+p.p+" costs <b>"+fm(pr)+"</b>. The sale is <b>"+f[1]+"</b>. What is the sale price?"; teach = "Find the discount first ("+f[2]+" of "+fm(pr)+"), then take it away."; show = fm(pr)+" − "+fm(off)+" = "+fm(ans); }
+  else { var pct = pk([10, 20, 25, 30, 40, 50, 15]); pr = 100*pk([20, 40, 60, 80, 12, 30, 50]); off = pr*pct/100; ans = pr - off;
+    q = "A "+p.p+" costs <b>"+fm(pr)+"</b>. It is <b>"+pct+"% off</b>. What is the sale price?"; teach = pct+"% of "+fm(pr)+" is the discount. Take it away from the price."; show = pct+"% of "+fm(pr)+" = "+fm(off)+", "+fm(pr)+" − "+fm(off)+" = "+fm(ans); }
+  return {kind:"num", say:"What is the sale price?", q:q, ans:ans, money:true, teach:teach, show:show};
+}
+function mkInterest(c){
+  var g = c.g;
+  if(g<5){ var per = g===3 ? 100*rnd(2, 5) : 25*rnd(6, 20), wk = rnd(3, 8), st = g===4 ? 100*rnd(3, 10) : 0, ans = st + per*wk;
+    return {kind:"num", say:"How much money will Pip have?", q:(st ? "Pip has <b>"+fm(st)+"</b> in the piggy bank and adds " : "Pip adds ")+"<b>"+fm(per)+" every week</b>. How much will Pip have after <b>"+wk+" weeks</b>?", ans:ans, money:true, teach:"Saved money grows a little every week: multiply, then add what Pip had.", show:(st ? fm(st)+" + " : "")+fm(per)+" × "+wk+" = "+fm(ans)}; }
+  var P = 100*pk([20, 40, 50, 80, 100, 200, 150]), r = pk([5, 10, 2, 4, 3]), yrs = c.d>.85 ? 2 : 1, I = P*r/100*yrs;
+  return {kind:"num", say:"How much money will be in the bank?", q:"Pip puts <b>"+fm(P)+"</b> in the bank. The bank pays <b>"+r+"% interest</b> each year (on the first amount). How much will Pip have after <b>"+yrs+" year"+(yrs>1 ? "s" : "")+"</b>?", ans:P+I, money:true,
+    teach:"Interest = "+r+"% of "+fm(P)+(yrs>1 ? " for each year" : "")+". Add it to what Pip saved.", show:fm(P)+" + "+fm(I)+" = "+fm(P+I)};
+}
+function mkLoan(c){
+  var g = c.g;
+  if(g===3){ var e = 3*100*rnd(2, 6), a = e/3; return {kind:"num", say:"How much goes in each jar?", q:"Pip earned <b>"+fm(e)+"</b> and splits it equally into 3 jars: 🐷 Save, 🛍️ Spend and 💝 Share. How much goes in each jar?", ans:a, money:true, teach:"Equal shares: divide by 3.", show:fm(e)+" ÷ 3 = "+fm(a)}; }
+  if(g===4){ var L = 100*rnd(10, 40), pay = 100*pk([2, 4, 5]); L = pay*Math.round(L/pay); if(L<pay*3) L = pay*4;
+    return {kind:"num", say:"How many weeks to pay it back?", q:"Pip borrowed <b>"+fm(L)+"</b> from Grandma to buy a juicer. Pip pays back <b>"+fm(pay)+" every week</b>. How many weeks to pay it all back?", ans:L/pay, unit:"weeks", teach:"Divide the loan by the payment each week.", show:fm(L)+" ÷ "+fm(pay)+" = "+(L/pay)+" weeks"}; }
+  var B = 100*pk([20, 50, 100, 40, 200]), r2 = pk([5, 10, 20]), I2 = B*r2/100;
+  return Math.random()<.5 ? {kind:"num", say:"How much must Pip pay back?", q:"Pip borrows <b>"+fm(B)+"</b> to buy a 3D printer. The loan costs <b>"+r2+"% interest</b>. How much must Pip pay back in all?", ans:B+I2, money:true, teach:"Interest is the cost of borrowing. Pay back the loan + the interest.", show:fm(B)+" + "+fm(I2)+" = "+fm(B+I2)}
+    : {kind:"num", say:"How much interest is that?", q:"Pip borrowed <b>"+fm(B)+"</b> and paid back <b>"+fm(B+I2)+"</b>. How much interest did Pip pay?", ans:I2, money:true, teach:"Interest = what you paid back − what you borrowed.", show:fm(B+I2)+" − "+fm(B)+" = "+fm(I2)};
+}
+function makeRound(k, n){
+  var c = ctx(n), r;
+  if(SORTS[k]) r = mkSort(k, c);
+  else if(k==="profit") r = mkProfit(c); else if(k==="price") r = mkPrice(c); else if(k==="change") r = mkChange(c); else if(k==="cart") r = mkCart(c);
+  else if(k==="demand") r = mkDemand(c); else if(k==="ad") r = mkBank(ADS, c); else if(k==="idea") r = mkBank(IDEAS, c); else if(k==="opp") r = mkOpp(c);
+  else if(k==="deal") r = mkDeal(c); else if(k==="cost1") r = mkCost1(c); else if(k==="chart") r = mkChart(c); else if(k==="save") r = mkSave(c);
+  else if(k==="stock") r = mkStock(c); else if(k==="disc") r = mkDisc(c); else if(k==="interest") r = mkInterest(c); else if(k==="loan") r = mkLoan(c);
+  r.k = k; return r;
+}
+window.__bizRound = function(k, n, g){ var o = GR; GR = g||3; try{ return makeRound(k, n); } finally { GR = o; } };
+
+/* ================= 3D ================= */
+var T = null, R = null, CV = null, SC = null, CAM = null, WORLD = null, RAF = 0, LAST = 0, PIP = null, SHOP = null, CUST = [], FX = [], CLOCK = 0, CAMT = null;
+function mat(c, o){ return T3.mat(c, o); }
+var GEO = {};
+function geo(k, f){ if(!GEO[k]){ GEO[k] = f(); GEO[k].userData.keep = 1; } return GEO[k]; }
+function M(g, m, x, y, z, s){ var n = new T.Mesh(g, m); n.position.set(x||0, y||0, z||0); if(s!=null){ if(typeof s==="number") n.scale.setScalar(s); else n.scale.set(s[0], s[1], s[2]); } n.castShadow = true; n.receiveShadow = true; return n; }
+function SPH(){ return geo("sph", function(){ return new T.SphereGeometry(1, 24, 16); }); }
+function CYL(){ return geo("cyl", function(){ return new T.CylinderGeometry(1, 1, 1, 24); }); }
+function CON(){ return geo("con", function(){ return new T.ConeGeometry(1, 1, 24); }); }
+function PYR(){ return geo("pyr", function(){ return new T.ConeGeometry(1, 1, 4); }); }
+function BX(){ return geo("box", function(){ return new T.BoxGeometry(1, 1, 1); }); }
+function RB(w, h, d, r){ return geo("rb"+[w,h,d,r], function(){ var s = new T.Shape(), x = -w/2 + r, y = -h/2 + r, W2 = w - 2*r, H2 = h - 2*r; s.moveTo(x, y); s.lineTo(x+W2, y); s.lineTo(x+W2, y+H2); s.lineTo(x, y+H2); s.closePath();
+  var g = new T.ExtrudeGeometry(s, {depth:Math.max(.01, d - 2*r), bevelEnabled:true, bevelThickness:r, bevelSize:r, bevelSegments:4, curveSegments:6}); g.center(); return g; }); }
+function grp(){ return new T.Group(); }
+function canvasTex(w, h, draw){ var c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; }
+var FONT = "Grandstander, 'Comic Sans MS', 'Trebuchet MS', sans-serif";
+function signMesh(txt, sub, bg, fg, w, h){ var t = canvasTex(512, Math.round(512*h/w), function(x, W, H){ x.fillStyle = bg; x.fillRect(0, 0, W, H); x.strokeStyle = "rgba(255,255,255,.85)"; x.lineWidth = 14; x.strokeRect(10, 10, W-20, H-20);
+    x.fillStyle = fg; x.textAlign = "center"; x.textBaseline = "middle"; x.font = "900 "+Math.round(H*(sub ? .42 : .55))+"px "+FONT; x.fillText(txt, W/2, sub ? H*.4 : H/2); if(sub){ x.font = "800 "+Math.round(H*.24)+"px "+FONT; x.fillText(sub, W/2, H*.78); } });
+  var m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshStandardMaterial({map:t, roughness:.6})); return m; }
+function stripeTex(a, b){ return canvasTex(256, 64, function(x, W, H){ for(var i=0;i<8;i++){ x.fillStyle = i%2 ? b : a; x.fillRect(i*W/8, 0, W/8+1, H); } }); }
+function freeAll(root){ root.traverse(function(o){ if(o.geometry && !o.geometry.userData.keep) o.geometry.dispose(); if(o.material){ [].concat(o.material).forEach(function(m){ if(m && !(m.userData && m.userData.keep)){ if(m.map) m.map.dispose(); m.dispose(); } }); } }); }
+
+var GLTF = null, GLB = {};
+function gltfJS(){ if(GLTF) return GLTF; GLTF = new Promise(function(res, rej){ var need = []; if(!T.GLTFLoader) need.push("/assets/vendor/GLTFLoader-r128.js"); if(!T.SkeletonUtils) need.push("/assets/vendor/SkeletonUtils-r128.js");
+  var left = need.length; if(!left) return res(); need.forEach(function(u){ var s = document.createElement("script"); s.src = u; s.async = false; s.onload = function(){ if(--left===0) res(); }; s.onerror = function(){ GLTF = null; rej(new Error("gltf")); }; document.head.appendChild(s); }); }); return GLTF; }
+function glb(name){ if(GLB[name]) return GLB[name]; GLB[name] = gltfJS().then(function(){ return new Promise(function(res, rej){ new T.GLTFLoader().load("meshy/"+name+".glb?v55", function(gl){ res(gl); }, null, function(e){ GLB[name] = null; rej(e); }); }); }); return GLB[name]; }
+function actor(gl, scale){ var m = T.SkeletonUtils ? T.SkeletonUtils.clone(gl.scene) : gl.scene.clone(true); m.traverse(function(o){ if(o.isMesh){ o.castShadow = true; o.frustumCulled = false; } });
+  var mix = new T.AnimationMixer(m), A = {}; ["idle","walk","run","wave","jump","dance","cheer"].forEach(function(k){ var c = T.AnimationClip.findByName(gl.animations, k); if(c) A[k] = mix.clipAction(c); });
+  var root = grp(); m.scale.setScalar(scale); root.add(m); var a = {g:root, mix:mix, A:A, cur:null}; play(a, "idle"); return a; }
+function play(a, k, once){ if(!a || !a.A[k]) return; var n = a.A[k]; if(a.cur===n && !once) return; n.reset(); if(once){ n.setLoop(T.LoopOnce, 1); n.clampWhenFinished = true; } else n.setLoop(T.LoopRepeat, Infinity);
+  n.fadeIn(.2).play(); if(a.cur && a.cur!==n) a.cur.fadeOut(.2); a.cur = n;
+  if(once){ clearTimeout(a.tm); a.tm = setTimeout(function(){ if(a.cur===n) play(a, "idle"); }, (n.getClip().duration*1000) - 150); } }
+function clayPip(){ var g = grp(), gr = mat(0x5CC45A, {r:.45}), wt = mat(0xffffff, {r:.2}), dk = mat(0x173B40, {r:.3});
+  g.add(M(SPH(), gr, 0, .55, 0, [.55, .5, .5])); [-1, 1].forEach(function(s){ g.add(M(SPH(), gr, s*.24, 1.0, .12, .2)); g.add(M(SPH(), wt, s*.24, 1.04, .26, .12)); g.add(M(SPH(), dk, s*.24, 1.04, .35, .06)); });
+  return {g:g, mix:null, A:{}, cur:null}; }
+function clayKid(col){ var g = grp(); g.add(M(CON(), mat(col, {r:.5}), 0, .55, 0, [.32, 1.0, .32])); g.add(M(SPH(), mat(0xF5D0B5, {r:.6}), 0, 1.25, 0, .24)); g.add(M(SPH(), mat(0x3B2416, {r:.5}), 0, 1.33, -.03, [.25, .2, .25])); return {g:g, mix:null, A:{}, cur:null, clay:1}; }
+
+function setup(){ if(R) return true;
+  try{ R = new T.WebGLRenderer({antialias:true, powerPreference:"high-performance"}); }catch(e){ return false; }
+  R.outputEncoding = T.sRGBEncoding; R.shadowMap.enabled = true; R.shadowMap.type = T.PCFSoftShadowMap; R.toneMapping = T.ACESFilmicToneMapping; R.toneMappingExposure = 1.05;
+  CV = R.domElement; CV.className = "bz-cv"; CV.setAttribute("aria-hidden", "true");
+  CAM = new T.PerspectiveCamera(42, 1, .1, 200); CAMT = new T.Vector3(0, 1.65, 0);
+  window.addEventListener("resize", size); return true; }
+function size(){ if(!R || !CV.isConnected) return; var b = CV.parentNode, w = b.clientWidth || 360, h = b.clientHeight || 300; R.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.75)); R.setSize(w, h, false);
+  CAM.aspect = w/h; var narrow = w/h < 1.1; CAM.fov = narrow ? 50 : 40; CAM.position.set(narrow ? 0 : 1.2, narrow ? 4.0 : 3.7, narrow ? 11.5 : 10.4); CAM.lookAt(CAMT); CAM.updateProjectionMatrix(); }
+
+function buildTown(ch){
+  if(WORLD){ SC.remove(WORLD); freeAll(WORLD); }
+  WORLD = grp(); SC.add(WORLD); CUST = []; FX = [];
+  var sky = [null, 0xA9DEFF, 0xFFD9EC, 0xC9D8FF][ch];
+  SC.background = new T.Color(sky).convertSRGBToLinear(); SC.fog = new T.Fog(SC.background.getHex(), 22, 60);
+  var hemi = new T.HemisphereLight(0xffffff, 0x8BC273, .75); WORLD.add(hemi);
+  var sun = new T.DirectionalLight(0xFFF4DE, 1.05); sun.position.set(6, 12, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); var sc = sun.shadow.camera; sc.left = -12; sc.right = 12; sc.top = 12; sc.bottom = -8; sc.far = 40; WORLD.add(sun);
+  /* ground, street, sidewalk */
+  var ground = M(geo("gnd", function(){ return new T.CircleGeometry(60, 48); }), mat(0x8FD16E, {r:.95}), 0, 0, 0); ground.rotation.x = -Math.PI/2; ground.castShadow = false; WORLD.add(ground);
+  var walk = M(BX(), mat(0xF1E4C8, {r:.9}), 0, .02, 1.8, [40, .04, 3.4]); walk.castShadow = false; WORLD.add(walk);
+  var road = M(BX(), mat(0x5B6870, {r:.9}), 0, .015, 5.4, [60, .03, 3.6]); road.castShadow = false; WORLD.add(road);
+  for(var i=-14;i<=14;i+=3){ var ln = M(BX(), mat(0xFFFFFF, {r:.6}), i, .04, 5.4, [1.4, .02, .16]); ln.castShadow = false; WORLD.add(ln); }
+  /* houses behind */
+  var HC = [0xFFB5A7, 0xFFE08A, 0xA8E0FF, 0xC9B8FF, 0xB8F0C8, 0xFFC9E3];
+  [-12, -8.4, 8.4, 12, -15.5, 15.5].forEach(function(x, k){ var h = grp(), w = 2.6, hh = 2.2 + (k%3)*.5; h.add(M(RB(w, hh, 2.4, .12), mat(HC[k], {r:.7}), 0, hh/2, 0));
+    var roof = M(PYR(), mat([0xE8434F, 0x3E8EE8, 0x9B5BD6][k%3], {r:.6}), 0, hh + .7, 0, [2.1, 1.4, 1.9]); roof.rotation.y = Math.PI/4; h.add(roof);
+    h.add(M(BX(), mat(0x8A5A2B, {r:.6}), 0, .55, 1.22, [.6, 1.1, .05])); [-.7, .7].forEach(function(s){ h.add(M(BX(), mat(0xDFF4FF, {r:.1, m:.1}), s, hh*.62, 1.22, [.5, .5, .05])); });
+    h.position.set(x, 0, -5 - (k%2)*1.5); h.rotation.y = x<0 ? .25 : -.25; WORLD.add(h); });
+  /* trees */
+  [[-5.5, -3], [5.8, -3.4], [-9.8, -1], [10, -1.2], [-3.6, -7], [3.8, -7.5], [0, -10]].forEach(function(p, k){ var t = grp(); t.add(M(CYL(), mat(0x9A6A44, {r:.8}), 0, .7, 0, [.16, 1.4, .16]));
+    var lc = mat([0x4DB35A, 0x5CC46A, 0x3FA34D][k%3], {r:.8}); t.add(M(SPH(), lc, 0, 1.8, 0, .85)); t.add(M(SPH(), lc, .45, 1.5, .2, .6)); t.add(M(SPH(), lc, -.45, 1.55, -.1, .62)); t.position.set(p[0], 0, p[1]); t.userData.sway = k; WORLD.add(t); });
+  /* clouds */
+  for(var c=0;c<5;c++){ var cl = grp(), cm = mat(0xFFFFFF, {r:1}); [0, .8, -.8, .4].forEach(function(o, j){ cl.add(M(SPH(), cm, o, j===3 ? .4 : 0, 0, j ? .7 : 1)); }); cl.position.set(-20 + c*9, 8 + (c%2)*1.5, -18 - (c%3)*3); cl.userData.cloud = .25 + c*.05; cl.traverse(function(o){ o.castShadow = false; }); WORLD.add(cl); }
+  /* the shop */
+  SHOP = buildShop(ch); WORLD.add(SHOP.g);
+  /* Pip behind the counter */
+  PIP = null; var me = WORLD;
+  glb("pip").then(function(gl){ if(WORLD!==me) return; PIP = actor(gl, 1.55); PIP.g.position.set(0, .62, SHOP.pipZ); WORLD.add(PIP.g); hat(); }).catch(function(){ if(WORLD!==me) return; PIP = clayPip(); PIP.g.position.set(0, .62, SHOP.pipZ); WORLD.add(PIP.g); hat(); });
+  glb("girl").catch(function(){}); glb("boy").catch(function(){});
+}
+function hat(){ if(!PIP || !sv().up.hat) return; var h = grp(), w = mat(0xFFFFFF, {r:.5}); h.add(M(CYL(), w, 0, 0, 0, [.28, .3, .28])); h.add(M(SPH(), w, 0, .22, 0, [.36, .2, .36])); h.position.set(0, 1.62, .02); h.name = "bzhat"; PIP.g.add(h); }
+function buildShop(ch){
+  var g = grp(), up = sv().up, wood = mat(0xC9874F, {r:.7}), dark = mat(0x8A5A2B, {r:.7}), S0 = {g:g, items:[]};
+  var cA = up.awning ? ["#FF6FA5", "#FFFFFF"] : ["#FFC23D", "#FFFFFF"], cB = up.awning ? ["#7E5BD6", "#FFE6F3"] : ["#4FB5E8", "#FFFFFF"];
+  if(ch===1){ /* lemonade stand */
+    g.add(M(RB(3.2, 1.1, 1.1, .08), wood, 0, .55, .45)); g.add(M(BX(), dark, 0, 1.13, .45, [3.4, .08, 1.3]));
+    var sg = signMesh("LEMONADE", "fresh & cold", "#FFE24D", "#C2410C", 2.6, .75); sg.position.set(0, .6, 1.02); g.add(sg);
+    [-1.55, 1.55].forEach(function(x){ g.add(M(CYL(), wood, x, 1.6, .9, [.06, 3.2, .06])); g.add(M(CYL(), wood, x, 1.2, -.1, [.06, 2.4, .06])); });
+    var aw = new T.Mesh(new T.PlaneGeometry(3.6, 1.6), new T.MeshStandardMaterial({map:stripeTex(cA[0], cA[1]), side:T.DoubleSide, roughness:.7})); aw.position.set(0, 2.85, .45); aw.rotation.x = -Math.PI/2 + .45; aw.castShadow = true; g.add(aw); S0.aw = aw;
+    var pit = M(CYL(), mat(0xFFE769, {r:.1, op:.8}), -.9, 1.45, .45, [.22, .55, .22]); g.add(pit);
+    for(var i=0;i<4;i++) g.add(M(CYL(), mat(0xFFFFFF, {r:.4}), .2 + i*.32, 1.3, .55, [.1, .26, .1]));
+    for(var j=0;j<5;j++) g.add(M(SPH(), mat(0xFFE24D, {r:.5}), 1.2 + (j%3)*.16, 1.23 + (j>2 ? .12 : 0), .25 + (j%2)*.14, .1));
+    S0.front = 1.05; S0.pipZ = -.55;
+  } else if(ch===2){ /* bakery */
+    g.add(M(RB(5, 3.2, 2.4, .14), mat(0xFFD3E6, {r:.75}), 0, 1.6, -1.6)); var rf = M(PYR(), mat(0xE8669A, {r:.6}), 0, 3.85, -1.6, [3.9, 1.4, 2.2]); rf.rotation.y = Math.PI/4; g.add(rf);
+    var sg2 = signMesh("BAKERY", "Pip's sweet treats", "#FFFFFF", "#D6336C", 2.8, .8); sg2.position.set(0, 2.92, -.38); g.add(sg2);
+    g.add(M(BX(), mat(0xDFF4FF, {r:.1, m:.1, op:.75}), -1.5, 1.7, -.38, [1.2, 1.0, .05])); g.add(M(BX(), mat(0xDFF4FF, {r:.1, m:.1, op:.75}), 1.5, 1.7, -.38, [1.2, 1.0, .05]));
+    g.add(M(RB(3.4, 1.1, 1.0, .08), mat(0xFFF6EC, {r:.6}), 0, .55, .75)); g.add(M(BX(), mat(0xE8669A, {r:.6}), 0, 1.13, .75, [3.6, .08, 1.2]));
+    var aw2 = new T.Mesh(new T.PlaneGeometry(5.2, 1.3), new T.MeshStandardMaterial({map:stripeTex(cB[0], cB[1]), side:T.DoubleSide, roughness:.7})); aw2.position.set(0, 2.08, .1); aw2.rotation.x = -Math.PI/2 + .6; aw2.castShadow = true; g.add(aw2); S0.aw = aw2;
+    var CC = [0xFF8FC1, 0x9B5BD6, 0x4FB5E8, 0xFFC23D];
+    for(var k=0;k<4;k++){ var cx = -1.2 + k*.8; g.add(M(CYL(), mat(0xD9A441, {r:.6}), cx, 1.28, .8, [.16, .2, .16])); g.add(M(SPH(), mat(CC[k], {r:.5}), cx, 1.43, .8, [.19, .15, .19])); g.add(M(SPH(), mat(0xE8434F, {r:.3}), cx, 1.6, .8, .05)); }
+    S0.front = 1.3; S0.pipZ = -.05;
+  } else { /* toy workshop */
+    g.add(M(RB(5.4, 3.4, 2.4, .14), mat(0xA9D4FF, {r:.75}), 0, 1.7, -1.6)); g.add(M(BX(), mat(0x3E8EE8, {r:.6}), 0, 3.5, -1.6, [5.7, .3, 2.7]));
+    var sg3 = signMesh("TOYS", "Pip's workshop", "#FFCF3A", "#1D4ED8", 2.6, .85); sg3.position.set(0, 3.0, -.38); g.add(sg3);
+    g.add(M(RB(3.4, 1.1, 1.0, .08), mat(0xFFFFFF, {r:.6}), 0, .55, .75)); g.add(M(BX(), mat(0x3E8EE8, {r:.6}), 0, 1.13, .75, [3.6, .08, 1.2]));
+    var aw3 = new T.Mesh(new T.PlaneGeometry(5.6, 1.3), new T.MeshStandardMaterial({map:stripeTex(up.awning ? "#FF6FA5" : "#FF8A3D", "#FFFFFF"), side:T.DoubleSide, roughness:.7})); aw3.position.set(0, 2.08, .1); aw3.rotation.x = -Math.PI/2 + .6; aw3.castShadow = true; g.add(aw3); S0.aw = aw3;
+    var BC = [0xE8434F, 0xFFCF3A, 0x4DB35A, 0x3E8EE8]; for(var b=0;b<4;b++){ g.add(M(RB(.3, .3, .3, .04), mat(BC[b], {r:.4}), -1.3 + b*.36, 1.32 + (b===2 ? .3 : 0), .8)); }
+    var rob = grp(), mt = mat(0xB8C4CC, {r:.3, m:.5}); rob.add(M(RB(.36, .4, .3, .05), mt, 0, .22, 0)); rob.add(M(RB(.3, .26, .26, .05), mt, 0, .58, 0)); rob.add(M(SPH(), mat(0x4FD1FF, {r:.2, e:.6}), -.07, .6, .14, .04)); rob.add(M(SPH(), mat(0x4FD1FF, {r:.2, e:.6}), .07, .6, .14, .04)); rob.add(M(CYL(), mt, 0, .78, 0, [.015, .14, .015])); rob.add(M(SPH(), mat(0xE8434F, {r:.3}), 0, .86, 0, .04));
+    rob.position.set(1.15, 1.17, .8); rob.userData.spin = 1; g.add(rob);
+    S0.front = 1.3; S0.pipZ = -.05;
+  }
+  g.add(M(BX(), mat(0xB07A45, {r:.8}), 0, .3, S0.pipZ, [.9, .6, .7]));
+  /* upgrades */
+  if(up.flowers){ [-2.2, 2.2].forEach(function(x){ var p = grp(); p.add(M(CYL(), mat(0xC0663A, {r:.7}), 0, .25, 0, [.32, .5, .32])); [0xFF6FA5, 0xFFCF3A, 0xFF8A3D, 0xC9B8FF, 0xFF4D6D].forEach(function(col, i){ var a = i/5*Math.PI*2; p.add(M(SPH(), mat(col, {r:.5}), Math.cos(a)*.18, .62, Math.sin(a)*.18, .12)); }); p.add(M(SPH(), mat(0x4DB35A, {r:.7}), 0, .55, 0, .2)); p.position.set(x, 0, 1.1); g.add(p); }); }
+  if(up.lights){ var LC = [0xFF4D6D, 0xFFCF3A, 0x4FD1FF, 0x7CFF6B, 0xFF8FC1]; S0.bulbs = []; for(var l=0;l<11;l++){ var x2 = -2.4 + l*.48, y2 = (ch===1 ? 3.0 : 2.62) - Math.sin(l/10*Math.PI)*.22; var bl = M(SPH(), mat(LC[l%5], {r:.2, e:.9}), x2, y2, ch===1 ? 1.15 : .72, .07); bl.castShadow = false; g.add(bl); S0.bulbs.push(bl); } }
+  if(up.balloons){ var bg = grp(), BL = [0xFF4D6D, 0xFFCF3A, 0x4FB5E8, 0x9B5BD6]; BL.forEach(function(col, i){ var b2 = M(SPH(), mat(col, {r:.25}), (i-1.5)*.32, 2.5 + (i%2)*.3, 0, [.26, .32, .26]); bg.add(b2); var st = M(CYL(), mat(0xFFFFFF, {r:.5}), (i-1.5)*.16, 1.5, 0, [.008, 1.9, .008]); st.rotation.z = (i-1.5)*.1; bg.add(st); }); bg.position.set(2.6, 0, 1); bg.userData.bob = 1; g.add(bg); }
+  if(up.star){ var star = M(geo("bzstar", function(){ var s = new T.Shape(); for(var i=0;i<10;i++){ var a = Math.PI/2 + i*Math.PI/5, r = i%2 ? .42 : 1; if(i) s.lineTo(Math.cos(a)*r, Math.sin(a)*r); else s.moveTo(Math.cos(a)*r, Math.sin(a)*r); } var e = new T.ExtrudeGeometry(s, {depth:.2, bevelEnabled:true, bevelThickness:.06, bevelSize:.05, bevelSegments:2}); e.center(); return e; }), mat(0xFFC83A, {r:.25, m:.6, e:.15}), 0, ch===1 ? 3.6 : 4.4, ch===1 ? .5 : -.4, .42); star.userData.spin = 1; g.add(star); }
+  if(up.tree){ var t2 = grp(); t2.add(M(CYL(), mat(0x9A6A44, {r:.8}), 0, .55, 0, [.12, 1.1, .12])); t2.add(M(SPH(), mat(0x3FA34D, {r:.8}), 0, 1.45, 0, .65)); for(var f=0;f<7;f++){ var a3 = f*.9; t2.add(M(SPH(), mat(ch===1 ? 0xFFE24D : ch===2 ? 0xFF6FA5 : 0xFF8A3D, {r:.4}), Math.cos(a3)*.55, 1.4 + (f%3)*.15, Math.sin(a3)*.55, .1)); } t2.position.set(-3.2, 0, .2); g.add(t2); }
+  return S0;
+}
+/* customers */
+var KIDTINT = [null, 0xFF8FC1, 0x7EC8FF, 0xFFC23D, 0xB59CFF, 0x8BE38B];
+function addCustomer(fast){
+  var me = WORLD, side = Math.random()<.5 ? -1 : 1, who = Math.random()<.5 ? "girl" : "boy";
+  var c = {a:null, x:side*10, z:2.2, tx:0, tz:(SHOP ? SHOP.front : 1.3) + .65, sp:fast ? 4.2 : 2.6, st:"in", side:side, fast:fast};
+  CUST.push(c);
+  glb(who).then(function(gl){ if(WORLD!==me) return; c.a = actor(gl, 1.0); place(c); }).catch(function(){ if(WORLD!==me) return; c.a = clayKid(KIDTINT[rnd(1, 5)]); place(c); });
+  return c; }
+function place(c){ c.a.g.position.set(c.x, 0, c.z); c.a.g.rotation.y = c.side<0 ? Math.PI/2 : -Math.PI/2; WORLD.add(c.a.g); play(c.a, c.fast ? "run" : "walk"); }
+function leaveCustomer(c, happy){ if(!c) return; var go = function(){ c.st = "out"; c.tx = -c.side*11; c.tz = 2.4; if(c.a){ play(c.a, c.fast ? "run" : "walk"); } };
+  if(happy && c.a){ play(c.a, "cheer", true); setTimeout(go, c.fast ? 450 : 1300); } else setTimeout(go, 300); }
+function coinBurst(n){ if(!T || !WORLD) return; var cm = mat(0xFFC83A, {r:.25, m:.7, e:.12}); for(var i=0;i<(n||6);i++){ var m = M(geo("coin", function(){ return new T.CylinderGeometry(.16, .16, .05, 20); }), cm, (Math.random()-.5)*.6, 1.6, 1.0); m.rotation.x = Math.PI/2;
+    m.userData.v = new T.Vector3((Math.random()-.5)*3, 3.5 + Math.random()*2.5, (Math.random()-.2)*2); m.userData.life = 1.4; WORLD.add(m); FX.push(m); } }
+function tick(t){
+  RAF = requestAnimationFrame(tick); if(!R || !SC) return;
+  var dt = Math.min(.05, (t - (LAST||t))/1000); LAST = t; CLOCK += dt;
+  if(PIP && PIP.mix) PIP.mix.update(dt);
+  for(var i=CUST.length-1;i>=0;i--){ var c = CUST[i]; if(!c.a) continue; if(c.a.mix) c.a.mix.update(dt);
+    var p = c.a.g.position, dx = c.tx - p.x, dz = c.tz - p.z, d = Math.sqrt(dx*dx + dz*dz);
+    if(d > .05){ var s = Math.min(d, c.sp*dt); p.x += dx/d*s; p.z += dz/d*s; c.a.g.rotation.y = Math.atan2(dx, dz); if(c.a.clay) c.a.g.position.y = Math.abs(Math.sin(CLOCK*10))*.08; }
+    else if(c.st==="in"){ c.st = "at"; c.a.g.rotation.y = Math.PI; play(c.a, "wave", true); if(c.onAt) c.onAt(); }
+    else if(c.st==="out"){ WORLD.remove(c.a.g); CUST.splice(i, 1); } }
+  for(var j=FX.length-1;j>=0;j--){ var f = FX[j], v = f.userData.v; v.y -= 9*dt; f.position.addScaledVector(v, dt); f.rotation.z += dt*8; f.userData.life -= dt; if(f.userData.life<=0){ WORLD.remove(f); FX.splice(j, 1); } }
+  if(WORLD) WORLD.children.forEach(function(o){ if(o.userData.cloud){ o.position.x += o.userData.cloud*dt; if(o.position.x>26) o.position.x = -26; } if(o.userData.sway!=null) o.rotation.z = Math.sin(CLOCK*.9 + o.userData.sway)*.025; });
+  if(SHOP){ SHOP.g.children.forEach(function(o){ if(o.userData.spin) o.rotation.y += dt*1.2; if(o.userData.bob) o.position.y = Math.sin(CLOCK*1.6)*.12; });
+    if(SHOP.bulbs) SHOP.bulbs.forEach(function(b, k){ b.visible = reduced() || ((Math.floor(CLOCK*2.5) + k)%3)!==0; }); }
+  if(!reduced()){ var sway = Math.sin(CLOCK*.25)*.35; CAM.position.x += ((CAM.aspect<1.1 ? 0 : 1.2) + sway - CAM.position.x)*.02; CAM.lookAt(CAMT); }
+  R.render(SC, CAM);
+}
+function stop3D(){ cancelAnimationFrame(RAF); RAF = 0; LAST = 0; }
+function start3D(host, ch){
+  return T3.load().then(function(t){ T = t; if(!setup()) throw new Error("no gl");
+    if(!SC) SC = new T.Scene();
+    host.appendChild(CV); buildTown(ch); size(); stop3D(); RAF = requestAnimationFrame(tick); }); }
+
+/* ================= screens ================= */
+var VIEW = null, RUN = null;
+function ensureView(){
+  if(VIEW) return VIEW;
+  var home = document.getElementById("v-home"); if(!home) return null;
+  VIEW = mk("div", "view bz", '<div class="bz-map"></div><div class="bz-play" hidden>'+
+    '<div class="bz-hud"><button type="button" class="bz-btn bz-back" aria-label="Back to the town map">◀ Map</button><span class="bz-title"></span><span class="bz-dots" aria-hidden="true"></span><span class="bz-coins" aria-label="Coins">🪙 <b>0</b></span><button type="button" class="bz-btn bz-hear" aria-label="Hear it again">🔊</button><button type="button" class="bz-btn bz-skip" aria-label="Skip this round">Skip ⏭</button></div>'+
+    '<div class="bz-wrap"><div class="bz-stage"><div class="bz-load"><span class="bz-spin"></span><b>Opening the shop...</b></div><div class="bz-toast" hidden></div></div><div class="bz-panel"></div></div></div>');
+  VIEW.id = "v-business"; home.parentNode.appendChild(VIEW);
+  q$(".bz-back", VIEW).addEventListener("click", function(){ stopRun(); showMap(); });
+  q$(".bz-hear", VIEW).addEventListener("click", function(){ if(RUN && RUN.r) talk(RUN.lastSay || RUN.r.say); });
+  q$(".bz-skip", VIEW).addEventListener("click", function(){ if(!RUN || !RUN.r || RUN.lock) return; snd("soft"); RUN.res[RUN.i] = 0; nextRound(true); });
+  return VIEW; }
+var UPG = [{id:"awning", n:"New stripy awning", i:"⛱️", c:20}, {id:"flowers", n:"Flower pots", i:"🌷", c:30}, {id:"lights", n:"Twinkle lights", i:"💡", c:45},
+  {id:"balloons", n:"Balloon bunch", i:"🎈", c:60}, {id:"hat", n:"Chef hat for Pip", i:"👨‍🍳", c:80}, {id:"tree", n:"Fruit tree", i:"🌳", c:100}, {id:"star", n:"Golden star sign", i:"⭐", c:150}];
+function showMap(){
+  var v = ensureView(); if(!v) return; stopRun();
+  q$(".bz-play", v).hidden = true; var m = q$(".bz-map", v); m.hidden = false;
+  var k = sv(), g = GR = defGrade(), gs = gSave(g), tot = 0, done = 0;
+  for(var n=1;n<=30;n++){ var s = lvStars(g, n); if(s>=0){ done++; tot += s; } }
+  var next = 1; for(var n2=1;n2<=30;n2++){ if(lvStars(g, n2)<0){ next = n2; break; } if(n2===30) next = 30; }
+  var h = '<div class="bz-head"><span class="bz-badge">New · 3D business game · Grades 3–5</span><h1>Pip\'s Business Town</h1><p>Run your own shop! Start with a lemonade stand, grow it into a bakery and a toy workshop. Learn needs and wants, prices, profit, making change, budgets, saving and more. Earn coins to make your shop amazing.</p></div>'+
+    '<div class="bz-grades" role="tablist" aria-label="Pick a grade">'+[3,4,5].map(function(i){ return '<button type="button" role="tab" class="bz-grade'+(i===g ? ' on' : '')+'" data-g="'+i+'" aria-selected="'+(i===g)+'">Grade '+i+'</button>'; }).join("")+'</div>'+
+    '<p class="bz-sum">★ '+tot+' of 150 stars · '+done+' of 30 levels · 🪙 '+k.coins+' coins</p>'+
+    '<div class="bz-row"><button type="button" class="btn btn-go bz-go" data-n="'+next+'">'+(lvOpen(next) ? '▶ Play level '+next+': '+PLAN[next][0] : '🔒 Level '+next+' needs a plan')+'</button></div>';
+  for(var c=1;c<=3;c++){
+    h += '<section class="bz-ch bz-ch'+c+'"><h2><span>'+CH[c].ico+'</span> '+CH[c].n+' <small>Levels '+((c-1)*10+1)+'–'+(c*10)+'</small></h2><ol class="bz-lvs">';
+    for(var n3=(c-1)*10+1; n3<=c*10; n3++){ var st = lvStars(g, n3), open = lvOpen(n3), big = n3%10===0;
+      h += '<li><button type="button" class="bz-lv'+(st>=0 ? ' done' : '')+(open ? '' : ' lock')+(big ? ' big' : '')+'" data-n="'+n3+'" aria-label="Level '+n3+': '+esc(PLAN[n3][0])+(open ? '' : ', needs a plan')+(st>=0 ? ', '+st+' stars' : '')+'"><b>'+(open ? n3 : '🔒')+'</b><span>'+esc(PLAN[n3][0])+'</span><i>'+(st>=0 ? '★'.repeat(st)+'☆'.repeat(5-st) : big ? '🏆 Big Day' : n3===1 ? 'Free!' : '')+'</i></button></li>'; }
+    h += '</ol></section>'; }
+  h += '<section class="bz-shop"><h2>🛠️ Shop upgrades</h2><p>Spend your coins. Upgrades show up in your 3D shop!</p><div class="bz-ups">'+UPG.map(function(u){ var have = !!k.up[u.id], can = k.coins>=u.c;
+      return '<button type="button" class="bz-up'+(have ? ' have' : '')+'" data-u="'+u.id+'"'+(have ? ' aria-pressed="true"' : '')+'><span class="i">'+u.i+'</span><b>'+u.n+'</b><em>'+(have ? '✓ In your shop' : '🪙 '+u.c+(can ? '' : ' · save up!'))+'</em></button>'; }).join("")+'</div></section>'+
+    '<section class="bz-how"><h2>How to play</h2><ul><li>Every level has 5 rounds. Get it right the first time for a ⭐.</li><li>Missed it? Pip shows you how to work it out, then you try again.</li><li>Levels 10, 20 and 30 are a <b>Big Business Day</b>: plan, sell, and find your profit!</li><li>Stuck? Tap <b>Skip</b>. Tap 🔊 to hear it again.</li></ul></section>';
+  m.innerHTML = h;
+  qa(".bz-grade", m).forEach(function(bt){ bt.addEventListener("click", function(){ sv().grade = parseInt(bt.dataset.g, 10); persist(); snd("tap", 1); showMap(); }); });
+  qa("[data-n]", m).forEach(function(bt){ bt.addEventListener("click", function(){ startLevel(parseInt(bt.dataset.n, 10)); }); });
+  qa(".bz-up", m).forEach(function(bt){ bt.addEventListener("click", function(){ var u = UPG.filter(function(x){ return x.id===bt.dataset.u; })[0], kk = sv(); if(!u || kk.up[u.id]) return;
+    if(kk.coins < u.c){ snd("soft"); talk("Save more coins to buy that!"); return; } kk.coins -= u.c; kk.up[u.id] = 1; persist(); ching(); talk("You bought a new shop upgrade!"); showMap(); }); });
+}
+function paywall(n){ var t = q$("#pwTitle"), p = q$("#pwText"); if(t) t.textContent = "Level "+n+" needs a grown-up"; if(p) p.textContent = "Level 1 of Pip's Business Town is free in every grade. Ask a grown-up to pick a plan to open all 30 levels, Grades 3 to 5, and every game on the site.";
+  try{ showModal("paywall"); }catch(e){} talk("Ask a grown-up to unlock the next level!"); }
+
+/* ---------- a level ---------- */
+function startLevel(n){
+  GR = defGrade();
+  if(!lvOpen(n)){ paywall(n); return; }
+  try{ if(overLimit()){ showBreak(); return; } }catch(e){}
+  var v = ensureView(); q$(".bz-map", v).hidden = true; var pl = q$(".bz-play", v); pl.hidden = false;
+  stopRun(); var ch = chOf(n), ks = n%10===0 ? ["big", "bigq", "bigfix"].concat(shuf(roundsFor(n-1, GR)).slice(0, 2)) : roundsFor(n, GR);
+  var me = RUN = {n:n, ch:ch, ks:ks, i:-1, res:[], tries:0, coins:0, r:null, cust:null, ok3d:false};
+  q$(".bz-title", v).textContent = "Level "+n+" · "+PLAN[n][0];
+  q$(".bz-coins b", v).textContent = sv().coins;
+  q$(".bz-dots", v).innerHTML = ks.map(function(){ return "<i></i>"; }).join("");
+  q$(".bz-panel", v).innerHTML = '<div class="bz-intro"><span class="bz-ico">'+CH[ch].ico+'</span><h2>'+esc(PLAN[n][0])+'</h2><p>'+esc(PLAN[n][1])+'</p><button type="button" class="btn btn-go bz-start">▶ Open the shop!</button></div>';
+  q$(".bz-load", v).hidden = false; q$(".bz-toast", v).hidden = true;
+  try{ window.scrollTo(0, 0); }catch(e){}
+  MUSCH = ch; try{ musicSync(); }catch(e){}
+  talk(PLAN[n][0]+"! "+PLAN[n][1]);
+  q$(".bz-start", v).addEventListener("click", function(){ snd("tap", 1); nextRound(); });
+  start3D(q$(".bz-stage", v), ch).then(function(){ if(RUN!==me) return; me.ok3d = true; q$(".bz-load", v).hidden = true; }).catch(function(){ if(RUN!==me) return; q$(".bz-load", v).innerHTML = '<span class="bz-noGL">'+CH[ch].ico+'</span><b>'+CH[ch].n+'</b>'; });
+}
+function stopRun(){ if(RUN){ RUN.dead = true; clearTimeout(RUN.auto); clearTimeout(RUN.dayT); if(RUN.r && RUN.r.key) document.removeEventListener("keydown", RUN.r.key); RUN = null; } stop3D(); }
+function dots(){ var v = VIEW, r = RUN; qa(".bz-dots i", v).forEach(function(d, i){ d.className = i<r.res.length ? (r.res[i] ? "ok" : "no") : i===r.i ? "now" : ""; }); }
+function nextRound(skipped){
+  var r = RUN; if(!r) return;
+  if(r.cust && skipped) leaveCustomer(r.cust, false);
+  if(r.r && r.r.key) document.removeEventListener("keydown", r.r.key);
+  clearTimeout(r.auto); r.i++; r.tries = 0; r.lock = false;
+  if(r.i >= r.ks.length){ finish(); return; }
+  var k = r.ks[r.i];
+  if(k==="big"){ r.r = {k:"big", say:"Plan your big business day!"}; renderBig(); dots(); return; }
+  if(k==="bigq" || k==="bigfix"){ r.r = bigRound(k); }
+  else r.r = makeRound(k, r.n);
+  dots(); renderRound();
+  if(r.ok3d && k!=="bigq" && k!=="bigfix"){ var c = r.cust = addCustomer(false); }
+}
+function panel(){ return q$(".bz-panel", VIEW); }
+function head(r){ return '<div class="bz-kind"><span>'+esc(KNAME[r.k] || "Big Business Day")+'</span><em>Round '+(RUN.i+1)+' of '+RUN.ks.length+'</em></div><p class="bz-q">'+r.q+'</p>'+(r.body || ""); }
+function renderRound(){
+  var r = RUN.r, p = panel(); RUN.lastSay = r.say; talk(r.say);
+  p.innerHTML = head(r) + '<div class="bz-ui"></div><div class="bz-teach" hidden></div>';
+  var ui = q$(".bz-ui", p);
+  if(r.kind==="pick") uiPick(ui, r); else if(r.kind==="num") uiNum(ui, r); else if(r.kind==="sort") uiSort(ui, r); else if(r.kind==="change") uiChange(ui, r); else if(r.kind==="cart") uiCart(ui, r);
+}
+/* ---- answers ---- */
+function right(extra){
+  var r = RUN; if(!r || r.lock) return; r.lock = true;
+  var star = r.tries===0; r.res[r.i] = star ? 1 : 0; dots();
+  snd("yay"); ching(); if(star){ r.coins += 2; sv().coins += 2; persist(); q$(".bz-coins b", VIEW).textContent = sv().coins; }
+  coinBurst(star ? 8 : 3); if(PIP) play(PIP, Math.random()<.5 ? "cheer" : "jump", true);
+  if(r.cust) leaveCustomer(r.cust, true); r.cust = null;
+  var line = pk(star ? ["Great job!", "Wow, you got it!", "Super smart!", "Cha-ching! That's right!", "You're a business star!"] : ["You got it!", "Nice work!"]);
+  toast((star ? "⭐ " : "✓ ")+line); talk(line);
+  logQ(true, star);
+  var t = q$(".bz-teach", panel()); if(t && extra){ t.hidden = false; t.className = "bz-teach good"; t.innerHTML = extra; }
+  var nb = mk("button", "btn btn-go bz-next", RUN.i+1>=RUN.ks.length ? "See my results ▶" : "Next customer ▶"); nb.type = "button";
+  nb.addEventListener("click", function(){ snd("tap", 1); nextRound(); }); panel().appendChild(nb);
+  try{ nb.focus({preventScroll:true}); }catch(e){}
+  clearTimeout(r.auto); r.auto = setTimeout(function(){ if(RUN===r && r.lock && nb.isConnected) nextRound(); }, 6500);
+}
+function wrong(){
+  var r = RUN; if(!r || r.lock) return; r.tries++; snd("nope");
+  var t = q$(".bz-teach", panel()); t.hidden = false;
+  if(r.tries===1){ t.className = "bz-teach"; t.innerHTML = '<b>💡 Let\'s work it out:</b> '+r.r.teach; RUN.lastSay = sayable(r.r.teach); talk("Not quite. Let's work it out. "+RUN.lastSay); }
+  else { t.className = "bz-teach show"; t.innerHTML = '<b>Here\'s how:</b> '+r.r.teach+'<br><span class="bz-ans">'+esc(r.r.show)+'</span>'; RUN.lastSay = sayable(r.r.teach); talk("Here's how. "+RUN.lastSay); logQ(false, false);
+    r.lock = true; r.res[r.i] = 0; dots(); if(r.cust) leaveCustomer(r.cust, false); r.cust = null;
+    var nb = mk("button", "btn btn-go bz-next", RUN.i+1>=RUN.ks.length ? "See my results ▶" : "Got it! Next ▶"); nb.type = "button"; nb.addEventListener("click", function(){ nextRound(); }); panel().appendChild(nb); }
+  var ui = q$(".bz-ui", panel()); if(ui){ ui.classList.remove("bz-shake"); void ui.offsetWidth; ui.classList.add("bz-shake"); }
+}
+/* only number-free lines are recorded in Mark's voice; a line with numbers is shown on screen and Pip says a short line instead */
+function sayable(t){ return /[0-9$¢%]/.test(t) ? "Look at the steps on the screen." : t; }
+function toast(s){ var t = q$(".bz-toast", VIEW); if(!t) return; t.textContent = s; t.hidden = false; t.classList.remove("pop"); void t.offsetWidth; t.classList.add("pop"); clearTimeout(t.tm); t.tm = setTimeout(function(){ t.hidden = true; }, 1800); }
+function logQ(ok, first){ var r = RUN; try{ if(window.ffkLearn && ffkLearn.log) ffkLearn.log({k:"q", g:ID, b:GR + 2, l:r.n, r:r.i, sk:"Business basics", ar:"Math", tg:"money.business."+(r.r.k||""), ok:ok ? 1 : 0, f:first ? 1 : 0, n:r.tries + 1, ms:0, s:0}); }catch(e){} }
+
+/* ---- UIs ---- */
+function uiPick(ui, r){
+  ui.innerHTML = '<div class="bz-opts'+(r.long ? ' long' : '')+(r.opts.length===5 ? ' five' : '')+'">'+r.opts.map(function(o, i){ return '<button type="button" class="bz-opt'+(o.tag ? ' tag' : '')+'" data-i="'+i+'">'+esc(o.t)+'</button>'; }).join("")+'</div>';
+  qa(".bz-opt", ui).forEach(function(b){ b.addEventListener("click", function(){ if(RUN.lock || b.disabled) return; var o = r.opts[+b.dataset.i];
+    if(o.v===r.ans){ b.classList.add("yes"); right(); } else { b.classList.add("no"); b.disabled = true; wrong(); } }); });
+  r.solve = function(){ var i = r.opts.findIndex(function(o){ return o.v===r.ans; }); qa(".bz-opt", ui)[i].click(); };
+}
+function uiNum(ui, r){
+  var dec = r.money && (GR>=4 || r.ans%100!==0);
+  ui.innerHTML = '<div class="bz-entry"><span class="bz-pre">'+(r.money ? '$' : '')+'</span><output class="bz-val" aria-live="polite"></output><span class="bz-unit">'+(r.unit || '')+'</span></div>'+
+    '<div class="bz-pad">'+[1,2,3,4,5,6,7,8,9, dec ? "." : "", 0, "⌫"].map(function(k){ return k==="" ? '<span></span>' : '<button type="button" class="bz-key" data-k="'+k+'">'+k+'</button>'; }).join("")+'</div><button type="button" class="btn btn-go bz-ok">Check ✓</button>';
+  var val = "", out = q$(".bz-val", ui);
+  function show(){ out.textContent = val || " "; }
+  qa(".bz-key", ui).forEach(function(b){ b.addEventListener("click", function(){ if(RUN.lock) return; var k = b.dataset.k; snd("tap", 1);
+    if(k==="⌫") val = val.slice(0, -1); else if(k==="."){ if(val.indexOf(".")<0) val = (val || "0") + "."; } else if(val.length<8){ if(val.indexOf(".")>=0 && val.split(".")[1].length>=2) return; val += k; } show(); }); });
+  q$(".bz-ok", ui).addEventListener("click", function(){ if(RUN.lock || !val) return; var got = r.money ? parseMoney(val) : parseFloat(val); if(got===r.ans) right(); else { wrong(); val = ""; show(); } });
+  r.key = function(e){ if(!RUN || RUN.r!==r || RUN.lock) return; var k = e.key; if(/^[0-9.]$/.test(k)) { var b = q$('.bz-key[data-k="'+k+'"]', ui); if(b) b.click(); } else if(k==="Backspace"){ q$('.bz-key[data-k="⌫"]', ui).click(); } else if(k==="Enter") q$(".bz-ok", ui).click(); };
+  document.addEventListener("keydown", r.key); show();
+  r.solve = function(){ val = r.money ? (r.ans%100 ? (r.ans/100).toFixed(2) : String(r.ans/100)) : String(r.ans); show(); q$(".bz-ok", ui).click(); };
+}
+function uiSort(ui, r){
+  var left = r.items.slice(), miss = 0;
+  ui.innerHTML = '<div class="bz-sort"><div class="bz-card" aria-live="polite"></div><div class="bz-bins n'+r.bins.length+'">'+r.bins.map(function(b, i){ return '<button type="button" class="bz-bin" data-b="'+i+'"><span>'+r.ico[i]+'</span><b>'+b+'</b><em class="bz-cnt"></em></button>'; }).join("")+'</div><p class="bz-left"></p></div>';
+  var card = q$(".bz-card", ui), cnt = [0, 0, 0];
+  function draw(){ if(!left.length) return; var it = left[0]; card.innerHTML = '<span class="e">'+it[1]+'</span><b>'+esc(it[0])+'</b>'; card.classList.remove("in"); void card.offsetWidth; card.classList.add("in"); q$(".bz-left", ui).textContent = left.length+" to sort"; talk(cap(it[0])); }
+  qa(".bz-bin", ui).forEach(function(b){ b.addEventListener("click", function(){ if(RUN.lock || !left.length) return; var it = left[0], bi = +b.dataset.b;
+    if(it[2]===bi){ snd("pop", 2); snd("tap", 2); cnt[bi]++; q$(".bz-cnt", b).textContent = "✓ "+cnt[bi]; b.classList.remove("hit"); void b.offsetWidth; b.classList.add("hit"); left.shift(); RUN.lastSay = r.say;
+      if(!left.length){ card.innerHTML = '<span class="e">🎉</span><b>All sorted!</b>'; q$(".bz-left", ui).textContent = ""; if(miss) { RUN.tries = Math.max(RUN.tries, 1); } right(); } else draw(); }
+    else { miss++; if(RUN.tries<1){ wrong(); } else { snd("nope"); var t = q$(".bz-teach", panel()); t.hidden = false; t.className = "bz-teach show"; t.innerHTML = '<b>'+esc(cap(it[0]))+'</b> is <b>'+esc(r.sb[it[2]])+'</b>. '+r.teach; talk(cap(it[0])+" is "+r.sb[it[2]]+"."); RUN.tries = 1; } } }); });
+  draw();
+  r.solve = function(){ var go = function(){ if(!left.length || RUN.lock) return; qa(".bz-bin", ui)[left[0][2]].click(); setTimeout(go, 30); }; go(); };
+}
+function cap(s){ s = String(s); return s.charAt(0).toUpperCase() + s.slice(1); }
+function money(v){ var big = v>=100; return '<span class="bz-m '+(big ? 'bill' : 'coin')+' v'+v+'">'+(big ? fm(v) : v+"¢")+'</span>'; }
+function uiChange(ui, r){
+  var tray = [];
+  ui.innerHTML = '<div class="bz-reg"><div class="bz-regtop"><span>Price <b>'+fm(r.pr)+'</b></span><span>Paid <b>'+fm(r.paid)+'</b></span><span>Change <b class="bz-chg">$0</b></span></div><div class="bz-tray" aria-live="polite"><em>Tap money below to give change</em></div>'+
+    '<div class="bz-cash">'+r.coins.slice().reverse().map(function(c){ return '<button type="button" class="bz-cb" data-c="'+c+'" aria-label="Add '+fm(c)+'">'+money(c)+'</button>'; }).join("")+'</div><div class="bz-row2"><button type="button" class="bz-btn2 bz-undo">↩ Undo</button><button type="button" class="btn btn-go bz-give">Give change ✓</button></div></div>';
+  function sum(){ return tray.reduce(function(a, b){ return a+b; }, 0); }
+  function draw(){ var t = q$(".bz-tray", ui); t.innerHTML = tray.length ? tray.map(money).join("") : '<em>Tap money below to give change</em>'; q$(".bz-chg", ui).textContent = fm(sum()); }
+  qa(".bz-cb", ui).forEach(function(b){ b.addEventListener("click", function(){ if(RUN.lock || tray.length>=20) return; snd("tap", 2); tray.push(+b.dataset.c); draw(); }); });
+  q$(".bz-undo", ui).addEventListener("click", function(){ if(RUN.lock) return; tray.pop(); draw(); });
+  q$(".bz-give", ui).addEventListener("click", function(){ if(RUN.lock || !tray.length) return; if(sum()===r.ans) right('Change: '+fm(r.ans)+' ✓'); else { wrong(); tray = []; draw(); } });
+  r.solve = function(){ tray = []; var left = r.ans; r.coins.slice().reverse().forEach(function(c){ while(left>=c){ tray.push(c); left -= c; } }); draw(); q$(".bz-give", ui).click(); };
+}
+function uiCart(ui, r){
+  var sel = r.rows.map(function(){ return -1; });
+  ui.innerHTML = '<div class="bz-cart">'+r.rows.map(function(row, i){ return '<div class="bz-crow"><span class="bz-ci">'+row.i+'</span><b>'+esc(cap(row.n))+'</b>'+row.o.map(function(o, j){ return '<button type="button" class="bz-co" data-r="'+i+'" data-o="'+j+'"><small>'+o.l+'</small>'+fm(o.v)+'</button>'; }).join("")+'</div>'; }).join("")+
+    '<div class="bz-total"><span>Total</span><b class="bz-tot">$0</b><span>Budget '+fm(r.budget)+'</span></div><div class="bz-meter"><i></i></div><button type="button" class="btn btn-go bz-pay">Pay 💳</button></div>';
+  function tot(){ return sel.reduce(function(a, s, i){ return a + (s>=0 ? r.rows[i].o[s].v : 0); }, 0); }
+  function draw(){ var t = tot(); q$(".bz-tot", ui).textContent = fm(t); var me = q$(".bz-meter i", ui); me.style.width = Math.min(100, t/r.budget*100)+"%"; me.className = t>r.budget ? "over" : ""; q$(".bz-total", ui).classList.toggle("over", t>r.budget);
+    qa(".bz-co", ui).forEach(function(b){ b.classList.toggle("on", sel[+b.dataset.r]===+b.dataset.o); }); }
+  qa(".bz-co", ui).forEach(function(b){ b.addEventListener("click", function(){ if(RUN.lock) return; snd("tap", 1); sel[+b.dataset.r] = +b.dataset.o; draw(); }); });
+  q$(".bz-pay", ui).addEventListener("click", function(){ if(RUN.lock) return; if(sel.indexOf(-1)>=0){ snd("soft"); talk("Pick one of each thing first!"); toast("Pick one of each first!"); return; }
+    if(tot()<=r.budget) right('You spent '+fm(tot())+' and kept '+fm(r.budget - tot())+'. Nice budgeting!'); else wrong(); });
+  r.solve = function(){ r.rows.forEach(function(row, i){ sel[i] = row.o[0].v<row.o[1].v ? 0 : 1; }); draw(); q$(".bz-pay", ui).click(); };
+  draw();
+}
+
+/* ---------- Big Business Day ---------- */
+function bigSetup(){
+  var g = GR, ch = RUN.ch, c = CH[ch];
+  var W = pk([{w:"Hot and sunny", i:"☀️", m:1.0}, {w:"Warm and cloudy", i:"⛅", m:.7}, {w:"Cool and windy", i:"🌬️", m:.45}]);
+  var cost = g===3 ? [0, 25, 100, 200][ch] : g===4 ? [0, 30, 85, 175][ch] : [0, 35, 95, 240][ch];
+  var prices = g===3 ? [[0,50,100,200],[0,100,200,300],[0,300,500,800]][ch-1].slice(1) : g===4 ? [[50,75,100,150],[150,200,250,350],[300,450,600,800]][ch-1] : [[60,90,125,175],[150,225,300,400],[375,525,700,950]][ch-1];
+  var cupsOpts = g===3 ? [10, 20, 30] : [12, 24, 36];
+  return {W:W, cost:cost, prices:prices, cupsOpts:cupsOpts, c:c};
+}
+function demandOf(B, price){ /* customers who want to buy at this price */
+  var ref = B.prices[1], base = (GR===3 ? 32 : 40)*B.W.m, f = Math.max(.08, 1.25 - .55*(price/ref)); return Math.max(2, Math.round(base*f)); }
+function renderBig(){
+  var r = RUN, B = r.big = bigSetup(), p = panel(), pick = {price:-1, cups:-1};
+  RUN.lastSay = "Plan your big business day! Look at the weather, then pick a price and how many to make."; talk(RUN.lastSay);
+  p.innerHTML = '<div class="bz-kind"><span>🏆 Big Business Day</span><em>Round 1 of '+r.ks.length+'</em></div><p class="bz-q">Plan your day! Each '+esc(B.c.p)+' costs <b>'+fm(B.cost)+'</b> to make.</p>'+
+    '<div class="bz-fc"><span class="bz-wx">'+B.W.i+'</span><div><small>Weather today</small><b>'+B.W.w+'</b></div></div>'+
+    '<h3 class="bz-h3">1. Pick your price</h3><div class="bz-opts tags">'+B.prices.map(function(v, i){ return '<button type="button" class="bz-opt tag" data-p="'+i+'">'+fm(v)+'</button>'; }).join("")+'</div>'+
+    '<h3 class="bz-h3">2. How many '+esc(B.c.ps)+' will you make?</h3><div class="bz-opts">'+B.cupsOpts.map(function(v, i){ return '<button type="button" class="bz-opt" data-c="'+i+'">'+v+'</button>'; }).join("")+'</div>'+
+    '<p class="bz-tip2">Tip: a lower price brings more customers, but you earn less on each one. Hot days bring more customers. Leftovers cost money!</p><button type="button" class="btn btn-go bz-open" disabled>Open the shop! 🏪</button><div class="bz-teach" hidden></div>';
+  function upd(){ qa("[data-p]", p).forEach(function(b){ b.classList.toggle("on", +b.dataset.p===pick.price); }); qa("[data-c]", p).forEach(function(b){ b.classList.toggle("on", +b.dataset.c===pick.cups); }); q$(".bz-open", p).disabled = pick.price<0 || pick.cups<0; }
+  qa("[data-p]", p).forEach(function(b){ b.addEventListener("click", function(){ snd("tap", 1); pick.price = +b.dataset.p; upd(); }); });
+  qa("[data-c]", p).forEach(function(b){ b.addEventListener("click", function(){ snd("tap", 1); pick.cups = +b.dataset.c; upd(); }); });
+  q$(".bz-open", p).addEventListener("click", function(){ if(pick.price<0 || pick.cups<0) return; runDay(B.prices[pick.price], B.cupsOpts[pick.cups]); });
+  r.r.solve = function(){ /* choose the plan with the best profit */ var best = null; B.prices.forEach(function(pr, i){ B.cupsOpts.forEach(function(cu, j){ var d = demandOf(B, pr), sold = Math.min(d, cu), pf = sold*pr - cu*B.cost; if(!best || pf>best.pf) best = {i:i, j:j, pf:pf}; }); });
+    pick.price = best.i; pick.cups = best.j; upd(); q$(".bz-open", p).click(); };
+}
+function runDay(price, cups){
+  var r = RUN; if(!r || r.lock) return; r.lock = true; var B = r.big, want = demandOf(B, price), sold = Math.min(want, cups), p = panel();
+  B.price = price; B.cups = cups; B.want = want; B.sold = sold; B.inn = sold*price; B.out = cups*B.cost; B.profit = B.inn - B.out; B.left = cups - sold; B.away = want - sold;
+  p.innerHTML = '<div class="bz-kind"><span>🏆 Big Business Day</span><em>The shop is open!</em></div><div class="bz-live"><div><small>Customers</small><b class="bz-lc">0</b></div><div><small>Sold</small><b class="bz-ls">0 / '+cups+'</b></div><div><small>Money in</small><b class="bz-lm">$0</b></div></div><div class="bz-clock"><i></i></div><p class="bz-tip2 bz-ltxt">Here come the customers!</p>';
+  talk("The shop is open! Here come the customers!");
+  var n = 0, shown = 0, total = want, dur = r.ok3d && !window.__bizFast ? 9000 : 400, step = dur/Math.max(1, total), t0 = performance.now(), me = r;
+  function one(){ if(RUN!==me) return; n++; var got = n<=sold; q$(".bz-lc", p).textContent = n; q$(".bz-ls", p).textContent = Math.min(n, sold)+" / "+cups; q$(".bz-lm", p).textContent = fm(Math.min(n, sold)*price);
+    q$(".bz-clock i", p).style.width = (n/total*100)+"%";
+    if(got){ if(n%2===0) ching(); } else { q$(".bz-ltxt", p).textContent = "Sold out! Customers are going home sad."; }
+    if(me.ok3d && shown < 14 && (n%Math.max(1, Math.round(total/14))===0)){ shown++; var c = addCustomer(true); c.onAt = function(){ if(got) coinBurst(2); leaveCustomer(c, got); }; }
+    if(n<total) me.dayT = setTimeout(one, step); else me.dayT = setTimeout(endDay, 900); }
+  me.dayT = setTimeout(one, 300);
+}
+function endDay(){
+  var r = RUN, B = r.big, p = panel(), good = B.profit>0;
+  r.res[r.i] = good ? 1 : 0; if(good){ r.coins += 2; sv().coins += 2; persist(); q$(".bz-coins b", VIEW).textContent = sv().coins; coinBurst(10); if(PIP) play(PIP, "dance", true); snd("fanfare"); } else snd("soft");
+  dots();
+  p.innerHTML = '<div class="bz-kind"><span>🏆 End of the day</span><em>Round 1 of '+r.ks.length+'</em></div>'+
+    '<div class="bz-ledger"><div class="bz-li"><span>Customers who wanted to buy</span><b>'+B.want+'</b></div><div class="bz-li"><span>Sold</span><b>'+B.sold+' × '+fm(B.price)+'</b></div><div class="bz-li"><span>Made</span><b>'+B.cups+' × '+fm(B.cost)+'</b></div>'+
+    (B.left ? '<div class="bz-li"><span>Leftovers</span><b>'+B.left+'</b></div>' : '')+(B.away ? '<div class="bz-li"><span>Customers sent home (sold out)</span><b>'+B.away+'</b></div>' : '')+'</div>'+
+    '<p class="bz-tip2">'+(good ? '⭐ Your shop made money today! Now let\'s check the numbers.' : 'Your costs were bigger than your sales today. Let\'s see why.')+'</p><button type="button" class="btn btn-go bz-next">Next ▶</button>';
+  talk(good ? "Your shop made money today! Now let's check the numbers." : "Your costs were bigger than your sales today. Let's see why.");
+  q$(".bz-next", p).addEventListener("click", function(){ nextRound(); });
+}
+function bigRound(k){
+  var B = RUN.big;
+  if(k==="bigq"){ var inn = B.inn, out = B.out;
+    if(B.profit>0) return {k:"profit", kind:"num", say:"How much profit did your shop make?", q:"Money in: <b>"+B.sold+" × "+fm(B.price)+"</b>. Money out: <b>"+B.cups+" × "+fm(B.cost)+"</b>. How much profit did your shop make?", ans:B.profit, money:true,
+      teach:"Money in = "+fm(inn)+". Money out = "+fm(out)+". Profit = money in − money out.", show:fm(inn)+" − "+fm(out)+" = "+fm(B.profit)};
+    return {k:"profit", kind:"num", say:"How much money did your shop lose?", q:"Money in: <b>"+B.sold+" × "+fm(B.price)+"</b>. Money out: <b>"+B.cups+" × "+fm(B.cost)+"</b>. Costs were bigger, so it's a loss. How much money was lost?", ans:out - inn, money:true,
+      teach:"Money in = "+fm(inn)+". Money out = "+fm(out)+". Loss = money out − money in.", show:fm(out)+" − "+fm(inn)+" = "+fm(out - inn)}; }
+  var best, opts;
+  if(B.away>2){ best = "Make more, so nobody goes home"; }
+  else if(B.left>3 && B.profit<=0){ best = "Make fewer, so there are fewer leftovers"; }
+  else if(B.left>3){ best = "Make fewer, so there are fewer leftovers"; }
+  else best = "Keep the same plan, it worked well";
+  opts = ["Make more, so nobody goes home", "Make fewer, so there are fewer leftovers", "Keep the same plan, it worked well", "Give everything away for free"];
+  return {k:"idea", kind:"pick", say:"What should you change tomorrow?", q:(B.away>2 ? "You ran out and <b>"+B.away+" customers</b> went home. " : B.left ? "You had <b>"+B.left+" leftovers</b>. " : "You sold everything you made! ")+"What is the best plan for tomorrow?",
+    opts:opts.map(function(o, i){ return {t:["📈","📉","👍","🎁"][i]+" "+o, v:o}; }), ans:best, long:1,
+    teach:"Match supply to demand: make about as many as customers want.", show:best};
+}
+
+/* ---------- the end of a level ---------- */
+function finish(){
+  var r = RUN, v = VIEW, st = r.res.reduce(function(a, b){ return a + (b ? 1 : 0); }, 0), gs = gSave(GR), old = gs.lv[r.n];
+  gs.lv[r.n] = {st:Math.max(st, old ? old.st||0 : 0), t:Date.now()}; var bonus = 5; sv().coins += bonus; r.coins += bonus; persist(); try{ q$(".bz-coins b", VIEW).textContent = sv().coins; }catch(e){}
+  try{ if(typeof S.stars==="object"){ var best = 0; for(var g=3; g<=5; g++){ var L = gSave(g).lv; for(var k in L) best = Math.max(best, L[k].st||0); } S.stars[ID] = Math.max(S.stars[ID]||0, st); persist(); } }catch(e){}
+  try{ if(window.ffkLearn && ffkLearn.log) ffkLearn.log({k:"game", g:ID, b:GR + 2, l:r.n, r:0, sk:"Business basics", ar:"Math", tg:"money.business", st:st, n:5, ok:1}); }catch(e){}
+  snd(st>=4 ? "fanfare" : "cheer", 1); coinBurst(12); if(PIP) play(PIP, "dance", true);
+  var nxt = r.n<30 ? r.n + 1 : 0;
+  var p = panel(); p.innerHTML = '<div class="bz-end"><span class="bz-ico">'+(st>=4 ? '🏆' : st>=2 ? '🎉' : '👍')+'</span><h2>Level '+r.n+' done!</h2><p class="bz-stars" aria-label="'+st+' of 5 stars">'+'★'.repeat(st)+'<span>'+'☆'.repeat(5-st)+'</span></p>'+
+    '<p>You earned <b>🪙 '+r.coins+' coins</b> for your shop.</p><p class="bz-learned"><b>You learned:</b> '+esc(PLAN[r.n][1])+'</p>'+
+    '<div class="bz-endbtns">'+(nxt ? '<button type="button" class="btn btn-go bz-nx">Next level ▶</button>' : '')+'<button type="button" class="bz-btn2 bz-again">↻ Play again</button><button type="button" class="bz-btn2 bz-cert">🏅 My certificate</button><button type="button" class="bz-btn2 bz-tomap">🗺️ Town map</button></div></div>';
+  talk(st>=4 ? "Amazing! You're a real business star!" : "Level done! Great work!");
+  var nx = q$(".bz-nx", p); if(nx) nx.addEventListener("click", function(){ startLevel(nxt); });
+  q$(".bz-again", p).addEventListener("click", function(){ startLevel(r.n); });
+  q$(".bz-tomap", p).addEventListener("click", function(){ showMap(); });
+  var cb = q$(".bz-cert", p); if(window.__v212 && __v212.show) cb.addEventListener("click", function(){ try{ __v212.show({game:"Pip's Business Town", level:r.n, ages:"Grade "+GR, stars:st, title:PLAN[r.n][0]}); }catch(e){} }); else cb.remove();
+  qa(".bz-dots i", v).forEach(function(d, i){ d.className = r.res[i] ? "ok" : "no"; });
+  r.done = true;
+}
+
+/* ---------- music ---------- */
+var MUSCH = 1;
+try{ var mt0 = musicTheme; musicTheme = function(view, h){ if(view==="business"){ try{ if(!musicOn || muted || document.hidden) return null; if(overLimit()) return null; }catch(e){} return CH[MUSCH].mus; } return mt0.apply(this, arguments); }; }catch(e){}
+
+/* ---------- the screen in the site's router ---------- */
+try{ if(TIME_VIEWS.indexOf("business")<0) TIME_VIEWS.push("business"); }catch(e){}
+try{ NAV_OF.business = "lessons"; }catch(e){}
+try{ VIEW_TITLES.business = "Pip's Business Town: a 3D business and money game for Grades 3 to 5"; }catch(e){}
+ensureView();
+var route260 = route;
+route = function(){
+  var h = (location.hash||"").replace("#", ""), m = /^(?:world|play)-business(?:-(\d+))?/.exec(h);
+  if(m){ var b = parseInt(m[1], 10); if(b>=1 && b<=7){ sv().grade = b>=7 ? 5 : b===6 ? 4 : 3; } location.replace("#business"); return; }
+  var rr = route260.apply(this, arguments);
+  if(curView==="business"){ try{ if(TIME_VIEWS.indexOf("business")>=0 && overLimit()) return rr; }catch(e){} showMap(); }
+  else if(RUN || RAF) stopRun();
+  return rr;
+};
+document.addEventListener("keydown", function(e){ if(curView!=="business" || !RUN || !RUN.r || RUN.lock) return; if(e.key==="Enter" && RUN.r.kind!=="num"){ var nb = q$(".bz-next", panel()); if(nb) nb.click(); } });
+
+/* ---------- the game card ---------- */
+var ART = '<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#BFE7FF"/><rect y="82" width="150" height="38" fill="#8FD16E"/><rect y="98" width="150" height="10" fill="#F1E4C8"/>'+
+  '<rect x="30" y="58" width="90" height="34" rx="5" fill="#C9874F"/><rect x="38" y="64" width="74" height="18" rx="3" fill="#FFE24D"/><text x="75" y="78" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="12" fill="#C2410C">LEMONADE</text>'+
+  '<path d="M24 34 H126 L118 50 H32Z" fill="#FFC23D"/><path d="M36 34 L44 50 M56 34 L60 50 M76 34 V50 M96 34 L92 50 M116 34 L108 50" stroke="#fff" stroke-width="6"/><rect x="30" y="34" width="4" height="26" fill="#8A5A2B"/><rect x="116" y="34" width="4" height="26" fill="#8A5A2B"/>'+
+  '<g transform="translate(52 22) scale(.38)"><use href="#pip" width="120" height="100"/></g><circle cx="128" cy="20" r="11" fill="#FFC83A" stroke="#C98A12" stroke-width="3"/><text x="128" y="25" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="13" fill="#8A5A00">$</text>'+
+  '<circle cx="16" cy="66" r="8" fill="#FFC83A" stroke="#C98A12" stroke-width="2.5"/><circle cx="138" cy="70" r="7" fill="#FFC83A" stroke="#C98A12" stroke-width="2.5"/></svg>';
+GAMES.push({id:ID, name:"Pip's Business Town", skill:"Business basics: money, profit and smart choices", area:"Math", age:"8–11", bg:"#FFF4C9", color:"#E5A70F", tag:"money.business",
+  about:"A 3D business game for Grades 3 to 5. Run a lemonade stand, a bakery and a toy workshop: needs and wants, goods and services, prices and profit, making change, budgets, supply and demand, saving, interest and discounts.", art:ART});
+if(typeof AGE_TXT!=="undefined") AGE_TXT[ID] = ["Grade 3: needs and wants, goods and services, making change, profit", "Grade 4: unit prices, supply and demand, budgets, saving", "Grade 5: percent discounts, interest, loans, fixed and variable costs"];
+if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
+try{ if(typeof G23_IDS!=="undefined" && G23_IDS.indexOf(ID)<0) G23_IDS.push(ID); }catch(e){}
+try{ var bn260 = bandN; bandN = function(g){ return g && g.id===ID ? 6 : bn260(g); }; }catch(e){}
+
+window.__v260 = {segs:function(t){ try{ return vSegs(t).map(function(s){ return [s, vKey(s)]; }); }catch(e){ return []; } }, vplan:function(t){ try{ return !!vPlan(vSegs(t)); }catch(e){ return null; } }, sayable:sayable, SORTS:SORTS, ADS:ADS, IDEAS:IDEAS, start:startLevel, map:showMap, plan:PLAN, round:makeRound, state:function(){ return RUN; }, grade:function(g){ sv().grade = g; GR = g; },
+  solve:function(){ if(RUN && RUN.r && RUN.r.solve && !RUN.lock) RUN.r.solve(); }, next:function(){ var b = RUN && q$(".bz-next", panel()); if(b) b.click(); }};
+})();
+/* v260 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
