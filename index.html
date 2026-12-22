@@ -8843,7 +8843,7 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
         <details><summary>What is free?</summary><p>Level 1 of every age group in all 92 games, the Fruit &amp; Veggie Book, Magic Paint, the first Color Book picture, Today's Hop, the School Day and stickers. No account or card needed.</p></details>
         <details><summary>Does my child need to read?</summary><p>No. Pip reads every question and answer out loud, and kids answer by tapping or by saying the answer. You can switch the voice off at any time.</p></details>
         <details><summary>Does it help with school?</summary><p>Yes, that is what Pip's Pond School is for. Its short lessons practice skills commonly taught in kindergarten through fourth grade: listening to and reading short stories, sight words, handwriting, math word problems, telling time and early science. It is extra practice for home and does not replace your child's teacher or school.</p></details>
-        <details><summary>Is there a free trial?</summary><p>No trial. Instead, the first level of every age group stays free, so you can try before you pay.</p></details>
+        <details><summary>Is there a free trial?</summary><p>Yes. New families get every level free for 7 days on any plan. You add a card at secure checkout and nothing is charged until day 8; cancel before then in My account and you pay nothing. Level 1 of every game also stays free with no account.</p></details>
         <details><summary>Can I limit screen time?</summary><p>Yes. On the parent page, set a daily limit from 15 to 60 minutes. When time is up, Pip says goodbye and only a grown-up can add more.</p></details>
       </div>
       <p style="margin-top:16px"><a href="#faq">See all questions and answers</a></p>
@@ -9150,7 +9150,7 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
     <div class="wrap">
       <p class="eyebrow">Plans</p>
       <h1 style="font-size:clamp(36px,5.5vw,60px);margin-top:6px">Every world, every day</h1>
-      <p class="lead" style="margin-top:10px">Level 1 of every age group is always free. Subscribe to open every level in every game. You can cancel any time.</p>
+      <p class="lead" style="margin-top:10px">Level 1 of every age group is always free. New families get every level free for 7 days, then the plan you pick. You can cancel any time.</p>
       <div class="plans">
         <div class="plan">
           <h3>Monthly</h3>
@@ -9449,7 +9449,7 @@ html.xmas .v54g:nth-child(even){box-shadow:0 0 0 4px #E0303F,0 0 0 8px #fff,0 16
       <div class="faqcat"><h2>Plans and billing</h2><div class="faq">
         <details><summary>What is free?</summary><p>Level 1 of every age group in all 92 games, the Fruit &amp; Veggie Book, Magic Paint, the first Color Book picture, Today's Hop, the School Day and stickers. No account or card needed.</p></details>
         <details><summary>How much does a plan cost?</summary><p>Monthly is $9.99 a month. Yearly is $79.99 a year, which works out to about $6.67 a month. Family is $99.99 a year for up to 4 child profiles.</p></details>
-        <details><summary>Is there a free trial?</summary><p>No trial. Instead, the first level of every age group stays free, so you can try before you pay.</p></details>
+        <details><summary>Is there a free trial?</summary><p>Yes. New families get every level free for 7 days on any plan. You add a card at secure checkout and nothing is charged until day 8; cancel before then in My account and you pay nothing. Level 1 of every game also stays free with no account.</p></details>
         <details><summary>How do I cancel?</summary><p>From My account, any time. Your plan stays open until the end of the period you paid for.</p></details>
         <details><summary>Are there ads or in-app purchases?</summary><p>No. A plan is the only purchase, and plan screens sit behind a grown-up check.</p></details>
       </div></div>
@@ -11694,6 +11694,8 @@ setTimeout(function(){
   else if(q.get("billing")){ clean("#account"); payRefresh(true); }
   else payRefresh(false);
 }, 400);
+/* v240: hooks for the free-week + get-my-plan block near </body> */
+try{ window.__ffk240 = {apply:payApply, post:payPost, live:function(){ return PAY_LIVE; }, me:me, hasAccess:hasAccess, kid:activeKid, modal:showModal, toast:toast, say:say}; }catch(e){}
 /* grown-up lock: the account password (or a sum, if no password is saved) before billing or cancelling */
 function pwGate(a, btn, onOk){
   var card = btn.closest(".acard"), old = $("#pwGate", card); if(old){ old.remove(); }
@@ -41771,24 +41773,24 @@ html.ffk-app .v170-offer,html.ffk-app .v170-pw{display:none!important}
       play.addEventListener("click", function(){ play.href = startHref(); }, true);
     }
     var par = hero.querySelector(".h118b-btn.par");
-    if(par){ par.href = "#v170offer"; var ps = par.querySelector("span"); if(ps) ps.textContent = "For parents: prices"; }
+    if(par){ par.href = "#v170offer"; var ps = par.querySelector("span"); if(ps) ps.textContent = "Parents: try 7 days free"; }
     if(cta) cta.appendChild(el("p", "v170-note", "No sign-up and no card. <b>Level 1 of every game is free.</b>"));
     /* the parent box: how it works + prices */
     var off = el("section", "v170-offer");
     off.id = "v170offer"; off.setAttribute("aria-labelledby", "v170T");
     off.innerHTML =
       '<p class="ey">For grown-ups</p>' +
-      '<h2 id="v170T">Try it free. Unlock everything when you are ready.</h2>' +
+      '<h2 id="v170T">Play level 1 free. Then try everything free for 7 days.</h2>' +
       '<p class="lead">80+ learning games for ages 2 to Grade 4. Pip reads every question out loud, so even little ones who cannot read yet can play on their own.</p>' +
-      '<ol class="v170-steps"><li>Play level 1 of any game free. No sign-up, no card.</li><li>See what your child loves and how they learn.</li><li>Pick a plan to open every level, medals and prizes.</li></ol>' +
+      '<ol class="v170-steps"><li>Play level 1 of any game free. No sign-up, no card.</li><li>Try every level free for 7 days. Nothing is charged until day 8.</li><li>Love it? Keep learning. Cancel any time in 2 taps.</li></ol>' +
       '<div class="v170-plans">' +
         '<a class="v170-plan" href="#pricing"><h3>Monthly</h3><p class="pr">$9.99<small>/mo</small></p><p class="per">1 child, cancel any time</p></a>' +
         '<a class="v170-plan best" href="#pricing"><span class="tag">Best value: save 33%</span><h3>Yearly</h3><p class="pr">$79.99<small>/yr</small></p><p class="per">Just <b>$6.67 a month</b>, 1 child</p></a>' +
         '<a class="v170-plan" href="#pricing"><h3>Family</h3><p class="pr">$99.99<small>/yr</small></p><p class="per">Up to 4 kids, $2.08 per kid a month</p></a>' +
       '</div>' +
-      '<ul class="v170-ticks"><li>No ads</li><li>No in-game purchases</li><li>Safe for kids</li><li>Progress for parents</li><li>Cancel any time</li></ul>' +
+      '<ul class="v170-ticks"><li>7 days free for new families</li><li>No ads</li><li>No in-game purchases</li><li>Safe for kids</li><li>Progress for parents</li><li>Cancel any time</li></ul>' +
       '<div class="v170-row"><a class="go v170-go" href="#lessons">Start playing free</a><a class="soft" href="#pricing">See plan details</a></div>' +
-      '<p class="v170-fine">Prices in US dollars. Secure checkout by Stripe. Cancel from My account at any time.</p>';
+      '<p class="v170-fine">Prices in US dollars. Secure checkout by Stripe. Free week for new families: a card is needed, nothing is charged until day 8. Cancel from My account at any time.</p>';
     strip.parentNode.insertBefore(off, strip.nextSibling);
     var go = off.querySelector(".v170-go");
     go.addEventListener("click", function(){ go.href = startHref(); }, true);
@@ -41809,5 +41811,196 @@ html.ffk-app .v170-offer,html.ffk-app .v170-pw{display:none!important}
 })();
 </script>
 <!-- v170 end -->
+<!-- v240 start -->
+<style>/* v240: free week for new families, a better locked-level offer, and "Already paid? Get your plan here" */
+.v240-pw{width:100%;margin:2px 0 0;padding:16px 14px 14px;border-radius:22px;background:#F2FBEE;border:3px solid #BFE6B6;text-align:center;display:grid;gap:8px;justify-items:center}
+.v240-pw .big{margin:0;font:800 19px/1.25 Lexend,system-ui,sans-serif;color:#1c3340}
+.v240-pw .big b{color:#2E9A3F}
+.v240-pw .sm{margin:0;font:500 15px/1.4 Lexend,system-ui,sans-serif;color:#40525c}
+.v240-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%}
+.v240-btns a,.v240-btns button{flex:1 1 200px;display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:999px;text-decoration:none;font:800 17px/1.1 Lexend,system-ui,sans-serif;cursor:pointer;border:0}
+.v240-btns .go{background:linear-gradient(180deg,#FF8E4F,#F26A23);color:#fff;box-shadow:0 5px 0 #C9501A}
+.v240-btns .soft{background:#fff;color:#1c3340;border:3px solid #DCE6EA}
+.v240-get{background:none;border:0;padding:0;font:600 15px/1.35 Lexend,system-ui,sans-serif;color:#1D6FB8;text-decoration:underline;cursor:pointer}
+.v240-brag{margin:0;font:800 17px/1.3 Lexend,system-ui,sans-serif;color:#7A4CE0}
+#paywall.v240-on .row,#paywall.v240-on .v170-pw{display:none!important}
+.v240-band{margin:16px 0 18px;padding:16px 18px;border-radius:22px;background:#F2FBEE;border:3px solid #BFE6B6;display:grid;gap:8px}
+.v240-band h2{margin:0;font-family:Grandstander,system-ui,sans-serif;font-size:clamp(22px,3.6vw,30px);line-height:1.15;color:#1c3340}
+.v240-band p{margin:0;font:500 16px/1.45 Lexend,system-ui,sans-serif;color:#40525c}
+.v240-ticks{display:flex;flex-wrap:wrap;gap:6px 18px;margin:4px 0 0;padding:0;list-style:none;font:600 15px/1.3 Lexend,system-ui,sans-serif;color:#1c3340}
+.v240-ticks li::before{content:"\2713";display:inline-block;width:22px;height:22px;margin-right:7px;border-radius:50%;background:#43AE4F;color:#fff;text-align:center;font:800 13px/22px sans-serif}
+.v240-under{margin:14px 0 0;text-align:center;font:600 15px/1.4 Lexend,system-ui,sans-serif}
+@media (max-width:760px){ #v-pricing .plans .plan.pop{order:-1} }
+#v240get form{display:grid;gap:10px;width:100%;text-align:left}
+#v240get label{display:grid;gap:4px;font:700 15px/1.3 Lexend,system-ui,sans-serif;color:#1c3340}
+#v240get input{font:inherit;font-size:17px;font-weight:500;padding:11px 12px;border-radius:12px;border:3px solid #DCE6EA;background:#fff;color:#1c3340;width:100%;box-sizing:border-box}
+#v240get .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#v240get .why{margin:0;font:500 14px/1.4 Lexend,system-ui,sans-serif;color:#5b6b73}
+#v240get .err{margin:0;color:#C0392B;font:700 15px/1.35 Lexend,system-ui,sans-serif}
+#v240get h2{margin:0}
+#v240get .x{position:absolute;top:10px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:#EEF3F5;font:800 22px/1 sans-serif;color:#1c3340;cursor:pointer}
+html.ffk-app .v240-pw,html.ffk-app .v240-band,html.ffk-app .v240-trial{display:none!important}
+html.ffk-app #paywall.v240-on .row{display:flex!important}
+</style>
+<div class="modal" id="v240get" hidden role="dialog" aria-modal="true" aria-labelledby="v240getT">
+  <div class="modalcard">
+    <button class="x" type="button" data-v240x aria-label="Close">&times;</button>
+    <h2 id="v240getT">Get your plan on this device</h2>
+    <p class="why" id="v240getWhy">Paid on another phone, tablet or computer? Type the email you paid with and the card you used. We check it with Stripe, our payment company. We never see or keep your full card number.</p>
+    <form id="v240getF" novalidate>
+      <label for="v240e">Email you paid with<input id="v240e" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <div class="two">
+        <label for="v240l">Card's last 4 numbers<input id="v240l" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="4242"></label>
+        <label for="v240x">Card end date<input id="v240x" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="MM/YY"></label>
+      </div>
+      <p class="err" id="v240err" hidden></p>
+      <div class="v240-btns"><button class="go" type="submit" id="v240go">Get my plan</button></div>
+      <p class="why" style="text-align:center">Still stuck? Email <a href="mailto:firstfoundationkidsapp@gmail.com">firstfoundationkidsapp@gmail.com</a> and we'll fix it.</p>
+    </form>
+  </div>
+</div>
+<script>/* v240: free week for new families, a better locked-level offer, and "Already paid? Get your plan here" */
+(function(){
+  var H = function(){ return window.__ffk240 || {}; };
+  var $ = function(s, r){ return (r || document).querySelector(s); }, $$ = function(s, r){ return [].slice.call((r || document).querySelectorAll(s)); };
+  var APP = function(){ return document.documentElement.classList.contains("ffk-app"); };
+  function el(t, c, h){ var e = document.createElement(t); if(c) e.className = c; if(h != null) e.innerHTML = h; return e; }
+  function day8(){ var d = new Date(Date.now() + 7*86400000); return d.toLocaleDateString("en-US", {month:"long", day:"numeric"}); }
+  function pick(plan){ var r = document.getElementById("p" + plan.charAt(0).toUpperCase() + plan.slice(1)); if(r){ r.checked = true; try{ r.dispatchEvent(new Event("change", {bubbles:true})); }catch(e){} } }
+  function paid(){ var h = H(); try{ return !!(h.me && h.hasAccess && h.hasAccess(h.me())); }catch(e){ return false; } }
+
+  /* ---------- "Get your plan on this device" ---------- */
+  var M = document.getElementById("v240get");
+  function openGet(){
+    $$(".modal").forEach(function(m){ if(m !== M) m.hidden = true; });
+    M.hidden = false; var e = $("#v240e"); try{ e.focus({preventScroll:true}); }catch(x){}
+  }
+  window.ffkGetPlan = openGet;
+  M.addEventListener("click", function(e){ if(e.target === M || (e.target.closest && e.target.closest("[data-v240x]"))) M.hidden = true; });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") M.hidden = true; });
+  $("#v240x").addEventListener("input", function(){ var v = this.value.replace(/\D/g, "").slice(0, 4); this.value = v.length > 2 ? v.slice(0, 2) + "/" + v.slice(2) : v; });
+  $("#v240l").addEventListener("input", function(){ this.value = this.value.replace(/\D/g, "").slice(0, 4); });
+  $("#v240getF").addEventListener("submit", function(e){
+    e.preventDefault();
+    var er = $("#v240err"), btn = $("#v240go"), h = H();
+    er.hidden = true;
+    var body = {email: $("#v240e").value.trim(), last4: $("#v240l").value.trim(), exp: $("#v240x").value.trim()};
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(body.email)){ er.textContent = "Type the email you used when you paid."; er.hidden = false; return; }
+    if(body.last4.length !== 4){ er.textContent = "Type the last 4 numbers of the card you paid with."; er.hidden = false; return; }
+    if(!/^\d\d\/\d\d$/.test(body.exp)){ er.textContent = "Type the card's end date like 08/28."; er.hidden = false; return; }
+    if(!h.live || !h.live()){ er.textContent = "This works on the real site, firstfoundationkids.com."; er.hidden = false; return; }
+    btn.disabled = true; btn.textContent = "Checking...";
+    h.post("/api/restore", body).then(function(d){
+      btn.disabled = false; btn.textContent = "Get my plan";
+      if(!d || d.error){ er.textContent = (d && d.error) || "That didn't work. Please try again."; er.hidden = false; return; }
+      try{ h.apply(d, false); }catch(x){}
+      M.hidden = true;
+      var w = document.getElementById("welcome");
+      if(w){ var t = $("#wTitle"), p = $("#wText");
+        if(t) t.textContent = "Your plan is on this device!";
+        if(p) p.textContent = "Welcome back! Every level is open here now. You don't need to pay again. Manage or cancel any time in My account.";
+        try{ h.modal("welcome"); }catch(x){ w.hidden = false; } }
+      try{ h.say("Welcome back to the pond!"); }catch(x){}
+    });
+  });
+  document.addEventListener("click", function(e){ var a = e.target.closest && e.target.closest("[data-getplan]"); if(a){ e.preventDefault(); openGet(); } });
+  function getLink(txt){ var b = el("button", "v240-get", txt || "Already paid on another device? Get your plan here"); b.type = "button"; b.setAttribute("data-getplan", ""); return b; }
+
+  /* ---------- the locked-level offer ---------- */
+  var PW = document.getElementById("pwText") ? document.getElementById("paywall") : null;
+  function kidName(){ try{ var k = H().kid && H().kid(); return k && k.name && k.name !== "Child" && k.name !== "Owner" ? k.name : ""; }catch(e){ return ""; } }
+  function fillPaywall(){
+    if(!PW) return;
+    PW.classList.add("v240-on");
+    var box = $(".v240-pw", PW);
+    if(!box){
+      box = el("div", "v240-pw");
+      var p = $("#pwText", PW); p.parentNode.insertBefore(box, p.nextSibling);
+      var mem = $$("p", PW).filter(function(x){ return /Already a member/.test(x.textContent); })[0];
+      if(mem){ mem.appendChild(document.createElement("br")); mem.appendChild(getLink()); }
+      else PW.querySelector(".modalcard").appendChild(getLink());
+    }
+    var n = kidName();
+    box.innerHTML =
+      '<p class="v240-brag">' + (n ? "Great playing, " + n.replace(/[<>&"]/g, "") + "!" : "Great playing!") + ' There is so much more to play.</p>' +
+      '<p class="big">Grown-ups: <b>try every game free for 7 days</b></p>' +
+      '<p class="sm">All 30 levels in every game, stories, coloring, medals and prizes. Then $79.99 a year (just $6.67 a month), or $9.99 monthly. Cancel before ' + day8() + ' and you pay nothing.</p>' +
+      '<div class="v240-btns"><a class="go" href="#subscribe" data-v240plan="yearly">Start my free week</a><a class="soft" href="#pricing">See all plans</a></div>';
+    $$("[data-v240plan]", box).forEach(function(a){ a.addEventListener("click", function(){ PW.hidden = true; setTimeout(function(){ pick(a.getAttribute("data-v240plan")); }, 60); }); });
+  }
+  if(PW) new MutationObserver(function(){ if(!PW.hidden) fillPaywall(); }).observe(PW, {attributes:true, attributeFilter:["hidden"]});
+
+  /* ---------- plans page ---------- */
+  function fixPricing(){
+    var v = document.getElementById("v-pricing"); if(!v) return false;
+    var plans = $(".plans", v); if(!plans) return false;
+    if(!$(".v240-band", v)){
+      var band = el("div", "v240-band v240-trial",
+        '<h2>New families: every level free for 7 days</h2>' +
+        '<p>Pick a plan and add a card at secure Stripe checkout. Nothing is charged until day 8. Cancel before then in My account and you pay nothing.</p>' +
+        '<ul class="v240-ticks"><li>No ads, ever</li><li>No in-game purchases</li><li>Pip reads every question out loud</li><li>Cancel any time</li></ul>');
+      plans.parentNode.insertBefore(band, plans);
+      var u = el("p", "v240-under"); u.appendChild(getLink()); plans.parentNode.insertBefore(u, plans.nextSibling);
+    }
+    if(!APP()) $$("[data-plan]", plans).forEach(function(a){ var nm = a.getAttribute("data-plan"); a.textContent = nm === "yearly" ? "Try 7 days free" : "Try " + nm.charAt(0).toUpperCase() + nm.slice(1) + " free"; });
+    return true;
+  }
+
+  /* ---------- checkout form: show the free week ---------- */
+  var busy = false;
+  function codeOn(){ var ok = document.getElementById("codeOk"); return ok && !ok.hidden; }
+  function selPlan(){ var r = $("#trialForm input[name=plan]:checked"); return r ? r.value : "yearly"; }
+  var PRICE = {monthly:"$9.99 a month", yearly:"$79.99 a year", family:"$99.99 a year"};
+  function fixTotal(){
+    if(busy || APP() || paid()) return;
+    var tot = document.getElementById("payTotal"), btn = $("#trialForm button[type=submit]");
+    if(!tot || !btn || codeOn()) return;
+    if(H().me && H().me() && H().me().stripe) return; /* bought a plan before on this device: no free week */
+    busy = true;
+    var want = 'New families: <b>today you pay $0.00</b>. Your free week ends on ' + day8() + '. Then ' + PRICE[selPlan()] + ' until you cancel.';
+    if(tot.innerHTML !== want) tot.innerHTML = want;
+    if(/Subscribe|Continue to secure payment/.test(btn.textContent)) btn.textContent = "Start my free week";
+    busy = false;
+  }
+  function fixSubscribe(){
+    var v = document.getElementById("v-subscribe"); if(!v) return false;
+    var h1 = $("h1", v); if(h1 && !APP()) h1.textContent = "Try every level free for 7 days";
+    var lead = $(".lead", v); if(lead && !APP() && !lead.getAttribute("data-v240")){ lead.setAttribute("data-v240", "1"); lead.innerHTML += " <b>New families pay nothing for the first 7 days.</b>"; }
+    var tot = document.getElementById("payTotal");
+    if(tot && !tot.getAttribute("data-v240")){ tot.setAttribute("data-v240", "1"); new MutationObserver(function(){ setTimeout(fixTotal, 0); }).observe(tot, {childList:true, characterData:true, subtree:true}); }
+    var f = document.getElementById("trialForm");
+    if(f && !f.getAttribute("data-v240")){
+      f.setAttribute("data-v240", "1");
+      f.addEventListener("change", function(){ setTimeout(fixTotal, 0); });
+      f.addEventListener("input", function(){ setTimeout(fixTotal, 0); });
+      var mem = $$("p", f).filter(function(x){ return /Already a member/.test(x.textContent); })[0];
+      if(mem){ mem.appendChild(document.createElement("br")); mem.appendChild(getLink()); }
+    }
+    fixTotal();
+    return true;
+  }
+
+  /* ---------- sign-in page + footer ---------- */
+  function fixAccount(){
+    var lf = document.getElementById("loginForm");
+    if(lf && !$(".v240-get", lf)){ var p = el("p"); p.style.cssText = "font-size:15px;text-align:center;margin:0"; p.appendChild(getLink()); lf.appendChild(p); }
+  }
+  function fixFooter(){
+    var fb = $("footer .fbottom"); if(!fb || $(".v240-get", fb)) return;
+    var b = getLink("Already paid? Get your plan on this device"); b.style.cssText = "color:inherit;margin-left:14px;font-size:14px"; fb.appendChild(b);
+  }
+  function route(){
+    var h = location.hash;
+    if(h === "#pricing") fixPricing();
+    if(h === "#subscribe") setTimeout(fixSubscribe, 30);
+    if(h === "#account") setTimeout(fixAccount, 60);
+    if(h === "#getplan"){ try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){} openGet(); }
+  }
+  window.addEventListener("hashchange", route);
+  fixPricing(); fixSubscribe(); fixFooter(); route();
+  if(location.search.indexOf("getplan") >= 0) setTimeout(openGet, 600);
+})();
+</script>
+<!-- v240 end -->
 </body>
 </html>
