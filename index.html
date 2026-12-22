@@ -8077,6 +8077,35 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
 .v210-play{margin:4px 0 24px}
 .v210-play[hidden]{display:none}
 .v210-frame{display:block;width:100%;height:min(calc(100vh - 110px),820px);min-height:440px;border:0;border-radius:28px;background:#EAF6FF;box-shadow:0 8px 0 rgba(140,91,214,.14),0 26px 40px -20px rgba(80,60,140,.38)}
+/* v260 Wonder Passport, Today's quest, level dots */
+.v260-row{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin:16px 0 0}
+.v260-pass,.v260-quest{border-radius:28px;padding:18px 20px;box-shadow:var(--clay)}
+.v260-pass{background:linear-gradient(160deg,#FFFFFF,#F3EDFF)}
+.v260-ph{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.v260-ph h2{margin:0;font:900 clamp(21px,2.2vw,27px)/1.1 var(--display);color:#3B2C7A}
+.v260-tot{background:linear-gradient(180deg,#FFE680,#FFC83A);color:#6B4A00;border-radius:999px;padding:8px 14px;font:900 16px/1 var(--display);box-shadow:0 3px 0 #D9A21A}
+.v260-stamps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.v260-st{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;border-radius:20px;padding:12px 8px 10px;background:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--wc) 35%,#fff);border:2px dashed color-mix(in srgb,var(--wc) 45%,#fff)}
+.v260-st.full{border-style:solid;background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--wc) 14%,#fff))}
+.v260-st .e{font-size:30px;line-height:1;filter:grayscale(.15)}
+.v260-st b{font:800 13.5px/1.15 var(--display);color:var(--wd)}
+.v260-st small{font:700 12px/1.2 var(--body);color:#6A6390}
+.v260-st .bar{width:100%;height:8px;border-radius:99px;background:#EEE8FF;overflow:hidden}
+.v260-st .bar i{display:block;height:100%;background:var(--wc);border-radius:99px}
+.v260-st .tr{position:absolute;right:-6px;top:-10px;font-size:24px;filter:drop-shadow(0 3px 2px rgba(0,0,0,.2))}
+.v260-quest{display:flex;flex-direction:column;gap:10px;background:linear-gradient(160deg,#FFF4D6,#FFE1C2)}
+.v260-quest .qh{display:flex;align-items:center;gap:8px;font:900 clamp(19px,2vw,24px)/1.1 var(--display);color:#B4531A}
+.v260-quest .qc{display:flex;gap:12px;align-items:center}
+.v260-quest img{width:96px;height:66px;object-fit:cover;border-radius:14px;box-shadow:0 3px 0 rgba(180,83,26,.25)}
+.v260-quest b{display:block;font:900 17px/1.15 var(--display);color:#3B2C7A}
+.v260-quest small{font:600 13px/1.35 var(--body);color:#6A5040}
+.v260-qb{border:0;cursor:pointer;border-radius:999px;padding:12px 16px;font:900 16px/1 var(--display);color:#fff;background:linear-gradient(180deg,#FF9A5C,#F27636);box-shadow:0 4px 0 #D65B25}
+.v260-qd{border-radius:999px;padding:10px 14px;font:800 15px/1.2 var(--display);background:#fff;color:#2F8A3C;text-align:center}
+.v210-c .lv{display:flex;align-items:center;gap:5px;font:800 12.5px/1 var(--display);color:#6A6390}
+.v210-c .lv i{width:12px;height:12px;border-radius:50%;background:#E6DCFF}
+.v210-c .lv i.on{background:#FFC83A;box-shadow:0 2px 0 #D9A21A}
+@media (max-width:980px){.v260-row{grid-template-columns:1fr}}
+@media (max-width:560px){.v260-stamps{grid-template-columns:repeat(3,minmax(0,1fr))}.v260-st .e{font-size:24px}}
 @media (max-width:760px){
   .v210-top{grid-template-columns:1fr;padding:20px}
   .v210-top .pics{justify-content:center}
@@ -27147,17 +27176,33 @@ function cardFor(g){
   var w = W(g.w), ok = canPlay(g), n = st().done[g.id] || 0;
   return '<button type="button" class="v210-c'+(ok ? '' : ' lock')+'" data-wplay="'+g.id+'" style="--wc:'+w.c+';--wd:'+w.d+'">'+
     '<span class="a"><img src="'+thumb(g)+'" alt="" loading="lazy" decoding="async"><span class="wt">'+w.e+' '+w.n+'</span>'+(isFree(g) ? '<span class="fr">Free</span>' : ok ? '' : '<span class="lk" aria-label="Needs a plan">🔒</span>')+'</span>'+
-    '<span class="tx"><span class="ty">'+g.t+'</span><b>'+g.n+'</b><small>'+g.d+'</small>'+(n ? '<span class="st">⭐⭐⭐ Finished '+n+' time'+(n===1?'':'s')+'</span>' : '')+'</span>'+
+    '<span class="tx"><span class="ty">'+g.t+'</span><b>'+g.n+'</b><small>'+g.d+'</small>'+lvDots(g)+(n ? '<span class="st">⭐⭐⭐ Finished '+n+' time'+(n===1?'':'s')+'</span>' : '')+'</span>'+
     '<span class="pl">'+(ok ? '▶ Play in 3D' : '🔒 Ask a grown-up')+'</span></button>';
+}
+/* v260: 3 levels in each classic game, Wonder Passport, Today's quest */
+function classic(g){ return g.w!=="unicorn"; }
+function lvOf(g){ var v = st(); return (v.lv && v.lv[g.id]) || 0; }
+function lvDots(g){ if(!classic(g)) return ""; var l = lvOf(g), h = '<span class="lv">3 levels'; for(var i=1;i<=3;i++) h += '<i class="'+(i<=l?'on':'')+'"></i>'; return h+'</span>'; }
+function starsOf(g){ var v = st(); return classic(g) ? lvOf(g) : ((v.done[g.id]||0) ? 3 : 0); }
+function dayKey(){ var d = new Date(); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); }
+function quest(){ var ok = WG.filter(canPlay); if(!ok.length) return null; var d = new Date(), n = Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime()/864e5); return ok[n % ok.length]; }
+function passportHTML(){
+  var v = st(), tot = (v.bonus||0); WG.forEach(function(g){ tot += starsOf(g); });
+  var stamps = WORLDS.map(function(w){ var gs = WG.filter(function(g){ return g.w===w.id; }), k = gs.filter(function(g){ return (v.done[g.id]||0) > 0; }).length, full = k===gs.length;
+    return '<div class="v260-st'+(full?' full':'')+'" style="--wc:'+w.c+';--wd:'+w.d+'"><span class="e" aria-hidden="true">'+w.e+'</span><b>'+w.n+'</b><span class="bar"><i style="width:'+Math.round(100*k/gs.length)+'%"></i></span><small>'+k+' of '+gs.length+' games</small>'+(full?'<span class="tr" title="World complete">🏆</span>':'')+'</div>'; }).join("");
+  var q = quest(), qd = v.quest===dayKey(), qh = '';
+  if(q) qh = '<div class="v260-quest"><div class="qh">🗺️ Today\'s Wonder Quest</div><div class="qc"><img src="'+thumb(q)+'" alt="" loading="lazy"><div><b>'+q.n+'</b><small>'+(qd ? 'You did today\'s quest! A new one comes tomorrow.' : 'Finish it today for 3 bonus stars!')+'</small></div></div>'+
+    (qd ? '<div class="v260-qd">✅ Quest done · +3 bonus ⭐</div>' : '<button type="button" class="v260-qb" data-wplay="'+q.id+'">▶ Play today\'s quest</button>')+'</div>';
+  return '<div class="v260-row"><section class="v260-pass" aria-label="My Wonder Passport"><div class="v260-ph"><h2>🎒 My Wonder Passport</h2><span class="v260-tot">⭐ '+tot+' stars</span></div><div class="v260-stamps">'+stamps+'</div></section>'+qh+'</div>';
 }
 function showList(){
   if(!ensureView()) return;
   stopPlay();
   var age = ageNow(), list = WG.filter(function(g){ return FILTER==="all" || g.w===FILTER; });
-  var h = '<section class="v210-top"><div><span class="v210-b">New · Real 3D</span><h1>Wonderland 3D</h1><p>Five magic worlds and 16 adventures with Luna the unicorn and Pip. Count stars, catch letter butterflies, fuel a rocket and design a dream castle. The first game in every world is free.</p></div>'+
+  var h = '<section class="v210-top"><div><span class="v210-b">New · Real 3D</span><h1>Wonderland 3D</h1><p>Five magic worlds and 16 adventures with Luna the unicorn and Pip. Every Pip game now has 3 levels, each one trickier, with moving targets, colour mixing and number puzzles. The first game in every world is free.</p></div>'+
     '<div class="pics" aria-hidden="true"><img src="/assets/friends/luna.webp" alt=""><img src="/assets/friends/kart.webp" alt=""></div></section>'+
     '<div class="v210-bar" role="group" aria-label="Age"><b>How old?</b>'+["2-3", "4-5", "6-8"].map(function(a){ return '<button type="button" class="v210-chip" data-wage="'+a+'" aria-pressed="'+(a===age)+'">Ages '+a.replace("-", " to ")+'</button>'; }).join("")+
-    '<span class="v210-sep"></span></div>'+
+    '<span class="v210-sep"></span></div>'+passportHTML()+
     '<div class="v210-bar" role="group" aria-label="Worlds"><b>Worlds</b><button type="button" class="v210-chip" data-wworld="all" aria-pressed="'+(FILTER==="all")+'">All 16 games</button>'+
     WORLDS.map(function(w){ return '<button type="button" class="v210-chip w" data-wworld="'+w.id+'" style="--wc:'+w.c+';--wd:'+w.d+'" aria-pressed="'+(FILTER===w.id)+'">'+w.e+' '+w.n+'</button>'; }).join("")+'</div>'+
     '<div class="v210-grid">'+list.map(cardFor).join("")+'</div>'+
@@ -27192,6 +27237,8 @@ function next(id){ var i = WG.indexOf(byId(id)); for(var k=1;k<=WG.length;k++){ 
 function done(id, age){
   var g = byId(id); if(!g) return;
   var v = st(); v.done[g.id] = (v.done[g.id]||0) + 1;
+  if(v.quest!==dayKey()){ var q = quest(); if(q && q.id===g.id){ v.quest = dayKey(); v.bonus = (v.bonus||0) + 3; } }
+  if(!classic(g)){ if(!v.lv) v.lv = {}; v.lv[g.id] = 3; }
   try{ S.stars[g.gid] = 5; }catch(e){}
   persist();
   try{ if(window.ffkLearn && ffkLearn.log) ffkLearn.log({k:"game", g:g.gid, b:bandOfAge(age || ageNow()), l:1, r:0, sk:g.t, ar:g.area, tg:g.tag, st:5, n:5, ok:1}); }catch(e){}
@@ -27302,7 +27349,12 @@ dropOld(); setTimeout(dropOld, 1500);
 
 window.__v210 = {play:play, back:back, done:done, list:showList, worlds:WORLDS, games:WG, friend:openFriend,
   say:function(t){ if(!soundOn()) return true; talk(t); return true; },
-  next:function(id){ var n = next(id); if(n) play(n.id); else back(); }, canPlay:function(id){ var g = byId(id); return !!(g && canPlay(g)); }};
+  next:function(id){ var n = next(id); if(n) play(n.id); else back(); }, canPlay:function(id){ var g = byId(id); return !!(g && canPlay(g)); },
+  paid:function(){ return paid(); },
+  level:function(id, l){ var g = byId(id); if(!g) return; var v = st(); if(!v.lv || typeof v.lv!=="object") v.lv = {}; if((v.lv[g.id]||0) < l){ v.lv[g.id] = l; persist(); } },
+  unlock:function(id){ var g = byId(id) || NOW; var t = document.getElementById("pwTitle"), p = document.getElementById("pwText");
+    if(t) t.textContent = "Open levels 2 and 3"; if(p) p.textContent = "Level 1 of every game is free. Ask a grown-up to pick a plan to open levels 2 and 3"+(g ? " of "+g.n : "")+", all 16 Wonderland 3D games and every game on the site.";
+    try{ showModal("paywall"); }catch(e){} talk("Ask a grown-up to open more levels!"); }};
 })();
 /* v210 end */
 /* v230 start */
