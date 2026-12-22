@@ -27326,6 +27326,8 @@ function soundOn(){ try{ if(typeof muted!=="undefined" && muted) return false; i
 function play(id){
   var g = byId(id); if(!g || !ensureView()) return;
   if(!canPlay(g)){ showList(); lockPop(g); return; }
+  /* x262: games rebuilt in 4D open their own screen */
+  try{ var x4 = window.__x262 && window.__x262.map[g.id]; if(x4){ location.hash = "#"+x4; return; } }catch(e){}
   NOW = g;
   var list = q1(".v210-list", VIEW), box = q1(".v210-play", VIEW);
   list.hidden = true; box.hidden = false;
@@ -29542,6 +29544,307 @@ if(document.readyState==="loading") document.addEventListener("DOMContentLoaded"
 })();
 
 /* x260 end */
+/* x262 start */
+/* x262 (2026-12-22, owner: "Wonderland games look very 2D, need 4D effects"): Wonderland games rebuilt on the 4D kit (window.__x260).
+   Sample batch: Castle Star Run (replaces Castle Star Quest) and Butterfly Forest Glide (replaces Butterfly Letter Safari).
+   Each is its own full screen (#starrun, #butterflyglide) with 30 levels x 3 ages, a chase camera, tilt, buzz, shake and side sound.
+   The Wonderland cards for "stars" and "letters" open these screens. */
+(function(){
+var X = window.__x260; if(!X || !X.game) return;
+var u = X.u, rnd = u.rnd, pk = u.pk;
+function M(T, g, m, x, y, z){ var o = new T.Mesh(g, m); o.position.set(x||0, y||0, z||0); return o; }
+function std(T, c, o){ o = o || {}; var m = new T.MeshStandardMaterial({color:new T.Color(c).convertSRGBToLinear(), roughness:o.r!=null ? o.r : .5, metalness:o.m||0, envMapIntensity:.45});
+  if(o.e){ m.emissive = new T.Color(o.ec || c).convertSRGBToLinear(); m.emissiveIntensity = o.e; } if(o.flat) m.flatShading = true; if(o.op!=null){ m.transparent = true; m.opacity = o.op; } if(o.ds) m.side = T.DoubleSide; return m; }
+/* questions from the kit, with this game's own topic list per age group */
+function qWith(top){ return function(r, last){ var Q = X.q, keep = Q.TOP[r.band]; Q.TOP[r.band] = top[r.band]; try{ return Q.make(r.band, r.lvl, last); } finally { Q.TOP[r.band] = keep; } }; }
+function starShape(T, R1, R2){ var s = new T.Shape(); for(var i=0;i<10;i++){ var a = Math.PI/2 + i*Math.PI/5, rr = i%2 ? R2 : R1; if(i) s.lineTo(Math.cos(a)*rr, Math.sin(a)*rr); else s.moveTo(Math.cos(a)*rr, Math.sin(a)*rr); } s.closePath(); return s; }
+function lights(r, w){ var T = r.T, sc = r.scene;
+  sc.background = new T.Color(w.sky[1]); sc.fog = new T.Fog(w.fog, 45, w.dark ? 140 : 190); sc.add(X.sky(w.sky[0], w.sky[1], w.sky[2]));
+  if(X.r.env) sc.environment = X.r.env;
+  sc.add(new T.HemisphereLight(w.dark ? 0x9FB0FF : 0xFFFFFF, w.dark ? 0x2A2A5E : 0x7FB070, w.dark ? .65 : .6));
+  var sun = new T.DirectionalLight(w.dark ? 0xBFD0FF : 0xFFF2D6, w.dark ? .9 : 1.55); sun.position.set(-7, 14, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024);
+  var sh = sun.shadow.camera; sh.left = -9; sh.right = 9; sh.top = 9; sh.bottom = -9; sc.add(sun); sc.add(sun.target); r.sun = sun;
+  var sunS = X.sprite(w.sunc || "#FFF4C2", w.dark ? 30 : 55, w.dark ? .55 : .85); sunS.position.set(-55, 42, -200); sc.add(sunS); }
+/* the shared "roll past" scenery: objects move toward the camera and wrap around */
+function scroll(r, dt, sp){ (r.decor || []).forEach(function(o){ o.position.z += sp*dt*(o.userData.par || 1); if(o.userData.spin) o.rotation.y += o.userData.spin*dt;
+  if(o.userData.bob) o.position.y = o.userData.y0 + Math.sin(r.t*o.userData.bob + o.userData.ph)*.35; if(o.position.z>24) o.position.z -= r.loopLen || 240; }); }
+function addD(r, o, x, y, z, ud){ o.position.set(x, y, z); o.userData = Object.assign({y0:y, ph:Math.random()*6}, ud || {}); r.scene.add(o); r.decor.push(o); return o; }
+function side(){ return Math.random()<.5 ? -1 : 1; }
+
+/* ================= Castle Star Run ================= */
+var SW = [
+  {n:"Castle Garden", c:"#4DB35A", sky:[0x3D9BEA, 0xBFE8FF, 0xEAF8FF], fog:0xCFEFFF, grass:0x4FB63A, path:0xE9B26E, tow:0xF4EDE2, roof:0x9B6BFF, ring:[0xFFC93C, 0xFF6FA8, 0x4FD1FF, 0x7BE36A]},
+  {n:"Flower Meadow", c:"#FF7FB0", sky:[0x5AB4F2, 0xFFD9F0, 0xFFF4FA], fog:0xFFE4F2, grass:0x6CC944, path:0xF5B98A, tow:0xFFF0F6, roof:0xFF6FA8, ring:[0x6FE3FF, 0xFFD23C, 0x9B6BFF, 0xFF7A7A], flowers:1},
+  {n:"Sunset Bridge", c:"#FF8A4C", sky:[0x5B4BC4, 0xFF9E7A, 0xFFD9A0], fog:0xFFB98F, grass:0x7FBF4A, path:0xC98A55, tow:0xFFE0C2, roof:0xE0503F, ring:[0x7FE7FF, 0xFFE46B, 0xB98CFF, 0x8CFF9E], sunc:"#FFD36E", bridge:1},
+  {n:"Moonlit Castle", c:"#3B4AA8", sky:[0x05071E, 0x1B2560, 0x2E2A6E], fog:0x1B2560, grass:0x2E6E4A, path:0x8A8FB8, tow:0xC9CCF0, roof:0x5B5BD6, ring:[0xFFD23C, 0x4FE3FF, 0xFF6FD8, 0x7BFF8A], dark:1, sunc:"#DDE8FF"},
+  {n:"Crystal Courtyard", c:"#8E5BE8", sky:[0x2A1A6E, 0x8E6BE8, 0xF0C8FF], fog:0x9C7BE0, grass:0x6BB8A8, path:0xE8DDFF, tow:0xF6F0FF, roof:0x4FD1FF, ring:[0xFFE14D, 0x5CF2FF, 0xFF7AD9, 0x9BFF6B], crystals:1}
+];
+var LANE = 3.3;
+function sTree(T, w){ var g = new T.Group(); g.add(M(T, new T.CylinderGeometry(.22, .32, 2.2, 8), std(T, 0x9A6237, {r:.9}), 0, 1.1, 0));
+  var cm = std(T, w.dark ? 0x2F7A50 : pk([0x3CBA4B, 0x4FC75A, 0x2FA84A]), {r:.8});
+  [[0, 2.8, 0, 1.3], [-.7, 2.4, .2, .9], [.7, 2.5, .1, .95], [0, 3.6, 0, .85]].forEach(function(p){ var b = M(T, new T.SphereGeometry(p[3], 16, 12), cm, p[0], p[1], p[2]); b.castShadow = true; g.add(b); });
+  if(w.flowers || Math.random()<.3) for(var i=0;i<5;i++){ var a = Math.random()*6.28; g.add(M(T, new T.SphereGeometry(.12, 8, 6), std(T, pk([0xFF6FA8, 0xFFFFFF, 0xFFD23C]), {r:.5}), Math.cos(a)*1.1, 2.6 + Math.random()*1.1, Math.sin(a)*1.1 + .3)); }
+  return g; }
+function sTower(T, w, h){ var g = new T.Group(), tm = std(T, w.tow, {r:.7}), rm = std(T, w.roof, {r:.45});
+  var b = M(T, new T.CylinderGeometry(1.3, 1.45, h, 20), tm, 0, h/2, 0); b.castShadow = true; g.add(b);
+  for(var i=0;i<8;i++){ var a = i/8*6.28; g.add(M(T, new T.BoxGeometry(.45, .5, .45), tm, Math.cos(a)*1.25, h + .25, Math.sin(a)*1.25)); }
+  g.add(M(T, new T.ConeGeometry(1.6, 2.6, 20), rm, 0, h + 1.6, 0));
+  var flag = M(T, new T.PlaneGeometry(.8, .5), std(T, 0xFF4D6D, {ds:true}), .4, h + 3.2, 0); g.add(flag); g.add(M(T, new T.CylinderGeometry(.03, .03, 1, 6), std(T, 0x777777), 0, h + 3.1, 0));
+  var win = M(T, new T.CircleGeometry(.35, 16), std(T, 0xFFE9A0, {e:w.dark ? 1.4 : .3}), 0, h*.65, 1.46); g.add(win);
+  if(w.dark){ var gl = X.sprite("#FFE9A0", 2.4, .7); gl.position.set(0, h*.65, 1.6); g.add(gl); }
+  return g; }
+function sLantern(T, w){ var g = new T.Group(); g.add(M(T, new T.CylinderGeometry(.07, .09, 2.4, 8), std(T, 0x3E3A5C, {r:.4, m:.6}), 0, 1.2, 0));
+  g.add(M(T, new T.SphereGeometry(.28, 16, 12), std(T, 0xFFE38A, {e:w.dark ? 2 : .6}), 0, 2.55, 0)); var gl = X.sprite("#FFD86B", w.dark ? 3.2 : 1.6, w.dark ? .9 : .5); gl.position.y = 2.55; g.add(gl); return g; }
+function sFlowers(T){ var g = new T.Group(); for(var i=0;i<7;i++){ var c = pk([0xFF5E8A, 0xFFD23C, 0xB98CFF, 0xFFFFFF, 0xFF8A3D]), x = (Math.random()-.5)*2, z = (Math.random()-.5)*2;
+  g.add(M(T, new T.CylinderGeometry(.03, .03, .5, 5), std(T, 0x3E9E4A), x, .25, z)); var h = M(T, new T.SphereGeometry(.17, 10, 8), std(T, c, {r:.5}), x, .55, z); h.scale.y = .6; g.add(h); } return g; }
+function sCrystal(T){ var m = M(T, new T.OctahedronGeometry(1, 0), std(T, pk([0x7FF3FF, 0xFF9BF0, 0xFFF07A, 0xB98CFF]), {r:.1, m:.2, e:.5, op:.88})); m.scale.set(.6, 1.6, .6); return m; }
+function sDecor(r, w){ var T = r.T, sc = r.scene, i; r.decor = []; r.loopLen = 240;
+  var grass = M(T, new T.PlaneGeometry(400, 400), std(T, w.grass, {r:.95})); grass.rotation.x = -Math.PI/2; grass.receiveShadow = true; sc.add(grass);
+  if(w.bridge){ var water = M(T, new T.PlaneGeometry(400, 400), std(T, 0x4FA8E8, {r:.25, m:.2})); water.rotation.x = -Math.PI/2; water.position.y = -.05; sc.add(water); grass.visible = false; }
+  /* the path: stone tiles (or bridge planks) that roll toward you */
+  var tg = new T.CylinderGeometry(1, 1, .16, 10), pm = std(T, w.path, {r:.85}), pm2 = std(T, new T.Color(w.path).offsetHSL(0, 0, -.06).getHex(), {r:.85});
+  var halfW = LANE*1.75;
+  for(i=0;i<60;i++){ var row = -i*4 + 16;
+    if(w.bridge){ var pl = M(T, new T.BoxGeometry(halfW*2.2, .25, 3.4), i%2 ? pm : pm2); pl.receiveShadow = true; addD(r, pl, 0, .1, row); if(i%3===0){ [-1, 1].forEach(function(s){ addD(r, M(T, new T.CylinderGeometry(.18, .18, 1.6, 8), std(T, 0x8A5A32), s*(halfW*1.1), .8, row)); }); } }
+    else for(var k=-2;k<=2;k++){ var t = M(T, tg, (i+k)%2 ? pm : pm2); t.scale.set(1.45, 1, 1.45); t.receiveShadow = true; addD(r, t, k*LANE*.62 + (Math.random()-.5)*.3, .06, row + (k%2)*1.2); } }
+  for(i=0;i<36;i++){ var z = -i*6.6 + 10;
+    addD(r, sTree(T, w), side()*(halfW + 3 + Math.random()*9), 0, z, {});
+    if(i%2===0) addD(r, sLantern(T, w), (i%4 ? -1 : 1)*(halfW + .8), 0, z + 2);
+    if(w.flowers || i%3===0) addD(r, sFlowers(T), side()*(halfW + 1.5 + Math.random()*4), 0, z + 1);
+    if(w.crystals && i%2) addD(r, sCrystal(T), side()*(halfW + 2 + Math.random()*6), 1.4, z, {spin:.6}); }
+  /* big castle far ahead, slowly getting closer and resetting */
+  var castle = new T.Group(); [[-7, 9], [7, 9], [-3.5, 13], [3.5, 13], [0, 17]].forEach(function(p){ var tw = sTower(T, w, p[1]); tw.position.x = p[0]; tw.scale.setScalar(1.4); castle.add(tw); });
+  var wall = M(T, new T.BoxGeometry(20, 7, 2), std(T, w.tow, {r:.7}), 0, 3.5, 0); castle.add(wall); var gate = M(T, new T.CircleGeometry(2.4, 20, 0, Math.PI), std(T, 0x6B4A2E), 0, 0, 1.05); castle.add(gate);
+  castle.position.set(0, 0, -150); sc.add(castle); r.castle = castle;
+  for(i=0;i<8;i++){ var tw2 = sTower(T, w, 6 + Math.random()*6); addD(r, tw2, side()*(26 + Math.random()*20), 0, -i*30, {par:.6}); }
+  /* clouds or stars */
+  if(w.dark){ var N = 900, pos = new Float32Array(N*3); for(i=0;i<N;i++){ var a = Math.random()*6.28, ph = Math.random()*1.3, rr = 300; pos[i*3] = Math.cos(a)*Math.cos(ph)*rr; pos[i*3+1] = Math.sin(ph)*rr; pos[i*3+2] = Math.sin(a)*Math.cos(ph)*rr; }
+    var sg = new T.BufferGeometry(); sg.setAttribute("position", new T.BufferAttribute(pos, 3)); sc.add(new T.Points(sg, new T.PointsMaterial({size:2, map:X.glowTex("#ffffff"), transparent:true, depthWrite:false, blending:T.AdditiveBlending, sizeAttenuation:false, fog:false})));
+    var moon = X.sprite("#EEF4FF", 26, .95); moon.position.set(40, 55, -180); sc.add(moon); }
+  else { var cm = std(T, 0xFFFFFF, {r:1}); for(i=0;i<12;i++){ var cl = new T.Group(); for(var j=0;j<5;j++){ var b = M(T, new T.SphereGeometry(1, 12, 10), cm, j*1.3 - 2.6, Math.random()*.6, Math.random()*.6); b.scale.setScalar(1 + Math.random()); cl.add(b); } cl.scale.setScalar(1.6 + Math.random()); addD(r, cl, (Math.random()-.5)*120, 22 + Math.random()*14, -i*22, {par:.15}); } }
+  /* fireflies / pollen */
+  var FN = 120, fp = new Float32Array(FN*3); for(i=0;i<FN;i++){ fp[i*3] = (Math.random()-.5)*30; fp[i*3+1] = .5 + Math.random()*5; fp[i*3+2] = -Math.random()*80; }
+  var fg = new T.BufferGeometry(); fg.setAttribute("position", new T.BufferAttribute(fp, 3));
+  var ff = new T.Points(fg, new T.PointsMaterial({size:w.dark ? .35 : .18, color:w.dark ? 0xFFE98A : 0xFFFFFF, map:X.glowTex("#ffffff"), transparent:true, opacity:w.dark ? 1 : .7, depthWrite:false, blending:T.AdditiveBlending})); ff.frustumCulled = false; sc.add(ff); r.ff = {g:fg, p:fp, n:FN}; }
+function sStarMesh(r, spec, col){ var T = r.T, g = new T.Group();
+  var st = M(T, r.bigStarGeo, std(T, col, {r:.25, m:.35, e:.35})); st.castShadow = true; g.add(st);
+  var disc = M(T, r.discGeo, new T.MeshBasicMaterial({map:X.labelTex(spec), transparent:true, toneMapped:false}), 0, 0, .36); g.add(disc);
+  var halo = X.sprite("#"+new T.Color(col).getHexString(), 4.6, .5); halo.position.z = -.3; g.add(halo);
+  var sh = M(T, r.shGeo, new T.MeshBasicMaterial({color:0x000000, transparent:true, opacity:.18, depthWrite:false}), 0, -1.75, 0); sh.rotation.x = -Math.PI/2; g.add(sh);
+  g.userData = {spec:spec, st:st, disc:disc, halo:halo}; return g; }
+function sSpawn(r, q){ var T = r.T, n = q.opts.length, row = new T.Group(), xs = [];
+  for(var i=0;i<n;i++){ var x = (i-(n-1)/2)*LANE, g = sStarMesh(r, q.opts[i], r.world.ring[i%4]); g.position.set(x, 1.9, 0); row.add(g); xs.push(x); g.userData.x = x; g.userData.ok = q.opts[i].id===q.ans.id; }
+  row.position.set(0, 0, -r.dist); row.userData = {xs:xs, q:q}; r.scene.add(row); r.row = row;
+  for(var k=0;k<6;k++){ var c = M(T, r.coinGeo, r.coinMat); c.position.set(pk(xs) + (Math.random()-.5), .9, -r.dist*(.2 + k*.11)); r.scene.add(c); r.coins.push(c); } }
+function sClear(r){ if(r.row){ var o = r.row; r.row = null; r.scene.remove(o); X.free(o); } }
+function sRespawn(r, q, d){ setTimeout(function(){ if(r.dead || r.q!==q){ r.passing = false; return; } sClear(r); r.passing = false; sSpawn(r, q); r.row.position.z = -r.dist*.8; }, d*1000); }
+
+X.game({
+  id:"starrun", name:"Castle Star Run", title:"Castle Star Run: a 3D counting and numbers game for kids",
+  skill:"Run with Pip and grab the right star", area:"Math", tag:"math.numbers", bg:"#E6F7E0", c1:"#3FAE4C", c2:"#9B6BFF", mus:"numbers", tilt:true,
+  about:"An advanced 3D running game in Wonderland. Pip runs through castle gardens, flower meadows and a moonlit castle. Run into the star with the right number, color, shape or sum. Tilt to steer on tablets and phones.",
+  intro:"Pip is running to the Wonderland castle! Run through the castle garden, a flower meadow, a sunset bridge, a moonlit castle and a crystal courtyard. Steer into the star with the right answer and grab the gold coins.",
+  hi:"Let's run to the castle with Pip! Pick a level.", help:"Drag, tap a star, use the arrow keys or tilt to steer",
+  feats:["🏰 Run through 3D castle worlds","📱 Tilt to steer","⭐ Grab stars and coins","🔊 Every question read out loud"],
+  topics:["Numbers 1 to 5, counting dots, colors and shapes","Numbers to 20, counting to 10, adding to 10","Adding to 20, take away, skip counting"],
+  worlds:SW, pic:"/wonderland/thumbs/stars.webp",
+  art:'<img class="v210-img" src="/wonderland/thumbs/stars.webp" alt="" loading="lazy" decoding="async">',
+  makeQ:qWith({1:["num5","dots5","col","num5","shp"], 2:["num20","dots10","num20","add10","add10"], 3:["add20","sub","skip","add20","sub"]}),
+  go:function(r){ return pk(["Ready, set, run!","Let's run to the castle!"]); },
+  build:function(r){ var T = r.T, w = r.world; lights(r, w); sDecor(r, w);
+    r.speed = (r.band===1 ? 8 : 10) + r.lvl*.14; r.dist = r.speed*(r.band===1 ? 6.8 : 6);
+    r.bigStarGeo = new T.ExtrudeGeometry(starShape(T, 1.45, .66), {depth:.4, bevelEnabled:true, bevelThickness:.14, bevelSize:.1, bevelSegments:3}); r.bigStarGeo.center();
+    r.discGeo = new T.CircleGeometry(.78, 40); r.shGeo = new T.CircleGeometry(1, 24);
+    r.coinGeo = new T.ExtrudeGeometry(starShape(T, .42, .19), {depth:.1, bevelEnabled:true, bevelThickness:.05, bevelSize:.04, bevelSegments:2}); r.coinGeo.center(); r.coinMat = std(T, 0xFFD23C, {r:.2, m:.7, e:.45});
+    r.coins = []; r.nCoins = 0; r.x = 0; r.vx = 0; r.tx = 0; r.boost = 0; r.shake = 0; r.jump = 0;
+    var me = new T.Group(); r.scene.add(me); r.me = me; r.sun.target = me;
+    var blob = M(T, new T.CircleGeometry(.8, 20), new T.MeshBasicMaterial({color:0x000000, transparent:true, opacity:.22, depthWrite:false}), 0, .08, 0); blob.rotation.x = -Math.PI/2; me.add(blob); r.blob = blob;
+    var body = new T.Group(); me.add(body); r.body = body;
+    /* a stand-in frog until the 3D Pip loads */
+    var fb = new T.Group(); fb.add(M(T, new T.SphereGeometry(.6, 20, 16), std(T, 0x6CC44A), 0, .7, 0)); fb.add(M(T, new T.SphereGeometry(.5, 20, 16), std(T, 0x7AD455), 0, 1.4, 0)); body.add(fb); r.fb = fb;
+    X.pip().then(function(p){ if(r.dead) return; body.remove(fb); p.g.scale.setScalar(1.25); p.g.rotation.y = Math.PI; body.add(p.g); r.pip = p; }).catch(function(){});
+    r.sp = X.sparks(r.scene, 320);
+    var LN = 50, lp = new Float32Array(LN*6), lg = new T.BufferGeometry(); lg.setAttribute("position", new T.BufferAttribute(lp, 3));
+    var lines = new T.LineSegments(lg, new T.LineBasicMaterial({color:0xFFFFFF, transparent:true, opacity:0, depthWrite:false, blending:T.AdditiveBlending})); lines.frustumCulled = false; r.scene.add(lines);
+    r.lines = {g:lg, p:lp, n:LN, m:lines.material}; for(var k=0;k<LN;k++) line(r, k, true);
+    r.cam.fov = 58; r.cam.position.set(0, 4.2, 8.6); r.cam.lookAt(0, 1.4, -8);
+    r.onFit = function(w2, h2){ r.narrow = w2/h2<1; r.cam.fov = w2/h2<.8 ? 76 : w2/h2<1.2 ? 66 : 56; r.cam.updateProjectionMatrix(); }; },
+  onQ:function(r, q){ sClear(r); sSpawn(r, q); r.hintOn = false; X.fx.whoosh(0, false); },
+  hint:function(r){ r.hintOn = true; },
+  tap:function(r, p){ if(!r.row) return; var best = null, bd = 9; r.row.children.forEach(function(g){ var v = new r.T.Vector3(); g.getWorldPosition(v); v.project(r.cam); var d = Math.hypot(v.x - p.x, (v.y - p.y)*.8); if(d<bd){ bd = d; best = g; } });
+    if(best && bd<.35){ r.tx = best.userData.x; X.fx.whoosh(best.userData.x/6, false); } else r.tx = Math.max(-r.maxX, Math.min(r.maxX, r.x + (p.x>0 ? LANE : -LANE))); },
+  drag:function(r, p, ph){ if(ph==="start") r.drag = {x0:p.x, rx:r.x}; else if(ph==="move" && r.drag && p) r.tx = Math.max(-r.maxX, Math.min(r.maxX, r.drag.rx + (p.x - r.drag.x0)*(r.narrow ? 8 : 11))); else if(ph==="end") r.drag = null; },
+  tick:function(r, dt){ var T = r.T, row = r.row, n = row ? row.userData.xs.length : 3, t = r.t;
+    r.maxX = ((n-1)/2)*LANE + .5;
+    var k = X.keys(); if(k.x) r.tx = Math.max(-r.maxX, Math.min(r.maxX, r.tx + k.x*9*dt));
+    if(X.fx.tiltOn && X.fx.on && Math.abs(X.fx.tilt)>.08) r.tx = Math.max(-r.maxX, Math.min(r.maxX, r.tx + X.fx.tilt*10*dt));
+    if(r.band===1 && !r.drag && !k.x && row){ var nr = row.userData.xs.reduce(function(a, b){ return Math.abs(b - r.tx)<Math.abs(a - r.tx) ? b : a; }); r.tx += (nr - r.tx)*Math.min(1, dt*2); }
+    var ax = (r.tx - r.x)*16 - r.vx*7; r.vx += ax*dt; r.x += r.vx*dt;
+    r.boost = Math.max(0, r.boost - dt*.8); var sp = r.won ? r.speed*1.6 : r.speed*(1 + r.boost*.7)*(r.busy ? 1.3 : 1); r.spNow = sp;
+    /* Pip runs: hop with each step, lean into turns, big jump on a right answer */
+    r.jump = Math.max(0, r.jump - dt*1.4); var jy = Math.sin(Math.min(1, 1 - r.jump)*Math.PI)*(r.jump>0 ? 2.2 : 0), hop = Math.abs(Math.sin(t*(sp*.75)))*.32;
+    r.me.position.set(r.x, 0, 0); r.body.position.y = hop + jy; r.body.rotation.z = -r.vx*.06; r.body.rotation.x = -.12 + (r.jump>0 ? -.3 : 0); r.body.rotation.y = r.jump>0 ? (1 - r.jump)*Math.PI*2 : 0;
+    r.blob.scale.setScalar(1 - (hop + jy)*.25);
+    if(r.pip) r.pip.mx.update(dt);
+    scroll(r, dt, sp);
+    if(r.castle){ r.castle.position.z += sp*dt*.08; if(r.castle.position.z>-40) r.castle.position.z = -150; }
+    var ff = r.ff; if(ff){ for(var fi=0;fi<ff.n;fi++){ ff.p[fi*3+2] += sp*dt*.8; ff.p[fi*3+1] += Math.sin(t*2 + fi)*dt*.3; if(ff.p[fi*3+2]>10) ff.p[fi*3+2] -= 90; } ff.g.attributes.position.needsUpdate = true; }
+    if(row && !r.passing){ row.position.z += sp*dt;
+      row.children.forEach(function(g, i){ g.position.y = 1.9 + Math.sin(t*2.2 + i)*.25; g.userData.st.rotation.y = Math.sin(t*1.5 + i)*.35; var hi = g.userData.ok && r.hintOn;
+        g.scale.setScalar(hi ? 1 + Math.sin(t*10)*.12 : 1); g.userData.halo.material.opacity = hi ? .95 : .5; });
+      if(row.position.z>-.4){ r.passing = true; var xs = row.userData.xs, bi = 0; xs.forEach(function(x, i){ if(Math.abs(x - r.x)<Math.abs(xs[bi] - r.x)) bi = i; });
+        var g = row.children[bi], q = row.userData.q;
+        if(Math.abs(xs[bi] - r.x)>1.7){ X.toast("Run into a star!"); u.talk("Run into a star!"); sRespawn(r, q, .6); }
+        else if(X.answer(r, g.userData.spec, xs[bi]/6)){ r.boost = 1; r.jump = 1; if(r.pip) r.pip.play("jump"); setTimeout(function(){ if(r.pip && !r.dead) r.pip.play("idle"); }, 1300);
+          r.sp.burst(xs[bi], 2, -.5, 90, null, 9, 3); r.sp.burst(xs[bi], 2, -.5, 40, ["#FFFFFF"], 14); X.fx.whoosh(xs[bi]/6, true); g.visible = false; r.cam.fov += 7; r.cam.updateProjectionMatrix();
+          setTimeout(function(){ if(r.row===row) sClear(r); r.passing = false; }, 600); }
+        else { g.userData.st.material.color.set(0x8892A0); g.userData.st.material.emissiveIntensity = 0; r.sp.burst(xs[bi], 1.8, -.5, 30, ["#C8D0DA","#FFFFFF"], 5); r.vx = -Math.sign(r.x - xs[bi] || 1)*7; sRespawn(r, q, 1.3); } } }
+    else if(row && r.passing) row.position.z += sp*dt*.6;
+    for(var i=r.coins.length-1;i>=0;i--){ var c = r.coins[i]; c.position.z += sp*dt; c.rotation.y += dt*4; c.position.y = .9 + Math.sin(t*4 + i)*.12;
+      if(c.position.z>-.6 && c.position.z<.8 && Math.abs(c.position.x - r.x)<1.1){ r.nCoins++; r.sp.burst(c.position.x, 1, 0, 14, ["#FFE14D","#FFFFFF"], 5); u.snd("tap", r.nCoins%5); X.fx.ding(c.position.x/6, 900 + (r.nCoins%5)*80); r.scene.remove(c); r.coins.splice(i, 1); continue; }
+      if(c.position.z>12){ r.scene.remove(c); r.coins.splice(i, 1); } }
+    var ln = r.lines; ln.m.opacity = Math.min(.7, r.boost*.8 + (r.won ? .7 : 0)); for(var li=0;li<ln.n;li++){ ln.p[li*6+2] += sp*dt*2; ln.p[li*6+5] += sp*dt*2; if(ln.p[li*6+2]>10) line(r, li); } ln.g.attributes.position.needsUpdate = true;
+    r.sp.tick(dt, sp*.4);
+    r.shake = Math.max(0, (r.shake||0) - dt*1.5); var shk = X.fx.on && !u.reduced() ? r.shake : 0, cam = r.cam;
+    cam.position.x += (r.x*.6 - cam.position.x)*Math.min(1, dt*4); cam.position.y = 4.2 + jy*.25 + (Math.random()-.5)*shk*.6; cam.position.x += (Math.random()-.5)*shk*.6; cam.position.z = 8.6;
+    var fov0 = r.narrow ? 76 : 58, want = fov0 + r.boost*8; if(Math.abs(cam.fov - want)>.05){ cam.fov += (want - cam.fov)*Math.min(1, dt*3); cam.updateProjectionMatrix(); }
+    cam.lookAt(r.x*.75, 1.5, -9); cam.rotation.z = -r.vx*.012 + (X.fx.tiltOn ? -X.fx.tilt*.05 : 0); },
+  win:function(r){ sClear(r); r.jump = 1; if(r.pip) r.pip.play("wave");
+    var n = 0, fw = setInterval(function(){ if(r.dead || n++>8){ clearInterval(fw); return; } r.sp.burst(r.x + (Math.random()-.5)*12, 5 + Math.random()*5, -14 - Math.random()*10, 70, null, 9, 2); X.fx.whoosh((Math.random()-.5)*1.6, true); }, 330); },
+  end:function(r){}
+});
+function line(r, k, init){ var ln = r.lines, x = (Math.random()-.5)*16, y = .3 + Math.random()*6, z = init ? -Math.random()*80 : -80 - Math.random()*20;
+  ln.p[k*6] = x; ln.p[k*6+1] = y; ln.p[k*6+2] = z; ln.p[k*6+3] = x; ln.p[k*6+4] = y; ln.p[k*6+5] = z - 3 - Math.random()*4; }
+
+/* ================= Butterfly Forest Glide ================= */
+var BW = [
+  {n:"Morning Forest", c:"#3DBE3F", sky:[0x5AB4F2, 0xCFF3D8, 0xF4FFF2], fog:0xCDEFD6, ground:0x5FBF4A, leaf:[0x3CBA4B, 0x56C95A, 0x2E9E48], shafts:1},
+  {n:"Mushroom Glade", c:"#FF6F61", sky:[0x6F8BF2, 0xFFD8C8, 0xFFF3EA], fog:0xFFE0D2, ground:0x7CC253, leaf:[0x4FB85A, 0x6FCB5E, 0x3E9E4A], mush:1},
+  {n:"Rainbow Falls", c:"#4FB8FF", sky:[0x3D9BEA, 0xBFE8FF, 0xF2FBFF], fog:0xD2EEFF, ground:0x63C25A, leaf:[0x3CBA4B, 0x2FA84A, 0x5FCF66], falls:1},
+  {n:"Firefly Night", c:"#3B4AA8", sky:[0x070A26, 0x18245E, 0x24306E], fog:0x18245E, ground:0x1F4E3A, leaf:[0x1F6B45, 0x27804F, 0x175C3C], dark:1, sunc:"#DDE8FF"},
+  {n:"Crystal Grove", c:"#9B6BFF", sky:[0x2A1A6E, 0xA88BF0, 0xFFE0FF], fog:0xB59CF0, ground:0x6BB8A8, leaf:[0x8E6BE8, 0x5BC0F8, 0xFF8FC1], crystals:1}
+];
+var WCOL = [["#FF6FA8","#FFD1E6"],["#9B6BFF","#E3D4FF"],["#FFB23C","#FFF0C2"],["#4FB8FF","#D6F0FF"],["#45D1AA","#D2FFF0"],["#FF7A4D","#FFE0D2"]];
+var WTEX = {};
+function wingTex(T, i){ if(WTEX[i]) return WTEX[i]; var c = document.createElement("canvas"); c.width = c.height = 128; var x = c.getContext("2d"), col = WCOL[i%WCOL.length];
+  var g = x.createRadialGradient(20, 64, 4, 40, 64, 110); g.addColorStop(0, col[1]); g.addColorStop(.55, col[0]); g.addColorStop(1, "#3B2C7A"); x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  x.fillStyle = "rgba(255,255,255,.85)"; [[70, 40, 10], [88, 70, 8], [60, 90, 7]].forEach(function(p){ x.beginPath(); x.arc(p[0], p[1], p[2], 0, 6.28); x.fill(); });
+  var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; WTEX[i] = t; return t; }
+function wingGeo(T, up){ var s = new T.Shape(); if(up){ s.moveTo(0, 0); s.bezierCurveTo(.4, 1.3, 1.9, 1.7, 2.1, .7); s.bezierCurveTo(2.2, .1, 1, -.1, 0, 0); } else { s.moveTo(0, 0); s.bezierCurveTo(1.4, -.1, 1.8, -1.3, 1.0, -1.5); s.bezierCurveTo(.4, -1.5, .1, -.6, 0, 0); }
+  var g = new T.ShapeGeometry(s, 16); g.computeBoundingBox(); var bb = g.boundingBox, uv = g.attributes.uv, p = g.attributes.position; for(var i=0;i<p.count;i++) uv.setXY(i, (p.getX(i) - bb.min.x)/(bb.max.x - bb.min.x), (p.getY(i) - bb.min.y)/(bb.max.y - bb.min.y)); return g; }
+function butterfly(r, ci, s){ var T = r.T, g = new T.Group(), m = new T.MeshStandardMaterial({map:wingTex(T, ci), side:T.DoubleSide, roughness:.45, transparent:true, emissive:new T.Color(WCOL[ci%WCOL.length][0]).convertSRGBToLinear(), emissiveIntensity:r.world.dark ? .55 : .12});
+  var body = M(T, r.bodyGeo, std(T, 0x4B3A8C, {r:.4})); body.scale.set(.22, .22, 1); g.add(body); var head = M(T, r.headGeo, std(T, 0x4B3A8C, {r:.4}), 0, 0, -.95); g.add(head);
+  [-1, 1].forEach(function(sd){ var piv = new T.Group(); piv.scale.x = sd; var w1 = M(T, r.wUp, m); w1.rotation.x = -Math.PI/2; var w2 = M(T, r.wDn, m); w2.rotation.x = -Math.PI/2; piv.add(w1); piv.add(w2); g.add(piv); (g.userData.w = g.userData.w || []).push(piv); });
+  [-1, 1].forEach(function(sd){ var a = M(T, new T.CylinderGeometry(.02, .02, .7, 4), std(T, 0x4B3A8C), sd*.15, .25, -1.25); a.rotation.x = -.9; a.rotation.z = sd*.3; g.add(a); });
+  g.scale.setScalar(s || 1); return g; }
+function bTree(r, w){ var T = r.T, g = new T.Group(), h = 6 + Math.random()*6; g.add(M(T, new T.CylinderGeometry(.45, .7, h, 9), std(T, w.dark ? 0x4A3A30 : 0x8A5A32, {r:.9}), 0, h/2, 0));
+  var cm = std(T, pk(w.leaf), {r:.8, e:w.crystals ? .25 : 0}); for(var i=0;i<4;i++){ var b = M(T, new T.SphereGeometry(2 + Math.random()*1.2, 14, 10), cm, (Math.random()-.5)*2.4, h + (Math.random()-.2)*1.6, (Math.random()-.5)*2.4); b.castShadow = true; g.add(b); } return g; }
+function bMush(r){ var T = r.T, g = new T.Group(), h = 1 + Math.random()*2.6; g.add(M(T, new T.CylinderGeometry(.3*h*.5 + .2, .4*h*.5 + .25, h, 12), std(T, 0xFFF4E2, {r:.7}), 0, h/2, 0));
+  var cap = M(T, new T.SphereGeometry(h*.7 + .4, 20, 12, 0, 6.28, 0, Math.PI/2), std(T, pk([0xFF5A4D, 0xFF8FC1, 0xB98CFF, 0xFFB23C]), {r:.4}), 0, h, 0); g.add(cap);
+  for(var i=0;i<6;i++){ var a = Math.random()*6.28, rr = (h*.7 + .4)*.7; g.add(M(T, new T.SphereGeometry(.13*h*.6 + .05, 8, 6), std(T, 0xFFFFFF), Math.cos(a)*rr, h + .25*(h*.7 + .4), Math.sin(a)*rr)); } return g; }
+function bDecor(r, w){ var T = r.T, sc = r.scene, i; r.decor = []; r.loopLen = 200;
+  var gr = M(T, new T.PlaneGeometry(400, 400), std(T, w.ground, {r:.95})); gr.rotation.x = -Math.PI/2; gr.receiveShadow = true; sc.add(gr);
+  for(i=0;i<40;i++){ var z = -i*5 + 10; addD(r, bTree(r, w), side()*(9 + Math.random()*14), 0, z);
+    if(w.mush || i%3===0) addD(r, bMush(r), side()*(5 + Math.random()*8), 0, z + 2);
+    if(i%2===0) addD(r, sFlowers(T), side()*(3 + Math.random()*6), 0, z + 1);
+    if(w.crystals && i%2) addD(r, sCrystal(T), side()*(5 + Math.random()*8), 1.2, z, {spin:.7}); }
+  if(w.falls){ for(i=0;i<3;i++){ var f = new T.Group(); f.add(M(T, new T.BoxGeometry(6, 14, 1), std(T, 0x8A8F9E, {r:.9, flat:true}), 0, 7, -.8));
+      var wa = M(T, new T.PlaneGeometry(3.6, 13), std(T, 0xBFEAFF, {r:.1, e:.35, op:.8})); wa.position.set(0, 6.8, 0); f.add(wa); f.userData.water = wa;
+      var RB = [0xFF4D6D, 0xFF9F1C, 0xFFE14D, 0x5CE07A, 0x4DA8FF, 0x9B6BFF]; RB.forEach(function(c, j){ f.add(M(T, new T.TorusGeometry(5 - j*.3, .14, 8, 40, Math.PI), std(T, c, {e:.5, op:.75}), 0, 2, 1)); });
+      addD(r, f, side()*(14 + Math.random()*6), 0, -i*65 - 20); } }
+  if(w.shafts || w.dark){ for(i=0;i<10;i++){ var s = X.sprite(w.dark ? "#9FB8FF" : "#FFF6C8", 14, w.dark ? .18 : .22); s.scale.set(5, 24, 1); addD(r, s, (Math.random()-.5)*40, 8, -i*20, {}); } }
+  if(w.dark){ var moon = X.sprite("#EEF4FF", 26, .95); moon.position.set(40, 50, -180); sc.add(moon); }
+  var FN = w.dark ? 220 : 120, fp = new Float32Array(FN*3); for(i=0;i<FN;i++){ fp[i*3] = (Math.random()-.5)*34; fp[i*3+1] = .4 + Math.random()*8; fp[i*3+2] = -Math.random()*80; }
+  var fg = new T.BufferGeometry(); fg.setAttribute("position", new T.BufferAttribute(fp, 3));
+  var ff = new T.Points(fg, new T.PointsMaterial({size:w.dark ? .4 : .2, color:w.dark ? 0xFFF08A : 0xFFFFFF, map:X.glowTex("#ffffff"), transparent:true, opacity:.85, depthWrite:false, blending:T.AdditiveBlending})); ff.frustumCulled = false; sc.add(ff); r.ff = {g:fg, p:fp, n:FN}; }
+/* hover spots in front of Pip, spread so every butterfly is easy to tap */
+function slots(n, narrow){ var o = [], W = narrow ? 2.6 : 4.4; for(var i=0;i<n;i++){ var x = n===1 ? 0 : -W + i*(2*W/(n-1)); o.push({x:x, y:2.8 + (i%2 ? 1.5 : -.1) + (narrow ? (i%2 ? .6 : 0) : 0), z:-7.5 - (i%2)*1.2}); } return o; }
+function bSpawn(r, q){ var T = r.T, n = q.opts.length, S = slots(n, r.narrow); r.flies = [];
+  shuffleIdx(n).forEach(function(ci, i){ var b = new T.Group(), inner = butterfly(r, ci, .85), sp = q.opts[i], s = S[i]; inner.rotation.x = 1.15; inner.position.y = -.3; b.add(inner); b.userData.w = inner.userData.w; b.userData.inner = inner;
+    var lab = new T.Sprite(new T.SpriteMaterial({map:X.labelTex(sp), transparent:true, depthWrite:false, toneMapped:false})); lab.scale.set(1.9, 1.9, 1); lab.position.set(0, 1.05, -.3); b.add(lab);
+    var halo = X.sprite(WCOL[ci%WCOL.length][0], 4.2, .35); halo.position.set(0, .4, -.3); b.add(halo);
+    b.position.set(s.x + (Math.random()-.5)*16, s.y + 3 + Math.random()*3, -45 - Math.random()*10);
+    b.userData = Object.assign(b.userData, {spec:sp, ok:sp.id===q.ans.id, home:s, lab:lab, halo:halo, ph:Math.random()*6, flap:7 + Math.random()*3, state:"in"});
+    r.scene.add(b); r.flies.push(b); }); }
+function shuffleIdx(n){ var a = [0,1,2,3,4,5]; for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a.slice(0, n); }
+function bAway(r){ (r.flies || []).forEach(function(b){ if(b.userData.state!=="caught") b.userData.state = "away"; }); r.old = (r.old || []).concat(r.flies || []); r.flies = []; }
+
+X.game({
+  id:"butterflyglide", name:"Butterfly Forest Glide", title:"Butterfly Forest Glide: a 3D letters and reading game for kids",
+  skill:"Glide through a 3D forest and catch the right letter butterfly", area:"Reading", tag:"read.letters", bg:"#E8F8E6", c1:"#3DBE3F", c2:"#FF6FA8", mus:"letters", tilt:true,
+  about:"An advanced 3D reading game in Wonderland. Pip rides a giant butterfly through a magic forest. Letter butterflies flutter up close: tap the one with the right letter or word. Tilt to look around on tablets and phones.",
+  intro:"Pip rides a giant butterfly through Wonderland's Reading Forest! Glide past mushrooms, waterfalls and fireflies. Tap the butterfly with the right letter, little letter or word.",
+  hi:"Let's glide through the forest with Pip! Pick a level.", help:"Tap the butterfly with the right answer. Drag or tilt to glide around",
+  feats:["🦋 Glide through a 3D forest","👆 Tap to catch butterflies","📱 Tilt to look around","🔊 Every question read out loud"],
+  topics:["Big letters, colors and shapes","Big and little letters, sight words, missing letters","Little letters, sight words, missing letters in words"],
+  worlds:BW, pic:"/wonderland/thumbs/letters.webp",
+  art:'<img class="v210-img" src="/wonderland/thumbs/letters.webp" alt="" loading="lazy" decoding="async">',
+  makeQ:qWith({1:["let","col","let","shp","let"], 2:["let","low","low","sight","miss"], 3:["low","sight","miss","sight","miss"]}),
+  gap:1500, firstDelay:2600,
+  go:function(r){ return pk(["Up, up and away!","Let's glide through the forest!"]); },
+  build:function(r){ var T = r.T, w = r.world; lights(r, w); bDecor(r, w);
+    r.bodyGeo = new T.SphereGeometry(1, 12, 10); r.headGeo = new T.SphereGeometry(.28, 12, 10); r.wUp = wingGeo(T, true); r.wDn = wingGeo(T, false);
+    r.speed = 4.2 + r.lvl*.05; r.x = 0; r.y = 2.4; r.tx = 0; r.ty = 2.4; r.shake = 0; r.flies = []; r.old = [];
+    /* Pip on a giant butterfly */
+    var me = new T.Group(); r.scene.add(me); r.me = me; r.sun.target = me;
+    var big = butterfly(r, 0, 1.25); big.rotation.x = .3; me.add(big); r.big = big;
+    var seat = new T.Group(); seat.position.set(0, .25, 0); me.add(seat);
+    var fb = M(T, new T.SphereGeometry(.45, 16, 12), std(T, 0x6CC44A), 0, .5, 0); seat.add(fb);
+    X.pip().then(function(p){ if(r.dead) return; seat.remove(fb); p.g.scale.setScalar(.95); p.g.rotation.y = Math.PI; seat.add(p.g); r.pip = p; }).catch(function(){});
+    r.sp = X.sparks(r.scene, 320);
+    r.cam.fov = 60; r.cam.position.set(0, 4, 7); r.cam.lookAt(0, 2.6, -8);
+    r.onFit = function(w2, h2){ r.narrow = w2/h2<1; r.cam.fov = w2/h2<.8 ? 80 : w2/h2<1.2 ? 68 : 58; r.cam.updateProjectionMatrix(); }; },
+  onQ:function(r, q){ bAway(r); bSpawn(r, q); r.hintOn = false; X.fx.whoosh(0, false); },
+  hint:function(r){ r.hintOn = true; },
+  tap:function(r, p){ if(!r.flies.length || r.busy) return; var T = r.T, ray = new T.Raycaster(), best = null, bd = 9;
+    ray.setFromCamera(new T.Vector2(p.x, p.y), r.cam);
+    r.flies.forEach(function(b){ if(b.userData.state==="caught") return; var hit = ray.intersectObject(b, true).length>0; var v = new T.Vector3(); b.getWorldPosition(v); v.y += .6; v.project(r.cam); var d = Math.hypot(v.x - p.x, (v.y - p.y)*.8) - (hit ? 1 : 0); if(d<bd){ bd = d; best = b; } });
+    if(!best || bd>.3) return;
+    var v2 = new T.Vector3(); best.getWorldPosition(v2); var pan = Math.max(-1, Math.min(1, v2.x/6));
+    if(X.answer(r, best.userData.spec, pan)){ best.userData.state = "caught"; r.tx = Math.max(-4, Math.min(4, v2.x*.6)); r.ty = Math.max(1.6, Math.min(4.2, v2.y*.8)); r.swoop = 1;
+      r.sp.burst(v2.x, v2.y + .6, v2.z, 90, null, 8, 2); r.sp.burst(v2.x, v2.y + .6, v2.z, 40, ["#FFFFFF"], 13); X.fx.whoosh(pan, true); if(r.pip) r.pip.play("jump"); setTimeout(function(){ if(r.pip && !r.dead) r.pip.play("idle"); }, 1300); }
+    else { best.userData.state = "shy"; best.userData.shyT = 0; r.sp.burst(v2.x, v2.y + .6, v2.z, 18, ["#C8D0DA","#FFFFFF"], 4); } },
+  drag:function(r, p, ph){ if(ph==="start") r.drag = {x0:p.x, y0:p.y, rx:r.tx, ry:r.ty}; else if(ph==="move" && r.drag && p){ r.tx = Math.max(-4, Math.min(4, r.drag.rx + (p.x - r.drag.x0)*8)); r.ty = Math.max(1.4, Math.min(4.4, r.drag.ry + (p.y - r.drag.y0)*5)); } else if(ph==="end") r.drag = null; },
+  tick:function(r, dt){ var T = r.T, t = r.t, sp = r.won ? r.speed*2.2 : r.speed*(r.busy ? 1.6 : 1);
+    var k = X.keys(); if(k.x) r.tx = Math.max(-4, Math.min(4, r.tx + k.x*6*dt)); if(k.y) r.ty = Math.max(1.4, Math.min(4.4, r.ty + k.y*4*dt));
+    if(X.fx.tiltOn && X.fx.on && Math.abs(X.fx.tilt)>.08) r.tx = Math.max(-4, Math.min(4, r.tx + X.fx.tilt*7*dt));
+    if(!r.drag && !k.x && !k.y && !(r.swoop>0)){ r.tx *= (1 - dt*.4); r.ty += (2.4 - r.ty)*dt*.4; }
+    r.swoop = Math.max(0, (r.swoop||0) - dt*.9);
+    var px = r.x; r.x += (r.tx - r.x)*Math.min(1, dt*3); r.y += (r.ty - r.y)*Math.min(1, dt*3); var vx = (r.x - px)/Math.max(dt, .001);
+    r.me.position.set(r.x, r.y + Math.sin(t*2.2)*.25, 0); r.me.rotation.z = -vx*.08; r.me.rotation.x = Math.sin(t*1.4)*.05;
+    var fl = .45 + Math.sin(t*9)*.55; r.big.userData.w[0].rotation.z = fl; r.big.userData.w[1].rotation.z = fl;
+    if(r.pip) r.pip.mx.update(dt);
+    scroll(r, dt, sp);
+    var ff = r.ff; if(ff){ for(var fi=0;fi<ff.n;fi++){ ff.p[fi*3+2] += sp*dt*.9; ff.p[fi*3] += Math.sin(t + fi)*dt*.4; ff.p[fi*3+1] += Math.cos(t*1.3 + fi)*dt*.3; if(ff.p[fi*3+2]>10) ff.p[fi*3+2] -= 90; } ff.g.attributes.position.needsUpdate = true; }
+    /* letter butterflies: fly in, hover, flutter away when shy or done */
+    var all = r.flies.concat(r.old);
+    for(var i=all.length-1;i>=0;i--){ var b = all[i], d = b.userData, h = d.home, f = .25 + Math.sin(t*d.flap + d.ph)*.7; d.w[0].rotation.z = f; d.w[1].rotation.z = f;
+      if(d.state==="in" || d.state==="hover"){ var hx = h.x + Math.sin(t*.9 + d.ph)*.45, hy = h.y + Math.sin(t*1.7 + d.ph)*.3, hz = h.z + Math.sin(t*.6 + d.ph)*.4;
+        var kk = d.state==="in" ? dt*2.8 : dt*3; b.position.x += (hx - b.position.x)*kk; b.position.y += (hy - b.position.y)*kk; b.position.z += (hz - b.position.z)*kk;
+        if(d.state==="in" && b.position.distanceTo(new T.Vector3(hx, hy, hz))<1.2) d.state = "hover";
+        b.rotation.y = Math.sin(t*1.1 + d.ph)*.35; b.rotation.z = Math.sin(t*2 + d.ph)*.12;
+        var hi = d.ok && r.hintOn; d.halo.material.opacity = hi ? .9 : .35; d.lab.scale.setScalar(hi ? 1.9*(1 + Math.sin(t*9)*.1) : 1.9); }
+      else if(d.state==="shy"){ d.shyT += dt; b.position.x += Math.sin(d.shyT*30)*.04; b.position.y += dt*.8; d.lab.material.opacity = .45; if(d.shyT>.8){ d.state = "hover"; d.lab.material.opacity = .75; } }
+      else if(d.state==="caught"){ b.position.x += (r.x - b.position.x)*dt*4; b.position.y += (r.y + 1.2 - b.position.y)*dt*4; b.position.z += (0 - b.position.z)*dt*4; b.scale.multiplyScalar(1 - dt*1.2); if(b.scale.x<.08){ r.scene.remove(b); X.free(b); spl(r, b); } }
+      else if(d.state==="away"){ b.position.y += dt*5; b.position.z -= dt*10; b.position.x += (b.position.x>0 ? 1 : -1)*dt*5; if(b.position.y>16){ r.scene.remove(b); X.free(b); spl(r, b); } } }
+    r.sp.tick(dt, sp*.4);
+    r.shake = Math.max(0, (r.shake||0) - dt*1.5); var shk = X.fx.on && !u.reduced() ? r.shake : 0, cam = r.cam;
+    cam.position.x += (r.x*.5 - cam.position.x)*Math.min(1, dt*3) + (Math.random()-.5)*shk*.5; cam.position.y += (r.y*.5 + 2.9 - cam.position.y)*Math.min(1, dt*3) + (Math.random()-.5)*shk*.5; cam.position.z = 7;
+    cam.lookAt(r.x*.4, 2.7, -9); cam.rotation.z = Math.sin(t*.5)*.03 - vx*.01 + (X.fx.tiltOn ? -X.fx.tilt*.05 : 0); },
+  win:function(r){ bAway(r); r.ty = 3.6; if(r.pip) r.pip.play("wave");
+    var n = 0, fw = setInterval(function(){ if(r.dead || n++>8){ clearInterval(fw); return; } r.sp.burst((Math.random()-.5)*12, 4 + Math.random()*5, -12 - Math.random()*8, 70, null, 9, 2); X.fx.whoosh((Math.random()-.5)*1.6, true); }, 330); },
+  end:function(r){}
+});
+function spl(r, b){ var i = r.flies.indexOf(b); if(i>=0) r.flies.splice(i, 1); i = r.old.indexOf(b); if(i>=0) r.old.splice(i, 1); }
+
+/* Mark's recorded lines (pack y_v260) on these screens too */
+try{ if(typeof vPacks==="function"){ var VP262 = vPacks; vPacks = function(g){ var o = VP262.apply(this, arguments); try{ if(o[0]==="y_shared" && (curView==="starrun" || curView==="butterflyglide") && VP.man && VP.man.packs && VP.man.packs.y_v260 && o.indexOf("y_v260")<0) o.push("y_v260"); }catch(e){} return o; }; } }catch(e){}
+/* Wonderland: the "stars" and "letters" cards open the new 4D games */
+window.__x262 = {map:{stars:"starrun", letters:"butterflyglide"}};
+/* the Wonderland cards stand for these games in the game lists, so they are not listed twice */
+try{ for(var gi=GAMES.length-1; gi>=0; gi--) if(GAMES[gi].id==="starrun" || GAMES[gi].id==="butterflyglide") GAMES.splice(gi, 1); }catch(e){}
+})();
+/* x262 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
