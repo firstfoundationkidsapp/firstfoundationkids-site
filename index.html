@@ -8183,8 +8183,9 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
 @media (max-width:760px){.p230games{grid-template-columns:repeat(2,1fr)}.p230home{padding:16px 12px}.p230w{width:112px}.p230w img{width:94px;height:94px}}
 /* v230 css end */
 
-/* v260 css start */
-/* v260 Pip's Business Town */
+
+/* v265 css start */
+/* v265 Pip's Business Town */
 .bz{--bz-ink:#173B40;--bz-gold:#F2B92B;--bz-sun:#FFF4C9;color:var(--bz-ink)}
 .bz-map{max-width:1100px;margin:0 auto;padding:18px 16px 40px}
 .bz-head{text-align:center;padding:26px 18px 18px;border-radius:30px;background:radial-gradient(circle at 18% 20%,#FFF7D6 0,transparent 40%),linear-gradient(135deg,#FFE58A,#FFC6DD 55%,#BDE3FF);box-shadow:0 8px 0 rgba(229,167,15,.25),0 18px 40px rgba(23,59,64,.12)}
@@ -8355,7 +8356,7 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
   .bz-m.coin{width:44px;height:44px}.bz-m.coin.v25{width:50px;height:50px}.bz-m.bill{min-width:66px;height:38px}
 }
 @media (prefers-reduced-motion:reduce){.bz-ico,.bz-card.in,.bz-toast.pop,.bz-shake,.bz-bin.hit{animation:none}}
-/* v260 css end */
+/* v265 css end */
 </style>
 </head>
 <body>
@@ -27796,8 +27797,8 @@ window.__v230 = {C:C, KIND:KIND, getM:getM, games:NEWG, WALL:WALL};
 })();
 /* v230 end */
 if(typeof vPacks==="function"){ var VP232 = vPacks; vPacks = function(g){ var o = VP232(g); try{ if(o[0]==="y_shared" && VP.man && VP.man.packs && VP.man.packs.y_v232 && o.indexOf("y_v232")<0) o.push("y_v232"); }catch(e){} return o; }; }
-/* v260 start */
-/* v260: Pip's Business Town — business basics for Grades 3, 4 and 5 (owner 2026-12-22: "kids learn about business basics for 3-5 grade, games with fun learning").
+/* v265 start */
+/* v265 (Business Town; first shipped as v260): Pip's Business Town — business basics for Grades 3, 4 and 5 (owner 2026-12-22: "kids learn about business basics for 3-5 grade, games with fun learning").
    A full 3D game on its own screen (#business). Pip runs a Lemonade Stand (levels 1-10), a Bakery (11-20) and a Toy Workshop (21-30).
    Real 3D town (T3.load(), Meshy Pip behind the counter, Meshy girl/boy customers walk up to buy). Every level = 5 rounds of mini-games:
    sorting (need/want, good/service, producer/consumer, money in/out, resources, fixed/variable costs), cash register change,
@@ -27805,7 +27806,7 @@ if(typeof vPacks==="function"){ var VP232 = vPacks; vPacks = function(g){ var o 
    stock, discounts, interest, loans, business ideas. Levels 10, 20, 30 are a Big Business Day simulation.
    Grade 5 exists only inside this game (the site's grade bands stop at Grade 4). Level 1 of each grade is free.
    Coins from stars buy 3D shop upgrades (S.biz). Mistakes teach: the first miss shows how to work it out, the second shows the answer.
-   Test hooks: window.__v260 (start, solve, state, plan). Spoken lines go through talk() and are logged in window.__bizSaid. */
+   Test hooks: window.__v265 (start, solve, state, plan). Spoken lines go through talk() and are logged in window.__bizSaid. */
 (function(){
 if(typeof GAMES==="undefined" || typeof T3==="undefined") return;
 var ID = "business";
@@ -28537,11 +28538,11 @@ try{ if(TIME_VIEWS.indexOf("business")<0) TIME_VIEWS.push("business"); }catch(e)
 try{ NAV_OF.business = "lessons"; }catch(e){}
 try{ VIEW_TITLES.business = "Pip's Business Town: a 3D business and money game for Grades 3 to 5"; }catch(e){}
 ensureView();
-var route260 = route;
+var route265 = route;
 route = function(){
   var h = (location.hash||"").replace("#", ""), m = /^(?:world|play)-business(?:-(\d+))?/.exec(h);
   if(m){ var b = parseInt(m[1], 10); if(b>=1 && b<=7){ sv().grade = b>=7 ? 5 : b===6 ? 4 : 3; } location.replace("#business"); return; }
-  var rr = route260.apply(this, arguments);
+  var rr = route265.apply(this, arguments);
   if(curView==="business"){ try{ if(TIME_VIEWS.indexOf("business")>=0 && overLimit()) return rr; }catch(e){} showMap(); }
   else if(RUN || RAF) stopRun();
   return rr;
@@ -28559,12 +28560,12 @@ GAMES.push({id:ID, name:"Pip's Business Town", skill:"Business basics: money, pr
 if(typeof AGE_TXT!=="undefined") AGE_TXT[ID] = ["Grade 3: needs and wants, goods and services, making change, profit", "Grade 4: unit prices, supply and demand, budgets, saving", "Grade 5: percent discounts, interest, loans, fixed and variable costs"];
 if(typeof MUSIC_OF!=="undefined") MUSIC_OF[ID] = "nature";
 try{ if(typeof G23_IDS!=="undefined" && G23_IDS.indexOf(ID)<0) G23_IDS.push(ID); }catch(e){}
-try{ var bn260 = bandN; bandN = function(g){ return g && g.id===ID ? 6 : bn260(g); }; }catch(e){}
+try{ var bn265 = bandN; bandN = function(g){ return g && g.id===ID ? 6 : bn265(g); }; }catch(e){}
 
-window.__v260 = {segs:function(t){ try{ return vSegs(t).map(function(s){ return [s, vKey(s)]; }); }catch(e){ return []; } }, vplan:function(t){ try{ return !!vPlan(vSegs(t)); }catch(e){ return null; } }, sayable:sayable, SORTS:SORTS, ADS:ADS, IDEAS:IDEAS, start:startLevel, map:showMap, plan:PLAN, round:makeRound, state:function(){ return RUN; }, grade:function(g){ sv().grade = g; GR = g; },
+window.__v265 = {segs:function(t){ try{ return vSegs(t).map(function(s){ return [s, vKey(s)]; }); }catch(e){ return []; } }, vplan:function(t){ try{ return !!vPlan(vSegs(t)); }catch(e){ return null; } }, sayable:sayable, SORTS:SORTS, ADS:ADS, IDEAS:IDEAS, start:startLevel, map:showMap, plan:PLAN, round:makeRound, state:function(){ return RUN; }, grade:function(g){ sv().grade = g; GR = g; },
   solve:function(){ if(RUN && RUN.r && RUN.r.solve && !RUN.lock) RUN.r.solve(); }, next:function(){ var b = RUN && q$(".bz-next", panel()); if(b) b.click(); }};
 })();
-/* v260 end */
+/* v265 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
