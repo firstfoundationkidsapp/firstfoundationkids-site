@@ -8360,6 +8360,7 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
 
 
 
+
 /* x260 css start */
 /* v260 advanced 3D games */
 .x260{padding:0 0 34px}
@@ -8507,6 +8508,19 @@ html.x261 .x260home{padding:22px;border-radius:32px;background:linear-gradient(1
 @keyframes x261f{50%{margin-top:-24px}}
 @media (max-width:760px){html.x261 .worldhead{padding:16px;border-radius:24px}html.x261 .worldhead .art{transform:none}html.x261 .band-lv{padding:14px 12px 16px;border-radius:22px}html.x261 .band-lv h2{font-size:22px;line-height:1.2}html.x261 .aiic .ic{border-radius:22px!important}.x261-bg i{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.x261-bg{display:none}html.x261 .lv.x261n{animation:none}html.x261 .aiic .ic{transform:none!important}}
+.x262-fx{position:fixed;inset:0;pointer-events:none;z-index:9998;perspective:700px;perspective-origin:50% 45%;overflow:hidden}
+.x262-fx i{position:absolute;display:block;transform-style:preserve-3d;will-change:transform,opacity}
+.x262-p.st{font-style:normal;font-size:26px;line-height:1;color:var(--c);text-shadow:0 2px 0 rgba(0,0,0,.12),0 0 10px rgba(255,255,255,.9)}
+.x262-p.cf{width:12px;height:16px;border-radius:3px;background:linear-gradient(135deg,#fff8 0,transparent 45%),var(--c);box-shadow:inset 0 -2px 0 rgba(0,0,0,.15)}
+.x262-p.bl{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0,#fff0 38%),var(--c);box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.x262-ring{width:120px;height:120px;border-radius:50%;border:6px solid #FFD54A;box-shadow:0 0 18px #FFE17A,inset 0 0 14px #FFF3B0}
+.x262-glow{width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,#fffbe0 0,#ffe17a88 35%,#ffe17a00 70%)}
+.board.x262-tilt{transform:perspective(1400px) rotateX(calc(var(--ty,0)*-2.6deg)) rotateY(calc(var(--tx,0)*3.4deg));transform-origin:50% 60%;box-shadow:calc(var(--tx,0)*-14px) calc(18px + var(--ty,0)*-8px) 40px -18px rgba(40,50,120,.35),var(--shadow,0 10px 30px rgba(0,0,0,.08))}
+.board.x262-tilt>.meadow{transform:translate3d(calc(var(--tx,0)*-12px),calc(var(--ty,0)*-8px),0) scale(1.05)}
+.board.x262-tilt>.promptrow{transform:translate3d(calc(var(--tx,0)*5px),calc(var(--ty,0)*3px),0)}
+.board.x262-tilt>#area{transform:translate3d(calc(var(--tx,0)*9px),calc(var(--ty,0)*6px),0)}
+.board.x262-tilt>.meadow::after{content:"";position:absolute;inset:-20%;background:radial-gradient(circle at calc(50% + var(--tx,0)*30%) calc(30% + var(--ty,0)*25%),rgba(255,255,255,.55) 0,rgba(255,255,255,0) 45%);pointer-events:none}
+@media (prefers-reduced-motion:reduce){.x262-fx{display:none}.board.x262-tilt{transform:none}}
 /* x260 css end */
 </style>
 </head>
@@ -29539,6 +29553,89 @@ function nextLv(){ [].forEach.call(document.querySelectorAll("#worldLevels .lvgr
 var wl = null;
 function watch(){ wl = document.getElementById("worldLevels"); if(!wl) return; new MutationObserver(function(){ nextLv(); }).observe(wl, {childList:true, subtree:true}); nextLv(); }
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ bg(); watch(); }); else { bg(); watch(); }
+})();
+
+/* x262: 4D effects for the classic games (the #board games and every game that cheers through sfx).
+   - tilt depth: the board leans toward the mouse (computer) or with the tablet (Android/tablets that allow it), layers move at different depths
+   - right answer: 3D star and confetti burst from the tapped answer, floor ring, board pop, short buzz, sparkle sound from the tapped side
+   - wrong answer: 3D wobble, double buzz
+   Uses the x260 4D switch (localStorage "ffk-4d") and reduced motion. */
+(function(){
+var X = window.__x260 || {}, FX = X.fx || {on:true, buzz:function(p){ try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} }};
+var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+var LAST = {x:innerWidth/2, y:innerHeight/2, t:0};
+function on(){ return FX.on!==false; }
+function own(){ var h = location.hash; return /^#(rocketdash|oceandive)/.test(h); }
+function board(){ var b = document.querySelector(".view.show .board"); return b && b.offsetWidth ? b : null; }
+document.addEventListener("pointerdown", function(e){ LAST = {x:e.clientX, y:e.clientY, t:Date.now()}; }, true);
+function origin(){ if(Date.now()-LAST.t < 2500) return LAST; var b = board(); if(b){ var r = b.getBoundingClientRect(); return {x:r.left+r.width/2, y:r.top+r.height*.5}; } return {x:innerWidth/2, y:innerHeight*.45}; }
+function pan(x){ return Math.max(-1, Math.min(1, (x/innerWidth)*2 - 1)) * .8; }
+
+/* ---------- 3D burst ---------- */
+var COLS = ["#FFC53D","#FF6B8B","#6BCB77","#4D96FF","#B07CFF","#FF8F3D"];
+var layer = null;
+function lay(){ if(layer && layer.isConnected) return layer; layer = document.createElement("div"); layer.className = "x262-fx"; layer.setAttribute("aria-hidden","true"); document.body.appendChild(layer); return layer; }
+function burst(big){
+  if(RM) return; var o = origin(), L = lay(), n = big ? 34 : 20;
+  var ring = document.createElement("i"); ring.className = "x262-ring"; ring.style.left = o.x+"px"; ring.style.top = o.y+"px"; L.appendChild(ring);
+  ring.animate([{transform:"translate(-50%,-50%) rotateX(68deg) scale(.2)", opacity:.95},{transform:"translate(-50%,-50%) rotateX(68deg) scale("+(big?3.2:2.3)+")", opacity:0}], {duration:big?900:700, easing:"cubic-bezier(.2,.7,.3,1)"}).onfinish = function(){ ring.remove(); };
+  var glow = document.createElement("i"); glow.className = "x262-glow"; glow.style.left = o.x+"px"; glow.style.top = o.y+"px"; L.appendChild(glow);
+  glow.animate([{transform:"translate(-50%,-50%) scale(.3)", opacity:.9},{transform:"translate(-50%,-50%) scale(1.6)", opacity:0}], {duration:600, easing:"ease-out"}).onfinish = function(){ glow.remove(); };
+  for(var i=0;i<n;i++){
+    var p = document.createElement("i"), k = i%3, c = COLS[i%COLS.length];
+    p.className = "x262-p " + (k===0 ? "st" : k===1 ? "cf" : "bl"); p.style.left = o.x+"px"; p.style.top = o.y+"px"; p.style.setProperty("--c", c);
+    if(k===0) p.textContent = "\u2605";
+    L.appendChild(p);
+    var a = Math.random()*Math.PI*2, sp = (big ? 170 : 120) + Math.random()*(big ? 170 : 110), dx = Math.cos(a)*sp, dy = Math.sin(a)*sp*.75 - 70, dz = 120 + Math.random()*320;
+    var rx = Math.random()*720-360, ry = Math.random()*720-360, dur = 900 + Math.random()*500;
+    p.animate([
+      {transform:"translate3d(-50%,-50%,0) rotateX(0) rotateY(0) scale(.4)", opacity:1},
+      {transform:"translate3d("+(dx*.7)+"px,"+(dy*.7-40)+"px,"+dz+"px) rotateX("+(rx*.6)+"deg) rotateY("+(ry*.6)+"deg) scale(1.15)", opacity:1, offset:.45},
+      {transform:"translate3d("+dx+"px,"+(dy+140)+"px,"+(dz*.3)+"px) rotateX("+rx+"deg) rotateY("+ry+"deg) scale(.7)", opacity:0}
+    ], {duration:dur, easing:"cubic-bezier(.15,.7,.4,1)"}).onfinish = (function(q){ return function(){ q.remove(); }; })(p);
+  }
+}
+function pop(big){ var b = board(); if(!b || RM) return;
+  b.animate([{scale:"1", translate:"0 0"},{scale:big ? "1.035" : "1.018", translate:"0 -6px"},{scale:".995", translate:"0 1px"},{scale:"1", translate:"0 0"}], {duration:big ? 620 : 460, easing:"cubic-bezier(.3,1.6,.5,1)"}); }
+function wobble(){ var b = board(); if(!b || RM) return;
+  b.animate([{translate:"0 0", rotate:"0deg"},{translate:"-9px 0", rotate:"-.6deg"},{translate:"8px 0", rotate:".5deg"},{translate:"-5px 0", rotate:"-.3deg"},{translate:"3px 0", rotate:"0deg"},{translate:"0 0", rotate:"0deg"}], {duration:420, easing:"ease-out"}); }
+function sparkleSnd(x){ if(FX.ding) try{ FX.ding(pan(x), 1320); }catch(e){} }
+
+function good(big){ if(!on() || own()) return; var o = origin();
+  FX.buzz(big ? [25,40,25,40,70] : 28); burst(big); pop(big); sparkleSnd(o.x); }
+function bad(){ if(!on() || own()) return; FX.buzz([40,60,40]); wobble(); }
+X.fx262 = {good:good, bad:bad, burst:burst};
+
+try{
+  var c0 = sfx.cheer, s0 = sfx.soft, n0 = sfx.nope;
+  sfx.cheer = function(big){ var r = c0.apply(this, arguments); try{ good(!!big); }catch(e){} return r; };
+  if(s0) sfx.soft = function(){ var r = s0.apply(this, arguments); try{ bad(); }catch(e){} return r; };
+  if(n0) sfx.nope = function(){ var r = n0.apply(this, arguments); try{ bad(); }catch(e){} return r; };
+}catch(e){}
+
+/* ---------- tilt depth for the board ---------- */
+var tx = 0, ty = 0, cx = 0, cy = 0, raf = 0, dev = false, b0 = null, g0 = null, hold = 0, MO = null;
+/* a lean (transform) makes position:fixed children follow the board; if a game adds one (drag ghosts, flying stars), stand the board up straight while it lives */
+function watch(b){ if(MO) MO.disconnect(); if(!window.MutationObserver) return; MO = new MutationObserver(function(ms){
+  for(var i=0;i<ms.length;i++) for(var j=0;j<ms[i].addedNodes.length;j++){ var n = ms[i].addedNodes[j]; if(n.nodeType===1 && getComputedStyle(n).position==="fixed"){ hold = Date.now() + 2500; if(b0) b0.classList.remove("x262-tilt"); setTimeout(kick, 2600); return; } } });
+  MO.observe(b, {childList:true, subtree:true}); }
+function loop(){ raf = 0; var b = board();
+  if(!b || !on() || RM || Date.now() < hold || b.querySelector(".dragging,.drag")){ if(b0) b0.classList.remove("x262-tilt"); if(!b) b0 = null; return; }
+  if(b!==b0){ if(b0) b0.classList.remove("x262-tilt"); b0 = b; watch(b); } b.classList.add("x262-tilt");
+  cx += (tx - cx)*.08; cy += (ty - cy)*.08;
+  b.style.setProperty("--tx", cx.toFixed(3)); b.style.setProperty("--ty", cy.toFixed(3));
+  if(Math.abs(tx-cx) > .002 || Math.abs(ty-cy) > .002) raf = requestAnimationFrame(loop); }
+function kick(){ if(!raf) raf = requestAnimationFrame(loop); }
+addEventListener("pointermove", function(e){ if(e.pointerType!=="mouse" || dev) return; var b = board(); if(!b) return;
+  var r = b.getBoundingClientRect(); tx = Math.max(-1, Math.min(1, ((e.clientX - r.left)/r.width)*2 - 1)); ty = Math.max(-1, Math.min(1, ((e.clientY - r.top)/r.height)*2 - 1)); kick(); }, {passive:true});
+document.addEventListener("mouseleave", function(){ tx = ty = 0; kick(); });
+/* phones and tablets: tilt without a permission prompt where the browser allows it (Android); iPhone keeps the board still */
+if(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission!=="function" && ("ontouchstart" in window)){
+  addEventListener("deviceorientation", function(e){ if(e.gamma==null) return; dev = true;
+    var ang = (screen.orientation && screen.orientation.angle) || 0, g = ang===90 ? e.beta : (ang===270 || ang===-90) ? -e.beta : e.gamma, bb = ang ? -e.gamma : e.beta;
+    if(g0==null) g0 = [g, bb]; tx = Math.max(-1, Math.min(1, (g - g0[0])/18)); ty = Math.max(-1, Math.min(1, (bb - g0[1])/18)); kick(); }, {passive:true});
+}
+addEventListener("hashchange", function(){ g0 = null; tx = ty = 0; setTimeout(kick, 60); });
 })();
 
 /* x260 end */
