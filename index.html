@@ -8358,6 +8358,8 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
 @media (prefers-reduced-motion:reduce){.bz-ico,.bz-card.in,.bz-toast.pop,.bz-shake,.bz-bin.hit{animation:none}}
 /* v265 css end */
 
+
+
 /* x260 css start */
 /* v260 advanced 3D games */
 .x260{padding:0 0 34px}
@@ -8458,6 +8460,53 @@ body.v180-printing #v180print{display:block!important;max-width:760px;margin:0 a
 .x260home small{font:700 14px Lexend,sans-serif;opacity:.95}
 .x260home i{position:absolute;top:14px;left:14px;z-index:1;font:800 12px/1 Lexend,sans-serif;font-style:normal;padding:7px 10px;border-radius:99px;background:rgba(255,255,255,.92);color:#3A2F8C}
 .x260-cimg{object-fit:contain;padding:4px;box-sizing:border-box}
+/* x261: new 3D look for the main pages (Games page, level pages, home rows, buttons). Everything sits under html.x261. */
+html.x261 body{background:radial-gradient(1200px 700px at 10% -10%,#D9F1FF 0,rgba(217,241,255,0) 60%),radial-gradient(900px 600px at 100% 10%,#FCE3FF 0,rgba(252,227,255,0) 55%),radial-gradient(1000px 800px at 50% 110%,#E0FFE9 0,rgba(224,255,233,0) 60%),#F4FAFF;background-attachment:fixed}
+/* page titles */
+html.x261 .band>.wrap>h1,html.x261 #v-lessons h1{font-family:Grandstander,Lexend,sans-serif;font-weight:900;background:linear-gradient(90deg,#3E7BE8,#8E5BE8 45%,#F0418A);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 3px 0 rgba(60,40,140,.15))}
+html.x261 .eyebrow{display:inline-block;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.8);box-shadow:0 3px 0 rgba(60,40,140,.08);color:#6A4BD6!important;letter-spacing:.08em}
+/* age buttons and subject chips: glossy pills */
+html.x261 .agep,html.x261 .aichips button{border-radius:99px!important;border:0!important;background:linear-gradient(180deg,#fff,#EEF3FF)!important;box-shadow:0 4px 0 #CBD6F2,0 8px 14px -8px rgba(40,50,120,.35)!important;color:#2A2F55!important;font-weight:800!important;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+html.x261 .agep:hover,html.x261 .aichips button:hover{transform:translateY(-2px)}
+html.x261 .agep[aria-pressed="true"],html.x261 .aichips button.on,html.x261 .aichips button[aria-pressed="true"]{background:linear-gradient(180deg,#8E7BFF,#6A4BD6)!important;color:#fff!important;box-shadow:0 4px 0 #4B2FB0,0 10px 18px -8px rgba(106,75,214,.7)!important}
+/* the all-games panel */
+html.x261 .ai65{background:rgba(255,255,255,.72)!important;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:0!important;border-radius:32px!important;box-shadow:0 30px 60px -30px rgba(40,50,120,.35),inset 0 2px 0 #fff!important}
+html.x261 .aigrp h3{font-family:Grandstander,Lexend,sans-serif;font-size:24px!important;color:#2A2F55;display:flex;align-items:center;gap:10px}
+html.x261 .aigrp h3 small{font:800 13px Lexend,sans-serif!important;color:#fff!important;background:linear-gradient(90deg,#FF7AB6,#8E5BE8);padding:4px 10px;border-radius:99px}
+/* game icons: chunky glossy 3D tiles that tilt toward the finger or mouse */
+html.x261 .aiic{perspective:600px}
+html.x261 .aiic .ic{position:relative;border-radius:26px!important;overflow:hidden;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(0);transform-style:preserve-3d;
+  box-shadow:0 7px 0 rgba(40,50,120,.16),0 16px 24px -12px rgba(40,50,120,.45),inset 0 -5px 0 rgba(0,0,0,.08)!important;border:3px solid #fff;transition:transform .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s!important}
+html.x261 .aiic .ic:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(155deg,rgba(255,255,255,.55) 0,rgba(255,255,255,.1) 32%,rgba(255,255,255,0) 50%),radial-gradient(120% 80% at var(--gx,30%) var(--gy,0%),rgba(255,255,255,.35),rgba(255,255,255,0) 50%)}
+html.x261 .aiic:hover .ic{box-shadow:0 11px 0 rgba(40,50,120,.14),0 26px 30px -12px rgba(40,50,120,.5),inset 0 -5px 0 rgba(0,0,0,.08)!important;transform:translateY(-5px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+html.x261 .aiic:active .ic{transform:translateY(2px) scale(.96)}
+html.x261 .aiic b{font-family:Lexend,sans-serif;font-weight:800}
+/* level page: hero panel + age panels + 3D level coins */
+html.x261 .worldhead{position:relative;padding:24px;border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.92),rgba(240,236,255,.85));box-shadow:0 26px 50px -26px rgba(40,50,120,.45),inset 0 2px 0 #fff}
+html.x261 .worldhead .art{transform:perspective(800px) rotateY(-10deg) rotateX(5deg);border-radius:26px!important}
+html.x261 .worldhead h1{font-family:Grandstander,Lexend,sans-serif;font-size:clamp(34px,5vw,54px)!important;color:#2A2F55}
+html.x261 .prizeline span{background:#fff;border-radius:99px;box-shadow:0 3px 0 rgba(40,50,120,.1)}
+html.x261 .band-lv{padding:18px 20px 22px;border-radius:28px;background:rgba(255,255,255,.75);box-shadow:0 20px 40px -26px rgba(40,50,120,.4),inset 0 2px 0 #fff;border-top:6px solid var(--bc,#8E5BE8)}
+html.x261 #band-1{--bc:#FF8FC1}html.x261 #band-2{--bc:#5BC0F8}html.x261 #band-3{--bc:#8E5BE8}html.x261 #band-4{--bc:#4DB35A}html.x261 #band-5{--bc:#FF8A4C}html.x261 #band-6{--bc:#E5A70F}
+html.x261 .band-lv h2{font-family:Grandstander,Lexend,sans-serif;color:#2A2F55}
+html.x261 .lv{transition:transform .3s cubic-bezier(.3,1.6,.5,1),box-shadow .3s}
+html.x261 .lv:not(.locked):hover{transform:translateY(-4px) scale(1.06)}
+html.x261 .lv.x261n{background:radial-gradient(circle at 35% 28%,#fff 0,#DDEBFF 40%,#8FB8FF 100%)!important;border-color:#fff!important;box-shadow:0 5px 0 #5D86D6,0 0 0 4px rgba(143,184,255,.35),0 12px 18px -6px rgba(60,90,200,.5)!important;color:#1F3B8C!important;animation:x261p 1.8s ease-in-out infinite}
+@keyframes x261p{50%{transform:translateY(-3px)}}
+/* buttons everywhere: a little more depth and a shine */
+html.x261 .btn{position:relative;overflow:hidden}
+html.x261 .btn:after{content:"";position:absolute;left:8%;right:8%;top:3px;height:42%;border-radius:99px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
+/* home rows: glass panels so every section reads as one card */
+html.x261 #v-home .h118-king,html.x261 #v-home .h118-pop,html.x261 #v-home .g119home,html.x261 #v-home .f130home{border-radius:32px}
+html.x261 .x260home{padding:22px;border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(238,232,255,.75));box-shadow:0 26px 50px -28px rgba(40,50,120,.45),inset 0 2px 0 #fff}
+/* floating 3D shapes behind the page (made by x261.js; hidden when motion is reduced) */
+.x261-bg{position:fixed;inset:0;pointer-events:none;z-index:-1;overflow:hidden}
+.x261-bg i{position:absolute;display:block;border-radius:50%;opacity:.55;filter:blur(.3px);transform:translate3d(calc(var(--px,0)*var(--d)),calc(var(--py,0)*var(--d)),0);transition:transform .6s ease-out;
+  background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95),var(--c) 45%,var(--c2) 100%);box-shadow:0 20px 40px -18px var(--c2)}
+.x261-bg i:nth-child(odd){animation:x261f 9s ease-in-out infinite}.x261-bg i:nth-child(even){animation:x261f 12s ease-in-out infinite reverse}
+@keyframes x261f{50%{margin-top:-24px}}
+@media (max-width:760px){html.x261 .worldhead{padding:16px;border-radius:24px}html.x261 .worldhead .art{transform:none}html.x261 .band-lv{padding:14px 12px 16px;border-radius:22px}html.x261 .band-lv h2{font-size:22px;line-height:1.2}html.x261 .aiic .ic{border-radius:22px!important}.x261-bg i{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.x261-bg{display:none}html.x261 .lv.x261n{animation:none}html.x261 .aiic .ic{transform:none!important}}
 /* x260 css end */
 </style>
 </head>
@@ -29460,6 +29509,36 @@ function sec(){ var home = document.getElementById("v-home"); if(!home) return;
   else if(!s.parentNode){ var p = home.querySelector(".p230home"); if(p) p.parentNode.insertBefore(s, p); else home.insertBefore(s, home.firstChild); } }
 try{ var rh = renderHome; renderHome = function(){ var r = rh.apply(this, arguments); try{ sec(); }catch(e){} return r; }; }catch(e){}
 if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(sec, 0); }); else setTimeout(sec, 0);
+})();
+
+/* x261: new 3D look for the main pages. Turns on html.x261, adds floating 3D shapes behind the page that drift with the mouse or the tablet's tilt,
+   makes game icons tilt toward the finger or mouse, and marks the next level to play on level pages. */
+(function(){
+var root = document.documentElement; root.classList.add("x261");
+var red = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* floating shapes */
+function bg(){ if(red || document.querySelector(".x261-bg")) return; var d = document.createElement("div"); d.className = "x261-bg"; d.setAttribute("aria-hidden", "true");
+  var C = [["#FFB3D9","#FF6FA8"],["#B3E5FF","#3E9BEA"],["#FFE9A8","#FFB31A"],["#C9F7C4","#4DB35A"],["#DCCBFF","#8E5BE8"],["#FFD0B3","#FF8A4C"]];
+  var P = [[4,18,120],[88,12,90],[92,58,140],[6,70,80],[50,92,110],[70,32,46],[24,44,40],[80,84,60]];
+  P.forEach(function(p, i){ var e = document.createElement("i"), c = C[i%C.length], s = p[2]*(innerWidth<760 ? .6 : 1); e.style.cssText = "left:"+p[0]+"%;top:"+p[1]+"%;width:"+s+"px;height:"+s+"px;--c:"+c[0]+";--c2:"+c[1]+";--d:"+(10 + (i%4)*8)+"px"; d.appendChild(e); });
+  document.body.appendChild(d); }
+var px = 0, py = 0, raf = 0;
+function setP(x, y){ px = x; py = y; if(raf) return; raf = requestAnimationFrame(function(){ raf = 0; root.style.setProperty("--px", px.toFixed(3)); root.style.setProperty("--py", py.toFixed(3)); }); }
+if(!red){
+  addEventListener("pointermove", function(e){ if(e.pointerType==="mouse") setP(e.clientX/innerWidth*2-1, e.clientY/innerHeight*2-1); }, {passive:true});
+  /* 4D: tablets and phones move the shapes when tilted (Android gives this without asking) */
+  if(window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission!=="function") addEventListener("deviceorientation", function(e){ if(e.gamma==null) return; setP(Math.max(-1, Math.min(1, e.gamma/30)), Math.max(-1, Math.min(1, ((e.beta||45) - 45)/30))); }, {passive:true});
+  /* game icons tilt toward the mouse */
+  document.addEventListener("pointermove", function(e){ if(e.pointerType!=="mouse") return; var a = e.target.closest && e.target.closest(".aiic"); if(!a) return; var ic = a.querySelector(".ic"); if(!ic) return; var b = ic.getBoundingClientRect(), x = (e.clientX - b.left)/b.width, y = (e.clientY - b.top)/b.height;
+    ic.style.setProperty("--ry", ((x-.5)*18).toFixed(1)+"deg"); ic.style.setProperty("--rx", ((.5-y)*18).toFixed(1)+"deg"); ic.style.setProperty("--gx", (x*100).toFixed(0)+"%"); ic.style.setProperty("--gy", (y*100).toFixed(0)+"%"); }, {passive:true});
+  document.addEventListener("pointerout", function(e){ var a = e.target.closest && e.target.closest(".aiic"); if(!a || a.contains(e.relatedTarget)) return; var ic = a.querySelector(".ic"); if(ic){ ic.style.removeProperty("--rx"); ic.style.removeProperty("--ry"); } }, {passive:true});
+}
+/* level pages: the next level to play glows */
+function nextLv(){ [].forEach.call(document.querySelectorAll("#worldLevels .lvgrid"), function(g){ var cur = g.querySelector(".x261n"); var n = null; [].some.call(g.querySelectorAll("a.lv"), function(a){ if(!a.classList.contains("done") && !a.classList.contains("locked")){ n = a; return true; } return false; });
+  if(cur && cur!==n) cur.classList.remove("x261n"); if(n) n.classList.add("x261n"); }); }
+var wl = null;
+function watch(){ wl = document.getElementById("worldLevels"); if(!wl) return; new MutationObserver(function(){ nextLv(); }).observe(wl, {childList:true, subtree:true}); nextLv(); }
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ bg(); watch(); }); else { bg(); watch(); }
 })();
 
 /* x260 end */
