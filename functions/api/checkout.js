@@ -2,6 +2,17 @@
 import { stripe, priceIds, parseDiscount, json, fail, PLANS, currentSale } from "../_stripe.js";
 import { codeAllowed } from "../_cloud.js";
 
+const TRIAL_DAYS = 7;
+// true if any Stripe customer with this email ever had a subscription (any status)
+async function hadPlan(env, email) {
+  const found = await stripe(env, "GET", "customers", { email, limit: 10 });
+  for (const c of found.data || []) {
+    const subs = await stripe(env, "GET", "subscriptions", { customer: c.id, status: "all", limit: 1 });
+    if (subs.data && subs.data.length) return true;
+  }
+  return false;
+}
+
 export async function onRequestPost({ request, env }) {
   try {
     const b = await request.json().catch(() => ({}));
@@ -45,7 +56,18 @@ export async function onRequestPost({ request, env }) {
       delete p.metadata.code; // the smaller code was not used, so the customer keeps it
     }
     delete p.metadata.pct;
+    // v240 (owner 2026-12-22): 7 days free for new families. A card is taken at checkout and nothing is charged
+    // until day 8. Only for an email that never had a plan, and not when a code or sale already gives a discount
+    // (a "once" coupon would be spent on the $0 trial invoice).
+    let trial = false;
+    if (!p.discounts && !(await hadPlan(env, email))) {
+      p.subscription_data.trial_period_days = TRIAL_DAYS;
+      p.subscription_data.trial_settings = { end_behavior: { missing_payment_method: "cancel" } };
+      p.payment_method_collection = "always";
+      p.metadata.trial = String(TRIAL_DAYS);
+      trial = true;
+    }
     const s = await stripe(env, "POST", "checkout/sessions", p);
-    return json({ url: s.url });
+    return json({ url: s.url, trial });
   } catch (e) { return fail(e.message || "Checkout failed.", 500); }
 }
