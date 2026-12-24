@@ -31159,9 +31159,14 @@ function items(c){
   (c.more||[]).forEach(add);
   return out;
 }
+/* some game pictures share color ids with copies on hidden pages, which makes their colors vanish: give this copy its own ids */
+var uidN = 0;
+function ownIds(svg){ var u = "k"+(++uidN)+"-", ids = {}; String(svg).replace(/\sid="([^"]+)"/g, function(m, i){ ids[i] = 1; return m; });
+  return String(svg).replace(/\sid="([^"]+)"/g, function(m, i){ return ' id="'+u+i+'"'; }).replace(/url\((['"]?)#([^)'"]+)\1\)/g, function(m, q, i){ return ids[i] ? "url(#"+u+i+")" : m; })
+    .replace(/href="#([^"]+)"/g, function(m, i){ return ids[i] ? 'href="#'+u+i+'"' : m; }); }
 function icon(x){
   var g = x.g, n = g ? g.name : x.n, pic = g ? PIC[g.id] : x.pic, h = g ? "#world-"+g.id+"-"+band(g) : x.h;
-  var inner = pic ? '<img src="/assets/'+pic+'.webp" alt="" loading="lazy" decoding="async">' : g ? (g.art||"") : '<span class="em" aria-hidden="true">'+x.em+'</span>';
+  var inner = pic ? '<img src="/assets/'+pic+'.webp" alt="" loading="lazy" decoding="async">' : g ? ownIds(g.art||"") : '<span class="em" aria-hidden="true">'+x.em+'</span>';
   return '<a class="k280-i" href="'+h+'"'+(x.tab ? ' data-bktab="'+x.tab+'"' : '')+'><span class="ic" style="--bg:'+((g ? g.bg : x.bg)||"#EEF6F5")+'" aria-hidden="true">'+inner+'</span><b>'+esc(n)+'</b></a>';
 }
 function dock(){ var s = document.createElement("section"); s.className = "k280"; s.setAttribute("aria-label", "Pick a kind of game");
