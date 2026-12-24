@@ -31102,6 +31102,107 @@ window.__dreams = {open:function(id){ var s = byId(id); if(s) open(s); }, go:fun
 })();
 
 /* dreams280 end */
+/* cats280 start: big picture icons on tablets, one per kind of game (owner 2026-12-24: kids can't find the games; 4D, 3D, math, animals, all separate).
+   Each icon opens its own page (#gamesfourd, #gamesmath ...) with only that kind of game. New games join Math, ABC, Animals, Puzzles, Science and Music
+   by their learning area; the 4D, 3D, Princess and Cars lists are by id below. */
+(function(){
+function esc(s){ return String(s==null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function im(src, cls){ return '<img src="/assets/'+src+'.webp" alt=""'+(cls ? ' class="'+cls+'"' : '')+' decoding="async">'; }
+function sv(vb, body){ return '<svg viewBox="0 0 '+vb+'" aria-hidden="true">'+body+'</svg>'; }
+function tx(x, y, s, fill, t, rot){ return '<text x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="'+s+'" fill="'+fill+'"'+(rot ? ' transform="rotate('+rot+' '+x+' '+y+')"' : '')+'>'+t+'</text>'; }
+function cube(x, y, c, d, t){ return '<g transform="translate('+x+' '+y+')"><path d="M0 12L12 0h52L52 12z" fill="#fff" opacity=".85"/><path d="M52 12L64 0v52L52 64z" fill="'+d+'"/><rect y="12" width="52" height="52" rx="5" fill="'+c+'"/>'+tx(26, 52, 40, "#fff", t)+'</g>'; }
+var ART = {
+  math: sv("210 130", cube(6, 60, "#FF7F3F", "#C9541A", "1")+cube(74, 60, "#4DB35A", "#2F8A3C", "2")+cube(142, 60, "#8C5BD6", "#6237A8", "3")+cube(40, 0, "#3E9BDB", "#2468A0", "+")+cube(108, 0, "#EC4F8F", "#B52B66", "=")),
+  abc: sv("200 130", cube(4, 62, "#EC4F8F", "#B52B66", "A")+cube(134, 62, "#F2A516", "#B97806", "C")+cube(69, 26, "#8C5BD6", "#6237A8", "B")),
+  puzzle: sv("184 130", '<path d="M14 40h34c-7-18 25-18 18 0h34v32c18-7 18 25 0 18v32H66c7-18-25-18-18 0H14V90c18 7 18-25 0-18z" fill="#FFC83A" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path transform="rotate(12 134 44)" d="M108 18h18c-5-14 21-14 16 0h18v18c14-5 14 21 0 16v18h-52V52c-14 5-14-21 0-16z" fill="#EC4F8F" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>'),
+  science: sv("184 130", '<g transform="translate(12 0)"><circle cx="62" cy="68" r="42" fill="#FFB347"/><path d="M22 56c24 12 56 12 80 0M22 80c24 12 56 12 80 0" stroke="#F08A24" stroke-width="8" fill="none"/><ellipse cx="62" cy="68" rx="68" ry="15" fill="none" stroke="#fff" stroke-width="7" transform="rotate(-16 62 68)"/><g transform="rotate(28 134 50)"><path d="M134 4c18 16 20 44 14 68h-28c-6-24-4-52 14-68z" fill="#fff"/><path d="M134 4c7 6 11 14 13 22h-26c2-8 6-16 13-22z" fill="#E7466B"/><circle cx="134" cy="42" r="8.5" fill="#3E9BDB" stroke="#173B40" stroke-width="3"/><path d="M119 56l-13 20 16-4zM149 56l13 20-16-4z" fill="#E7466B"/><path d="M126 74h16l-8 24z" fill="#FFC83A"/></g></g>'),
+  music: sv("180 130", '<path d="M112 86V22l48-12v62" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round"/><path d="M112 22l48-12v16l-48 12z" fill="#fff"/><ellipse cx="99" cy="89" rx="17" ry="13" fill="#fff" transform="rotate(-18 99 89)"/><ellipse cx="147" cy="75" rx="17" ry="13" fill="#fff" transform="rotate(-18 147 75)"/><path d="M8 76v36c0 18 72 18 72 0V76z" fill="#E7466B"/><path d="M8 84l18 36 18-36 18 36 18-36" stroke="#FFD86A" stroke-width="5" fill="none"/><ellipse cx="44" cy="76" rx="36" ry="13" fill="#FFF6E0" stroke="#FFC83A" stroke-width="5"/><path d="M20 30l22 40M72 26L52 70" stroke="#8A5A2B" stroke-width="6" stroke-linecap="round"/><circle cx="19" cy="28" r="7" fill="#FFC83A"/><circle cx="73" cy="24" r="7" fill="#FFC83A"/>'),
+  color: sv("180 130", '<path d="M84 12C42 12 10 38 10 72c0 32 26 52 56 52 14 0 17-9 13-18-5-10 2-20 14-20h20c26 0 41-14 41-34 0-24-30-40-70-40z" fill="#FFF6E0" stroke="#E7C98F" stroke-width="4"/><circle cx="44" cy="62" r="12" fill="#E7466B"/><circle cx="72" cy="38" r="12" fill="#FFC83A"/><circle cx="106" cy="40" r="12" fill="#4DB35A"/><circle cx="42" cy="92" r="11" fill="#3E9BDB"/><g transform="rotate(35 142 78)"><rect x="133" y="28" width="18" height="70" rx="4" fill="#8C5BD6"/><path d="M133 28h18l-9-22z" fill="#F7D9B0"/><path d="M138 16h8l-4-10z" fill="#8C5BD6"/><rect x="133" y="88" width="18" height="14" rx="4" fill="#FF8CC0"/></g>'),
+  story: sv("180 140", '<use href="#pip" x="40" y="0" width="100" height="84"/><path d="M90 74C66 60 38 58 12 64v62c26-6 54-4 78 10 24-14 52-16 78-10V64c-26-6-54-4-78 10z" fill="#E7466B"/><path d="M90 72C68 58 42 56 20 60v58c24-4 48-2 70 10 22-12 46-14 70-10V60c-22-4-48-2-70 12z" fill="#fff"/><path d="M90 72v56" stroke="#D8DDE8" stroke-width="3"/><path d="M34 76c14-2 28 0 42 6M34 92c14-2 28 0 42 6M146 76c-14-2-28 0-42 6M146 92c-14-2-28 0-42 6" stroke="#9FB2C8" stroke-width="4" fill="none" stroke-linecap="round"/>')
+};
+var PIC = {rocketdash:"x260/rocketdash", kartrally:"x260/kartrally", oceandive:"x260/oceandive", bigzoo:"x260/bigzoo", farmyard:"farm/farmyard", tractor:"farm/tractor"};
+var FOURD = "rocketdash kartrally bigzoo oceandive".split(" ");
+var PRINCESS = "t3dress glammakeup glamhair glamgown glamrunway snowmagic iceskate t3tea wluflight wlustyle wlucastle wlucare wlutreasure wlubridge wlupotion bbows bface".split(" ");
+var CARS = "kartrally t3kart race garage carwash traffic tractor btrucks bxrace".split(" ");
+var EXTRA = {
+  dreams:{n:"3D Bedtime Stories", h:"#dreams", pic:"dreams/moongarden"},
+  books:{n:"Picture Books", h:"#books", bg:"#FFE2C4", em:"📖"}, night:{n:"Bedtime Stories", h:"#books", tab:"night", bg:"#1E2563", em:"🌙"},
+  foodbk:{n:"Fruit & Veggie Book", h:"#food", bg:"#FFE9EE", em:"🍎"},
+  colorbook:{n:"Color Book", h:"#colorbook", bg:"#FFD6E3", em:"🖍️"}, studio:{n:"Paint Studio", h:"#studio", bg:"#FFF0C9", em:"🎨"}, printables:{n:"Printables", h:"#printables", bg:"#E2F2DE", em:"🖨️"}
+};
+/* k: page name, n: label, say: line recorded for this icon, alt: an older recorded line if that one is missing, ids: hand-picked first, area: then every other game of these areas */
+var CATS = [
+  {k:"fourd", n:"4D Games", say:"4D games!", alt:"Let's play games!", c:["#7C6BFF","#2B1E8F","#1B1266"], pic:im("x260/rocketdash", "bg")+"<b>4D</b>", ids:FOURD.concat("dreams")},
+  {k:"threed", n:"3D Games", say:"3D games!", alt:"Let's play games!", c:["#8EE3FF","#2C8FE0","#1C66A8"], pic:'<img src="/wonderland/thumbs/u-castle.webp" alt="" class="bg" decoding="async"><b>3D</b>',
+    ids:"kingdom farmyard t3snake t3kart t3pop t3bath t3shape t3toys t3copy t3words p230animal p230names p230bird p230fish wsafari wjungle wocean wfarm business t3dress t3tea glamrunway wluflight wlspace wldino wlocean wlshapes wlstars wlletters wlwords wlmusic wlpaint wlucastle wlutreasure wlubridge wlupotion wlustyle wlucare tractor".split(" ")},
+  {k:"math", n:"Math", say:"Math games!", alt:"Let's do math!", c:["#C9F59B","#4DB35A","#2F8A3C"], pic:ART.math, ids:["count","sums","numpond","shapes","facts"], area:["Numbers","Math"], not:PRINCESS.concat(CARS, "monster")},
+  {k:"animals", n:"Animals", say:"Animal games!", alt:"Let's sing with the farm animals!", c:["#FFE58A","#FF9F2E","#C96E0C"], pic:im("friends/elephant", "l")+im("friends/lion", "r"),
+    ids:"bigzoo p230animal p230names zoo babies animals habitat p230bird p230fish wsafari wjungle wocean wfarm farmyard oceandive wlocean size".split(" ")},
+  {k:"abc", n:"ABC", say:"ABC games!", alt:"Let's learn letters!", c:["#A6E4FF","#3E9BDB","#2468A0"], pic:ART.abc, ids:["letters","t3snake","sounds","trace"], area:["Reading"], not:PRINCESS.concat(CARS), more:["keys"]},
+  {k:"princess", n:"Princess", say:"Princess games!", alt:"Let's play games!", c:["#FFD3EC","#F06CB0","#BC3A80"], pic:im("friends/marina", "l")+im("friends/stella", "r"), ids:PRINCESS},
+  {k:"cars", n:"Cars", say:"Car games!", alt:"Let's race with Pip!", c:["#FFB59B","#F0503C","#B02A1A"], pic:im("friends/kart"), ids:CARS},
+  {k:"puzzles", n:"Puzzles", say:"Puzzle games!", alt:"I love tricky puzzles!", c:["#D9C4FF","#8C5BD6","#5E33A6"], pic:ART.puzzle, ids:["memory","shadow","patterns","hide"], area:["Logic"], not:PRINCESS.concat(CARS, "kingdom"), more:["nmaze","detective","bxmaze"]},
+  {k:"science", n:"Science", say:"Science games!", alt:"Science time!", c:["#8EF0E0","#17A596","#0D7469"], pic:ART.science, ids:"science solar garden bodypuzzle habitat wldino wlspace brocket bdinos calendar bwear fruits veggies smoothie".split(" ")},
+  {k:"music", n:"Music", say:"Music games!", alt:"Let's make music!", c:["#B9A2FF","#6C4BE0","#4429A6"], pic:ART.music, ids:["music","musicmaker"], area:["Music"], more:["animals"]},
+  {k:"color", n:"Coloring", say:"Let's color!", c:["#FFC3DB","#EC4F8F","#B52B66"], pic:ART.color, ids:["colorbook","studio","colors","t3toys","wlpaint","wlustyle","bface","monster","printables"]},
+  {k:"story", n:"Stories", say:"Story time!", c:["#FFE9A0","#F2A516","#B97806"], pic:ART.story, ids:["books","night","dreams","storytime","adventure","storysums","foodbk"]}
+];
+function byKey(h){ for(var i=0;i<CATS.length;i++) if("games"+CATS[i].k===h) return CATS[i]; return null; }
+function all(){ var B = (window.__v62 && window.__v62.BONUS) || []; return GAMES.concat(B); }
+function band(g){ var n = 3; try{ n = bandN(g); }catch(e){} return Math.max(1, Math.min(S.band||2, n)); }
+function items(c){
+  var A = all(), seen = {}, out = [];
+  function add(id){ if(seen[id]) return; if(EXTRA[id]){ seen[id] = 1; out.push(EXTRA[id]); return; }
+    for(var i=0;i<A.length;i++) if(A[i].id===id){ seen[id] = 1; out.push({g:A[i]}); return; } }
+  c.ids.forEach(add);
+  if(c.area) A.forEach(function(g){ if(c.area.indexOf(g.area)>=0 && (c.not||[]).indexOf(g.id)<0) add(g.id); });
+  (c.more||[]).forEach(add);
+  return out;
+}
+function icon(x){
+  var g = x.g, n = g ? g.name : x.n, pic = g ? PIC[g.id] : x.pic, h = g ? "#world-"+g.id+"-"+band(g) : x.h;
+  var inner = pic ? '<img src="/assets/'+pic+'.webp" alt="" loading="lazy" decoding="async">' : g ? (g.art||"") : '<span class="em" aria-hidden="true">'+x.em+'</span>';
+  return '<a class="k280-i" href="'+h+'"'+(x.tab ? ' data-bktab="'+x.tab+'"' : '')+'><span class="ic" style="--bg:'+((g ? g.bg : x.bg)||"#EEF6F5")+'" aria-hidden="true">'+inner+'</span><b>'+esc(n)+'</b></a>';
+}
+function dock(){ var s = document.createElement("section"); s.className = "k280"; s.setAttribute("aria-label", "Pick a kind of game");
+  s.innerHTML = '<div class="k280-h"><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#pip"/></svg><h2>What do you want to play?</h2><a class="k280-all" href="#lessons">All games</a></div><div class="k280-g">'+
+    CATS.map(function(c, i){ return '<a class="k280-t" href="#games'+c.k+'" style="--a:'+c.c[0]+';--b:'+c.c[1]+';--c:'+c.c[2]+';--d:-'+(i*.7).toFixed(1)+'s"><span class="k280-p" aria-hidden="true">'+c.pic+'</span><span class="k280-n">'+c.n+'</span></a>'; }).join("")+'</div>';
+  return s; }
+/* built only on tablets, so phones and computers download nothing extra */
+function mount(){ if(!document.documentElement.classList.contains("tab")) return;
+  ["v-home","v-lessons"].forEach(function(id){ var w = document.querySelector("#"+id+" .wrap"); if(!w || w.querySelector(":scope > .k280")) return; var d = dock(); w.insertBefore(d, w.firstChild);
+    if(id==="v-lessons") d.querySelector(".k280-all").hidden = true, d.querySelector(".k280-all").style.display = "none"; }); }
+/* voice: pack y_cats280 (Mark); until it is there an older recorded line is used, so Pip never switches voice */
+var hasPack = function(){ return typeof VP!=="undefined" && VP.man && VP.man.packs && VP.man.packs.y_cats280; };
+if(typeof vPacks==="function"){ var VP280 = vPacks; vPacks = function(g){ var o = VP280.apply(this, arguments);
+  try{ if(!g && o[0]==="y_shared" && hasPack() && (byKey(curView) || document.documentElement.classList.contains("tab")) && o.indexOf("y_cats280")<0) o.push("y_cats280"); }catch(e){} return o; }; }
+function speak(c){ try{ var t = hasPack() ? c.say : (c.alt || c.say), L = vPacks(null); vNeed(L); vReady(L, 2500, function(){ if(curView==="games"+c.k) say(t); }); }catch(e){} }
+var last = null, view = null, route280 = route;
+route = function(){
+  var h = (location.hash||"").replace("#",""), c = byKey(h);
+  if(c){ if(!view){ view = document.createElement("div"); view.className = "view"; document.getElementById("v-home").parentNode.appendChild(view); }
+    view.id = "v-"+h; view.innerHTML = '<div class="wrap" id="k280w"><div class="k280-top"><a class="k280-back" href="'+(document.documentElement.classList.contains("tab") ? "#home" : "#lessons")+'"><span aria-hidden="true">◀</span> Back</a><h1>'+c.n+'</h1></div><div class="k280-l">'+items(c).map(icon).join("")+'</div></div>';
+    VIEW_TITLES[h] = c.n+" for kids"; last = c; }
+  var r = route280.apply(this, arguments);
+  if(c) setTimeout(function(){ speak(c); }, 60);
+  else if(h.indexOf("world-")===0){ /* Back from a game's levels goes to the kind of game the child picked */
+    var id = h.slice(6).split("-")[0], b = document.querySelector("#v-world .wrap > a.btn");
+    if(last && b && items(last).some(function(x){ return x.g && x.g.id===id; })){ b.setAttribute("href", "#games"+last.k); b.textContent = "Back to "+last.n; } }
+  else if(h==="" || h==="home" || h==="lessons"){ last = null; mount(); }
+  return r;
+};
+function tabOn(){ if(byKey((location.hash||"").replace("#",""))) document.querySelectorAll(".eftab a").forEach(function(a){ a.classList.toggle("on", a.getAttribute("data-eftab-nav")==="lessons"); }); }
+addEventListener("hashchange", function(){ setTimeout(tabOn, 0); });
+addEventListener("resize", mount);
+/* html.tab is set by the tablet script at the end of the page */
+/* the parents' "Daily learning journey" card sometimes landed above the whole home page (it is drawn before its place exists): put it back under the age picker */
+function tidy(){ var j = document.getElementById("v190j"), st = document.querySelector("#v-home .h118b-strip"), me = document.getElementById("v180me");
+  if(j && st && !j.closest(".h118")){ if(me && me.closest(".h118")) me.parentNode.insertBefore(j, me); else st.parentNode.insertBefore(j, st.nextSibling); } }
+addEventListener("load", function(){ tidy(); setTimeout(tidy, 1200); });
+function boot(){ mount(); tabOn(); tidy(); } if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+window.__cats280 = {CATS:CATS, items:items};
+})();
+/* cats280 end */
 window.addEventListener("hashchange", route);
 
 syncAccount(); renderCards(); renderChip(); drawMute(); drawVoice(); drawNames(); fillScene(); fillHero(); renderPalRow(); fillCounts(); vInit(); drawSaveButtons(); route();
@@ -45180,6 +45281,49 @@ html.tab-p.tplay #v-play #area{flex:1 1 auto;display:flex;flex-direction:column;
 })();
 </script>
 <!-- v119 end -->
+<style id="cats280css">
+/* cats280: big picture icons, one per kind of game, first thing on tablets (home + Games). Pages #gamesmath, #gamesfourd ... show only that kind. */
+.k280{display:none}
+html.tab .k280{display:block;margin:6px 0 20px;padding:16px 18px 20px;border-radius:34px;background:linear-gradient(160deg,#DDF3FF,#F3E8FF 60%,#FFEAF5);box-shadow:0 18px 40px -24px rgba(60,50,140,.45),inset 0 3px 0 #fff}
+html.tab #v-home .wrap>.k280{margin-top:2px}
+.k280-h{display:flex;align-items:center;gap:12px;margin:0 4px 12px}
+.k280-h svg{width:58px;height:50px;flex:none}
+.k280-h h2{flex:1;margin:0;font:900 clamp(24px,3.4vw,36px)/1.1 Grandstander,Lexend,sans-serif;color:#2A2F55}
+.k280-all{display:inline-flex;align-items:center;min-height:52px;padding:0 22px;border-radius:99px;background:#fff;color:#4A35A8;font:800 17px Lexend,sans-serif;text-decoration:none;box-shadow:0 4px 0 rgba(74,53,168,.18)}
+.k280-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+html.tab-p .k280-g{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.k280-t{position:relative;display:block;height:clamp(140px,calc((100vh - 326px)/3),230px);border-radius:30px;overflow:hidden;text-decoration:none;color:#fff;background:radial-gradient(120% 90% at 30% 0,var(--a),var(--b));box-shadow:0 8px 0 var(--c),0 20px 26px -12px rgba(40,40,110,.5);transition:transform .15s;-webkit-tap-highlight-color:transparent}
+html.tab-p .k280-t{height:clamp(170px,18.5vh,250px)}
+.k280-t:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 4px 0 rgba(255,255,255,.55),inset 0 -4px 0 rgba(0,0,0,.08)}
+.k280-t:active{transform:translateY(5px) scale(.97)}
+.k280-t:focus-visible{outline:5px solid #2A2F55;outline-offset:3px}
+.k280-p{position:absolute;left:0;right:0;top:0;bottom:50px;display:block}
+.k280-p>img,.k280-p>svg{position:absolute;left:50%;top:8px;height:calc(100% - 8px);width:auto;max-width:94%;transform:translateX(-50%);object-fit:contain;filter:drop-shadow(0 7px 6px rgba(30,30,80,.32))}
+.k280-p>img.bg{left:0;top:0;width:100%;height:calc(100% + 50px);max-width:none;transform:none;object-fit:cover;filter:none}
+.k280-p>img.l{left:32%}.k280-p>img.r{left:70%}
+.k280-p>b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:900 clamp(74px,11vh,112px)/1 Grandstander,Lexend,sans-serif;color:#fff;letter-spacing:-.02em;text-shadow:0 2px 0 #FFE08A,0 4px 0 #FFC83A,0 6px 0 #F2A516,0 8px 0 #C47F0A,0 14px 16px rgba(0,0,0,.45);transform:rotate(-4deg)}
+.k280-n{position:absolute;left:0;right:0;bottom:0;height:50px;display:flex;align-items:center;justify-content:center;background:#fff;color:#2A2F55;font:900 clamp(20px,2.7vw,27px)/1 Grandstander,Lexend,sans-serif;white-space:nowrap}
+/* the 8 small round subject icons say the same thing as the big ones */
+html.tab .h118b-subs{display:none}
+/* one kind of game */
+#k280w{padding-top:18px;padding-bottom:30px}
+.k280-top{display:flex;align-items:center;gap:16px;margin:0 0 20px}
+.k280-back{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:60px;padding:0 24px;border-radius:99px;background:#fff;color:#4A35A8;font:800 19px Lexend,sans-serif;text-decoration:none;box-shadow:0 5px 0 rgba(74,53,168,.2)}
+.k280-top h1{margin:0;font:900 clamp(30px,5vw,50px)/1.05 Grandstander,Lexend,sans-serif;color:#2A2F55}
+.k280-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 18px}
+.k280-i{display:block;text-align:center;text-decoration:none;color:#2A2F55;-webkit-tap-highlight-color:transparent}
+.k280-i .ic{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:1/.86;border-radius:30px;overflow:hidden;background:var(--bg,#EEF6F5);border:5px solid #fff;box-shadow:0 8px 0 rgba(40,50,120,.14),0 18px 24px -12px rgba(40,50,120,.45);transition:transform .15s}
+.k280-i .ic svg{width:90%;height:90%;display:block}
+.k280-i .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.k280-i .ic .em{font-size:clamp(60px,9vw,96px);line-height:1}
+.k280-i b{display:block;margin-top:14px;font:800 clamp(15px,2vw,20px)/1.2 Lexend,sans-serif}
+.k280-i:active .ic{transform:translateY(5px) scale(.97)}
+.k280-i:focus-visible{outline:none}.k280-i:focus-visible .ic{outline:5px solid #3E9BDB;outline-offset:3px}
+@media (max-width:900px){.k280-l{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){.k280-l{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}.k280-top{flex-direction:column;align-items:flex-start;gap:12px}}
+@media (prefers-reduced-motion:no-preference){html.tab .k280-t .k280-p>img:not(.bg),html.tab .k280-t .k280-p>svg,html.tab .k280-t .k280-p>b{animation:k280b 3.6s ease-in-out infinite;animation-delay:var(--d,0s)}
+@keyframes k280b{50%{translate:0 -5px}}}
+</style>
 <!-- v170 start -->
 <style>/* v170: home page that sells (clear Start playing, free level 1, prices) */
 .h118b-cta{flex-wrap:wrap}
