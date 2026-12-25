@@ -8532,43 +8532,6 @@ html.x261 .x260home{padding:22px;border-radius:32px;background:linear-gradient(1
 
 
 
-/* zoo270 css start */
-.zoo-ui{position:absolute;inset:0;pointer-events:none;z-index:3}
-.zoo-ui>*{pointer-events:auto}
-.zoo-mini{position:absolute;right:14px;top:66px;width:118px;height:118px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 8px 22px -8px rgba(0,0,0,.5);cursor:pointer}
-.zoo-mini canvas{width:100%;height:100%;border-radius:50%;display:block}
-.zoo-mini i{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font:900 11px Lexend,sans-serif;font-style:normal;background:#2E9E4F;color:#fff;padding:3px 9px;border-radius:99px}
-.zoo-mini i::after{content:"🗺️ Map"}
-.zoo-seen{position:absolute;right:14px;top:198px;font:900 15px Grandstander,Lexend,sans-serif;color:#2A2F55;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:99px;box-shadow:0 4px 0 rgba(0,0,0,.12);cursor:pointer}
-.zoo-zoom{position:absolute;right:14px;bottom:84px;display:flex;flex-direction:column;gap:8px}
-.zoo-zoom .x260-b{width:48px;height:48px;font-size:26px;font-weight:900}
-.zoo-way{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);border:0;border-radius:99px;padding:12px 22px;font:900 18px Grandstander,Lexend,sans-serif;color:#fff;background:linear-gradient(#FFB31A,#F28A00);box-shadow:0 5px 0 #C46A00,0 10px 24px -8px rgba(0,0,0,.5);cursor:pointer;white-space:nowrap;animation:zoow 1.6s ease-in-out infinite}
-@keyframes zoow{50%{transform:translateX(-50%) scale(1.06)}}
-.zoo-way[hidden]{display:none}
-.zoo-stick{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.7);pointer-events:none!important;backdrop-filter:blur(2px)}
-.zoo-stick i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 10px rgba(0,0,0,.3)}
-.zoo-map{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:rgba(18,40,30,.86);backdrop-filter:blur(6px);border-radius:inherit}
-.zoo-map[hidden]{display:none}
-.zoo-maph{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;font:800 14px Lexend,sans-serif;flex-wrap:wrap}
-.zoo-maph b{font:900 20px Grandstander,Lexend,sans-serif}
-.zoo-maph span{opacity:.85;flex:1}
-.zoo-maph .x260-b{width:44px;height:44px;font-size:22px}
-.zoo-mapw{flex:1;overflow:auto;position:relative;-webkit-overflow-scrolling:touch;display:flex}
-.zoo-mapin{position:relative;margin:auto;flex:none}
-.zoo-mapin canvas{display:block;border-radius:18px}
-.zoo-pin{position:absolute;transform:translate(-50%,-50%);width:var(--s);height:var(--s);padding:0;border:3px solid var(--c);border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35)}
-.zoo-pin img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:saturate(.35) brightness(1.05);opacity:.8}
-.zoo-pin.seen img{filter:none;opacity:1}
-.zoo-pin span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;font:900 10px Lexend,sans-serif;color:#fff;background:var(--c);padding:1px 5px;border-radius:99px;white-space:nowrap;pointer-events:none}
-.zoo-me{position:absolute;transform:translate(-50%,-50%);font-size:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));pointer-events:none;animation:zoow2 1s ease-in-out infinite}
-.zoo-star{position:absolute;transform:translate(-50%,-50%);font-size:24px;pointer-events:none;animation:zoow2 .8s ease-in-out infinite}
-@keyframes zoow2{50%{transform:translate(-50%,-62%)}}
-.zoo-free{margin-left:8px;background:linear-gradient(#5CC86A,#2E9E4F)!important}
-.zoo-free small{font-size:.75em;opacity:.85}
-.x260-bigzoo .x260-help{bottom:16px}
-@media (max-width:700px){.zoo-mini{width:86px;height:86px;top:140px;right:8px}.zoo-seen{top:236px;right:8px;font-size:13px}.zoo-maph span{display:none}.zoo-maph b{font-size:17px;flex:1}.zoo-zoom{right:8px;bottom:76px}.zoo-zoom .x260-b{width:42px;height:42px}.zoo-way{font-size:16px;padding:10px 16px;bottom:12px}.zoo-free{margin:8px 0 0}}
-@media (prefers-reduced-motion:reduce){.zoo-way,.zoo-me,.zoo-star{animation:none}}
-/* zoo270 css end */
 
 
 
@@ -8649,6 +8612,83 @@ html.dr-on,html.dr-on body{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.dr-moon,.dr-tip.in,.dr-count.in{animation:none}}
 .dr-home img{object-fit:cover}
 /* dreams280 css end */
+
+
+
+/* zoo270 css start */
+.zoo-ui{position:absolute;inset:0;pointer-events:none;z-index:3}
+.zoo-ui>*{pointer-events:auto}
+.zoo-mini{position:absolute;right:14px;top:66px;width:118px;height:118px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.35);box-shadow:0 8px 22px -8px rgba(0,0,0,.5);cursor:pointer}
+.zoo-mini canvas{width:100%;height:100%;border-radius:50%;display:block}
+.zoo-mini i{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);font:900 11px Lexend,sans-serif;font-style:normal;background:#2E9E4F;color:#fff;padding:3px 9px;border-radius:99px}
+.zoo-mini i::after{content:"🗺️ Map"}
+.zoo-seen{position:absolute;right:14px;top:198px;border:0;font:900 15px Grandstander,Lexend,sans-serif;color:#2A2F55;background:rgba(255,255,255,.92);padding:6px 12px;border-radius:99px;box-shadow:0 4px 0 rgba(0,0,0,.12);cursor:pointer}
+.zoo-zoom{position:absolute;right:14px;bottom:84px;display:flex;flex-direction:column;gap:8px}
+.zoo-zoom .x260-b{width:48px;height:48px;font-size:26px;font-weight:900}
+.zoo-way{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);border:0;border-radius:99px;padding:12px 22px;font:900 18px Grandstander,Lexend,sans-serif;color:#fff;background:linear-gradient(#FFB31A,#F28A00);box-shadow:0 5px 0 #C46A00,0 10px 24px -8px rgba(0,0,0,.5);cursor:pointer;white-space:nowrap;animation:zoow 1.6s ease-in-out infinite}
+@keyframes zoow{50%{transform:translateX(-50%) scale(1.06)}}
+.zoo-way[hidden]{display:none}
+.zoo-stick{position:absolute;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.7);pointer-events:none!important;backdrop-filter:blur(2px)}
+.zoo-stick i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 10px rgba(0,0,0,.3)}
+.zoo-map{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:rgba(18,40,30,.86);backdrop-filter:blur(6px);border-radius:inherit}
+.zoo-map[hidden]{display:none}
+.zoo-maph{display:flex;align-items:center;gap:10px;padding:10px 12px;color:#fff;font:800 14px Lexend,sans-serif;flex-wrap:wrap}
+.zoo-maph b{font:900 20px Grandstander,Lexend,sans-serif}
+.zoo-maph span{opacity:.85;flex:1}
+.zoo-maph .x260-b{width:44px;height:44px;font-size:22px}
+.zoo-mapw{flex:1;overflow:auto;position:relative;-webkit-overflow-scrolling:touch;display:flex}
+.zoo-mapin{position:relative;margin:auto;flex:none}
+.zoo-mapin canvas{display:block;border-radius:18px}
+.zoo-pin{position:absolute;transform:translate(-50%,-50%);width:var(--s);height:var(--s);padding:0;border:3px solid var(--c);border-radius:50%;background:#fff;cursor:pointer;box-shadow:0 3px 8px rgba(0,0,0,.35)}
+.zoo-pin img{width:100%;height:100%;border-radius:50%;object-fit:cover;filter:saturate(.35) brightness(1.05);opacity:.8}
+.zoo-pin.seen img{filter:none;opacity:1}
+.zoo-pin span{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:1px;font:900 10px Lexend,sans-serif;color:#fff;background:var(--c);padding:1px 5px;border-radius:99px;white-space:nowrap;pointer-events:none}
+.zoo-me{position:absolute;transform:translate(-50%,-50%);font-size:26px;filter:drop-shadow(0 2px 3px rgba(0,0,0,.5));pointer-events:none;animation:zoow2 1s ease-in-out infinite}
+.zoo-star{position:absolute;transform:translate(-50%,-50%);font-size:24px;pointer-events:none;animation:zoow2 .8s ease-in-out infinite}
+@keyframes zoow2{50%{transform:translate(-50%,-62%)}}
+.zoo-free{margin-left:8px;background:linear-gradient(#5CC86A,#2E9E4F)!important}
+.zoo-free small{font-size:.75em;opacity:.85}
+.x260-bigzoo .x260-help{bottom:16px}
+@media (max-width:700px){.zoo-mini{width:86px;height:86px;top:140px;right:8px}.zoo-seen{top:236px;right:8px;font-size:13px}.zoo-maph span{display:none}.zoo-maph b{font-size:17px;flex:1}.zoo-zoom{right:8px;bottom:76px}.zoo-zoom .x260-b{width:42px;height:42px}.zoo-way{font-size:16px;padding:10px 16px;bottom:12px}.zoo-free{margin:8px 0 0}}
+.zoo-seen i{font-style:normal}
+.zoo-seen.pop{animation:zoopop .5s cubic-bezier(.3,1.8,.6,1)}
+@keyframes zoopop{40%{transform:scale(1.3)}}
+.zoo-binob.on{background:#2E9E4F;color:#fff}
+.zoo-binob.hint{animation:zoohint 1s ease-in-out infinite;box-shadow:0 0 0 4px #FFD23C}
+@keyframes zoohint{50%{transform:scale(1.15)}}
+.zoo-way.bino{display:none}
+.zoo-bino{position:absolute;inset:0;pointer-events:none!important;z-index:2}
+.zoo-bino[hidden]{display:none}
+.zoo-bino svg{position:absolute;inset:0;width:100%;height:100%}
+.zoo-bino p{position:absolute;left:50%;top:62px;transform:translateX(-50%);margin:0;font:800 14px Lexend,sans-serif;color:#fff;background:rgba(10,15,40,.55);padding:7px 14px;border-radius:99px;white-space:nowrap}
+.zoo-bino button{pointer-events:auto}
+.zoo-snapb{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);border:0;border-radius:99px;padding:13px 26px;font:900 20px Grandstander,Lexend,sans-serif;color:#2A2F55;background:#fff;box-shadow:0 5px 0 rgba(0,0,0,.2);cursor:pointer}
+.zoo-binox{position:absolute;left:16px;bottom:18px;width:48px;height:48px;font-size:22px}
+.zoo-aim{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border:3px solid rgba(255,255,255,.75);border-radius:50%;transition:transform .2s,border-color .2s}
+.zoo-aim i{position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#fff}
+.zoo-aim.lock{border-color:#FFD23C;transform:scale(1.25)}
+.zoo-aimn{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:8px;font:900 18px Grandstander,Lexend,sans-serif;color:#2A2F55;background:#FFD23C;padding:3px 12px;border-radius:99px;white-space:nowrap}
+.zoo-aimn:empty{display:none}
+.zoo-photo{position:absolute;left:50%;top:46%;width:200px;transform:translate(-50%,-50%) rotate(-4deg);background:#fff;padding:10px 10px 8px;border-radius:6px;box-shadow:0 18px 40px -10px rgba(0,0,0,.6);z-index:5;text-align:center;animation:zoosnap .5s cubic-bezier(.3,1.6,.6,1);transition:all .7s cubic-bezier(.6,0,.4,1);pointer-events:none!important}
+.zoo-photo img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:3px;background:#DDEFFF}
+.zoo-photo b{display:block;font:900 18px Grandstander,Lexend,sans-serif;color:var(--c);margin-top:4px}
+.zoo-photo.go{left:calc(100% - 60px);top:206px;transform:translate(-50%,-50%) scale(.15) rotate(20deg);opacity:.3}
+@keyframes zoosnap{0%{transform:translate(-50%,-50%) scale(.3) rotate(-30deg);opacity:0}}
+.zoo-album{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;background:linear-gradient(#FFF4DA,#FFE3B8);border-radius:inherit}
+.zoo-album[hidden]{display:none}
+.zoo-albh{display:flex;align-items:center;gap:10px;padding:12px 14px}
+.zoo-albh b{flex:1;font:900 22px Grandstander,Lexend,sans-serif;color:#7A4A1E}
+.zoo-albg{flex:1;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;padding:6px 16px 20px;align-content:start}
+.zoo-pol{border:0;background:#fff;padding:7px 7px 5px;border-radius:4px;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);transform:rotate(var(--t));cursor:pointer;text-align:center}
+.zoo-pol img{display:block;width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:2px;background:#DDEFFF}
+.zoo-pol span{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:5/4;font:900 40px Grandstander,sans-serif;color:#C9B89A;background:#F3EBDD;border-radius:2px}
+.zoo-pol b{display:block;font:900 14px Grandstander,Lexend,sans-serif;color:var(--c);margin-top:3px}
+.zoo-pol.met img{filter:saturate(.3);opacity:.7}
+.zoo-pol.none b{color:#B8A88A}
+.x260-card.zoo-sil img{filter:brightness(0) opacity(.8)}
+@media (max-width:700px){.zoo-albg{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}.zoo-photo{width:160px}.zoo-photo.go{top:246px;left:calc(100% - 40px)}.zoo-bino p{font-size:12px;top:56px}.zoo-snapb{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.zoo-binob.hint,.zoo-seen.pop,.zoo-way,.zoo-me,.zoo-star{animation:none}}
+/* zoo270 css end */
 </style>
 </head>
 <body>
@@ -29973,6 +30013,7 @@ addEventListener("hashchange", function(){ g0 = null; tx = ty = 0; setTimeout(ki
    Pip hops along the paths: drag anywhere to walk, tap a spot to walk there, arrow keys, tilt to turn (4D), pinch, wheel or + - to zoom.
    Every animal has a name sign; coming close says its name. Map button: the whole zoo, tap an animal to walk there. Mini map shows the next animal.
    Levels: find the animal Pip asks for (ages 2-3 with an arrow), riddles and "find a farm animal" for older kids. Free walk (with a plan): meet all 35.
+   v271 (2026-12-25): better graphics (ground detail, grass tufts, soft shadows, foam, hills) + footprints, binoculars, photo snaps and album.
    Built on the x260 kit (window.__x260); models from window.__real (assets/real). Saves met animals in S.zoo270.seen. */
 (function(){
 var X = window.__x260; if(!X || !X.game || !X.u) return;
@@ -30012,7 +30053,7 @@ var ZQ = [
   {k:"jungle", say:"Find an animal from the jungle!", e:"🌴", ok:function(a){ return a.z==="jungle"; }},
   {k:"snow", say:"Find an animal that lives on the snow and ice!", e:"❄️", ok:function(a){ return a.z==="snow"; }},
   {k:"water", say:"Find an animal that loves the water!", e:"💧", ok:function(a){ return WATER.indexOf(a.n)>=0; }}];
-var TOPZ = {1:["name","name","name","name","name"], 2:["name","name","zone","riddle","mix"], 3:["riddle","zone","riddle","zone","mix"]};
+var TOPZ = {1:["name","name","name","name","name"], 2:["name","name","zone","riddle","mix"], 3:["riddle","spot","zone","riddle","mix"]};
 var NQZ = {1:4, 2:5, 3:6};
 var WORLDS = [
   {n:"Sunny Day", c:"#3FA9F5", top:0x5EB8FF, mid:0xBFE6FF, bot:0xDDEFD0, fog:0xCFE9FF, sun:0xFFF4DC, si:1.35, hemi:[0xD8F0FF, 0x5E7A3A, .55], exp:1, sky:"day"},
@@ -30136,19 +30177,19 @@ function labelSprite(T, txt, col){ var c = document.createElement("canvas"); c.w
 function buildZoo(r){ var T = r.T, sc = r.scene, w = r.world, Lw = layout(), ph = u.phone(); ENVI = w.night ? .12 : .35; try{ X.r.rd.toneMappingExposure = .95*w.exp; }catch(e){}
   /* ground */
   var gc = paintGround(w, ph ? 2048 : 2048); r.groundCanvas = gc; var gt = new T.CanvasTexture(gc); gt.encoding = T.sRGBEncoding; gt.anisotropy = ph ? 4 : 8;
-  var ground = M(T, new T.PlaneGeometry(Lw.W, Lw.W), new T.MeshStandardMaterial({map:gt, roughness:1, envMapIntensity:ENVI, color:w.night ? 0x7080B0 : w.snow ? 0xD4DAE4 : 0xFFFFFF})); ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; sc.add(ground); r.ground = ground;
+  var ground = M(T, new T.PlaneGeometry(Lw.W, Lw.W), new T.MeshStandardMaterial({map:gt, roughness:1, envMapIntensity:ENVI, color:w.night ? 0x7080B0 : w.snow ? 0xD4DAE4 : 0xFFFFFF})); groundDetail(T, ground.material); ground.rotation.x = -Math.PI/2; ground.receiveShadow = true; sc.add(ground); r.ground = ground;
   /* far grass around the map */
   var far = M(T, new T.RingGeometry(Lw.W*.69, 600, 48, 1), std(T, w.snow ? 0xE9F1F6 : 0x6FAE52, {r:1})); far.rotation.x = -Math.PI/2; far.position.y = -.02; sc.add(far);
   var wood = std(T, 0x9A6A3E, {r:.85}), dark = std(T, 0x6B4A2B, {r:.9}), stone = std(T, 0xB9B2A6, {r:.95, flat:true}), white = std(T, 0xFFFFFF, {r:.6});
   var pools = {
     post: new Pool(T, new T.CylinderGeometry(.09, .1, 1.1, 6), wood), rail: new Pool(T, new T.CylinderGeometry(1, 1, .1, 48, 1, true), std(T, 0xB07A48, {r:.8, ds:1})),
-    trunk: new Pool(T, new T.CylinderGeometry(.16, .26, 1, 7), dark), leaf: new Pool(T, new T.IcosahedronGeometry(1, 1), std(T, 0xffffff, {r:.85, flat:true}), true),
-    pine: new Pool(T, new T.ConeGeometry(1, 1, 8), std(T, 0xffffff, {r:.85, flat:true}), true), rock: new Pool(T, new T.DodecahedronGeometry(1, 0), stone),
+    trunk: new Pool(T, new T.CylinderGeometry(.16, .26, 1, 7), dark), leaf: new Pool(T, lumpy(T, new T.SphereGeometry(1, 16, 12), .14, 1.7), std(T, 0xffffff, {r:.9}), true),
+    pine: new Pool(T, new T.ConeGeometry(1, 1, 12), std(T, 0xffffff, {r:.9}), true), rock: new Pool(T, lumpy(T, new T.DodecahedronGeometry(1, 1), .14, 3), std(T, 0xB3AC9F, {r:.95})), blob: new Pool(T, blobGeo(T), blobMat(T)),
     disc: new Pool(T, new T.CylinderGeometry(1, 1, 1, 10), std(T, 0xffffff, {r:.85, flat:true}), true), ice: new Pool(T, new T.BoxGeometry(1, 1, 1), std(T, 0xE6F6FF, {r:.25, m:.05}), false),
     hay: new Pool(T, new T.CylinderGeometry(1, 1, 1, 14), std(T, 0xE8C25A, {r:.9})), stick: new Pool(T, new T.CylinderGeometry(1, 1, 1, 6), std(T, 0xffffff, {r:.7}), true),
     lamp: new Pool(T, new T.CylinderGeometry(.07, .09, 3.2, 6), std(T, 0x3A4A5A, {r:.5, m:.4})), bench: new Pool(T, new T.BoxGeometry(1, 1, 1), wood), flower: new Pool(T, new T.IcosahedronGeometry(1, 0), std(T, 0xffffff, {r:.6}), true)};
   var rn = (function(){ var s = 11; return function(){ s = (s*16807) % 2147483647; return s/2147483647; }; })();
-  function tree(x, z, s, kind, snowy){ var green = snowy ? "#CFE3D8" : pk(["#3F9A3A","#4DAE44","#5CB84A","#3C8F3F"]);
+  function tree(x, z, s, kind, snowy){ pools.blob.add(x, .035, z, (kind==="acacia" ? 3.6 : kind==="palm" ? 2.4 : 2.8)*s, 1, (kind==="acacia" ? 3.6 : kind==="palm" ? 2.4 : 2.8)*s); var green = snowy ? "#CFE3D8" : pk(["#3F9A3A","#4DAE44","#5CB84A","#3C8F3F"]);
     if(kind==="pine"){ pools.trunk.add(x, .5*s, z, s*.8, s, s*.8); var gg = snowy ? "#E8F2EE" : pk(["#2F7A3A","#3A8A44","#2C6E3A"]); pools.pine.add(x, 1.6*s, z, 1.3*s, 2.2*s, 1.3*s, 0, gg); pools.pine.add(x, 2.6*s, z, .95*s, 1.7*s, .95*s, 0, gg); return; }
     if(kind==="acacia"){ pools.trunk.add(x, 1.2*s, z, s*.7, 2.4*s, s*.7, 0, null, 0, .12); pools.disc.add(x + .25*s, 2.6*s, z, 2.2*s, .5*s, 1.8*s, rn()*3, snowy ? "#D8E6D0" : "#6E9A3A"); return; }
     if(kind==="palm"){ pools.trunk.add(x, 1.6*s, z, s*.55, 3.2*s, s*.55, 0, null, .08, .1); for(var k=0;k<6;k++){ var a = k/6*Math.PI*2; pools.disc.add(x + Math.sin(a)*.9*s, 3.2*s, z + Math.cos(a)*.9*s, 1.2*s, .08*s, .35*s, -a + Math.PI/2, "#4FA83E", 0, -.35); } return; }
@@ -30156,7 +30197,7 @@ function buildZoo(r){ var T = r.T, sc = r.scene, w = r.world, Lw = layout(), ph 
     pools.trunk.add(x, .8*s, z, s, 1.6*s, s); pools.leaf.add(x, 2.2*s, z, 1.4*s, 1.3*s, 1.4*s, rn()*3, green); pools.leaf.add(x + .5*s, 1.8*s, z - .3*s, .9*s, .8*s, .9*s, 0, green); }
   var snowy = !!w.snow;
   /* pens: fence, decor, pond, sign */
-  r.ponds = []; var wm = waterMat(T, w.night ? 0x1E4A8A : 0x2E8FD0, w.night);
+  r.ponds = []; var wm = waterFoam(waterMat(T, w.night ? 0x1E4A8A : 0x2E8FD0, w.night));
   Lw.pens.forEach(function(p){ var R = p.pr, n = Math.max(12, Math.round(Math.PI*2*R/1.6));
     for(var i=0;i<n;i++){ var a = i/n*Math.PI*2; pools.post.add(p.x + Math.sin(a)*R, .55, p.zz + Math.cos(a)*R, 1); }
     pools.rail.add(p.x, .5, p.zz, R, 1, R); pools.rail.add(p.x, .95, p.zz, R, 1, R);
@@ -30172,7 +30213,7 @@ function buildZoo(r){ var T = r.T, sc = r.scene, w = r.world, Lw = layout(), ph 
       if(d==="jtrees"){ for(k=0;k<3;k++){ f = free(); if(f) tree(f[0], f[1], .8 + rn()*.3, "jungle", snowy); } }
       if(d==="pines"){ for(k=0;k<3;k++){ f = free(); if(f) tree(f[0], f[1], .8 + rn()*.4, "pine", snowy); } }
       if(d==="rocks"){ for(k=0;k<3;k++){ f = free(); if(f) pools.rock.add(f[0], .3, f[1], .5 + rn()*.6, .4 + rn()*.4, .5 + rn()*.6, rn()*3); } }
-      if(d==="bigrock"){ f = free(); if(f){ pools.rock.add(f[0], .8, f[1], 1.8, 1.2, 1.5, rn()*3); p.rock = {x:f[0], z:f[1], y:1.7}; } }
+      if(d==="bigrock"){ f = free(); if(f){ pools.rock.add(f[0], .8, f[1], 1.8, 1.2, 1.5, rn()*3); pools.blob.add(f[0], .035, f[1], 4.4, 1, 4); p.rock = {x:f[0], z:f[1], y:1.7}; } }
       if(d==="bushes"){ for(k=0;k<4;k++){ f = free(); if(f) pools.leaf.add(f[0], .45, f[1], .7, .55, .7, 0, "#3F8F3A"); } }
       if(d==="bamboo"){ for(k=0;k<5;k++){ f = free(); if(f) for(var b=0;b<5;b++){ var bh = 2.5 + rn()*2; pools.stick.add(f[0] + (rn()-.5)*.8, bh/2, f[1] + (rn()-.5)*.8, .07, bh, .07, 0, "#7FBF4A"); } } }
       if(d==="logs" || d==="climb"){ for(k=0;k<(d==="climb" ? 3 : 2);k++){ f = free(); if(f) pools.trunk.add(f[0], d==="climb" ? 1.4 : .25, f[1], 1.1, d==="climb" ? 2.8 : 2.4, 1.1, rn()*3, null, d==="climb" ? (rn()-.5)*.4 : Math.PI/2); } }
@@ -30227,7 +30268,8 @@ function buildZoo(r){ var T = r.T, sc = r.scene, w = r.world, Lw = layout(), ph 
   for(i=0;i<110;i++){ var ta = i/110*Math.PI*2 + Math.random()*.03, tr = Lw.BOUND - 2 + Math.random()*8; if(Math.abs(Math.sin(ta)*tr) < 7 && Math.cos(ta) > 0) continue; tree(Math.sin(ta)*tr, Math.cos(ta)*tr, 1 + Math.random()*.6, Math.random()<.45 ? "pine" : "round", snowy); }
   /* hedge around the zoo */
   for(i=0;i<90;i++){ var ha = i/90*Math.PI*2, hr = Lw.BOUND - 3; if(Math.abs(Math.sin(ha)*hr) < 6 && Math.cos(ha) > 0) continue; pools.leaf.add(Math.sin(ha)*hr, .6, Math.cos(ha)*hr, 1.6, .8, 1.2, ha, snowy ? "#DCEBE2" : "#3E8A3A"); }
-  for(var key in pools) pools[key].make(sc, !/rail|flower|disc|stick/.test(key));
+  for(var key in pools) pools[key].make(sc, !/rail|flower|disc|stick|blob/.test(key));
+  grassTufts(r); hills(r);
   /* sky, clouds, sun */
   var sky = X.sky(w.top, w.mid, w.bot, 500); sky.material.fog = false; sc.add(sky); sc.background = new T.Color(w.mid);
   sc.fog = new T.Fog(w.fog, ph ? 40 : 60, ph ? 120 : 170);
@@ -30272,7 +30314,8 @@ function penLoad(r, p){ if(p.st) return; p.st = "loading"; r.loading++;
 function spawn(r, p){ var T = r.T, sz = __real.size(p.n) || [1, 2, 2], mx = Math.max(sz[0], sz[1], sz[2]), s = p.len*1.25/mx; p.herd = [];
   for(var i=0;i<p.cnt;i++){ var m = __real.clone(p.n, {yaw:0}); if(!m) break; var g = new T.Group(); m.scale.setScalar(s); g.add(m);
     var hit = M(T, r.hitGeo, r.hitMat, 0, p.len*.3, 0); hit.scale.setScalar(Math.max(.9, p.len*.5)); g.add(hit); hit.userData.pen = p;
-    var spot = home(p, i); g.position.set(spot[0], spot[1], spot[2]); g.rotation.y = Math.random()*Math.PI*2;
+    var spot = home(p, i); if(spot[1] >= -.01 && spot[1] < .4 && !/dolphin|turtle|swan|duck|goose|hippo/.test(p.n)){ var bl = M(T, r.blobG, r.blobM, 0, .04, 0); bl.scale.set(p.len*.8, 1, p.len*.8); g.add(bl); }
+    g.position.set(spot[0], spot[1], spot[2]); g.rotation.y = Math.random()*Math.PI*2;
     g.userData = {p:p, m:m, hit:hit, tx:spot[0], tz:spot[2], y0:spot[1], wait:Math.random()*3, ph:Math.random()*6, an:i};
     if(p.n==="dolphin"){ g.userData.sw = i*Math.PI; } r.scene.add(g); p.herd.push(g); }
   p.st = "on"; }
@@ -30331,7 +30374,7 @@ function goPen(r, p, why){ r.route = route(r, {x:p.wx, z:p.wz}); r.routeTo = p; 
 /* ---------- questions ---------- */
 function makeQ(r, last){ var Lw = r.Lw;
   if(r.free) return {say:"Walk around the zoo and meet all the animals!", show:"Meet all the animals!", card:X.q.sp("word", "🐾"), ans:{id:"free"}, free:1};
-  var top = TOPZ[r.band][Math.min(4, Math.floor((r.lvl-1)/6))]; if(top==="mix") top = pk(["name","zone","riddle"]);
+  var top = TOPZ[r.band][Math.min(4, Math.floor((r.lvl-1)/6))]; if(top==="mix") top = pk(r.band===3 ? ["spot","zone","riddle"] : ["name","zone","riddle","spot"]);
   var pool = (r.band===1 ? EASY : A.map(function(a){ return a[0]; })).filter(function(n){ return r.asked.indexOf(n)<0 && (!r.nearPen || r.nearPen.n!==n); });
   if(pool.length<3){ r.asked = []; pool = EASY.slice(); }
   var dist = function(n){ var p = Lw.byName[n]; return Math.hypot(p.x - r.pp.x, p.zz - r.pp.z); };
@@ -30340,33 +30383,40 @@ function makeQ(r, last){ var Lw = r.Lw;
   if(top==="zone"){ var zs = shuf(ZQ).filter(function(z){ return z.k!==r.lastZ; }), z = zs[0]; r.lastZ = z.k; var set = Lw.pens.filter(function(p){ return z.ok(p); }).map(function(p){ return p.n; });
     return {say:z.say, card:X.q.sp("word", z.e), ans:{id:"zone:"+z.k}, set:set, k:"zone"}; }
   var n = pk(good); r.asked.push(n); var p = Lw.byName[n];
-  if(top==="riddle" && p.riddle) return {say:p.riddle+" Who am I? Go and find me!", show:"Who am I? Go and find me!", card:X.q.sp("word", "?"), ans:{id:"zoo:"+n}, set:[n], k:"riddle", after:"I am the "+n};
+  if(top==="spot"){ var far = good.filter(function(m){ return dist(m) > 28 && m!==n; }); if(far.length){ r.asked.pop(); n = pk(far); r.asked.push(n); p = Lw.byName[n]; } return {say:"Use your binoculars and spot the "+n+"!", show:"🔭 Spot the "+n+"!", card:{t:"img", v:picURL(n)}, ans:{id:"zoo:"+n}, set:[n], k:"spot"}; }
+  if(top==="riddle" && p.riddle) return {say:p.riddle+" Who am I? Go and find me!", show:"Who am I? Go and find me!", card:r.band===2 ? {t:"img", v:picURL(n)} : X.q.sp("word", "?"), ans:{id:"zoo:"+n}, set:[n], k:"riddle", after:"I am the "+n};
   return {say:"Find the "+n+"!", card:{t:"img", v:picURL(n)}, ans:{id:"zoo:"+n}, set:[n], k:"name"}; }
 function target(r){ var q = r.q; if(!q || q.free || !q.set) return null; var Lw = r.Lw, best = null, bd = 1e9; q.set.forEach(function(n){ var p = Lw.byName[n], d = Math.hypot(p.x - r.pp.x, p.zz - r.pp.z); if(d < bd){ bd = d; best = p; } }); return best; }
 function found(r, p){ var q = r.q; if(!q || r.busy || q.free) return false; if(q.set.indexOf(p.n)<0) return false;
   var pan = panOf(r, p.x, p.zz); r.route = null; r.auto = 0;
   if(q.k!=="name"){ q.after = (q.k==="zone" ? "This is the "+p.n : "I am the "+p.n); }
-  X.answer(r, q.ans, pan); party(r, p); return true; }
+  X.answer(r, q.ans, pan); party(r, p); setTimeout(function(){ if(!r.dead) snap(r, p, true); }, 200); return true; }
 function party(r, p){ r.sp.burst(p.x, 2.5, p.zz, 70, null, 9, 6); setTimeout(function(){ if(!r.dead) r.sp.burst(p.x, 3, p.zz, 50, ["#FFD93B","#FFFFFF","#FF6FA8"], 7, 7); }, 350);
   (p.herd || []).forEach(function(g){ g.userData.happy = 1.4; }); r.shakeT = .35; if(r.pip) { r.pip.play("jump"); setTimeout(function(){ if(r.pip) r.pip.play("idle"); }, 1500); } }
 
 /* ---------- the extra controls on screen ---------- */
 function ui(r){ var v = r.def.view, pl = q$(".x260-play", v), z = q$(".zoo-ui", v);
   if(!z){ z = mk("div", "zoo-ui", '<button type="button" class="zoo-mini" aria-label="Open the zoo map"><canvas width="220" height="220"></canvas><i></i></button>'+
-      '<div class="zoo-seen" aria-live="polite">🐾 <b>0</b>/'+A.length+'</div>'+
-      '<div class="zoo-zoom"><button type="button" class="x260-b zoo-zin" aria-label="Zoom in">＋</button><button type="button" class="x260-b zoo-zout" aria-label="Zoom out">－</button></div>'+
+      '<button type="button" class="zoo-seen" aria-label="My zoo photo album">🐾 <b>0</b>/'+A.length+' · 📸 <i>0</i></button>'+
+      '<div class="zoo-zoom"><button type="button" class="x260-b zoo-binob" aria-label="Binoculars" aria-pressed="false">🔭</button><button type="button" class="x260-b zoo-zin" aria-label="Zoom in">＋</button><button type="button" class="x260-b zoo-zout" aria-label="Zoom out">－</button></div>'+
       '<button type="button" class="zoo-way">🧭 <span>Show me the way</span></button>'+
       '<div class="zoo-stick" hidden><i></i></div>'+
+      '<div class="zoo-bino" hidden><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><mask id="zooBm"><rect width="100" height="100" fill="#fff"/><ellipse cx="33" cy="50" rx="25" ry="38" fill="#000"/><ellipse cx="67" cy="50" rx="25" ry="38" fill="#000"/></mask></defs><rect width="100" height="100" fill="rgba(8,12,30,.88)" mask="url(#zooBm)"/></svg><div class="zoo-aim"><i></i><span class="zoo-aimn"></span></div><p>🔭 Drag to look around · tap an animal to spot it</p><button type="button" class="zoo-snapb">📸 Snap</button><button type="button" class="x260-b zoo-binox" aria-label="Put the binoculars away">✕</button></div>'+
+      '<div class="zoo-album" hidden><div class="zoo-albh"><b></b><button type="button" class="x260-b zoo-albx" aria-label="Close the album">✕</button></div><div class="zoo-albg"></div></div>'+
       '<div class="zoo-map" hidden><div class="zoo-maph"><b>🗺️ Pip\'s Big Zoo map</b><span>Tap an animal to walk there</span><button type="button" class="x260-b zoo-mzin" aria-label="Bigger map">＋</button><button type="button" class="x260-b zoo-mzout" aria-label="Smaller map">－</button><button type="button" class="x260-b zoo-mx" aria-label="Close the map">✕</button></div><div class="zoo-mapw"><div class="zoo-mapin"><canvas></canvas></div></div></div>');
     pl.appendChild(z);
     q$(".zoo-mini", z).addEventListener("click", function(){ if(X.cur && X.cur.def.id===ID) openMap(X.cur); });
-    q$(".zoo-seen", z).addEventListener("click", function(){ if(X.cur && X.cur.def.id===ID) openMap(X.cur); });
-    q$(".zoo-zin", z).addEventListener("click", function(){ var c = X.cur; if(c && c.def.id===ID){ c.zoomT = Math.max(5, c.zoomT/1.35); u.snd("tap"); } });
-    q$(".zoo-zout", z).addEventListener("click", function(){ var c = X.cur; if(c && c.def.id===ID){ c.zoomT = Math.min(40, c.zoomT*1.35); u.snd("tap"); } });
+    q$(".zoo-seen", z).addEventListener("click", function(){ if(X.cur && X.cur.def.id===ID) openAlbum(X.cur); });
+    q$(".zoo-albx", z).addEventListener("click", function(){ closeAlbum(); });
+    q$(".zoo-binob", z).addEventListener("click", function(){ var c = X.cur; if(c && c.def.id===ID){ binoOn(c, !c.bino); u.snd("tap"); } });
+    q$(".zoo-binox", z).addEventListener("click", function(){ var c = X.cur; if(c && c.def.id===ID) binoOn(c, false); });
+    q$(".zoo-snapb", z).addEventListener("click", function(){ var c = X.cur; if(!c || c.def.id!==ID) return; if(c.aimPen) spot(c, c.aimPen); else X.toast("Point at an animal first!"); });
+    q$(".zoo-zin", z).addEventListener("click", function(){ var c = X.cur; if(c && c.def.id===ID){ if(c.bino) c.bFov = Math.max(8, c.bFov/1.35); else c.zoomT = Math.max(5, c.zoomT/1.35); u.snd("tap"); } });
+    q$(".zoo-zout", z).addEventListener("click", function(){ var c = X.cur; if(c && c.def.id===ID){ if(c.bino) c.bFov = Math.min(45, c.bFov*1.35); else c.zoomT = Math.min(40, c.zoomT*1.35); u.snd("tap"); } });
     q$(".zoo-way", z).addEventListener("click", function(){ var c = X.cur; if(!c || c.def.id!==ID) return; var p = target(c); if(p){ goPen(c, p, 2); talk("Follow me!"); c.showArrow = 1; } else { openMap(c); } });
     q$(".zoo-mx", z).addEventListener("click", function(){ closeMap(); });
     q$(".zoo-mzin", z).addEventListener("click", function(){ mapZoom(1.4); }); q$(".zoo-mzout", z).addEventListener("click", function(){ mapZoom(1/1.4); }); }
-  z.hidden = false; q$(".zoo-map", z).hidden = true; r.ui = z; seenUI(r); return z; }
+  z.hidden = false; q$(".zoo-map", z).hidden = true; q$(".zoo-album", z).hidden = true; q$(".zoo-bino", z).hidden = true; q$(".zoo-binob", z).classList.remove("on"); r.ui = z; seenUI(r); photoUI(r); return z; }
 function seenStore(){ try{ if(!S.zoo270 || typeof S.zoo270!=="object") S.zoo270 = {}; if(!S.zoo270.seen || typeof S.zoo270.seen!=="object") S.zoo270.seen = {}; return S.zoo270.seen; }catch(e){ return {}; } }
 function seenN(){ var s = seenStore(), n = 0; A.forEach(function(a){ if(s[a[0]]) n++; }); return n; }
 function seenUI(r){ var z = r.ui; if(!z) return; q$(".zoo-seen b", z).textContent = seenN(); }
@@ -30388,12 +30438,12 @@ function drawMap(r){ var m = q$(".zoo-map", r.ui), wrap = q$(".zoo-mapw", m), pi
   Lw.pens.forEach(function(p){ var b = mk("button", "zoo-pin"+(seen[p.n] ? " seen" : ""), '<img alt="" src="'+picURL(p.n)+'"><span>'+cap(p.n)+'</span>'); b.type = "button"; b.style.cssText = "left:"+((p.x + MW/2)*s2)+"px;top:"+((p.zz + MW/2)*s2)+"px;--s:"+ic+"px;--c:"+zcol(p.z);
     b.setAttribute("aria-label", "Walk to the "+p.n); b.addEventListener("click", function(){ closeMap(); goPen(r, p, 1); r.showArrow = 1; talk("Let's go see the "+p.n+"!"); }); pin.appendChild(b); });
   var me = mk("span", "zoo-me", "🐸"); me.style.cssText = "left:"+((r.pp.x + MW/2)*s2)+"px;top:"+((r.pp.z + MW/2)*s2)+"px"; pin.appendChild(me);
-  if(tgt && r.q && r.q.k==="name"){ var st = mk("span", "zoo-star", "⭐"); st.style.cssText = "left:"+((tgt.x + MW/2)*s2)+"px;top:"+((tgt.zz + MW/2)*s2 - ic*.75)+"px"; pin.appendChild(st); } }
+  if(tgt && r.q && (r.q.k==="name" || r.q.k==="spot")){ var st = mk("span", "zoo-star", "⭐"); st.style.cssText = "left:"+((tgt.x + MW/2)*s2)+"px;top:"+((tgt.zz + MW/2)*s2 - ic*.75)+"px"; pin.appendChild(st); } }
 function drawMini(r){ var z = r.ui; if(!z) return; var cv = q$(".zoo-mini canvas", z), x = cv.getContext("2d"), Lw = r.Lw, gc = r.groundCanvas, S = cv.width, span = 46, k = gc.width/Lw.W;
   x.save(); x.clearRect(0, 0, S, S); x.beginPath(); x.arc(S/2, S/2, S/2 - 2, 0, Math.PI*2); x.clip();
   x.translate(S/2, S/2); x.rotate(r.yaw); var sc = S/span; x.drawImage(gc, (r.pp.x + Lw.W/2 - span/2)*k, (r.pp.z + Lw.W/2 - span/2)*k, span*k, span*k, -S/2, -S/2, S, S);
   /* animals on the mini map */
-  var seen = seenStore(), tgt = r.q && r.q.k==="name" ? target(r) : (r.showArrow ? target(r) : null);
+  var seen = seenStore(), tgt = r.q && (r.q.k==="name" || r.q.k==="spot") ? target(r) : (r.showArrow ? target(r) : null);
   Lw.pens.forEach(function(p){ var dx = (p.x - r.pp.x)*sc, dz = (p.zz - r.pp.z)*sc; if(Math.abs(dx) > S || Math.abs(dz) > S) return; var im = picImg(p.n); x.save(); x.translate(dx, dz); x.rotate(-r.yaw);
     x.beginPath(); x.arc(0, 0, 15, 0, Math.PI*2); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 3; x.strokeStyle = zcol(p.z); x.stroke(); if(im.complete && im.naturalWidth){ x.save(); x.beginPath(); x.arc(0, 0, 13, 0, Math.PI*2); x.clip(); x.globalAlpha = seen[p.n] ? 1 : .55; x.drawImage(im, -13, -13, 26, 26); x.restore(); } x.restore(); });
   if(tgt){ var tx = (tgt.x - r.pp.x)*sc, tz = (tgt.zz - r.pp.z)*sc, d = Math.hypot(tx, tz), lim = S/2 - 22; if(d > lim){ tx *= lim/d; tz *= lim/d; } x.save(); x.translate(tx, tz); x.rotate(-r.yaw); var pul = 1 + Math.sin(r.t*6)*.15; x.scale(pul, pul); x.font = "26px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("⭐", 0, 0); x.restore(); }
@@ -30409,8 +30459,110 @@ function meet(r, p){ var seen = seenStore(), first = !seen[p.n]; if(first){ seen
   X.fx.ding(panOf(r, p.x, p.zz), first ? 990 : 784);
   if(found(r, p)) return;
   if(r.busy) return;
-  talk("This is the "+p.n+"!"); if(first) X.toast("🐾 New friend: "+cap(p.n)+"! ("+seenN()+" of "+A.length+")", 2200);
+  talk("This is the "+p.n+"!"); if(first && r.free) setTimeout(function(){ if(!r.dead) snap(r, p, true); }, 300); else if(first) X.toast("🐾 New friend: "+cap(p.n)+"! ("+seenN()+" of "+A.length+")", 2200);
   if(r.free && seenN()>=A.length && !r.allDone){ r.allDone = 1; setTimeout(function(){ if(r.dead) return; talk("You met all the animals! Hooray!"); r.sp.burst(r.pp.x, 3, r.pp.z, 120, null, 10, 8); X.fx.buzz([40, 60, 40, 60, 120]); }, 1800); } }
+
+/* ---------- v271 (owner 2026-12-25: "make finding animals in the zoo more advanced and better graphics") ----------
+   Graphics: detail on the ground and paths, swaying grass tufts, rounder trees and rocks, soft shadows under trees and animals (phones too),
+   foam rings on the water, hills on the horizon.
+   Hunt: glowing footprints that lead to the animal, binoculars to look far away and spot animals, a photo snap for every animal found
+   and a zoo photo album. */
+function canvasTex(T, S, draw, rep){ var c = document.createElement("canvas"); c.width = c.height = S; draw(c.getContext("2d"), S); var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; if(rep){ t.wrapS = t.wrapT = T.RepeatWrapping; } t.anisotropy = 4; return t; }
+var DET = null;
+function detailTex(T){ if(DET) return DET; DET = canvasTex(T, 256, function(x, S){ x.fillStyle = "#808080"; x.fillRect(0, 0, S, S); var s = 5; function rn(){ s = (s*16807) % 2147483647; return s/2147483647; }
+  for(var i=0;i<2600;i++){ var px = rn()*S, py = rn()*S, r = 1 + rn()*(i<300 ? 14 : 4), v = Math.round(60 + rn()*140); x.fillStyle = "rgba("+v+","+v+","+v+","+(i<300 ? .18 : .35)+")";
+    for(var ox=-1; ox<=1; ox++) for(var oy=-1; oy<=1; oy++){ x.beginPath(); x.arc(px + ox*S, py + oy*S, r, 0, Math.PI*2); x.fill(); } } }, true); DET.encoding = 3000; return DET; }
+/* the ground picture gets fine detail up close (grass speckles, path grit) */
+function groundDetail(T, m){ var tex = detailTex(T);
+  m.onBeforeCompile = function(sh){ sh.uniforms.uDet = {value:tex};
+    sh.vertexShader = "varying vec3 vWp2;\n" + sh.vertexShader.replace("#include <worldpos_vertex>", "#include <worldpos_vertex>\n vWp2 = (modelMatrix*vec4(transformed,1.0)).xyz;");
+    sh.fragmentShader = "uniform sampler2D uDet; varying vec3 vWp2;\n" + sh.fragmentShader.replace("#include <map_fragment>", "#include <map_fragment>\n float dd = texture2D(uDet, vWp2.xz*.21).r*.6 + texture2D(uDet, vWp2.xz*.047).r*.4; diffuseColor.rgb *= .74 + dd*.52;"); }; }
+/* water: darker in the middle, a soft foam ring at the edge */
+function waterFoam(m){ var old = m.onBeforeCompile; m.onBeforeCompile = function(sh){ old(sh);
+  sh.vertexShader = "varying vec2 vU2;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vU2 = uv;");
+  sh.fragmentShader = "varying vec2 vU2;\n" + sh.fragmentShader.replace("#include <dithering_fragment>", "#include <dithering_fragment>\n float ee = length(vU2 - .5)*2.0; float an = atan(vU2.y - .5, vU2.x - .5); float fo = smoothstep(.84, .97, ee + sin(an*9.0 + uT*1.7)*.025); gl_FragColor.rgb = mix(gl_FragColor.rgb*(.82 + ee*.3), vec3(.93,.98,1.0), fo*.75);"); }; return m; }
+/* swaying grass tufts all over the grass */
+function grassTufts(r){ var T = r.T, Lw = r.Lw, w = r.world, ph = u.phone(), N = ph ? 3200 : 11000;
+  var tex = canvasTex(T, 128, function(x, S){ x.clearRect(0, 0, S, S); for(var i=0;i<16;i++){ var bx = 8 + Math.random()*112, h = 60 + Math.random()*64, lean = (Math.random()-.5)*36, g = x.createLinearGradient(0, S, 0, S - h); g.addColorStop(0, "#9aa58a"); g.addColorStop(1, "#ffffff");
+    x.fillStyle = g; x.beginPath(); x.moveTo(bx - 4, S); x.quadraticCurveTo(bx + lean*.4, S - h*.6, bx + lean, S - h); x.quadraticCurveTo(bx + lean*.4 + 2, S - h*.6, bx + 4, S); x.closePath(); x.fill(); } });
+  var g = new T.BufferGeometry(), P = [], UV = [], NR = [], I = [];
+  [0, Math.PI/2].forEach(function(a, k){ var cx = Math.cos(a)*.32, cz = Math.sin(a)*.32, b = k*4; P.push(-cx, 0, -cz, cx, 0, cz, cx, .5, cz, -cx, .5, -cz); UV.push(0, 0, 1, 0, 1, 1, 0, 1); for(var j=0;j<4;j++) NR.push(0, 1, 0); I.push(b, b+1, b+2, b, b+2, b+3); });
+  g.setAttribute("position", new T.Float32BufferAttribute(P, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(UV, 2)); g.setAttribute("normal", new T.Float32BufferAttribute(NR, 3)); g.setIndex(I);
+  var m = new T.MeshStandardMaterial({map:tex, alphaTest:.5, side:T.DoubleSide, roughness:1, envMapIntensity:ENVI});
+  m.onBeforeCompile = function(sh){ sh.uniforms.uT = TU; sh.vertexShader = "uniform float uT;\n" + sh.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n float hh = max(0.0, position.y); vec4 ip = instanceMatrix*vec4(0.0,0.0,0.0,1.0); transformed.x += sin(uT*1.9 + ip.x*.45 + ip.z*.3)*hh*.22; transformed.z += cos(uT*1.5 + ip.z*.4)*hh*.12;"); };
+  /* colours come from the ground picture */
+  var sm = document.createElement("canvas"); sm.width = sm.height = 256; var sx = sm.getContext("2d"); sx.drawImage(r.groundCanvas, 0, 0, 256, 256); var px = sx.getImageData(0, 0, 256, 256).data;
+  var im = new T.InstancedMesh(g, m, N), o = new T.Object3D(), c = new T.Color(), n = 0, sandy = /sav|dune|snow|pool|beach|rocky|mud/, PW = Lw.PW + .45;
+  for(var t=0; t<N*3 && n<N; t++){ var rr2 = Math.sqrt(Math.random())*(Lw.BOUND - 2.5), a2 = Math.random()*Math.PI*2, x = Math.sin(a2)*rr2, z = Math.cos(a2)*rr2, d = Math.hypot(x, z);
+    if(Math.abs(d - Lw.PR) < PW || d < Lw.PLAZA + .8) continue; if(z > Lw.PR && Math.abs(x) < PW) continue;
+    var onSpoke = false; for(var s=0;s<4 && !onSpoke;s++){ var sa = s*Math.PI/2, along = x*Math.sin(sa) + z*Math.cos(sa), side = Math.abs(x*Math.cos(sa) - z*Math.sin(sa)); if(along > 0 && along < Lw.PR && side < PW) onSpoke = true; } if(onSpoke) continue;
+    var pen = null; for(var i=0;i<Lw.pens.length;i++){ var p = Lw.pens[i]; if(Math.hypot(x - p.x, z - p.zz) < p.pr + .3){ pen = p; break; } }
+    if(pen){ if(Math.abs(Math.hypot(x - pen.x, z - pen.zz) - pen.pr) < .35) continue; if(pen.po && Math.hypot(x - pen.po.x, z - pen.po.z) < pen.po.r + .5) continue; if(sandy.test(pen.gr) && Math.random() < .85) continue; }
+    var u2 = Math.max(0, Math.min(255, Math.floor((x + Lw.W/2)/Lw.W*256))), v2 = Math.max(0, Math.min(255, Math.floor((z + Lw.W/2)/Lw.W*256))), k = (v2*256 + u2)*4;
+    c.setRGB(px[k]/255, px[k+1]/255, px[k+2]/255).convertSRGBToLinear().multiplyScalar(.85 + Math.random()*.4);
+    var sc = .6 + Math.random()*.9; o.position.set(x, 0, z); o.rotation.set(0, Math.random()*Math.PI, 0); o.scale.set(sc, sc*(.8 + Math.random()*.6), sc); o.updateMatrix(); im.setMatrixAt(n, o.matrix); im.setColorAt(n, c); n++; }
+  im.count = n; im.instanceMatrix.needsUpdate = true; if(im.instanceColor) im.instanceColor.needsUpdate = true; im.frustumCulled = false; r.scene.add(im); r.grass = im; }
+var BLOB = null;
+function blobTex(T){ if(BLOB) return BLOB; BLOB = canvasTex(T, 64, function(x, S){ var g = x.createRadialGradient(S/2, S/2, 0, S/2, S/2, S/2); g.addColorStop(0, "rgba(0,0,0,.55)"); g.addColorStop(.55, "rgba(0,0,0,.25)"); g.addColorStop(1, "rgba(0,0,0,0)"); x.fillStyle = g; x.fillRect(0, 0, S, S); }); return BLOB; }
+function blobGeo(T){ var g = new T.PlaneGeometry(1, 1); g.rotateX(-Math.PI/2); return g; }
+function blobMat(T){ return new T.MeshBasicMaterial({map:blobTex(T), transparent:true, depthWrite:false, toneMapped:false, polygonOffset:true, polygonOffsetFactor:-2}); }
+/* soft round shapes with a little bump, for trees and rocks */
+function lumpy(T, g, amt, seed){ var p = g.attributes.position, v = new T.Vector3(); for(var i=0;i<p.count;i++){ v.fromBufferAttribute(p, i); var n = Math.sin(v.x*3.1 + seed)*Math.sin(v.y*2.7 + seed*1.3)*Math.sin(v.z*3.3 + seed*.7); v.multiplyScalar(1 + n*amt); p.setXYZ(i, v.x, v.y, v.z); } g.computeVertexNormals(); return g; }
+/* far hills around the zoo */
+function hills(r){ var T = r.T, w = r.world, sky = new T.Color(w.fog), base = new T.Color(w.snow ? 0xE8F0F6 : w.night ? 0x1E2E50 : w.low ? 0x7A8A5A : 0x6FA860);
+  for(var k=0;k<3;k++){ var col = base.clone().lerp(sky, .35 + k*.2), m = new T.MeshBasicMaterial({color:col.convertSRGBToLinear(), fog:false}), R = 210 + k*60;
+    for(var i=0;i<16;i++){ var a = i/16*Math.PI*2 + k*.4, h = new T.Mesh(new T.SphereGeometry(1, 20, 10, 0, Math.PI*2, 0, Math.PI/2), m); h.scale.set(60 + Math.random()*50, 18 + Math.random()*22 + k*8, 40); h.position.set(Math.sin(a)*R, -2, Math.cos(a)*R); h.rotation.y = a; h.renderOrder = -5; r.scene.add(h); } } }
+
+/* ---------- footprints that lead to the animal ---------- */
+function pawTex(T){ return canvasTex(T, 64, function(x){ x.fillStyle = "#fff"; x.beginPath(); x.ellipse(32, 40, 13, 11, 0, 0, Math.PI*2); x.fill(); [[16, 22], [26, 14], [38, 14], [48, 22]].forEach(function(t){ x.beginPath(); x.ellipse(t[0], t[1], 5.5, 7, 0, 0, Math.PI*2); x.fill(); }); }); }
+function pawsInit(r){ var T = r.T, g = new T.PlaneGeometry(.95, .95); g.rotateX(-Math.PI/2);
+  var m = new T.MeshBasicMaterial({map:pawTex(T), transparent:true, depthWrite:false, toneMapped:false, color:0xffffff, opacity:.92});
+  var im = new T.InstancedMesh(g, m, 70), c0 = new T.Color(0xFF8A00); for(var i=0;i<70;i++) im.setColorAt(i, c0); im.count = 0; im.frustumCulled = false; im.renderOrder = 3; r.scene.add(im); r.paws = im; r.pawPts = []; }
+function pawsMake(r, tp){ var pts = [{x:r.pp.x, z:r.pp.z}].concat(route(r, {x:tp.wx, z:tp.wz})), out = [], acc = .9, side = 1;
+  for(var i=1; i<pts.length && out.length<70; i++){ var a = pts[i-1], b = pts[i], dx = b.x - a.x, dz = b.z - a.z, L2 = Math.hypot(dx, dz); if(L2 < .01) continue; var ux = dx/L2, uz = dz/L2;
+    for(var s = acc; s < L2 && out.length<70; s += 1.05){ side = -side; out.push({x:a.x + ux*s - uz*side*.3, z:a.z + uz*s + ux*side*.3, a:Math.atan2(ux, uz)}); } acc = (acc + Math.ceil((L2 - acc)/1.05)*1.05) - L2; }
+  r.pawPts = out; r.pawFrom = {x:r.pp.x, z:r.pp.z, n:tp.n}; var o = new r.T.Object3D(); out.forEach(function(p, i){ o.position.set(p.x, .06, p.z); o.rotation.set(0, p.a + Math.PI, 0); o.updateMatrix(); r.paws.setMatrixAt(i, o.matrix); });
+  r.paws.count = out.length; r.paws.instanceMatrix.needsUpdate = true; }
+function pawsTick(r, tp, on){ var im = r.paws; if(!im) return; if(!on || !tp){ im.count = 0; r.pawFrom = null; return; }
+  var f = r.pawFrom; if(!f || f.n!==tp.n || Math.hypot(f.x - r.pp.x, f.z - r.pp.z) > 2.2) pawsMake(r, tp);
+  var c = new r.T.Color(), base = new r.T.Color(0xFF8A00); for(var i=0;i<im.count;i++){ var wv = .7 + .55*Math.max(0, Math.sin(r.t*3.2 - i*.42)); c.copy(base).multiplyScalar(wv); im.setColorAt(i, c); } if(im.instanceColor) im.instanceColor.needsUpdate = true; }
+
+/* ---------- binoculars ---------- */
+function binoOn(r, on){ var z = r.ui, b = q$(".zoo-bino", z), btn = q$(".zoo-binob", z); r.bino = !!on; b.hidden = !on; btn.classList.toggle("on", !!on); btn.setAttribute("aria-pressed", String(!!on));
+  q$(".zoo-way", z).classList.toggle("bino", !!on); if(r.label) r.label.visible = false;
+  if(on){ r.route = null; r.auto = 0; r.mv.x = r.mv.y = 0; r.bYaw = r.yaw + Math.PI; r.bPit = -.1; r.bFov = 22; binoMask(r); r.binoSeen = {}; if(r.scene.fog){ r.fogFar0 = r.scene.fog.far; r.scene.fog.far = r.fogFar0*2.2; r.scene.fog.near *= 2; }
+    if(!r.saidBino){ r.saidBino = 1; talk("Look through your binoculars!"); } X.fx.whoosh(0, false); }
+  else { if(r.scene.fog && r.fogFar0){ r.scene.fog.far = r.fogFar0; r.scene.fog.near /= 2; } r.cam.fov = r.fov0 || r.cam.fov; r.cam.updateProjectionMatrix(); } }
+function binoMask(r){ var st = r.stage, W = st.clientWidth || 400, H = st.clientHeight || 400, sv = q$(".zoo-bino svg", r.ui), R2 = Math.min(W*.27, H*.42), cy = H/2;
+  sv.setAttribute("viewBox", "0 0 "+W+" "+H); var e = sv.querySelectorAll("ellipse"); e[0].setAttribute("cx", W/2 - R2*.78); e[1].setAttribute("cx", W/2 + R2*.78); [0, 1].forEach(function(i){ e[i].setAttribute("cy", cy); e[i].setAttribute("rx", R2); e[i].setAttribute("ry", R2); });
+  var rc = sv.querySelectorAll("rect"); [].forEach.call(rc, function(x){ x.setAttribute("width", W); x.setAttribute("height", H); }); }
+function binoCam(r){ var c = r.cam, h = 5.2; c.position.set(r.pp.x, h, r.pp.z); var cp = Math.cos(r.bPit);
+  c.lookAt(r.pp.x + Math.sin(r.bYaw)*cp*10, h + Math.sin(r.bPit)*10, r.pp.z + Math.cos(r.bYaw)*cp*10); if(Math.abs(c.fov - r.bFov) > .1){ c.fov = r.bFov; c.updateProjectionMatrix(); } }
+/* is a pen in the binoculars' view (so it loads even when far away)? */
+function inView(r, p){ if(!r.bino) return false; var a = Math.atan2(p.x - r.pp.x, p.zz - r.pp.z), d = Math.hypot(p.x - r.pp.x, p.zz - r.pp.z); return d < 95 && Math.abs(angD(r.bYaw, a)) < (r.bFov/57)*.9 + .12; }
+/* what is in the middle of the binoculars */
+function binoAim(r){ var T = r.T, rc = r.rc2 || (r.rc2 = new T.Raycaster()); rc.setFromCamera(new T.Vector2(0, 0), r.cam); var hits = []; r.Lw.pens.forEach(function(p){ (p.herd || []).forEach(function(g){ hits.push(g.userData.hit); }); });
+  var h = rc.intersectObjects(hits, false)[0], p2 = h && h.object.userData.pen; var aim = q$(".zoo-aim", r.ui); aim.classList.toggle("lock", !!p2); q$(".zoo-aimn", r.ui).textContent = p2 ? cap(p2.n) : ""; r.aimPen = p2 || null; }
+function spot(r, p){ if(found(r, p)) return; talk("This is the "+p.n+"!"); (p.herd || []).forEach(function(g){ g.userData.happy = .8; }); X.fx.ding(0, 880); snap(r, p, true); }
+
+/* ---------- photo snap + album ---------- */
+var PHOTOS = {};
+function photoStore(){ try{ if(!S.zoo270 || typeof S.zoo270!=="object") S.zoo270 = {}; if(!S.zoo270.photo || typeof S.zoo270.photo!=="object") S.zoo270.photo = {}; return S.zoo270.photo; }catch(e){ return {}; } }
+function snap(r, p, quiet){ var shot = null; try{ var rd = X.r.rd; rd.render(r.scene, r.cam); var src = rd.domElement, c = document.createElement("canvas"); c.width = 300; c.height = 240;
+    var sw = Math.min(src.width, src.height*1.25), sh = sw/1.25; c.getContext("2d").drawImage(src, (src.width - sw)/2, (src.height - sh)/2, sw, sh, 0, 0, 300, 240); shot = c.toDataURL("image/jpeg", .82); }catch(e){}
+  if(shot && shot.length > 3000) PHOTOS[p.n] = shot; var ps = photoStore(), first = !ps[p.n]; ps[p.n] = 1; var seen = seenStore(); if(!seen[p.n]){ seen[p.n] = 1; seenUI(r); } try{ save(); }catch(e){}
+  X.flash("rgba(255,255,255,.95)"); u.snd("tap"); X.fx.buzz(25);
+  var z = r.ui, card = mk("div", "zoo-photo", '<img alt="" src="'+(PHOTOS[p.n] || picURL(p.n))+'"><b>'+cap(p.n)+'</b>'); card.style.setProperty("--c", zcol(p.z)); z.appendChild(card);
+  setTimeout(function(){ card.classList.add("go"); }, 1300); setTimeout(function(){ if(card.parentNode) card.parentNode.removeChild(card); var ch = q$(".zoo-seen", z); ch.classList.remove("pop"); void ch.offsetWidth; ch.classList.add("pop"); }, 2100);
+  photoUI(r); if(!quiet && first) setTimeout(function(){ if(!r.dead && !r.busy) talk("Snap! Great photo!"); }, 400); }
+function photoN(){ var ps = photoStore(), n = 0; A.forEach(function(a){ if(ps[a[0]]) n++; }); return n; }
+function photoUI(r){ var z = r.ui; if(z) q$(".zoo-seen i", z).textContent = photoN(); }
+function openAlbum(r){ var al = q$(".zoo-album", r.ui), ps = photoStore(), seen = seenStore(); al.hidden = false; r.mapOpen = 1; u.snd("tap");
+  q$(".zoo-albh b", al).textContent = "📸 My zoo photos: "+photoN()+" of "+A.length;
+  var g = q$(".zoo-albg", al); g.innerHTML = ""; A.forEach(function(a){ var n = a[0], pen = r.Lw.byName[n], has = ps[n], c = mk("button", "zoo-pol"+(has ? "" : seen[n] ? " met" : " none"), (has || seen[n] ? '<img alt="" src="'+(PHOTOS[n] || picURL(n))+'">' : '<span>?</span>')+'<b>'+(has || seen[n] ? cap(n) : "???")+'</b>');
+    c.type = "button"; c.style.setProperty("--c", zcol(pen.z)); c.style.setProperty("--t", ((n.length*7)%9 - 4)*.6+"deg");
+    c.addEventListener("click", function(){ if(has || seen[n]) talk("This is the "+n+"!"); else { closeAlbum(); goPen(r, pen, 1); r.showArrow = 1; talk("Let's go!"); } }); g.appendChild(c); }); }
+function closeAlbum(){ var r = X.cur; if(!r || r.def.id!==ID || !r.ui) return; q$(".zoo-album", r.ui).hidden = true; r.mapOpen = 0; }
 
 /* ---------- the game ---------- */
 var ZDEF = {
@@ -30431,7 +30583,7 @@ var ZDEF = {
     if(r.free){ r.lvl = 1; try{ q$(".x260-lvl", r.def.view).textContent = "Free walk · meet all the animals"; q$(".x260-prog i", r.def.view).style.width = Math.round(seenN()/A.length*100)+"%"; }catch(e){} }
     try{ vNeed(vPacks(null)); }catch(e){}
     Lw.pens.forEach(function(p){ p.st = null; p.herd = null; p.po = null; p.perch = null; p.rock = null; });
-    r.hitGeo = new T.SphereGeometry(1, 10, 8); r.hitMat = new T.MeshBasicMaterial({visible:false});
+    r.hitGeo = new T.SphereGeometry(1, 10, 8); r.hitMat = new T.MeshBasicMaterial({visible:false}); r.blobG = blobGeo(T); r.blobM = blobMat(T); r.bino = false; r.aimPen = null;
     buildZoo(r);
     r.sp = X.sparks(r.scene, 400);
     r.pp = {x:0, z:Lw.PR + 18}; r.yaw = 0; r.zoom = r.zoomT = r.stage.clientWidth < r.stage.clientHeight ? 10 : 11; r.vel = 0; r.mv = {x:0, y:0}; r.idle = 0;
@@ -30441,18 +30593,19 @@ var ZDEF = {
     var ar = new T.Group(), am = std(T, 0xFFD23C, {r:.35, e:.45}); var head = M(T, new T.ConeGeometry(.35, .7, 16), am, 0, 0, -.35); head.rotation.x = -Math.PI/2; ar.add(head); var tail = M(T, new T.BoxGeometry(.25, .12, .6), am, 0, 0, .25); ar.add(tail);
     ar.visible = false; r.scene.add(ar); r.arrow = ar;
     var ring = M(T, new T.RingGeometry(1, 1.25, 40), new T.MeshBasicMaterial({color:0xFFE45C, transparent:true, opacity:.8, depthWrite:false, side:T.DoubleSide})); ring.rotation.x = -Math.PI/2; ring.position.y = .08; ring.visible = false; r.scene.add(ring); r.tring = ring;
-    r.label = labelSprite(T, "zoo", "#2E9E4F"); r.label.visible = false; r.scene.add(r.label);
+    pawsInit(r); r.label = labelSprite(T, "zoo", "#2E9E4F"); r.label.visible = false; r.scene.add(r.label);
     r.cam.fov = 60; r.cam.near = .1; r.cam.far = 900;
-    r.onFit = function(w2, h2){ r.narrow = w2/h2 < 1; r.cam.fov = w2/h2 < .8 ? 70 : w2/h2 < 1.2 ? 64 : 56; r.cam.updateProjectionMatrix(); };
+    r.onFit = function(w2, h2){ r.narrow = w2/h2 < 1; r.fov0 = w2/h2 < .8 ? 70 : w2/h2 < 1.2 ? 64 : 56; if(!r.bino){ r.cam.fov = r.fov0; r.cam.updateProjectionMatrix(); } else binoMask(r); };
     ui(r); bindExtra(r);
     X.pip().then(function(p){ if(r.dead) return; p.g.scale.setScalar(.85); r.pipG.add(p.g); r.pip = p; }).catch(function(){});
     /* load the nearest animals first (and wait for the first few so the zoo is not empty) */
     var order = Lw.pens.slice().sort(function(a, b){ return Math.hypot(a.x - r.pp.x, a.zz - r.pp.z) - Math.hypot(b.x - r.pp.x, b.zz - r.pp.z); });
     var first = order.slice(0, 4); first.forEach(function(p){ penLoad(r, p); });
     return Promise.all(first.map(function(p){ return __real.load(p.n).catch(function(){}); })).then(function(){ cam(r, 1); }); },
-  onQ:function(r, q){ r.qT = 0; r.showArrow = r.band===1 ? 1 : 0; r.route = null; r.auto = 0; if(!q.free){ X.fx.bubble(0); } else { seenUI(r); } },
+  onQ:function(r, q){ try{ q$(".x260-card", r.def.view).classList.toggle("zoo-sil", q.k==="riddle"); var bb = q$(".zoo-binob", r.ui); bb.classList.toggle("hint", q.k==="spot"); }catch(e){} r.qT = 0; r.showArrow = r.band===1 ? 1 : 0; r.route = null; r.auto = 0; if(!q.free){ X.fx.bubble(0); } else { seenUI(r); } },
   hint:function(r){ r.showArrow = 1; },
   tap:function(r, p){ if(r.mapOpen) return; var T = r.T, rc = r.rc || (r.rc = new T.Raycaster()); rc.setFromCamera(new T.Vector2(p.x, p.y), r.cam);
+    if(r.bino){ var bh = []; r.Lw.pens.forEach(function(pn){ (pn.herd || []).forEach(function(g){ bh.push(g.userData.hit); }); }); var hb = rc.intersectObjects(bh, false)[0]; if(hb) spot(r, hb.object.userData.pen); else if(r.aimPen) spot(r, r.aimPen); return; }
     var hits = [], signs = []; r.Lw.pens.forEach(function(pn){ (pn.herd || []).forEach(function(g){ hits.push(g.userData.hit); }); signs.push(pn.sign, pn.signB); });
     var h = rc.intersectObjects(hits.concat(signs), false)[0];
     if(h){ var pen = h.object.userData.pen; if(pen){ if(!found(r, pen)){ talk("This is the "+pen.n+"!"); (pen.herd || []).forEach(function(g){ g.userData.happy = .8; }); X.fx.ding(panOf(r, pen.x, pen.zz), 784);
@@ -30460,6 +30613,7 @@ var ZDEF = {
     var g = rc.intersectObject(r.ground, false)[0]; if(g){ var to = {x:g.point.x, z:g.point.z}; if(blocked(r, to.x, to.z)){ /* tapped inside a pen: walk to its sign */ var bp = null; r.Lw.pens.forEach(function(pn){ if(Math.hypot(to.x - pn.x, to.z - pn.zz) < pn.pr + .7) bp = pn; }); if(bp){ goPen(r, bp, 1); return; } push(r, to); }
       r.route = route(r, to); r.auto = 1; r.tring.position.set(to.x, .08, to.z); r.tring.visible = true; r.tringT = 1; X.fx.bubble(p.x); } },
   drag:function(r, p, ph){ if(r.mapOpen) return; var st = q$(".zoo-stick", r.ui);
+    if(r.bino){ if(ph==="start"){ r.bl = {x:p.px, y:p.py}; } else if(ph==="move" && r.bl && !r.pinch){ var k2 = .0042*(r.bFov/22); r.bYaw += (p.px - r.bl.x)*k2; r.bPit = Math.max(-.45, Math.min(.5, r.bPit + (p.py - r.bl.y)*k2)); r.bl = {x:p.px, y:p.py}; } else if(ph==="end") r.bl = null; return; }
     if(ph==="start"){ if(r.pinch) return; r.stick = {x:p.px, y:p.py}; r.stickOn = false; return; }
     if(ph==="move" && r.stick && !r.pinch){ var dx = p.px - r.stick.x, dy = p.py - r.stick.y, d = Math.hypot(dx, dy); if(d > 12){ r.stickOn = true; r.route = null; r.auto = 0; } if(!r.stickOn) return;
       var R = 70, k = Math.min(1, d/R); r.mv.x = dx/(d || 1)*k; r.mv.y = -dy/(d || 1)*k;
@@ -30468,6 +30622,7 @@ var ZDEF = {
   tick:function(r, dt){ var T = r.T, t = r.t; TU.value = t; var Lw = r.Lw, pp = r.pp;
     /* input: drag stick, keys, tilt, route */
     var k = X.keys(), mx = r.mv.x, my = r.mv.y; if(k.x || k.y){ r.route = null; r.auto = 0; }
+    if(r.bino){ r.bYaw -= k.x*1.1*dt; r.bPit = Math.max(-.45, Math.min(.5, r.bPit + k.y*.7*dt)); if(X.fx.tiltOn && X.fx.on && Math.abs(X.fx.tilt) > .12) r.bYaw -= X.fx.tilt*1.2*dt; k = {x:0, y:0}; mx = my = 0; r.route = null; }
     var turn = -k.x*1.8*dt; if(X.fx.tiltOn && X.fx.on && Math.abs(X.fx.tilt) > .12) turn -= X.fx.tilt*1.6*dt;
     r.yaw += turn; var wx = 0, wz = 0, sp = 0;
     if(mx || my){ /* stick direction is relative to the camera */ var fx = -Math.sin(r.yaw), fz = -Math.cos(r.yaw), rx = Math.cos(r.yaw), rz = -Math.sin(r.yaw); wx = fx*my + rx*mx; wz = fz*my + rz*mx; var l = Math.hypot(wx, wz); sp = Math.min(1, l)*(l > .85 ? 9 : 7); wx /= l || 1; wz /= l || 1; }
@@ -30482,12 +30637,12 @@ var ZDEF = {
     else { r.idle += dt; if(r.yawT!=null){ r.yaw += angD(r.yaw, r.yawT)*Math.min(1, dt*2.2); if(Math.abs(angD(r.yaw, r.yawT)) < .02) r.yawT = null; } }
     var hopY = sp > 0 ? Math.abs(Math.sin(r.hop || 0))*.35 : 0; r.pipG.position.set(pp.x, hopY, pp.z); if(r.pip){ r.pip.g.rotation.x = sp > 0 ? .12 : 0; r.pip.mx.update(dt); }
     /* zoom */
-    r.zoom += (r.zoomT - r.zoom)*Math.min(1, dt*5); cam(r, dt);
+    r.zoom += (r.zoomT - r.zoom)*Math.min(1, dt*5); if(r.bino){ binoCam(r); r.aimT = (r.aimT || 0) - dt; if(r.aimT <= 0){ r.aimT = .15; binoAim(r); } } else cam(r, dt);
     /* load animals near Pip, let far ones go */
     r.chk = (r.chk || 0) - dt; if(r.chk <= 0){ r.chk = .4; var ph = u.phone(), LR = ph ? 30 : 46, UR = LR + 14;
-      var want = Lw.pens.filter(function(p){ return !p.st && Math.hypot(p.x - pp.x, p.zz - pp.z) < LR; }).sort(function(a, b){ return Math.hypot(a.x - pp.x, a.zz - pp.z) - Math.hypot(b.x - pp.x, b.zz - pp.z); });
+      var want = Lw.pens.filter(function(p){ return !p.st && (Math.hypot(p.x - pp.x, p.zz - pp.z) < LR || inView(r, p)); }).sort(function(a, b){ return Math.hypot(a.x - pp.x, a.zz - pp.z) - Math.hypot(b.x - pp.x, b.zz - pp.z); });
       for(var i=0; i<want.length && r.loading < 2; i++) penLoad(r, want[i]);
-      Lw.pens.forEach(function(p){ if(p.st==="on" && Math.hypot(p.x - pp.x, p.zz - pp.z) > UR) despawn(r, p); if(p.st==="loading" && Math.hypot(p.x - pp.x, p.zz - pp.z) > UR + 10) p.st = null; }); }
+      Lw.pens.forEach(function(p){ if(p.st==="on" && Math.hypot(p.x - pp.x, p.zz - pp.z) > UR && !inView(r, p)) despawn(r, p); if(p.st==="loading" && Math.hypot(p.x - pp.x, p.zz - pp.z) > UR + 10 && !inView(r, p)) p.st = null; }); }
     animals(r, dt);
     /* which animal is Pip next to? */
     var nearP = null, nd = 1e9; Lw.pens.forEach(function(p){ var d = Math.hypot(p.x - pp.x, p.zz - pp.z) - p.pr; if(d < 3.4 && d < nd){ nd = d; nearP = p; } });
@@ -30498,8 +30653,9 @@ var ZDEF = {
     var tp = target(r); if(r.q && !r.q.free){ r.qT += dt; if(!r.showArrow && r.qT > (r.band===2 ? 14 : 28)) r.showArrow = 1; }
     if(tp && r.showArrow && !r.busy){ var ax = tp.x - pp.x, az = tp.zz - pp.z, ad = Math.hypot(ax, az); r.arrow.visible = ad > tp.pr + 2.5; var aa = Math.atan2(ax, az);
       r.arrow.position.set(pp.x + Math.sin(aa)*1.6, 1.3 + Math.sin(t*5)*.12, pp.z + Math.cos(aa)*1.6); r.arrow.rotation.y = aa + Math.PI; var as = 1 + Math.sin(t*6)*.1; r.arrow.scale.set(as, as, as);
-      if(r.band===1 && r.idle > 9 && !r.saidFollow){ r.saidFollow = 1; talk("Follow the arrow!"); } }
+      if(r.idle > 9 && !r.saidFollow && !r.bino){ r.saidFollow = 1; talk(r.band===1 ? "Follow the arrow!" : "Follow the footprints!"); } }
     else r.arrow.visible = false;
+    if(r.bino) r.arrow.visible = false; pawsTick(r, tp, !!(tp && r.showArrow && !r.busy && !r.bino));
     if(r.tring.visible){ r.tringT -= dt; r.tring.scale.setScalar(1 + (1 - r.tringT)*.6); r.tring.material.opacity = Math.max(0, r.tringT)*.8; if(r.tringT <= 0) r.tring.visible = false; }
     var way = q$(".zoo-way", r.ui); if(way){ var show = !!(r.q && !r.q.free && !r.busy && tp && (r.band===1 || r.qT > 6)); if(way.hidden === show) way.hidden = !show; }
     /* life: fountain, balloons, snow, fireflies, birds, butterflies, clouds */
@@ -30518,7 +30674,7 @@ var ZDEF = {
     r.sp.tick(dt);
     r.mini = (r.mini || 0) - dt; if(r.mini <= 0){ r.mini = .1; drawMini(r); } },
   win:function(r){ r.sp.burst(r.pp.x, 3, r.pp.z, 160, null, 12, 9); },
-  end:function(r){ try{ X.r.rd.toneMappingExposure = .95; }catch(e){} unbindExtra(r); if(r.ui){ r.ui.hidden = true; q$(".zoo-map", r.ui).hidden = true; } (r.Lw ? r.Lw.pens : []).forEach(function(p){ p.herd = null; p.st = null; }); }
+  end:function(r){ try{ X.r.rd.toneMappingExposure = .95; }catch(e){} unbindExtra(r); r.bino = false; if(r.ui){ r.ui.hidden = true; q$(".zoo-map", r.ui).hidden = true; q$(".zoo-album", r.ui).hidden = true; q$(".zoo-bino", r.ui).hidden = true; } (r.Lw ? r.Lw.pens : []).forEach(function(p){ p.herd = null; p.st = null; }); }
 };
 X.game(ZDEF); window.__x260zooDef = ZDEF;
 /* camera behind Pip; it looks down more when zoomed out */
@@ -30530,9 +30686,9 @@ function cam(r, dt){ var c = r.cam, d = r.zoom, pit = .32 + Math.min(1, (d - 5)/
 function bindExtra(r){ var el = r.cv, pts = {};
   r.xh = {
     down:function(e){ pts[e.pointerId] = {x:e.clientX, y:e.clientY}; var k = Object.keys(pts); if(k.length===2){ var a = pts[k[0]], b = pts[k[1]]; r.pinch = {d:Math.hypot(a.x - b.x, a.y - b.y), z:r.zoomT}; r.stick = null; r.stickOn = false; r.mv.x = r.mv.y = 0; } },
-    move:function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId] = {x:e.clientX, y:e.clientY}; var k = Object.keys(pts); if(r.pinch && k.length>=2){ var a = pts[k[0]], b = pts[k[1]], d = Math.hypot(a.x - b.x, a.y - b.y); r.zoomT = Math.max(5, Math.min(40, r.pinch.z*r.pinch.d/Math.max(20, d))); } },
+    move:function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId] = {x:e.clientX, y:e.clientY}; var k = Object.keys(pts); if(r.pinch && k.length>=2){ var a = pts[k[0]], b = pts[k[1]], d = Math.hypot(a.x - b.x, a.y - b.y); if(r.bino){ r.bFov = Math.max(8, Math.min(45, (r.pinch.f || (r.pinch.f = r.bFov))*r.pinch.d/Math.max(20, d))); } else r.zoomT = Math.max(5, Math.min(40, r.pinch.z*r.pinch.d/Math.max(20, d))); } },
     up:function(e){ delete pts[e.pointerId]; if(!Object.keys(pts).length) setTimeout(function(){ r.pinch = null; }, 50); },
-    wheel:function(e){ e.preventDefault(); r.zoomT = Math.max(5, Math.min(40, r.zoomT*(e.deltaY > 0 ? 1.12 : 1/1.12))); },
+    wheel:function(e){ e.preventDefault(); if(r.bino){ r.bFov = Math.max(8, Math.min(45, r.bFov*(e.deltaY > 0 ? 1.12 : 1/1.12))); return; } r.zoomT = Math.max(5, Math.min(40, r.zoomT*(e.deltaY > 0 ? 1.12 : 1/1.12))); },
     key:function(e){ if(X.cur!==r) return; if(e.key==="+" || e.key==="="){ r.zoomT = Math.max(5, r.zoomT/1.2); } else if(e.key==="-"){ r.zoomT = Math.min(40, r.zoomT*1.2); } else if(e.key==="m" || e.key==="M"){ if(r.mapOpen) closeMap(); else openMap(r); } }};
   el.addEventListener("pointerdown", r.xh.down); el.addEventListener("pointermove", r.xh.move); el.addEventListener("pointerup", r.xh.up); el.addEventListener("pointercancel", r.xh.up); el.addEventListener("wheel", r.xh.wheel, {passive:false}); addEventListener("keydown", r.xh.key); }
 function unbindExtra(r){ var el = r.cv, h = r.xh; if(!h || !el) return; el.removeEventListener("pointerdown", h.down); el.removeEventListener("pointermove", h.move); el.removeEventListener("pointerup", h.up); el.removeEventListener("pointercancel", h.up); el.removeEventListener("wheel", h.wheel); removeEventListener("keydown", h.key); r.xh = null; }

@@ -2,7 +2,7 @@
    - Pages: network first, so a new release shows at once; the last copy is used when offline.
    - Voice, music, 3D models, pictures, scripts: served from cache after the first time (faster repeat visits).
    - Never touches /api/, other sites, non-GET requests or partial (Range) requests for audio. */
-var VER = "ffk-cats280-1", PAGES = VER + "-pages", FILES = VER + "-files";
+var VER = "ffk-zoo271-1", PAGES = VER + "-pages", FILES = VER + "-files";
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(PAGES).then(function(c){ return c.addAll(["/", "/site.webmanifest", "/icon-192.png", "/icon-512.png"]); }).catch(function(){}).then(function(){ return self.skipWaiting(); }));
 });
