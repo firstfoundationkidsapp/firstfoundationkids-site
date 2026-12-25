@@ -8641,6 +8641,9 @@ html.dr-on,html.dr-on body{overflow:hidden}
 
 
 
+
+
+
 /* zoo270 css start */
 .zoo-ui{position:absolute;inset:0;pointer-events:none;z-index:3}
 .zoo-ui>*{pointer-events:auto}
@@ -8706,6 +8709,18 @@ html.dr-on,html.dr-on body{overflow:hidden}
 .zoo-ph:not(.on) b{color:#fff}
 @media (max-width:700px){.zoo-chips{top:236px;right:8px;gap:5px}.zoo-chips>*{font-size:13px;padding:5px 10px}.zoo-act{right:10px;bottom:70px;flex-direction:column}.zoo-act button{width:66px;height:66px;font-size:12px}.zoo-zoom{left:8px;right:auto;bottom:70px;flex-direction:column}.zoo-albg{grid-template-columns:repeat(3,1fr);gap:10px;padding:6px 12px 18px}}
 @media (prefers-reduced-motion:reduce){.zoo-snap.go,.zoo-pol.in{animation:none}}
+
+/* the question is a small sign on the left side, so the jungle in the middle stays open */
+.x260-bigzoo .x260-card,.x260-bigzoo .x260-card.pop{left:18px;top:66px;transform:none;width:max-content;max-width:240px;gap:8px;padding:4px 14px 4px 4px;border-radius:26px;pointer-events:none}
+.x260-bigzoo .x260-card.pop{animation:zooc .45s cubic-bezier(.3,1.6,.6,1)}
+.x260-bigzoo .x260-pic,.x260-bigzoo .x260-cpic{width:44px;height:44px;flex:none}
+.x260-bigzoo .x260-say{font-size:15px;line-height:1.12;text-align:left}
+@keyframes zooc{from{transform:translateX(-40px) scale(.8);opacity:0}to{transform:none;opacity:1}}
+@media (max-width:700px){.x260-bigzoo .x260-card,.x260-bigzoo .x260-card.pop{left:8px;top:58px;max-width:150px;padding-right:11px;gap:6px}.x260-bigzoo .x260-pic,.x260-bigzoo .x260-cpic{width:38px;height:38px}.x260-bigzoo .x260-say{font-size:13.5px}}
+@media (prefers-reduced-motion:reduce){.x260-bigzoo .x260-card.pop{animation:none}}
+/* keep the tilt button clear of Photo, Jump and Show me the way */
+@media (min-width:701px){.x260-bigzoo .x260-tilt{right:200px;bottom:20px}}
+@media (min-width:701px) and (max-width:1020px){.x260-bigzoo .x260-tilt{bottom:78px}}
 /* zoo270 css end */
 </style>
 </head>
@@ -30368,14 +30383,14 @@ function buildZoo(r){ var T = r.T, sc = r.scene, w = r.world, Lw = layout(), ph 
     [-1, 1].forEach(function(s){ var lg = M(T, new T.CylinderGeometry(.24, .36, h + .4, 9), barkM.clone(), s*hw, h/2, 0); jung(lg.material); lg.geometry.setAttribute("color", new T.Float32BufferAttribute(new Float32Array(lg.geometry.attributes.position.count*3).fill(.85), 3)); lg.rotation.z = s*.05; g.add(lg); var q = at(s*hw, h); P.bush.add(q[0], h - .3, q[2], 1.25, 1, 1.25, 0); q = at(s*(hw + .3), 0); P.fern.add(q[0], 0, q[2], 1.2); q = at(s*(hw - .1), 0); P.flower.add(q[0], h + .1, q[2], 1.5, null, null, 0, FL[rn()*7|0]); });
     var bm = M(T, new T.CylinderGeometry(.2, .24, hw*2 + 1.4, 9), wood, 0, h - .1, 0); bm.rotation.z = Math.PI/2; g.add(bm);
     for(var v=-3;v<=3;v++){ var q2 = at(v*hw/3.4, 0); if(Math.abs(v)>1) P.vine.add(q2[0], h, q2[2], .8, .32 + rn()*.2, .8, rn()*6); else P.moss.add(q2[0], h - .1, q2[2], .9, .5, .9, ar.a); }
-    var zs = M(T, new T.PlaneGeometry(4.6, 1.25), new T.MeshBasicMaterial({map:textTex(T, ZONES[ar.z].e+" "+ZONES[ar.z].n, zcol(ar.z), 640, 170), transparent:true, toneMapped:false, side:T.DoubleSide}), 0, h + .75, 0); jung(zs.material); g.add(zs);
-    g.position.set(ox, 0, oz); g.rotation.y = ar.a + Math.PI/2; g.traverse(function(o){ if(o.isMesh && o!==zs) o.castShadow = true; }); sc.add(g); });
+    var zs = M(T, new T.PlaneGeometry(4.6, 1.25), new T.MeshBasicMaterial({map:textTex(T, ZONES[ar.z].e+" "+ZONES[ar.z].n, zcol(ar.z), 640, 170), transparent:true, toneMapped:false}), 0, h + .75, .03); jung(zs.material); g.add(zs); var zb = zs.clone(); zb.rotation.y = Math.PI; zb.position.z = -.03; g.add(zb); /* readable from both sides */
+    g.position.set(ox, 0, oz); g.rotation.y = ar.a + Math.PI/2; g.traverse(function(o){ if(o.isMesh && o!==zs && o!==zb) o.castShadow = true; }); sc.add(g); });
   /* entrance: an old stone jungle gate */
   (function(){ var g = new T.Group(), z0 = Lw.PR + 6.5, st = jung(std(T, 0x9A9684, {r:.95, flat:true})), st2 = jung(std(T, 0x7F8468, {r:.95, flat:true}));
     [-1, 1].forEach(function(s){ for(var k=0;k<5;k++){ var b = M(T, new T.BoxGeometry(1.7 - k*.1, 1.12, 1.6 - k*.08), k%2 ? st : st2, s*4.4, .56 + k*1.1, 0); b.rotation.y = (rn() - .5)*.12; g.add(b); } P.bush.add(s*4.4, 5.4, z0, 1.6, 1.1, 1.6); P.vine.add(s*3.7, 5.5, z0 + .8, 1.1, 1, 1.1); P.vine.add(s*5, 5.5, z0 + .7, 1.1, 1.25, 1.1, 1); P.fern.add(s*3.4, 0, z0 + 1, 1.2); P.monst.add(s*5.6, 0, z0 + .8, 1.4);
       var fl = X.sprite(night ? "#FFC050" : "#FFB040", 1.5, .9); fl.position.set(s*3.3, 3.2, 1.0); g.add(fl); var tc = M(T, new T.CylinderGeometry(.07, .05, 1, 6), wood, s*3.3, 2.6, .95); g.add(tc); });
     var lt = M(T, new T.BoxGeometry(10.8, .95, 1.5), st, 0, 6, 0); g.add(lt); for(var k=-3;k<=3;k++) P.moss.add(k*1.2, 5.55, z0 + .7, 1, .9, 1);
-    var gs = M(T, new T.PlaneGeometry(7.4, 1.95), new T.MeshBasicMaterial({map:textTex(T, "🌴 Pip's Jungle Zoo", "#1F7A3C", 760, 200), transparent:true, toneMapped:false, side:T.DoubleSide}), 0, 6.15, .8); jung(gs.material); g.add(gs);
+    var gs = M(T, new T.PlaneGeometry(7.4, 1.95), new T.MeshBasicMaterial({map:textTex(T, "🌴 Pip's Jungle Zoo", "#1F7A3C", 760, 200), transparent:true, toneMapped:false}), 0, 6.15, .8); jung(gs.material); g.add(gs); var gb = gs.clone(); gb.rotation.y = Math.PI; gb.position.z = -.8; g.add(gb);
     g.position.set(0, 0, z0); g.traverse(function(o){ if(o.isMesh && o!==gs) o.castShadow = true; }); sc.add(g); })();
   /* the waterfall hill in the middle */
   (function(){ for(var k=0;k<46;k++){ var t = k/46, y = t*7.2, rr3 = (HILL - .6)*(1 - t*.66)*(.72 + rn()*.28), a = k*2.4; P.rock.add(Math.sin(a)*rr3, y*.92, Math.cos(a)*rr3, 1.5 + rn()*.9, 1.1 + rn()*.7, 1.5 + rn()*.9, rn()*6); } P.rock.add(0, 3, 0, 4, 4.4, 4);
