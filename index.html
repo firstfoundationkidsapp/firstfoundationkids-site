@@ -8639,6 +8639,8 @@ html.dr-on,html.dr-on body{overflow:hidden}
 
 
 
+
+
 /* zoo270 css start */
 .zoo-ui{position:absolute;inset:0;pointer-events:none;z-index:3}
 .zoo-ui>*{pointer-events:auto}
@@ -30548,7 +30550,7 @@ function route(r, to){ var from = {x:r.pp.x, z:r.pp.z}; if(clear(r, from, to)) r
   /* skip corners Pip can see past */
   var out = [], cur = from; for(var a=0; a<path.length; a++){ var far = a; for(var b=Math.min(path.length-1, a + 7); b>a; b--){ if(clear(r, cur, path[b])){ far = b; break; } } out.push(path[far]); cur = path[far]; a = far; }
   return out; }
-function goPen(r, p, why){ r.route = route(r, {x:p.wx, z:p.wz}); r.routeTo = p; r.goal = p; r.auto = why || 1; r.stuck = 0; }
+function goPen(r, p, why){ r.route = route(r, {x:p.wx, z:p.wz}); r.routeTo = p; r.goal = p; r.auto = why || 1; r.stuck = 0; r.nstuck = 0; }
 function jump(r, v){ if(r.air && !v) return; r.vy = v || 6.6; r.air = 1; r.sp.burst(r.pp.x, r.py + .1, r.pp.z, 6, ["#CFE8A0","#F4E6C8"], 1.6, 1); if(!v){ X.fx.bubble(0); X.fx.buzz(15); } }
 
 /* Pip with a real walk and run */
@@ -30726,7 +30728,7 @@ var ZDEF = {
     var order = Lw.pens.slice().sort(function(a, b){ return Math.hypot(a.x - r.pp.x, a.zz - r.pp.z) - Math.hypot(b.x - r.pp.x, b.zz - r.pp.z); });
     var first = order.slice(0, 3); first.forEach(function(p){ penLoad(r, p); });
     return Promise.all([pl].concat(first.map(function(p){ return __real.load(p.n).catch(function(){}); }))).then(function(){ if(!r.dead) cam(r, 1); }); },
-  onQ:function(r, q){ r.qT = 0; r.showArrow = r.band===1 ? 1 : 0; r.route = null; r.auto = 0; r.camAsk = 0; r.callT = q.call ? 2.7 : 0; if(!q.free) X.fx.bubble(0); seenUI(r);
+  onQ:function(r, q){ r.qT = 0; r.showArrow = r.band===1 ? 1 : 0; if(!q.free){ r.route = null; r.auto = 0; } r.camAsk = 0; r.callT = q.call ? 2.7 : 0; if(!q.free) X.fx.bubble(0); seenUI(r);
     if(r.showArrow && !r.saidFollow && q.k==="name"){ r.saidFollow = 1; q.say += " Follow the footprints!"; q.show = q.say.replace(" Follow the footprints!", ""); talk(q.say); } },
   hint:function(r){ r.showArrow = 1; },
   tap:function(r, p){ if(r.mapOpen) return; var T = r.T, rc = r.rc || (r.rc = new T.Raycaster()); rc.setFromCamera(new T.Vector2(p.x, p.y), r.cam);
