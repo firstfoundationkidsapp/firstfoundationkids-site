@@ -32366,7 +32366,6 @@ var SALES = [
   {pct:50, start:Date.UTC(2026,11,26,5,0,0), end:Date.UTC(2027,1,1,5,0,0), name:"New Year Sale"}
 ];
 window.ffkSale = function(){ try{ return saleOn() ? SALE : null; }catch(e){ return null; } };
-/* owner 2026-12-26: "app coming 15 Jan, laptop / browser version available now". Shown in the sale bar until the end of 15 Jan (Toronto). */
 function saleEndTxt(){ try{ return new Date(SALE.end-60000).toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"America/Toronto"}); }catch(e){ return ""; } }
 function pickSale(t){ for(var i=0;i<SALES.length;i++){ if(t<SALES[i].end) return SALES[i]; } return SALES[SALES.length-1]; }
 var SALE = pickSale(Date.now());
