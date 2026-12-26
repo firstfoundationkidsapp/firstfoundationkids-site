@@ -45947,7 +45947,8 @@ html.tab-p.tplay #v-play #area{flex:1 1 auto;display:flex;flex-direction:column;
     var touch = coarse || mtp>0 || ("ontouchstart" in window);
     var sw = Math.min(screen.width, screen.height), lw = Math.max(screen.width, screen.height);
     var tabletScreen = ipad || (touch && sw>=600 && lw<=1600 && !/Windows NT|CrOS|X11/.test(ua) || (touch && /Android/.test(ua) && !/Mobile/.test(ua)));
-    return tabletScreen && innerWidth>=700;
+    if(!tabletScreen && coarse && mtp>1 && sw>=600 && /X11; Linux/.test(ua)){ try{ tabletScreen = !matchMedia("(any-hover:hover)").matches; }catch(e){} }
+    return tabletScreen && innerWidth>=590;
   }
   function sync(){
     var t = isTab(), land = innerWidth>innerHeight;
@@ -45955,7 +45956,7 @@ html.tab-p.tplay #v-play #area{flex:1 1 auto;display:flex;flex-direction:column;
     de.classList.toggle("tab-l", t && land);
     de.classList.toggle("tab-p", t && !land);
     var h = (location.hash||"").replace("#","");
-    de.classList.toggle("tplay", h.indexOf("play-")===0);
+    de.classList.toggle("tplay", h.indexOf("play-")===0 && !de.classList.contains("ffsmall"));
     try{ if(typeof APP_MODE!=="undefined" && APP_MODE) de.classList.add("tapp"); }catch(e){}
   }
   function legal(){
@@ -46320,5 +46321,213 @@ html.ffk-app #paywall.v240-on .row{display:flex!important}
 })();
 </script>
 <!-- v240 end -->
+<!-- full300 start -->
+<style id="full300css">
+/* full300: on tablets every game fills the whole screen (html.ffon, set by full300 JS). The kid can make it smaller with the ⤡ button. */
+.ff-btn{display:none!important}
+html.tab .ff-btn{display:inline-flex!important;align-items:center;justify-content:center;flex:none}
+html.tab .ff-btn svg{width:24px;height:24px;display:block}
+html.tab .ff-float{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:92;width:54px;height:54px;border:0;border-radius:18px;background:rgba(255,255,255,.92);color:#2A2F55;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer}
+html.tab.ffon header.top,html.tab.ffon footer,html.tab.ffon .eftab{display:none!important}
+html.tab.ffon body{padding-bottom:0!important}
+/* 3D games: the game box covers the screen */
+html.tab.ffbox body{overflow:hidden}
+html.tab.ffbox .v54dock{display:none!important}
+html.tab.ffbox .view{animation:none!important;transform:none!important}
+html.tab.ffon .x260-play:not([hidden]),html.tab.ffon .k117-play:not([hidden]),html.tab.ffon .v210-play:not([hidden]),html.tab.ffon .bz-play:not([hidden]){position:fixed;inset:0;z-index:90;max-width:none;width:auto;margin:0;padding:0;background:#DDF1FF}
+html.tab.ffon .x260-play .x260-stage,html.tab.ffon .k117-play .k117-stage,html.tab.ffon .v210-play .v210-frame{height:100%;min-height:0;border-radius:0;box-shadow:none}
+html.tab.ffon .x260-flash{border-radius:0}
+html.tab.ffon .x260-hud,html.tab.ffon .k117-hud{top:calc(12px + env(safe-area-inset-top,0px));left:calc(16px + env(safe-area-inset-left,0px));right:calc(16px + env(safe-area-inset-right,0px))}
+/* Business Town: shop and question side by side (shop on top when the tablet is upright) */
+html.tab.ffon .bz-play:not([hidden]){display:flex;flex-direction:column;padding:8px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+html.tab.ffon .bz-hud{flex:none;flex-wrap:nowrap}
+html.tab.ffon .bz-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;order:0;flex-basis:0}
+html.tab.ffon .bz-wrap{flex:1 1 0;min-height:0;align-items:stretch}
+html.tab.ffon .bz-stage{position:relative;top:0;height:auto;min-height:0}
+html.tab.ffon .bz-stage .bz-cv{position:absolute;inset:0}
+html.tab.ffon .bz-panel{min-height:0;overflow:auto}
+html.tab-p.ffon .bz-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(180px,1fr) auto}
+/* games on the board: less empty space, so everything is seen at once */
+html.tab.ffon #v-play>.wrap{min-height:var(--ffh,100dvh)!important;padding:calc(8px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))!important}
+html.tab.ffon .gametop{padding-block:0 8px}
+html.tab.ffon #v-play .board{min-height:0;padding:14px 18px 40px}
+html.tab-p.ffon #v-play .board{padding-bottom:90px}
+html.tab-p.ffon #v-play #area{padding-bottom:0}
+html.tab.ffon #v-play .promptrow{margin-bottom:12px}
+html.tab.ffon #v-play .heard{margin-top:6px}
+html.tab.ffon #v-play .heard:empty{display:none}
+html.tab.ffon #v-play .gamenav{padding-top:8px}
+html.tab.ffon #v-play .gamenav .btn{min-height:54px}
+html.tab.ffon #v-play #area{width:100%;max-width:var(--ffw,none);margin-inline:auto}
+html.tab-l.ffon #v-play .board{display:flex;flex-direction:column}
+html.tab-l.ffon #v-play #area{margin-block:auto}
+/* Magic Paint and Color Book */
+html.tab.ffon #v-paint>.wrap,html.tab.ffon #v-color>.wrap{max-width:var(--ffw,none);padding:8px 14px 10px!important}
+html.tab.ffon #v-paint .kbtips,html.tab.ffon #v-color .kbtip{display:none}
+/* iPad shows its own round ✕ in the top left corner of a full screen page: keep our buttons clear of it */
+html.ffipad.ffnative .gametop,html.ffipad.ffnative .bz-hud,html.ffipad.ffnative .bkr-top{padding-left:64px}
+html.tab.ffipad.ffnative .x260-hud,html.tab.ffipad.ffnative .k117-hud{left:78px}
+html.ffipad.ffnative .dr-read>:first-child+.dr-top,html.ffipad.ffnative .dr-top{padding-left:70px}
+/* fixes found while checking (all devices): the glossy button look (x261) had moved the Done buttons of the counting and snack games into the
+   top left corner, and a later game's food tray style had pushed the Snack Sums tray off the left edge */
+html.x261 .q-scene .btn.q-done,html.x261 .btn.c1-again,html.x261 .btn.c1-grp,html.x261 .btn.s2-blend{position:absolute}
+.q-sums .s2-tray{transform:none;bottom:auto;width:auto;max-width:46%;justify-content:flex-start;gap:4px;padding:6px}
+/* the "Level 1, Sunny meadow" name tag: in the corner, so it never sits on the answers */
+html.tab.ffon #v-play .vt-banner{animation:none;left:12px;bottom:4px;translate:0 0;transform-origin:left bottom;scale:.85}
+</style>
+<script>
+/* full300 (owner 2026-12-26: "once a game is on it should be on full screen, they can lower the screen if they want, all the games should fit").
+   Tablets only (html.tab from v119; try on a computer with ?tablet=1).
+   1. A game that starts goes full screen by itself: the page fills the window (html.ffon) and the browser's own bars go away
+      (Fullscreen API; browsers allow that only right after a tap, so if the start was not a tap, the first tap in the game does it).
+   2. Every game gets one button: smaller / full screen again. "Smaller" lasts until the child leaves that game.
+   3. Board games that are taller than the screen are shown a little smaller, so nothing needs scrolling (see "fit" below). */
+(function(){
+  var de = document.documentElement;
+  var small = false, left = false, game = "", K = 1, MAXK = 1.9, SEEN = {}, leaveT = 0, fitT = 0, askedAt = 0, ours = false;
+  var BOX = ".x260-play,.k117-play,.bz-play,.v210-play", OVER = ".dr-read,.bkr";
+  var IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+      OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  if(/iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1)) de.classList.add("ffipad");
+
+  function tab(){ return de.classList.contains("tab"); }
+  function hash(){ return (location.hash||"").replace("#",""); }
+  function open(sel){ return [].slice.call(document.querySelectorAll(sel)).filter(function(e){ return !e.hidden && e.getClientRects().length; })[0] || null; }
+  /* which game is on now: "" when the page is not a game */
+  function now(){
+    var h = hash(), m = /^play-([a-z0-9]+)/i.exec(h); if(m) return "play-"+m[1];
+    if(h==="paint") return "paint"; if(h.indexOf("color-")===0) return "color";
+    var o = open(OVER); if(o) return "over-"+(h || "home"); /* a story is open */
+    return open(".view.show "+BOX.split(",").join(",.view.show ")) ? "box-"+h : "";
+  }
+  /* pages between two levels of the same game: the browser stays full screen there */
+  function between(){ var h = hash(); return h.indexOf("world-")===0 || !!document.querySelector(".view.show .x260-menu,.view.show .k117-map,.view.show .bz-map,.view.show .v210-list,.view.show .dr-lib"); }
+
+  /* ---------- the browser's full screen ---------- */
+  function isFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+  function can(){ return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) && (de.requestFullscreen || de.webkitRequestFullscreen)); }
+  function standalone(){ try{ return navigator.standalone===true || matchMedia("(display-mode: fullscreen)").matches; }catch(e){ return false; } }
+  function enter(){
+    if(isFull() || !can() || standalone() || Date.now()-askedAt<400) return;
+    if(navigator.userActivation && !navigator.userActivation.isActive) return;
+    askedAt = Date.now();
+    try{ var p = de.requestFullscreen ? de.requestFullscreen({navigationUI:"hide"}) : de.webkitRequestFullscreen(); if(p && p.catch) p.catch(function(){}); }catch(e){}
+  }
+  function exit(){ if(!isFull()) return; ours = true; try{ var p = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen(); if(p && p.catch) p.catch(function(){ ours = false; }); }catch(e){ ours = false; } }
+  function onFull(){ var f = isFull(); de.classList.toggle("ffnative", f); if(!f && !ours) left = true; if(!f) ours = false; if(f) left = false; paint(); refit(); }
+  document.addEventListener("fullscreenchange", onFull); document.addEventListener("webkitfullscreenchange", onFull);
+  function modal(){ return !!open(".modal"); }
+  function want(){ return !!game && tab() && !small && !left && !modal(); }
+  function onTap(e){ if(want() && !isFull() && !(e.target.closest && e.target.closest(".ff-btn"))) enter(); }
+  document.addEventListener("pointerup", onTap, true); document.addEventListener("click", onTap, true);
+
+  /* ---------- the button ---------- */
+  function big(){ return !small && (isFull() || !left); }
+  function put(host, cls, before){ if(!host || host.querySelector(".ff-btn")) return; var b = document.createElement("button"); b.type = "button"; b.className = "ff-btn "+cls; host.insertBefore(b, before || null); }
+  function paint(){
+    var v = document.getElementById("v-play"), g = v && v.querySelector(".gametop"), mu = document.getElementById("musicBtn");
+    put(g, "iconbtn", mu && mu.parentNode===g ? mu.nextSibling : null);
+    ["v-paint","v-color"].forEach(function(id){ put(document.querySelector("#"+id+" .gametop"), "iconbtn"); });
+    [].forEach.call(document.querySelectorAll(".x260-hud"), function(x){ put(x, "x260-b"); });
+    put(document.querySelector(".k117-hud"), "k117-btn"); put(document.querySelector(".bz-hud"), "bz-btn");
+    put(document.querySelector(".dr-top"), "dr-b"); put(document.querySelector(".bkr-top"), "bkr-btn");
+    var w = document.querySelector(".v210-play:not([hidden])"); if(w) put(w, "ff-float");
+    var s = big(); [].forEach.call(document.querySelectorAll(".ff-btn"), function(b){ if(b.__s===s) return; b.__s = s; b.innerHTML = s ? IN : OUT; var t = s ? "Make the game smaller" : "Full screen"; b.setAttribute("aria-label", t); b.title = t; });
+  }
+  document.addEventListener("click", function(e){
+    if(!e.target.closest || !e.target.closest(".ff-btn")) return;
+    if(big()){ small = true; exit(); } else { small = false; left = false; askedAt = 0; enter(); }
+    layout();
+  });
+
+  /* ---------- page layout ---------- */
+  function layout(){
+    var on = !!game && tab() && !small, box = on && !!open(".view.show "+BOX.split(",").join(",.view.show "));
+    var ch = de.classList.contains("ffon")!==on || de.classList.contains("ffbox")!==box;
+    de.classList.toggle("ffon", on); de.classList.toggle("ffbox", box); de.classList.toggle("ffsmall", small && !!game);
+    if(window.__vtab) window.__vtab.sync();
+    paint();
+    if(!on) setK(1); else sizes();
+    if(ch) resized();
+    refit();
+  }
+  /* 3D games draw to the size of their box: tell them it changed */
+  function resized(){ setTimeout(function(){ try{ window.dispatchEvent(new Event("resize")); }catch(e){} }, 30); }
+
+  /* ---------- fit: show a tall game smaller ----------
+     body gets CSS zoom 1/K (a changed viewport tag does nothing while the browser is in full screen). The games work out drags, lines and
+     flying pieces from clientX / getBoundingClientRect / getScreenCTM / innerWidth, so while K > 1 those report the bigger page the game
+     thinks it is on (real numbers x K). Browsers differ in what they report inside a zoom, so the factors are measured, not assumed. */
+  var fR = 1, fC = 1, desc = Object.getOwnPropertyDescriptor, rawW = desc(window, "innerWidth"), rawH = desc(window, "innerHeight");
+  function iw(){ return rawW && rawW.get ? rawW.get.call(window) : de.clientWidth; }
+  function ih(){ return rawH && rawH.get ? rawH.get.call(window) : de.clientHeight; }
+  function times(proto, names){ if(proto) names.forEach(function(n){ var d = desc(proto, n); if(!d || !d.get || !d.configurable) return;
+    Object.defineProperty(proto, n, {configurable:true, enumerable:d.enumerable, set:d.set, get:function(){ var v = d.get.call(this); return K===1 ? v : v*K; }}); }); }
+  var gbr = Element.prototype.getBoundingClientRect, ctm = window.SVGGraphicsElement && SVGGraphicsElement.prototype.getScreenCTM, efp = Document.prototype.elementFromPoint;
+  function install(){ if(install.on) return; install.on = 1;
+    times(window, ["innerWidth", "innerHeight"]);
+    times(MouseEvent.prototype, ["clientX", "clientY", "pageX", "pageY", "x", "y"]);
+    if(window.PointerEvent) times(PointerEvent.prototype, ["clientX", "clientY", "pageX", "pageY", "x", "y"]);
+    if(window.Touch) times(Touch.prototype, ["clientX", "clientY", "pageX", "pageY"]);
+    Element.prototype.getBoundingClientRect = function(){ var r = gbr.call(this); return K===1 || fR===1 ? r : new DOMRect(r.x*fR, r.y*fR, r.width*fR, r.height*fR); };
+    if(ctm) SVGGraphicsElement.prototype.getScreenCTM = function(){ var m = ctm.call(this); if(!m || K===1 || fC===1) return m; ["a","b","c","d","e","f"].forEach(function(k){ m[k] = m[k]*fC; }); return m; };
+    Document.prototype.elementFromPoint = function(x, y){ return K===1 ? efp.call(this, x, y) : efp.call(this, x/K, y/K); };
+  }
+  function measure(){ var s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 100 100"); s.style.cssText = "position:fixed;left:0;top:0;width:100px;height:100px;visibility:hidden;pointer-events:none";
+    document.body.appendChild(s); var r = gbr.call(s).width, m = ctm && ctm.call(s); fR = r>0 ? 100/r : 1; fC = m && m.a>0 ? 1/m.a : 1; if(Math.abs(fR-1)<.01) fR = 1; if(Math.abs(fC-1)<.01) fC = 1; s.remove(); }
+  function land(){ return iw()>ih(); }
+  function key(){ return game+(land() ? "-l" : "-p")+(isFull() ? "-f" : ""); }
+  function sizes(){ de.style.setProperty("--ffh", Math.round(ih()*K*10)/10+"px"); de.style.setProperty("--ffw", iw()-64+"px"); }
+  function setK(k){
+    k = Math.max(1, Math.min(MAXK, k)); if(k<1.004) k = 1;
+    if(Math.abs(k-K)>=.004){ if(k>1) install(); K = k; document.body.style.zoom = k>1 ? 1/k : ""; if(k>1) measure(); resized(); }
+    sizes();
+  }
+  function ratio(){
+    if(/^(play|paint|color)/.test(game)) return de.scrollHeight/ih();
+    var p = open(".view.show .bz-play"); if(p){ var q = p.querySelector(".bz-panel"); if(!q) return 1;
+      if(land()) return q.scrollHeight/Math.max(1, q.clientHeight); return p.scrollHeight/Math.max(1, p.clientHeight); }
+    return 1;
+  }
+  function fit(){
+    if(!de.classList.contains("ffon")) return;
+    var a = document.activeElement; if(a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return; /* the keyboard is up */
+    var r = ratio(); if(r<=1.004) return;
+    var k = Math.min(MAXK, K*r*1.003); if(k-K<.004) return;
+    setK(k); if(!open("#v-play .finish")) SEEN[key()] = K;
+    refit();
+  }
+  /* waits for a short pause, but never longer than 350 ms: some games change something all the time */
+  var fitBy = 0;
+  function refit(){ var n = Date.now(); if(!fitBy) fitBy = n+350; clearTimeout(fitT); fitT = setTimeout(function(){ fitBy = 0; fit(); }, Math.max(0, Math.min(90, fitBy-n))); }
+  /* a new game or a turned tablet starts again from the size this game needed last time */
+  function fresh(){ if(de.classList.contains("ffon")) setK(SEEN[key()] || 1); refit(); setTimeout(refit, 700); }
+  var wasL = land(); addEventListener("resize", function(){ if(land()!==wasL){ wasL = land(); fresh(); } else { if(de.classList.contains("ffon")) sizes(); refit(); } });
+
+  /* ---------- watch for games opening and closing ---------- */
+  var lastH = "";
+  function check(){
+    var g = now(), h = hash();
+    if(g!==game){ if(g && g!==game){ var same = between() || !game; if(!same || g!==last){ small = false; left = false; } last = g; } game = g; clearTimeout(leaveT);
+      layout(); if(game) fresh();
+      if(!game) leaveT = setTimeout(function(){ if(!now() && !between()){ exit(); small = false; left = false; last = ""; } }, 700); }
+    else if(h!==lastH && game) fresh();
+    if(!game && h!==lastH && !between()){ clearTimeout(leaveT); leaveT = setTimeout(function(){ if(!now() && !between()){ exit(); small = false; left = false; last = ""; } }, 700); }
+    lastH = h;
+    if(want()) enter();
+  }
+  var last = "", soon = 0;
+  function later(){ if(soon) return; soon = 1; Promise.resolve().then(function(){ soon = 0; check(); }); }
+  addEventListener("hashchange", function(){ check(); setTimeout(check, 60); });
+  new MutationObserver(later).observe(document.body, {attributes:true, attributeFilter:["hidden"], subtree:true});
+  new MutationObserver(function(){ if(game) refit(); }).observe(document.getElementById("v-play"), {childList:true, subtree:true});
+  if(window.ResizeObserver){ var ro = new ResizeObserver(function(){ if(game) refit(); }), ar = document.getElementById("area"); if(ar) ro.observe(ar); }
+  var bz = document.querySelector(".bz-panel"); if(bz) new MutationObserver(function(){ if(game) refit(); }).observe(bz, {childList:true, subtree:true});
+  document.addEventListener("load", function(e){ if(game && e.target && e.target.tagName==="IMG") refit(); }, true);
+  check();
+  window.__full = {check:check, fit:fit, state:function(){ return {game:game, K:K, small:small, left:left, native:isFull()}; }};
+})();
+</script>
+<!-- full300 end -->
 </body>
 </html>
