@@ -32367,7 +32367,6 @@ var SALES = [
 ];
 window.ffkSale = function(){ try{ return saleOn() ? SALE : null; }catch(e){ return null; } };
 /* owner 2026-12-26: "app coming 15 Jan, laptop / browser version available now". Shown in the sale bar until the end of 15 Jan (Toronto). */
-var APP_SOON_END = Date.UTC(2027,0,16,5,0,0);
 function saleEndTxt(){ try{ return new Date(SALE.end-60000).toLocaleDateString("en-US",{month:"long",day:"numeric",timeZone:"America/Toronto"}); }catch(e){ return ""; } }
 function pickSale(t){ for(var i=0;i<SALES.length;i++){ if(t<SALES[i].end) return SALES[i]; } return SALES[SALES.length-1]; }
 var SALE = pickSale(Date.now());
@@ -32384,7 +32383,6 @@ function saleOn(){
     ".bfbar{display:none;position:relative;z-index:51;background:linear-gradient(90deg,#111 0%,#2a1a00 50%,#111 100%);color:#fff;text-align:center;padding:10px 16px;font-weight:700;font-size:16px;line-height:1.35;border-bottom:3px solid #f5b301}" +
     "html.bf-on .bfbar.show{display:block}" +
     ".bfbar a{color:#ffd54a;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}" +
-    ".bfbar .bfapp{display:block;margin-top:4px;font-weight:600;font-size:14px;color:#e8eef0}" +
     ".bfbar .bftag{display:inline-block;background:#f5b301;color:#111;border-radius:999px;padding:2px 10px;margin-right:8px;font-size:14px;letter-spacing:.04em;text-transform:uppercase}" +
     ".bfbar .bfspark{display:inline-block;margin-right:4px;animation:bfspin 2.4s ease-in-out infinite}" +
     "@keyframes bfspin{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(20deg)}}" +
@@ -32403,7 +32401,6 @@ function saleOn(){
     var bf = /Black Friday/.test(SALE.name||"");
     var h = '<span class="bftag">'+esc(SALE.name||"Sale")+'</span><span class="bfspark" aria-hidden="true">✨</span>'+SALE.pct+'% off every plan'+
       (bf ? ', this weekend only. Ends Sunday at midnight (Eastern).' : ', after your free week. Ends '+saleEndTxt()+'.')+' <a href="#pricing">See the deals</a>';
-    if(Date.now() < APP_SOON_END) h += '<span class="bfapp">📱 Our Android app is coming January 15. Play now on your laptop, tablet or phone in any web browser.</span>';
     return h;
   }
   bar.innerHTML = barHtml();
