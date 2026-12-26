@@ -8543,6 +8543,86 @@ html.x261 .x260home{padding:22px;border-radius:32px;background:linear-gradient(1
 .x260-lv.sup:before{content:"⭐";position:absolute;left:7px;top:6px;font-size:14px}
 .x260-card{width:max-content}
 /* x290 css end */
+/* read310 css start */
+.rd-lib{padding:22px 0 70px}
+.rd-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 30px;border-radius:28px;color:#fff;background:linear-gradient(120deg,#1F7FB8,#6A4BD6)}
+.rd-hero h1{margin:0 0 6px;color:#fff;font-size:clamp(32px,5vw,52px);line-height:1.05}
+.rd-hero p{margin:0 0 8px;max-width:46ch;font-size:18px;color:#fff}
+.rd-hero .rd-sum{font-weight:800}
+.rd-hero svg{width:clamp(96px,16vw,170px);flex:none}
+.rd-lib h2{margin:34px 0 10px;font-size:clamp(24px,3vw,32px)}
+.rd-lib h3{margin:22px 0 10px;max-width:none;line-height:1.5;font-size:18px;font-weight:600}
+.rd-lib h3 em{display:inline-block;font-style:normal;font-weight:800;color:#fff;background:#6A4BD6;border-radius:99px;padding:4px 13px;margin-right:6px}
+.rd-sub{margin:0;max-width:62ch;font-size:17px}
+.rd-gs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.rd-g{display:block;border-radius:22px;overflow:hidden;background:#fff;color:#22304a;text-decoration:none;box-shadow:0 6px 18px rgba(30,50,90,.16);transition:transform .15s}
+.rd-g:hover,.rd-bk:hover{transform:translateY(-4px)}
+.rd-g img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.rd-g span{display:block;padding:12px 16px 15px}
+.rd-g b{display:block;font-size:21px}.rd-g small{font-size:15px}
+.rd-bs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.rd-bk{position:relative;border:0;padding:0 0 13px;border-radius:8px 20px 20px 8px;background:var(--c);color:#fff;text-align:center;cursor:pointer;font:inherit;overflow:hidden;box-shadow:inset 9px 0 0 rgba(0,0,0,.16),0 6px 16px rgba(30,50,90,.2);transition:transform .15s}
+.rd-bk b{display:block;margin:11px 12px 0 20px;font-size:20px;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.rd-cv{display:block;margin:12px 12px 0 20px;border-radius:12px;overflow:hidden;background:#fff}
+.rd-cv svg{display:block;width:100%;height:auto}
+.rd-bk i{position:absolute;top:18px;right:18px;font-style:normal;font-weight:800;font-size:14px;padding:4px 10px;border-radius:99px;background:#fff;color:#22304a}
+.rd-bk i.ok{background:#1E7A3A;color:#fff}
+.rd-more{display:flex;flex-wrap:wrap;gap:10px}
+.rd-more a{padding:12px 20px;border-radius:99px;background:#fff;color:#22304a;font-weight:700;text-decoration:none;box-shadow:0 3px 10px rgba(30,50,90,.14)}
+html.rd-on,html.rd-on body{overflow:hidden}
+.rd-read{position:fixed;inset:0;z-index:9000;display:flex;flex-direction:column;background:#FFF8EA;color:#22304a;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.rd-read[hidden],.rd-nav[hidden]{display:none}
+.rd-top{flex:none;display:flex;align-items:center;gap:12px;padding:max(8px,env(safe-area-inset-top)) 14px 8px;background:var(--c);color:#fff}
+.rd-ttl{flex:1;font-size:20px;text-shadow:0 1px 3px rgba(0,0,0,.4);white-space:pre;overflow:hidden;text-overflow:ellipsis}
+.rd-b{min-width:48px;height:48px;padding:0 12px;border:0;border-radius:99px;background:#fff;color:#22304a;font:800 20px/1 inherit;font-weight:800;font-size:20px;cursor:pointer}
+.rd-body{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,22px);padding:clamp(8px,1.6vh,18px) 16px;overflow:auto}
+.rd-pic{flex:0 1 auto;min-height:0;width:min(100%,calc((100vh - 285px)*1.6),1000px);border-radius:22px;overflow:hidden;box-shadow:0 8px 24px rgba(60,50,20,.2)}
+.rd-pic svg{display:block;width:100%;height:auto}
+.rd-cover{border:10px solid var(--c)}
+.rd-yay{animation:rdyay .7s}
+@keyframes rdyay{30%{transform:scale(1.04) rotate(-1.2deg)}60%{transform:scale(1.02) rotate(1.2deg)}}
+.rd-tx{flex:none;margin:0;max-width:1000px;text-align:center;font:700 clamp(32px,5.4vw,60px)/1.25 Lexend,"Arial Rounded MT Bold",sans-serif;letter-spacing:.01em}
+.rd-w{border:0;margin:0;padding:0 .12em;border-radius:.25em;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer}
+.rd-w.on{background:#FFD84A}
+.rd-w:focus-visible,.rd-read button:focus-visible{outline:4px solid #2C6FE0;outline-offset:2px}
+.rd-nav{flex:none;display:flex;justify-content:center;gap:12px;padding:8px 14px max(14px,env(safe-area-inset-bottom))}
+.rd-nav .rd-b{min-width:60px;height:60px;box-shadow:0 3px 10px rgba(60,50,20,.2)}
+.rd-me,.rd-next,.rd-fb button{height:60px;padding:0 24px;border:0;border-radius:99px;font:inherit;font-weight:800;font-size:20px;cursor:pointer;background:#fff;color:#22304a;box-shadow:0 3px 10px rgba(60,50,20,.2)}
+.rd-next,.rd-next2.rd-next2{background:#1E7A3A;color:#fff}
+.rd-os{display:flex;flex-wrap:wrap;justify-content:center;gap:18px}
+.rd-o{width:min(28vw,40vh,230px);aspect-ratio:1;padding:12px;border:6px solid var(--c);border-radius:28px;background:#fff;cursor:pointer}
+.rd-o svg{display:block;width:100%;height:100%}
+.rd-o.no{opacity:.35}.rd-o.yes{border-color:#1E7A3A;animation:rdyay .7s 2}
+.rd-fin{position:relative;text-align:center;width:100%}
+.rd-fin>svg{width:min(210px,26vh)}
+.rd-fin h2{margin:6px 0;font-size:clamp(28px,5vw,48px)}
+.rd-st{font-size:52px;line-height:1;color:#F2A516;letter-spacing:.1em}
+.rd-fb{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+.rd-conf{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.rd-conf i{position:absolute;top:-30px;width:13px;height:20px;border-radius:4px;background:hsl(var(--h) 85% 60%);animation:rdfall 3s linear var(--d) 2 both}
+@keyframes rdfall{to{transform:translateY(110vh) rotate(700deg)}}
+/* the word is on the big 3D card already */
+.x260-magichat .x260-card{display:none}
+@media (max-width:600px){.rd-hero{padding:20px}.rd-bs{grid-template-columns:1fr 1fr;gap:12px}.rd-bk b{font-size:17px}.rd-me,.rd-next{padding:0 13px;font-size:16px;white-space:nowrap}.rd-o{width:40vw}.rd-nav{gap:8px}.rd-nav .rd-b{min-width:52px}}
+@media (orientation:landscape) and (max-height:520px){.rd-top{padding-top:4px;padding-bottom:4px}.rd-body{flex-direction:row;gap:20px}.rd-pic{width:min(50vw,calc((100vh - 150px)*1.6))}.rd-tx{flex:1;font-size:clamp(26px,4.4vw,40px)}.rd-quiz .rd-body{flex-direction:column}.rd-quiz .rd-tx{flex:none}.rd-nav{padding-bottom:6px}.rd-nav .rd-b,.rd-me,.rd-next{height:48px}.rd-o{width:min(26vw,44vh)}.rd-fin>svg{width:80px}.rd-st{font-size:32px}.rd-fb{margin-top:8px}.rd-fb button{height:48px;font-size:17px}}
+@media (prefers-reduced-motion:reduce){.rd-yay,.rd-o.yes{animation:none}.rd-conf{display:none}}
+.rdhome{max-width:1180px;margin:18px auto 8px;padding:0 12px}
+.rdhome h2{font:900 clamp(24px,3vw,34px) Grandstander,Lexend,sans-serif;color:#2A2F55;margin:0 0 4px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.rdhome h2 em{font:800 12px/1 Lexend,sans-serif;font-style:normal;letter-spacing:.06em;color:#fff;padding:7px 10px;border-radius:99px;background:linear-gradient(90deg,#FF7AB6,#8E5BE8)}
+.rdhome>p{margin:0 0 14px;color:#56607A}
+.rdhome-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.rdhome a{position:relative;display:block;border-radius:26px;overflow:hidden;color:#fff;text-decoration:none;aspect-ratio:4/3;box-shadow:0 16px 34px -16px rgba(30,20,90,.6);transform:perspective(900px) rotateX(0) rotateY(0);transition:transform .35s,box-shadow .35s}
+.rdhome a:hover{transform:perspective(900px) rotateX(3deg) rotateY(-4deg) translateY(-4px);box-shadow:0 26px 44px -16px rgba(30,20,90,.7)}
+.rdhome img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rdhome a:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(10,10,50,.75))}
+.rdhome span{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;display:flex;flex-direction:column;gap:4px}
+.rdhome b{font:900 clamp(24px,2.6vw,32px)/1 Grandstander,Lexend,sans-serif;text-shadow:0 3px 0 rgba(0,0,0,.3)}
+.rdhome small{font:700 14px Lexend,sans-serif;opacity:.95}
+.rdhome i{position:absolute;top:14px;left:14px;z-index:1;font:800 12px/1 Lexend,sans-serif;font-style:normal;padding:7px 10px;border-radius:99px;background:rgba(255,255,255,.92);color:#3A2F8C}
+html.x261 .rdhome{padding:22px;border-radius:32px;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(238,232,255,.75));box-shadow:0 26px 50px -28px rgba(40,50,120,.45),inset 0 2px 0 #fff}
+@media (min-width:701px){.rdhome-row{grid-template-columns:repeat(4,1fr);gap:14px}.rdhome b{font-size:clamp(17px,1.9vw,24px)}.rdhome small{font-size:13px}}
+@media (max-width:700px){.rdhome-row{grid-template-columns:1fr 1fr;gap:10px}.rdhome b{font-size:20px}.rdhome small,.rdhome i{display:none}.rdhome span{left:12px;right:10px;bottom:12px}}
+/* read310 css end */
 
 
 
@@ -28948,7 +29028,7 @@ window.__v265 = {segs:function(t){ try{ return vSegs(t).map(function(s){ return 
 if(typeof GAMES==="undefined" || typeof T3==="undefined") return;
 var X = window.__x260 = window.__x260 || {};
 function talk(t, again){ try{ if(!again && typeof VP!=="undefined" && !VP.man && !VP.failed && typeof vInit==="function") vInit(); if(!again && typeof VP!=="undefined" && !VP.man && VP.wait.man && !VP.failed){ var tk0 = function(){ talk(t, 1); }; VP.wait.man.then(tk0, tk0); return; } /* the voice list is still loading: wait, so Pip never starts in the device voice */ /* the pack for these games loads on first use: wait for it (up to 2.5 s) so Pip never switches voice */
-  if(typeof vNeed==="function" && typeof VP!=="undefined" && VP.man && VP.man.packs && VP.man.packs.y_v260 && (!VP.buf.y_v260 || (VP.man.packs.y_v290 && !VP.buf.y_v290 && vPacks(null).indexOf("y_v290")>=0))){ var L = vPacks(null); vNeed(L); vReady(L, 2500, function(){ say(t); }); return; }
+  if(typeof vNeed==="function" && typeof VP!=="undefined" && VP.man && VP.man.packs && VP.man.packs.y_v260 && (!VP.buf.y_v260 || vPacks(null).some(function(p){ return /^y_(v290|read)/.test(p) && !VP.buf[p]; }))){ var L = vPacks(null); vNeed(L); vReady(L, 2500, function(){ say(t); }); return; }
   say(t); }catch(e){} }
 function snd(k, a){ try{ sfx[k](a); }catch(e){} }
 function rnd(a, b){ return a + Math.floor(Math.random()*(b-a+1)); }
@@ -29065,6 +29145,7 @@ function drawSpec(c, s, size, o){ o = o || {}; var S = size, cx = S/2, cy = S/2;
   c.clearRect(0, 0, S, S);
   if(o.bg!==false){ c.save(); c.shadowColor = "rgba(20,30,60,.25)"; c.shadowBlur = S*.04; c.shadowOffsetY = S*.015; c.beginPath(); c.arc(cx, cy, S*.46, 0, Math.PI*2); c.fillStyle = o.bg || "#FFFFFF"; c.fill(); c.restore();
     c.lineWidth = S*.03; c.strokeStyle = o.ring || "rgba(255,255,255,.9)"; c.stroke(); }
+  if(s.draw){ s.draw(c, S, o); return; }
   if(s.t==="col"){ c.beginPath(); c.arc(cx, cy, S*.34, 0, Math.PI*2); c.fillStyle = COLV[s.v]; c.fill(); gloss(c, cx, cy, S*.34); }
   else if(s.t==="shp"){ shapePath(c, s.v, cx, cy+(s.v==="triangle" ? S*.03 : 0), S*.32); c.fillStyle = SHPC[s.v]; c.fill(); c.lineWidth = S*.02; c.strokeStyle = "rgba(0,0,0,.12)"; c.stroke(); shapePath(c, s.v, cx, cy, S*.32); gloss(c, cx, cy, S*.32); }
   else if(s.t==="dots"){ var P = dotPos(s.v), r = s.v>6 ? S*.075 : S*.09, sc = s.v>6 ? S*.32 : S*.2; P.forEach(function(p, i){ c.beginPath(); c.arc(cx+p[0]*sc, cy+p[1]*sc, r, 0, Math.PI*2); c.fillStyle = ["#E8434F","#3E8EE8","#FFB31A","#4DB35A","#9B5BD6"][i%5]; c.fill(); gloss(c, cx+p[0]*sc, cy+p[1]*sc, r); }); }
@@ -29169,6 +29250,8 @@ X.cur = null;
 var NQ = {1:6, 2:8, 3:8};
 
 function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+/* reading games have stages (def.names), not age groups: start at the highest stage played */
+function stage0(def){ if(!def.names) return X.band(); for(var b=3;b>1;b--) for(var l=1;l<=30;l++) if(X.done(def.id, b, l)) return b; return X.band()>=3 && !X.done(def.id, 1, 1) ? 2 : 1; }
 function view(def){
   if(def.view) return def.view; var home = document.getElementById("v-home"); if(!home) return null;
   var v = mk("div", "view x260 x260-"+def.id, '<div class="x260-menu"></div>'+
@@ -29182,7 +29265,7 @@ function view(def){
     '<div class="x260-toast" hidden></div><div class="x260-flash"></div><div class="x260-end" hidden></div><div class="x260-help"></div></div>');
   v.id = "v-"+def.id; home.parentNode.appendChild(v); def.view = v;
   q$(".x260-back", v).addEventListener("click", function(){ stop(); menu(def); });
-  q$(".x260-hear", v).addEventListener("click", function(){ var r = X.cur; if(r && r.q) talk(r.q.say); else if(r && r.line) talk(r.line); });
+  q$(".x260-hear", v).addEventListener("click", function(){ var r = X.cur; if(r && r.q) talk(r.q.hear || r.q.say); else if(r && r.line) talk(r.line); });
   var b4 = q$(".x260-4d", v); b4.addEventListener("click", function(){ X.fx.set(!X.fx.on); sync4d(def); if(X.fx.on){ X.fx.buzz(40); toast("4D effects on: buzz, shake and tilt!"); } else toast("4D effects off"); });
   q$(".x260-tilt", v).addEventListener("click", function(){ X.fx.startTilt().then(function(ok){ toast(ok ? (def.tiltTxt ? "Tilt is on!" : "Tilt your tablet to steer!") : "Tilt is not available here. Drag or tap to steer."); sync4d(def); }); });
   return v; }
@@ -29198,10 +29281,10 @@ X.flash = flash;
 /* ---------- menu ---------- */
 function menu(def){
   var v = view(def); if(!v) return; stop(); q$(".x260-play", v).hidden = true; var m = q$(".x260-menu", v); m.hidden = false;
-  var b = def.band || X.band(), names = X.bands(), next = 1, MX = def.max || 30;
+  var b = def.band || stage0(def), names = def.names || X.bands(), next = 1, MX = def.max || 30;
   for(var l=1; l<=MX; l++){ if(X.done(def.id, b, l)) next = Math.min(MX, l+1); }
   var tot = 0; for(var l2=1; l2<=MX; l2++) tot += X.stars(def.id, b, l2);
-  var h = '<div class="x260-hero" style="--a:'+def.c1+';--b:'+def.c2+'"><div class="x260-hero-tx"><span class="x260-badge">NEW · Advanced 3D · 4D effects</span><h1>'+esc(def.name)+'</h1><p>'+esc(def.intro)+'</p>'+
+  var h = '<div class="x260-hero" style="--a:'+def.c1+';--b:'+def.c2+'"><div class="x260-hero-tx"><span class="x260-badge">'+(def.badge || "NEW · Advanced 3D · 4D effects")+'</span><h1>'+esc(def.name)+'</h1><p>'+esc(def.intro)+'</p>'+
     '<div class="x260-bands" role="tablist">'+names.map(function(n, i){ return '<button type="button" role="tab" class="x260-band'+(i+1===b ? ' on' : '')+'" data-b="'+(i+1)+'" aria-selected="'+(i+1===b)+'">'+esc(n)+'</button>'; }).join("")+'</div>'+
     '<button type="button" class="x260-go" data-l="'+next+'">▶ Play level '+next+'</button><p class="x260-sum">★ '+tot+' of '+MX*3+' stars · '+esc(def.topics[b-1])+'</p></div>'+
     '<div class="x260-hero-art">'+(def.pic ? '<img src="'+def.pic+'" alt="" loading="lazy" decoding="async">' : def.art)+'</div></div>'+
@@ -29210,9 +29293,9 @@ function menu(def){
   for(var i=1; i<=MX; i++){ if(i===31) h += '</ol><h2 class="x290-sup">⭐ Super levels 31 to '+MX+' <small>'+["Bigger numbers, letters and mixed questions","Adding to 20, take away, sight words and skip counting","Times tables, bigger sums, rhymes and opposites"][b-1]+'</small></h2><ol class="x260-levels">';
     var st = X.stars(def.id, b, i), dn = X.done(def.id, b, i), op = X.open(i), w = def.worlds[(i-1)%def.worlds.length];
     h += '<li><button type="button" class="x260-lv'+(dn ? ' done' : '')+(op ? '' : ' lock')+(i===next ? ' next' : '')+(i>30 ? ' sup' : '')+'" data-l="'+i+'" style="--w:'+w.c+'" aria-label="Level '+i+', '+esc(w.n)+(dn ? ', '+st+' stars' : '')+(op ? '' : ', locked')+'"><b>'+i+'</b><small>'+esc(w.n)+'</small><i>'+(op ? (dn ? '★★★'.slice(0, st)+'<u>'+'★★★'.slice(0, 3-st)+'</u>' : '') : '🔒')+'</i></button></li>'; }
-  h += '</ol><p class="x260-note">Level 1 of every age group is free. 4D effects: tilt your tablet or phone to steer, feel a little buzz when you crash or win. Grown-ups can turn them off with the 4D button.</p>';
+  h += '</ol><p class="x260-note">'+(def.note || 'Level 1 of every age group is free. 4D effects: tilt your tablet or phone to steer, feel a little buzz when you crash or win. Grown-ups can turn them off with the 4D button.')+'</p>';
   m.innerHTML = h;
-  [].forEach.call(m.querySelectorAll(".x260-band"), function(btn){ btn.addEventListener("click", function(){ def.band = +btn.dataset.b; try{ S.band = def.band; save(); }catch(e){} snd("tap", def.band); menu(def); }); });
+  [].forEach.call(m.querySelectorAll(".x260-band"), function(btn){ btn.addEventListener("click", function(){ def.band = +btn.dataset.b; if(!def.names) try{ S.band = def.band; save(); }catch(e){} snd("tap", def.band); menu(def); }); });
   [].forEach.call(m.querySelectorAll("[data-l]"), function(btn){ btn.addEventListener("click", function(){ start(def, b, +btn.dataset.l); }); });
   if(!def.saidHi){ def.saidHi = 1; setTimeout(function(){ if(curView===def.id && !X.cur) talk(def.hi); }, 400); }
 }
@@ -29229,7 +29312,7 @@ function start(def, band, lvl){
   var v = view(def); stop(); def.band = band; q$(".x260-menu", v).hidden = true; var pl = q$(".x260-play", v); pl.hidden = false;
   q$(".x260-end", v).hidden = true; q$(".x260-card", v).hidden = true; q$(".x260-load", v).hidden = false; q$(".x260-help", v).textContent = def.help || "";
   var stage = q$(".x260-stage", v), w = def.worlds[(lvl-1)%def.worlds.length];
-  var run = {def:def, band:band, lvl:lvl, world:w, wi:(lvl-1)%def.worlds.length, stage:stage, n:NQ[band] || 8, got:0, first:0, qi:0, tries:0, t:0, q:null, busy:false, wrongRow:0};
+  var run = {def:def, band:band, lvl:lvl, world:w, wi:(lvl-1)%def.worlds.length, stage:stage, n:def.nq || NQ[band] || 8, got:0, first:0, qi:0, tries:0, t:0, q:null, busy:false, wrongRow:0};
   X.cur = run; sync4d(def); q$(".x260-lvl", v).textContent = "Level "+lvl+" · "+w.n; prog(run);
   try{ window.scrollTo(0, 0); }catch(e){}
   X.load().then(function(){ return X.loadSkel(); }).then(function(){ if(run.dead) return;
@@ -29258,7 +29341,7 @@ X.answer = function(r, spec, pan){ if(!r || r.dead || !r.q || r.busy) return fal
     talk(q.after ? q.after+"! "+X.cheer() : X.cheer()); r.q = null; q$(".x260-card", r.def.view).hidden = true;
     setTimeout(function(){ r.busy = false; if(r.dead) return; if(r.got>=r.n) finish(r); else nextQ(r); }, r.def.gap || 1700); return true; }
   r.wrongRow++; snd("nope"); X.fx.bonk(pan||0); X.fx.buzz([70, 50, 70]); flash("rgba(255,120,140,.35)"); r.shake = .5;
-  talk(r.wrongRow>=2 ? "Let me help! "+q.say : "Oops! Try again!"); if(r.wrongRow>=2 && r.def.hint) r.def.hint(r, q);
+  talk(r.wrongRow>=2 ? "Let me help! "+(q.help || q.say) : "Oops! Try again!"); if(r.wrongRow>=2 && r.def.hint) r.def.hint(r, q);
   return false; };
 function finish(r){ var st = r.first>=r.n-1 ? 3 : r.first>=Math.ceil(r.n/2) ? 2 : 1; X.setStars(r.def.id, r.band, r.lvl, st); r.won = true;
   X.log({k:"game", g:r.def.id, b:r.band, l:r.lvl, r:0, sk:r.def.name, ar:r.def.area, tg:r.def.tag, st:st, n:5, ok:1});
@@ -29274,7 +29357,7 @@ function endCard(r, st){ var e = q$(".x260-end", r.def.view), nx = r.lvl<(r.def.
     if(a==="next"){ if(!X.open(nx)){ X.paywall(); return; } start(r.def, r.band, nx); }
     else if(a==="again") start(r.def, r.band, r.lvl);
     else if(a==="menu") menu(r.def);
-    else if(a==="cert"){ try{ window.__v212.show({game:r.def.name, level:r.lvl, ages:X.bands()[r.band-1], stars:st, title:r.def.name}); }catch(er){} } }); });
+    else if(a==="cert"){ try{ window.__v212.show({game:r.def.name, level:r.lvl, ages:(r.def.names || X.bands())[r.band-1], stars:st, title:r.def.name}); }catch(er){} } }); });
   var go = e.querySelector(".x260-go"); if(go) try{ go.focus({preventScroll:true}); }catch(er){} }
 
 /* ---------- input: drag, tap, keys, tilt ---------- */
@@ -29297,7 +29380,7 @@ X.game = function(def){ DEFS[def.id] = def;
   try{ if(TIME_VIEWS.indexOf(def.id)<0) TIME_VIEWS.push(def.id); }catch(e){}
   try{ NAV_OF[def.id] = "lessons"; }catch(e){}
   try{ VIEW_TITLES[def.id] = def.title; }catch(e){}
-  GAMES.push({id:def.id, name:def.name, skill:def.skill, area:def.area, age:"2–8", bg:def.bg, color:def.c1, tag:def.tag, about:def.about, art:def.art});
+  GAMES.push({id:def.id, name:def.name, skill:def.skill, area:def.area, age:def.age || "2–8", bg:def.bg, color:def.c1, tag:def.tag, about:def.about, art:def.art});
   try{ if(typeof AGE_TXT!=="undefined") AGE_TXT[def.id] = def.topics; }catch(e){}
   try{ if(typeof MUSIC_OF!=="undefined") MUSIC_OF[def.id] = def.mus; }catch(e){}
   view(def); };
@@ -29305,9 +29388,9 @@ try{ var mt0 = musicTheme; musicTheme = function(v, h){ if(DEFS[v]){ try{ if(!mu
 var route260 = route;
 route = function(){
   var h = (location.hash||"").replace("#", ""), m = /^(world|play)-([a-z]+)(?:-(\d+))?(?:-(\d+))?/.exec(h);
-  if(m && DEFS[m[2]]){ var d = DEFS[m[2]], b = parseInt(m[3], 10); if(b>=1 && b<=3) d.band = b; else if(b>3) d.band = 3; if(m[1]==="play" && m[4]) PEND[d.id] = +m[4]; location.replace("#"+d.id); return; }
+  if(m && DEFS[m[2]]){ var d = DEFS[m[2]], b = d.names && m[1]==="world" ? 0 : parseInt(m[3], 10); if(b>=1 && b<=3) d.band = b; else if(b>3) d.band = 3; if(m[1]==="play" && m[4]) PEND[d.id] = +m[4]; location.replace("#"+d.id); return; }
   var r = route260.apply(this, arguments);
-  if(DEFS[curView]){ var d2 = DEFS[curView]; try{ if(overLimit()) return r; }catch(e){} if(PEND[d2.id]){ var l = PEND[d2.id]; delete PEND[d2.id]; menu(d2); start(d2, d2.band || X.band(), l); } else menu(d2); }
+  if(DEFS[curView]){ var d2 = DEFS[curView]; try{ if(overLimit()) return r; }catch(e){} if(PEND[d2.id]){ var l = PEND[d2.id]; delete PEND[d2.id]; menu(d2); start(d2, d2.band || stage0(d2), l); } else menu(d2); }
   else if(X.cur) stop();
   return r; };
 })();
@@ -31335,6 +31418,634 @@ X.game({
 })();
 
 /* x290 end */
+/* read310 start: Learn to Read (3 games + little books, ages 4 to 6) */
+/* read310: data for the "Learn to read" pages (ages 4 to 6): letter sounds, words split into their sounds, school words, little books.
+   Words are arrays of sounds: "sh i p" = 3 sounds. Books: t = the words on the page, s = the picture (BK_ART scene; x = extra pictures from RD_PIC). */
+var RD = {
+  /* how Pip says each sound (also the clip names in the voice pack) */
+  PH:{a:"aah", b:"buh", c:"kuh", d:"duh", e:"ehh", f:"fff", g:"guh", h:"huh", i:"ihh", j:"juh", k:"kuh", l:"lll", m:"mmm", n:"nnn", o:"awh", p:"puh", q:"kwuh", r:"rrr", s:"sss", t:"tuh", u:"uhh", v:"vvv", w:"wuh", x:"ks", y:"yuh", z:"zzz",
+    sh:"shh", ch:"chuh", ck:"kuh", ll:"lll", ee:"eee", oo:"ooo", ar:"arr"},
+  /* the order letters are taught in many kindergartens: the most useful ones first */
+  SETS:["satpin", "ckehrmd", "goulfb", "jvwxyzq"],
+  CVC:"c a t|h a t|b a t|m a p|v a n|j a m|f a n|b a g|h e n|b e d|n e t|p e n|w e b|j e t|p i g|p i n|w i g|d o g|f o x|b o x|m o p|l o g|p o t|s u n|b u s|c u p|b u g|r u g|m u g|n u t".split("|").map(function(w){ return w.split(" "); }),
+  LONG:"f i sh|sh i p|sh e ll|sh ee p|ch i ck|d u ck|s o ck|c l o ck|f r o g|d r u m|n e s t|m i l k|h a n d|f l a g|c r a b|t e n t|l a m p|b e ll|m oo n|s p oo n|t r ee|b ee|s t ar|c ar".split("|").map(function(w){ return w.split(" "); }),
+  FAM:[["cat","hat","bat"],["van","fan"],["pen","hen"],["pig","wig"],["bug","rug","mug"],["log","dog"],["fox","box"],["net","jet"]],
+  /* school words, easiest first (kindergarten, then Grade 1) */
+  SIGHT:["the a is my I see can go we to".split(" "), "and you like look it in on up me big".split(" "), "he she was said are play run come here no".split(" "), "they what have this with not of for one two".split(" ")],
+  TWIN:[["was","saw"],["on","no"],["of","for"],["he","she","the"],["we","me","my"],["it","is","in"],["they","the","this"],["can","come"],["see","she"],["like","look"]],
+  COL:{red:"#E7466B", blue:"#3E8EE8", green:"#4DB35A", yellow:"#FFC83A"},
+  NUM:["","one","two","three"],
+  BOOKS:[
+  {id:"isee", step:1, title:"I See!", c:"#3E9BDB", q:"Which one was big?", o:["fish","cat","dog"], p:[
+    {t:"I see a cat.", s:{bg:"meadow", it:[["sun",680,90,1,{face:1}],["kitten",400,440,2.1,{a:"bob"}],["flower",150,460,1.2],["flower",660,465,1]]}},
+    {t:"I see a dog.", s:{bg:"garden", it:[["cloud",200,100,1,{a:"drift"}],["puppy",400,445,2.1,{m:"laugh",a:"bob"}],["flower",640,465,1.2,{c:"#FFD84A"}]]}},
+    {t:"I see a duck.", s:{bg:"pond", it:[["sun",680,90,.9],["lily",180,440,1.1,{flower:1}],["duck",420,430,2,{a:"bob"}]]}},
+    {t:"I see a red bus.", s:{bg:"town", it:[["bus",400,450,1.9,{c:"#E7466B"}]]}},
+    {t:"I see a big fish.", s:{bg:"sea", it:[["fish",400,390,3.4,{a:"bob"}],["fish",690,430,.8,{c:"#FFC83A"}]]}},
+    {t:"I see you!", s:{bg:"meadow", it:[["sun",120,90,.9,{face:1}],["frog",400,455,2.4,{m:"laugh",wave:1}],["kitten",170,450,1.3,{m:"laugh"}],["puppy",630,450,1.3,{m:"laugh"}],["heart",280,170,1],["heart",540,150,.9]]}}]},
+  {id:"myhat", step:1, title:"My Red Hat", c:"#E7466B", q:"Who was in the hat?", o:["cat","dog","fox"], p:[
+    {t:"My hat is red.", s:{bg:"meadow", it:[["sun",690,90,.9],["bear",300,450,1.8,{m:"laugh"}]], x:[["hat|red",520,300,170]]}},
+    {t:"My hat is big.", s:{bg:"meadow", it:[["cloud",180,90,1,{a:"drift"}],["bear",170,450,1.4,{m:"wow"}]], x:[["hat|red",310,110,360]]}},
+    {t:"The cat is in my hat!", s:{bg:"garden", it:[["bear",160,450,1.4,{m:"wow"}],["kitten",490,375,1.9,{m:"laugh"}]], x:[["hatup|red",345,222,290]]}},
+    {t:"The bug is on my hat!", s:{bg:"garden", it:[["bear",160,450,1.4,{m:"wow"}]], x:[["hat|red",350,190,290],["bug",445,120,110]]}},
+    {t:"Go, cat! Go, bug!", s:{bg:"meadow", it:[["bear",180,450,1.5,{wave:1}],["kitten",480,450,1.4,{a:"hop"}]], x:[["bug",610,350,100]]}},
+    {t:"I like my red hat.", s:{bg:"meadow", tod:"sunset", it:[["sun",680,230,1],["bear",400,465,2,{m:"laugh"}],["heart",240,200,1],["heart",560,190,.9]], x:[["hat|red",310,105,180]]}}]},
+  {id:"upup", step:1, title:"Up, Up, Up!", c:"#8C5BD6", q:"What did they see?", o:["sun","moon","fish"], p:[
+    {t:"Look at me!", s:{bg:"meadow", it:[["balloon",480,130,1.6,{a:"float",l:150}],["bunny",400,450,1.9,{m:"laugh",wave:1}]]}},
+    {t:"I can go up.", s:{bg:"clouds", it:[["balloon",430,110,1.6,{l:130}],["bunny",400,400,1.6,{m:"laugh",a:"float"}]]}},
+    {t:"The cat can go up.", s:{bg:"clouds", it:[["balloon",430,110,1.6,{c:"#3E9BDB",l:130}],["kitten",400,400,1.6,{m:"laugh",a:"float"}]]}},
+    {t:"The dog can go up.", s:{bg:"clouds", it:[["balloon",430,110,1.6,{c:"#FFC83A",l:130}],["puppy",400,400,1.6,{m:"laugh",a:"float"}]]}},
+    {t:"We go up, up, up!", s:{bg:"sky", it:[["cloud",130,420,1.2],["cloud",670,430,1.2],["balloon",210,90,1.2,{l:110}],["bunny",190,310,1.2,{m:"laugh",a:"float"}],["balloon",420,60,1.2,{c:"#3E9BDB",l:110}],["kitten",400,280,1.2,{m:"laugh",a:"float"}],["balloon",630,90,1.2,{c:"#FFC83A",l:110}],["puppy",610,310,1.2,{m:"laugh",a:"float"}]]}},
+    {t:"We can see the sun!", s:{bg:"clouds", it:[["sun",400,140,1.9,{face:1}],["bunny",200,430,1.4,{m:"laugh"}],["kitten",400,450,1.4,{m:"laugh"}],["puppy",600,430,1.4,{m:"laugh"}]]}}]},
+  {id:"canhop", step:1, title:"Can You Hop?", c:"#4DB35A", q:"Who can hop?", o:["frog","fish","bus"], p:[
+    {t:"Can a frog hop?", s:{bg:"pond", it:[["lily",400,445,1.8],["frog",400,440,2,{m:"wow"}]]}},
+    {t:"Yes, it can!", s:{bg:"pond", it:[["lily",250,450,1.4],["lily",570,450,1.4],["frog",410,350,1.9,{m:"laugh",a:"hop"}]]}},
+    {t:"Can a fish hop?", s:{bg:"sea", it:[["fish",400,390,2.4,{a:"bob"}]]}},
+    {t:"No, it can not!", s:{bg:"sea", it:[["fish",400,430,2.2],["splash",400,400,1.4]]}},
+    {t:"Can you hop?", s:{bg:"meadow", it:[["sun",690,90,.9,{face:1}],["frog",400,455,2.2,{wave:1}]]}},
+    {t:"Hop, hop, hop!", s:{bg:"meadow", it:[["frog",190,450,1.5,{m:"laugh",a:"hop"}],["bunny",400,450,1.6,{m:"laugh",a:"hop"}],["kid",610,455,1.5,{m:"laugh",a:"hop",hs:"pigtails"}]]}}]},
+  {id:"catnap", step:2, title:"The Cat Nap", c:"#FF8A2A", q:"Who had a nap?", o:["cat","bug","dog"], p:[
+    {t:"The cat sat on a mat.", s:{bg:"room", it:[["kitten",400,440,2]], u:[["rug",250,268,300]]}},
+    {t:"A bug sat on the cat.", s:{bg:"room", it:[["kitten",400,440,2,{m:"wow"}]], u:[["rug",250,268,300]], x:[["bug",355,150,90]]}},
+    {t:"The cat got up!", s:{bg:"room", it:[["kitten",400,380,2,{m:"wow",a:"hop"}]], u:[["rug",250,268,300]], x:[["bug",560,140,90]]}},
+    {t:"The bug ran and ran.", s:{bg:"meadow", it:[["flower",130,460,1.2],["flower",690,465,1]], x:[["bug",330,320,160]]}},
+    {t:"The cat sat on the mat.", s:{bg:"room", it:[["kitten",400,440,2,{m:"happy"}]], u:[["rug",250,268,300]]}},
+    {t:"The cat had a nap.", s:{bg:"room", tod:"night", it:[["kitten",400,440,2,{m:"sleepy"}],["zzz",500,230,1.4]], u:[["rug",250,268,300]]}}]},
+  {id:"foxbox", step:2, title:"Fox in a Box", c:"#F0503C", q:"Where was the fox?", o:["box","bed","bus"], p:[
+    {t:"A fox is in a box.", s:{bg:"meadow", it:[["fox",400,400,1.9]], x:[["box",270,270,260]]}},
+    {t:"A hen is on the box.", s:{bg:"meadow", x:[["box",270,240,260],["hen",300,80,200]]}},
+    {t:"The fox is hot.", s:{bg:"meadow", it:[["sun",640,100,1.4,{face:1}],["fox",400,410,1.9,{m:"sad"}]], x:[["box",270,270,260]]}},
+    {t:"Get up, hen!", s:{bg:"meadow", it:[["fox",330,400,1.8,{m:"wow"}]], x:[["box",200,270,260],["hen",530,140,190]]}},
+    {t:"The fox can get up.", s:{bg:"meadow", it:[["fox",400,340,2,{m:"laugh",a:"hop"}]], x:[["box",60,300,200],["hen",590,290,180]]}},
+    {t:"The fox and the hen had fun.", s:{bg:"meadow", tod:"sunset", it:[["sun",690,220,.9],["fox",280,450,1.9,{m:"laugh",a:"bob"}],["heart",410,170,1]], x:[["hen",460,250,210]]}}]},
+  {id:"mudpig", step:2, title:"Pig in the Mud", c:"#E57A9A", q:"Who got in the mud with Pig?", o:["dog","cat","hen"], p:[
+    {t:"The pig is sad.", s:{bg:"garden", x:[["pig|sad",270,200,260]], it:[["cloud",200,100,1.2,{c:"#C9D6E8"}]]}},
+    {t:"The sun is hot.", s:{bg:"garden", it:[["sun",400,190,2,{face:1}]]}},
+    {t:"The pig ran to the mud.", s:{bg:"meadow", u:[["mud",450,235,330]], x:[["pig",120,220,230]]}},
+    {t:"Plop! The pig is in the mud.", s:{bg:"meadow", u:[["mud",190,200,420]], x:[["pig",280,185,240]]}},
+    {t:"The dog got in the mud.", s:{bg:"meadow", u:[["mud",130,190,540]], it:[["puppy",560,440,1.6,{m:"laugh",a:"hop"}]], x:[["pig",190,210,230]]}},
+    {t:"The wet pig is glad!", s:{bg:"meadow", it:[["rainbow",400,330,1.4]], x:[["pig",260,210,270]]}}]},
+  {id:"redbus", step:2, title:"The Big Red Bus", c:"#D93A4E", q:"What did the bus hit?", o:["log","hen","hat"], p:[
+    {t:"The bus is big and red.", s:{bg:"town", it:[["bus",400,455,2.3,{c:"#E7466B"}]]}},
+    {t:"A dog got on the bus.", s:{bg:"town", it:[["bus",480,455,1.9,{c:"#E7466B"}],["puppy",150,455,1.4,{m:"laugh",a:"hop"}]]}},
+    {t:"Ten bugs got on the bus.", s:{bg:"town", it:[["bus",500,455,1.9,{c:"#E7466B"}]], x:[["bug",20,370,70],["bug",95,370,70],["bug",170,370,70],["bug",20,300,70],["bug",95,300,70],["bug",170,300,70],["bug",330,200,70],["bug",410,190,70],["bug",490,200,70],["bug",570,195,70]]}},
+    {t:"The bus hit a log. Bump!", s:{bg:"forest", it:[["bus",300,440,1.8,{c:"#E7466B",r:-6}]], x:[["log",520,350,190]]}},
+    {t:"The dog and the bugs got off.", s:{bg:"forest", it:[["bus",560,450,1.6,{c:"#E7466B"}],["puppy",240,455,1.6,{m:"wow"}]], x:[["bug",60,390,70],["bug",100,320,70],["bug",330,390,70]]}},
+    {t:"They had to run and hop!", s:{bg:"meadow", it:[["sun",690,90,.9,{face:1}],["puppy",480,440,1.8,{m:"laugh",a:"hop"}]], x:[["bug",60,360,80],["bug",150,330,80],["bug",240,370,80],["bug",320,320,80]]}}]},
+  {id:"lostsock", step:3, title:"The Lost Sock", c:"#F2A516", q:"What did Duck lose?", o:["sock","clock","shell"], p:[
+    {t:"Duck lost a red sock.", s:{bg:"room", it:[["duck",430,445,2.1,{m:"sad"}],["cloud",190,170,1.6]], x:[["sock|red",150,105,105]]}},
+    {t:"Is it in the box? No.", s:{bg:"room", it:[["duck",230,445,1.8,{m:"wow"}]], x:[["box",430,240,240]]}},
+    {t:"Is it under the bed? No.", s:{bg:"room", it:[["duck",180,450,1.6,{m:"sad"}]], x:[["bed",340,170,350]]}},
+    {t:"Frog has a sock on his hat!", s:{bg:"meadow", it:[["frog",400,460,2,{m:"laugh"}]], x:[["hat|blue",310,110,180],["sock|red",350,45,110]]}},
+    {t:"Duck and Frog did a jig.", s:{bg:"meadow", it:[["duck",270,440,1.8,{m:"laugh",a:"hop"}],["frog",540,440,1.7,{m:"laugh",a:"hop"}],["note",400,150,1.4],["note",180,140,1.1],["note",640,150,1.2]]}},
+    {t:"\u201cThank you, Frog,\u201d said Duck.", s:{bg:"pond", tod:"sunset", it:[["sun",670,230,.9],["duck",270,430,1.8,{m:"laugh"}],["frog",520,430,1.7,{m:"laugh"}],["heart",400,190,1.1]], x:[["sock|red",95,300,130]]}}]},
+  {id:"shiptrip", step:3, title:"The Ship Trip", c:"#2C8FE0", q:"Who fell in the net?", o:["crab","duck","frog"], p:[
+    {t:"The ship went on a trip.", s:{bg:"sea", it:[["sun",680,90,.9,{face:1}]], x:[["ship",220,120,360]]}},
+    {t:"Splash! A big fish swam up.", s:{bg:"sea", it:[["splash",560,360,1.6],["fish",560,380,2.6,{a:"hop"}]], x:[["ship",60,170,260]]}},
+    {t:"The ship went up and down.", s:{bg:"sea", it:[["cloud",200,90,1.2,{a:"drift"}],["cloud",600,110,1,{a:"drift"}]], x:[["ship",220,90,350,-9]]}},
+    {t:"Crab fell in the wet net.", s:{bg:"beach", x:[["net",180,90,430],["crab",330,170,190]]}},
+    {t:"The big fish got Crab and the net.", s:{bg:"sea", it:[["fish",300,400,3,{m:"laugh"}]], x:[["net",470,160,280],["crab",560,190,130]]}},
+    {t:"\u201cThis is the best trip!\u201d said Crab.", s:{bg:"beach", tod:"sunset", it:[["sun",140,220,1]], x:[["ship",470,120,270],["crab",220,250,250]]}}]},
+  {id:"starwish", step:3, title:"A Wish on a Star", c:"#3B4AA8", q:"Who did Bear meet?", o:["sheep","duck","fox"], p:[
+    {t:"It is dark. The moon is up.", s:{bg:"meadow", tod:"night", it:[["fullmoon",400,150,1.2]]}},
+    {t:"Bear can see a star.", s:{bg:"meadow", tod:"night", it:[["star",540,120,3],["bear",300,450,2]]}},
+    {t:"\u201cI wish I had a friend,\u201d said Bear.", s:{bg:"meadow", tod:"night", it:[["star",600,110,2.4],["bear",400,455,2.2,{m:"sad"}]]}},
+    {t:"Then he met Sheep.", s:{bg:"meadow", tod:"night", it:[["moon",130,100,.8],["bear",250,450,1.8,{m:"wow"}],["sheep",560,450,1.8,{wave:1}]]}},
+    {t:"They sat and had milk and cake.", s:{bg:"meadow", tod:"night", it:[["bear",170,450,1.7,{m:"laugh"}],["cake",400,450,1.7],["sheep",640,450,1.6,{m:"laugh"}]], x:[["milk",480,330,110]]}},
+    {t:"The wish came true!", s:{bg:"meadow", tod:"night", it:[["star",400,110,3],["bear",290,450,1.9,{m:"laugh"}],["sheep",510,450,1.8,{m:"laugh"}],["heart",400,250,1.2]]}}]},
+  {id:"raintent", step:3, title:"Rain on the Tent", c:"#17A596", q:"Who was glad to get wet?", o:["frog","fox","duck"], p:[
+    {t:"We went to camp. We had a tent.", s:{bg:"forest", it:[["fox",180,455,1.4,{m:"laugh"}],["duck",640,455,1.4,{m:"laugh"}]], x:[["tent",250,190,300]]}},
+    {t:"Drip, drop! The rain fell.", s:{bg:"forest", it:[["cloud",230,80,1.5,{c:"#B9C6DA"}],["cloud",570,80,1.5,{c:"#B9C6DA"}],["rain",0,0,1]], u:[["tent",250,190,300]]}},
+    {t:"Frog was glad to get wet.", s:{bg:"forest", it:[["cloud",400,70,1.6,{c:"#B9C6DA"}],["rain",0,0,1],["puddle",400,460,1.2],["frog",400,455,2,{m:"laugh",a:"hop"}]]}},
+    {t:"Duck and Fox ran to the tent.", s:{bg:"forest", it:[["rain",0,0,1],["duck",190,450,1.5,{m:"wow",a:"hop"}],["fox",330,455,1.5,{m:"wow",a:"hop"}]], u:[["tent",450,180,310]]}},
+    {t:"The sun came back. Look up!", s:{bg:"meadow", it:[["sun",400,140,1.7,{face:1}],["duck",220,450,1.6,{m:"wow"}],["fox",400,455,1.6,{m:"wow"}],["frog",590,450,1.5,{m:"wow"}]]}},
+    {t:"We can see a rainbow!", s:{bg:"meadow", it:[["rainbow",400,340,1.7],["duck",220,450,1.6,{m:"laugh"}],["fox",400,455,1.6,{m:"laugh"}],["frog",590,450,1.5,{m:"laugh"}]]}}]}
+  ]
+};
+
+/* read310: pictures for the reading words, 100 x 100 each. RD_PIC.svg("hat|red") = drawing, RD_PIC.inner = without the svg tag, RD_PIC.load([...]) = ready to draw on a canvas */
+var RD_PIC = (function(){
+  var K = "#173B40", W = "#fff";
+  function p(d, f, x){ return '<path d="'+d+'" fill="'+(f || "none")+'"'+(x ? ' '+x : '')+'/>'; }
+  function ln(d, c, w){ return p(d, "none", 'stroke="'+(c || K)+'" stroke-width="'+(w || 4)+'" stroke-linecap="round" stroke-linejoin="round"'); }
+  function c(x, y, r, f, e){ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'"'+(e ? ' '+e : '')+'/>'; }
+  function el(x, y, a, b, f, e){ return '<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+f+'"'+(e ? ' '+e : '')+'/>'; }
+  function r(x, y, w, h, q, f, e){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+q+'" fill="'+f+'"'+(e ? ' '+e : '')+'/>'; }
+  function face(x, y, s){ s = s || 1; return c(x-9*s, y, 3.4*s, K)+c(x+9*s, y, 3.4*s, K)+c(x-8*s, y-1.2*s, 1.1*s, W)+c(x+10*s, y-1.2*s, 1.1*s, W)+ln("M"+(x-5*s)+" "+(y+7*s)+"q"+5*s+" "+5*s+" "+10*s+" 0", K, 2.4*s); }
+  /* friends from the story books (drawn 100 tall, feet at 0,0) */
+  function bk(n, o, tx, ty, s){ try{ var a = BK_ART.scene({bg:"sky", it:[[n, 777.5, 0, 1, o || {}]]}), i = a.indexOf('<g transform="translate(777.5'), z = a.lastIndexOf('</g></svg>'); return '<g transform="translate('+tx+' '+ty+') scale('+s+')">'+a.slice(i, z).replace("translate(777.5 0)", "translate(0 0)")+'</g>'; }catch(e){ return ""; } }
+  function site(svg, vb){ var m = /^<svg[^>]*viewBox="0 0 ([\d.]+) ([\d.]+)"[^>]*>([\s\S]*)<\/svg>$/.exec(svg || ""); if(!m) return ""; var s = 92/Math.max(+m[1], +m[2]); return '<g transform="translate('+(50-m[1]*s/2)+' '+(50-m[2]*s/2)+') scale('+s+')">'+m[3]+'</g>'; }
+  var D = {
+    cat:function(){ return bk("kitten", {m:"laugh"}, 50, 95, .77); },
+    dog:function(){ return bk("puppy", {m:"laugh"}, 50, 95, .77); },
+    fox:function(){ return bk("fox", {m:"laugh"}, 50, 95, .77); },
+    sheep:function(){ return bk("sheep", {}, 50, 95, .77); },
+    duck:function(){ return bk("duck", {}, 50, 92, .92); },
+    frog:function(){ return bk("frog", {m:"laugh"}, 50, 95, .8); },
+    fish:function(){ return p("M68 50L94 28q-8 22 0 44z", "#FF7F3F")+el(44, 50, 36, 25, "#FFB52E")+p("M40 26q12-16 26-8L58 30z", "#FF7F3F")+ln("M46 30q12 20 0 40M60 34q8 16 0 32", "#FF9A2E", 4)+c(26, 43, 7, W)+c(25, 44, 3.6, K)+ln("M12 56q6 5 12 2", K, 2.6); },
+    hen:function(){ return p("M84 34q12 2 8 18-4 16-14 20z", "#C98A4B")+el(52, 60, 32, 25, "#E9B36B")+p("M20 58q2-34 20-36 18 0 16 24-4 24-26 26z", "#E9B36B")+p("M28 22q-2-12 6-10 2-8 8-4 8-4 6 8 4 4 0 8z", "#E03A4A")+p("M20 38L6 42l14 7z", "#FFA42E")+el(22, 53, 4, 7, "#E03A4A")+c(31, 34, 4, K)+c(32.4, 32.8, 1.3, W)+p("M48 54q20-8 30 6-10 20-30 10z", "#C98A4B")+ln("M44 84v9m-6 0h12M62 84v9m-6 0h12", "#FFA42E", 4); },
+    pig:function(k){ return ln("M84 52q12-4 8-12-6-4-6 4", "#E57A9A", 4)+r(24, 72, 13, 20, 5, "#E57A9A")+r(62, 72, 13, 20, 5, "#E57A9A")+el(54, 58, 33, 25, "#FF9DB8")+p("M14 28l4-18 16 10zM52 20L68 10l3 18z", "#E57A9A")+c(42, 42, 27, "#FFAEC5")+el(42, 50, 13, 9.5, "#F0809F")+c(37, 50, 2.8, "#A34460")+c(47, 50, 2.8, "#A34460")+c(31, 36, 3.8, K)+c(53, 36, 3.8, K)+c(32.2, 34.8, 1.2, W)+c(54.2, 34.8, 1.2, W)+ln(k==="sad" ? "M36 65q6-5 12 0" : "M36 62q6 5 12 0", "#A34460", 2.6)+(k==="sad" ? c(27, 46, 3.2, "#7FD0F5") : ""); },
+    crab:function(){ return ln("M24 62L10 74M22 70L12 86M76 62l14 12M78 70l10 16", "#E0452E", 6)+ln("M22 50Q10 44 14 32M78 50q12-6 8-18", "#E0452E", 7)+p("M14 34Q0 26 8 10q6 2 6 12 4-8 12-8 4 18-12 20zM86 34q14-8 6-24-6 2-6 12-4-8-12-8-4 18 12 20z", "#FF6A4C")+el(50, 60, 32, 23, "#FF6A4C")+ln("M41 40V28M59 40V28", "#FF6A4C", 5)+c(41, 25, 7, W)+c(59, 25, 7, W)+c(42, 26, 3.6, K)+c(60, 26, 3.6, K)+ln("M40 62q10 9 20 0", K, 3); },
+    chick:function(){ return ln("M42 84v9m-6 0h12M58 84v9m-6 0h12", "#FFA42E", 4)+el(50, 60, 29, 27, "#FFD94A")+c(50, 34, 23, "#FFD94A")+p("M46 12q2-10 8-6 6 0 2 8z", "#FFC21A")+p("M42 38h16l-8 11z", "#FF8A2A")+c(40, 32, 4, K)+c(60, 32, 4, K)+c(41.3, 30.8, 1.3, W)+c(61.3, 30.8, 1.3, W)+el(24, 60, 8, 14, "#FFC21A")+el(76, 60, 8, 14, "#FFC21A"); },
+    bug:function(){ return ln("M20 48L8 40M18 62H6M22 74L10 84M80 48l12-8M82 62h12M78 74l12 10", K, 4)+ln("M42 22Q36 8 28 8M58 22Q64 8 72 8", K, 4)+c(50, 30, 16, K)+el(50, 60, 32, 29, "#F0503C")+ln("M50 32v56", K, 4)+c(35, 52, 6, K)+c(65, 52, 6, K)+c(38, 72, 5.4, K)+c(62, 72, 5.4, K)+c(43, 27, 4.4, W)+c(57, 27, 4.4, W)+c(43.6, 27.6, 2.2, K)+c(57.6, 27.6, 2.2, K); },
+    bee:function(){ return el(38, 26, 14, 20, "#D8F1FF", 'transform="rotate(-24 38 26)" stroke="#8CC8E8" stroke-width="2"')+el(62, 24, 14, 20, "#D8F1FF", 'transform="rotate(20 62 24)" stroke="#8CC8E8" stroke-width="2"')+p("M86 56l12 4-12 5z", K)+el(52, 60, 36, 25, "#FFCF33")+p("M46 35.5h12v49H46zM68 39q8 8 8 21t-8 21q-4 1-6 2V37z", K)+c(28, 54, 4.4, K)+c(29.6, 52.6, 1.5, W)+ln("M22 65q6 6 12 1", K, 3)+ln("M24 40Q18 26 10 28M32 37q0-14-6-18", K, 3); },
+    hat:function(k){ return el(50, 78, 46, 12, k)+el(50, 76, 46, 10, "#000", 'opacity=".12"')+p("M24 74V36q0-22 26-22t26 22v38q-26 10-52 0z", k)+p("M24 60q26 10 52 0v12q-26 10-52 0z", "#fff", 'opacity=".88"')+el(38, 34, 5, 10, "#fff", 'opacity=".35" transform="rotate(14 38 34)"'); },
+    hatup:function(k){ return p("M18 34h64l-8 46q-2 14-24 14T26 80z", k)+p("M22 52q28 8 56 0l-2 12q-26 8-52 0z", "#fff", 'opacity=".88"')+p("M4 32q46 14 92 0l-2 8q-44 14-88 0z", k)+p("M4 32q46 14 92 0l-1 4q-45 14-90 0z", "#fff", 'opacity=".25"'); },
+    bat:function(){ return p("M50 44Q36 20 6 26q8 10 6 22 10-4 14 8 8-8 14 6h20q6-14 14-6 4-12 14-8-2-12 6-22-30-6-44 18z", "#7A5BC8")+el(50, 56, 15, 19, "#8E6FDC")+p("M38 40l0-16 10 10zM62 40V24L52 34z", "#7A5BC8")+c(44, 50, 4.6, W)+c(56, 50, 4.6, W)+c(44.6, 50.6, 2.4, K)+c(56.6, 50.6, 2.4, K)+ln("M44 60q6 5 12 0", K, 2.4)+p("M46 62l2 5 2-4zM54 62l-2 5-2-4z", W); },
+    map:function(){ return p("M8 20l28-8 28 8 28-8v68l-28 8-28-8-28 8z", "#FFE9B0", 'stroke="#C98A4B" stroke-width="3" stroke-linejoin="round"')+p("M36 12l28 8v68l-28-8z", "#F7D98A")+p("M10 60q14-10 26 0v18l-26 8z", "#8ED0F0")+ln("M20 40q10-8 18 2t18 4 14 6", "#E0452E", 4)+ln("M70 50l12 12M82 50L70 62", "#E0452E", 5)+p("M44 66l7-12 7 12z", "#4DB35A"); },
+    van:function(k){ return p("M6 30q0-10 10-10h46q8 0 13 9l10 17q9 2 9 12v14H6z", k)+p("M62 28h6q4 0 7 6l6 12H62z", "#CDEBFA")+r(14, 28, 18, 18, 4, "#CDEBFA")+r(37, 28, 18, 18, 4, "#CDEBFA")+r(6, 58, 88, 5, 0, W, 'opacity=".75"')+c(26, 74, 12, K)+c(74, 74, 12, K)+c(26, 74, 5, "#C9D3DA")+c(74, 74, 5, "#C9D3DA")+c(92, 56, 3, "#FFE27A"); },
+    bus:function(k){ return r(6, 20, 88, 54, 10, k)+[13, 32, 51, 70].map(function(x){ return r(x, 28, 16, 18, 4, "#CDEBFA"); }).join("")+r(6, 54, 88, 6, 0, W, 'opacity=".8"')+c(26, 76, 11, K)+c(74, 76, 11, K)+c(26, 76, 4.6, "#C9D3DA")+c(74, 76, 4.6, "#C9D3DA")+c(91, 66, 3, "#FFE27A"); },
+    car:function(k){ return p("M22 44l10-18q3-6 10-6h20q7 0 11 6l10 18z", k)+p("M31 43l7-13q2-3 6-3h4v16zM53 27h8q4 0 6 3l7 13H53z", "#CDEBFA")+p("M6 56q0-14 14-14h62q12 0 12 14v14H6z", k)+c(27, 71, 11, K)+c(73, 71, 11, K)+c(27, 71, 4.6, "#C9D3DA")+c(73, 71, 4.6, "#C9D3DA")+c(89, 55, 4, "#FFE27A"); },
+    jam:function(){ return r(20, 28, 60, 62, 12, "#D8284E")+r(24, 32, 52, 54, 9, "#EE4468")+r(22, 12, 56, 17, 5, "#FFC83A")+r(22, 22, 56, 4, 0, "#E5A70F")+r(28, 46, 44, 28, 5, "#FFF6E0")+p("M50 70q-12-6-11-15 11-6 22 0 1 9-11 15z", "#E0284A")+p("M43 54q7-7 14 0l-7 3z", "#4DB35A")+r(28, 34, 5, 46, 2.5, W, 'opacity=".4"'); },
+    fan:function(){ return r(46, 62, 8, 24, 2, "#7C8BA0")+el(50, 90, 24, 7, "#5E6C82")+c(50, 40, 36, "#E4F3FB", 'stroke="#7C8BA0" stroke-width="4"')+[0, 120, 240].map(function(a){ return p("M50 40Q36 20 50 8q16 8 0 32z", "#3E9BDB", 'transform="rotate('+a+' 50 40)"'); }).join("")+c(50, 40, 7, "#FFC83A"); },
+    bag:function(k){ return ln("M34 34V24q0-12 16-12t16 12v10", "#8A5A2B", 6)+p("M16 32h68l6 50q0 8-8 8H18q-8 0-8-8z", k)+p("M12 60h76l1 9H11z", "#000", 'opacity=".12"')+c(50, 58, 10, W, 'opacity=".9"')+p("M50 65q-9-5-8-11 4-4 8 0 4-4 8 0 1 6-8 11z", k); },
+    bed:function(k){ return r(6, 14, 9, 74, 4, "#A8693A")+r(85, 42, 9, 46, 4, "#A8693A")+r(10, 60, 80, 10, 3, "#8A5228")+r(14, 46, 72, 16, 6, W)+r(16, 36, 24, 15, 7, "#FFF6D6", 'stroke="#E5D5A0" stroke-width="2"')+p("M42 42h40q5 0 5 6v18H42z", k)+p("M42 42h7v24h-7z", W, 'opacity=".55"'); },
+    net:function(){ return ln("M10 92L40 58", "#A8693A", 8)+p("M42 20Q90 10 88 40 86 76 50 66 34 50 42 20z", "#DDF1F7", 'opacity=".55"')+ln("M46 28l36 30M44 42l30 24M58 19l30 24M84 24L48 62M88 38L62 67M70 16L42 46", "#5C8A96", 2)+el(60, 40, 30, 24, "none", 'transform="rotate(-38 60 40)" stroke="#2B6C7E" stroke-width="5"'); },
+    pen:function(){ return '<g transform="rotate(38 50 50)">'+r(41, 8, 18, 60, 6, "#3E6BE8")+r(41, 8, 18, 20, 6, "#28459E")+r(56, 12, 5, 24, 2, "#FFC83A")+p("M41 66h18l-9 24z", "#D9DEE8")+p("M46.600 81h6.800L50 90z", K)+'</g>'; },
+    web:function(){ var s = "", i; for(i=0;i<8;i++){ var a = i*Math.PI/4; s += "M50 50L"+(50+44*Math.cos(a)).toFixed(1)+" "+(50+44*Math.sin(a)).toFixed(1); } [14, 27, 40].forEach(function(q){ for(i=0;i<8;i++){ var a = i*Math.PI/4, b = a+Math.PI/4, m = a+Math.PI/8; s += "M"+(50+q*Math.cos(a)).toFixed(1)+" "+(50+q*Math.sin(a)).toFixed(1)+"Q"+(50+q*.72*Math.cos(m)).toFixed(1)+" "+(50+q*.72*Math.sin(m)).toFixed(1)+" "+(50+q*Math.cos(b)).toFixed(1)+" "+(50+q*Math.sin(b)).toFixed(1); } });
+      return ln(s, "#7C8BB0", 2.6)+ln("M60 58l-9-7M60 64l-10 2M74 58l9-7M74 64l10 2", K, 3)+c(67, 62, 10, "#5A4A8A")+c(63.500, 60, 3, W)+c(70.500, 60, 3, W)+c(64, 60.500, 1.5, K)+c(71, 60.500, 1.5, K)+ln("M63 66q4 3 8 0", W, 2); },
+    jet:function(){ return p("M94 46q-6-10-20-11L28 33 12 14H4l8 26q-6 8 8 13l54 5q18 0 20-12z", "#F2F5FA", 'stroke="#B7C3D6" stroke-width="2.500"')+p("M4 14h8l16 19-16 2z", "#E7466B")+p("M34 46h28L34 82H22z", "#3E8EE8")+p("M42 34l10-1L40 16h-8z", "#3E8EE8")+p("M74 36q12 1 16 7H76z", "#7FD0F5")+[40, 50, 60].map(function(x){ return c(x+4, 41, 2.6, "#3E8EE8"); }).join(""); },
+    pin:function(){ return p("M50 62l-3 32h6z", "#8F9BB0")+p("M30 54q0-9 10-12l2-20q-6-2-6-8 0-5 14-5t14 5q0 6-6 8l2 20q10 3 10 12 0 6-20 6t-20-6z", "#E7466B")+p("M42 22q8 3 16 0l1 8q-9 3-18 0z", "#B92F50")+r(44, 26, 4, 18, 2, W, 'opacity=".5"'); },
+    wig:function(){ return el(50, 50, 20, 25, "#FFE1C7")+p("M50 6Q14 6 12 44q-2 26-6 44 14 6 24-2-6-22 0-44 12 0 22-12 10 12 18 12 6 22 0 44 10 8 24 2-4-18-6-44Q86 6 50 6z", "#A24BD6")+ln("M22 34q-6 24-4 48M78 34q6 24 4 48M36 18q-8 6-10 18", "#C98CF0", 4)+c(50, 14, 5, "#FFC83A"); },
+    box:function(k){ return p("M10 38l14-18h52l14 18z", "#B9763A")+r(10, 38, 80, 50, 4, k || "#E2A05A")+p("M10 38L0 52l12 2zM90 38l10 14-12 2z", "#CF8C46")+r(44, 38, 12, 24, 0, "#fff", 'opacity=".45"')+r(10, 38, 80, 5, 0, "#000", 'opacity=".1"'); },
+    mop:function(){ return '<g transform="rotate(14 50 50)">'+r(46, 2, 8, 60, 4, "#C98A4B")+r(32, 56, 36, 10, 5, "#3E9BDB")+[30, 39, 48, 57, 66].map(function(x, i){ return p("M"+x+" 64q-8 14-4 "+(26+i%2*4)+" 8 4 12 0 4-14-1-28z", i%2 ? "#E6EDF5" : "#F7FAFD", 'stroke="#B7C3D6" stroke-width="2"'); }).join("")+'</g>'; },
+    log:function(){ return r(12, 36, 72, 34, 15, "#A8693A")+ln("M34 46h30M40 58h34M24 40h20", "#8A5228", 3)+el(82, 53, 13, 17, "#F0CF9A", 'stroke="#8A5228" stroke-width="3"')+el(82, 53, 7, 10, "none", 'stroke="#C98A4B" stroke-width="2.500"')+el(82, 53, 2.500, 4, "#C98A4B")+p("M40 36q-2-14 8-16 4 10-2 16z", "#5CBF5A"); },
+    pot:function(){ return ln("M20 48H8v12h12M80 48h12v12H80", "#5E6C82", 6)+p("M16 40h68v36q0 14-14 14H30q-14 0-14-14z", "#7C8BA0")+r(12, 34, 76, 9, 4, "#5E6C82")+p("M20 34q4-14 30-14t30 14z", "#9AA8BC")+c(50, 17, 5, "#E7466B")+r(24, 48, 6, 28, 3, W, 'opacity=".4"'); },
+    sun:function(){ var s = ""; for(var i=0;i<12;i++) s += p("M46 14h8L50 0z", "#FFB31A", 'transform="rotate('+i*30+' 50 50)"'); return s+c(50, 50, 32, "#FFD84A")+face(50, 46, 1.2); },
+    cup:function(k){ return ln("M72 40q20-2 18 14-2 14-22 14", k, 8)+p("M16 26h60l-6 54q-1 10-11 10H33q-10 0-11-10z", k)+el(46, 26, 30, 7, "#fff", 'opacity=".55"')+el(46, 27, 25, 4.500, "#7A4A2A")+c(46, 58, 9, W, 'opacity=".85"'); },
+    mug:function(k){ return ln("M70 38h10q12 0 12 14t-12 14H70", k, 8)+r(14, 22, 58, 68, 9, k)+r(14, 22, 58, 8, 4, "#fff", 'opacity=".45"')+p("M43 74q-17-10-15-21 7-8 15 0 8-8 15 0 2 11-15 21z", W); },
+    rug:function(){ return p("M14 34h72l12 36H2z", "#E7466B")+p("M20 40h60l9 24H11z", "#FFC83A")+p("M27 46h46l5 12H22z", "#3E9BDB")+[4, 16, 28, 40, 52, 64, 76, 88].map(function(x){ return ln("M"+(x+2)+" 71v7", "#E7466B", 4); }).join(""); },
+    nut:function(){ return p("M24 44q0 40 26 48 26-8 26-48z", "#D08B45")+p("M18 44q0-26 32-26t32 26q-32 10-64 0z", "#8A5228")+ln("M50 18q0-10 8-12", "#6B3F1D", 6)+ln("M30 36l8 8M42 32l10 14M58 32l8 12M70 38l-6 6", "#A8693A", 2.500)+p("M34 56q0 18 10 26", "none", 'stroke="#F0B878" stroke-width="5" stroke-linecap="round"'); },
+    ship:function(){ return r(56, 10, 13, 22, 2, "#E7466B")+r(56, 15, 13, 5, 0, W)+r(36, 12, 11, 20, 2, "#E7466B")+r(36, 17, 11, 5, 0, W)+r(26, 30, 52, 16, 3, W, 'stroke="#B7C3D6" stroke-width="2"')+c(37, 38, 4, "#3E9BDB")+c(52, 38, 4, "#3E9BDB")+c(67, 38, 4, "#3E9BDB")+p("M4 46h92l-12 32q-2 6-8 6H24q-6 0-8-6z", "#28589E")+p("M7.500 55h85l-2 6H10z", W)+ln("M2 90q12-8 24 0t24 0 24 0 24 0", "#5DBCE8", 5); },
+    shell:function(){ return p("M50 90L36 80Q4 68 8 44 14 14 50 12q36 2 42 32 4 24-28 36z", "#FFB3A0")+ln("M50 84V18M44 82L26 24M56 82l18-58M40 80L12 44M60 80l28-36", "#E57A68", 3.500)+p("M34 80h32l-4 12H38z", "#F08C78"); },
+    sock:function(k){ return p("M34 8h32v42l22 16q10 10 0 20-8 8-20 2L38 70q-6-4-6-12z", k)+r(31, 6, 38, 15, 5, W, 'stroke="#D9DEE8" stroke-width="2"')+p("M66 50l22 16q10 10 0 20L62 62z", "#fff", 'opacity=".35"')+ln("M34 32h31M34 42h31", W, 4); },
+    clock:function(){ return ln("M28 84l-8 10M72 84l8 10", "#5E3FA8", 7)+c(22, 18, 11, "#FFC83A")+c(78, 18, 11, "#FFC83A")+c(50, 52, 39, "#8C5BD6")+c(50, 52, 31, W)+[0, 90, 180, 270].map(function(a){ return r(48.500, 25, 3, 7, 1, K, 'transform="rotate('+a+' 50 52)"'); }).join("")+ln("M50 52V34M50 52l13 8", K, 5)+c(50, 52, 4, "#E7466B"); },
+    drum:function(){ return p("M12 38v36q0 16 38 16t38-16V38z", "#E7466B")+ln("M12 44l19 42 19-40 19 40 19-42", "#FFD86A", 4)+el(50, 38, 38, 14, "#FFF6E0", 'stroke="#FFC83A" stroke-width="5"')+ln("M20 6l26 28M80 6L56 34", "#A8693A", 5)+c(20, 7, 6, "#FFC83A")+c(80, 7, 6, "#FFC83A"); },
+    nest:function(){ return el(34, 46, 13, 17, "#BFE6F5")+el(66, 46, 13, 17, "#BFE6F5")+el(50, 42, 14, 18, "#D8F1FA")+p("M6 52q44 16 88 0-2 36-44 36T6 52z", "#A8693A")+ln("M10 60q40 18 80 0M16 70q34 16 68 0M28 80q22 8 44 0M4 54l12 8M96 54l-12 8", "#7A4A24", 3.500); },
+    milk:function(){ return p("M24 34L36 14h28l12 20z", "#CFE4F7")+r(34, 6, 32, 10, 2, "#3E8EE8")+r(24, 34, 52, 58, 4, W, 'stroke="#B7C9DC" stroke-width="3"')+p("M25.500 58q12-8 24.500 0t24.500 0v31q0 1.500-2 1.500h-45q-2 0-2-1.500z", "#3E8EE8")+c(50, 46, 7, "#FF9DB8")+c(47.500, 46, 1.4, K)+c(52.500, 46, 1.4, K); },
+    hand:function(){ return p("M30 92q-14-18-22-34-2-8 6-8 6 2 12 12V22q0-7 6.500-7t6.500 7v24-32q0-7 6.500-7t6.500 7v32-27q0-7 6.500-7t6.500 7v30-18q0-6 6-6t6 6v36q0 20-12 25z", "#F2C29A", 'stroke="#C98A5E" stroke-width="3" stroke-linejoin="round"')+ln("M36 66q14-8 26 0", "#C98A5E", 3); },
+    flag:function(){ return r(16, 6, 6, 88, 3, "#8A5A2B")+c(19, 7, 6, "#FFC83A")+p("M22 14q18-10 34 0t34 0v40q-18 10-34 0t-34 0z", "#4DB35A")+p("M56 22l4 8 9 1-6.500 6 1.500 9-8-4.500-8 4.500 1.500-9-6.500-6 9-1z", "#FFE14D"); },
+    tent:function(){ return p("M50 10L98 88H2z", "#FF8A2A")+p("M50 10L74 88H26z", "#FFB05C")+p("M50 34L66 88H34z", "#7A3E12")+p("M50 34L50 88H34z", "#FFD9A0")+ln("M50 14V2", "#8A5A2B", 4)+p("M50 2l16 5-16 6z", "#E7466B"); },
+    lamp:function(){ return p("M34 48L20 90h60L66 48z", "#FFF3B0", 'opacity=".7"')+r(46, 46, 8, 38, 3, "#8C5BD6")+el(50, 88, 22, 7, "#6B3FB0")+p("M32 10h36l16 38H16z", "#FFC83A")+p("M32 10h12L34 48H16z", W, 'opacity=".35"'); },
+    bell:function(){ return c(50, 12, 7, "none", 'stroke="#C98A0F" stroke-width="5"')+p("M50 16q28 2 28 34 0 18 12 28H10q12-10 12-28 0-32 28-34z", "#FFC83A")+r(8, 74, 84, 10, 5, "#E5A70F")+c(50, 88, 8, "#C98A0F")+p("M34 34q4-10 12-12", "none", 'stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".7"'); },
+    moon:function(){ return p("M60 6a45 45 0 1 0 32 62A38 38 0 0 1 60 6z", "#FFD86B")+c(28, 50, 5, "#E5B23A", 'opacity=".5"')+c(40, 74, 7, "#E5B23A", 'opacity=".5"')+c(38, 40, 3.600, K)+ln("M34 56q6 6 12 1", K, 3); },
+    spoon:function(){ return '<g transform="rotate(35 50 50)">'+r(45.500, 38, 9, 58, 4.500, "#A9B7C9")+el(50, 24, 17, 22, "#C3CFDD")+el(50, 25, 12, 16, "#E6EDF5")+'</g>'; },
+    tree:function(){ return r(42, 58, 16, 36, 4, "#A8693A")+c(28, 48, 21, "#3FA34A")+c(72, 48, 21, "#3FA34A")+c(50, 28, 25, "#5CBF5A")+c(50, 54, 20, "#4DB35A")+c(36, 38, 4.500, "#E7466B")+c(62, 34, 4.500, "#E7466B")+c(68, 54, 4.500, "#E7466B"); },
+    star:function(){ return p("M50 4l14 29 32 4-23 22 6 32-29-15-29 15 6-32L4 37l32-4z", "#FFC83A", 'stroke="#F0A81A" stroke-width="3" stroke-linejoin="round"')+face(50, 46, 1.1); },
+    mud:function(){ return p("M6 60q-4-18 20-20 14-14 34-4 24-6 30 10 14 12 2 24-10 16-34 12-16 10-30 0-20 0-22-22z", "#8A5A36")+p("M22 52q12-8 26-4M60 48q14-2 18 6", "none", 'stroke="#A9754B" stroke-width="5" stroke-linecap="round"')+c(40, 66, 5, "#75492A")+c(66, 68, 6, "#75492A"); }
+  };
+  var DEF = {hat:"#E7466B", hatup:"#E7466B", van:"#3E9BDB", bus:"#FFB31A", car:"#E7466B", bag:"#4DB35A", bed:"#7C8BE0", cup:"#3E9BDB", mug:"#FF8A2A", sock:"#4DB35A"};
+  function inner(k){ var a = String(k).split("|"), f = D[a[0]]; return f ? f(a[1] ? (RD.COL[a[1]] || a[1]) : DEF[a[0]]) : ""; }
+  function svg(k){ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true">'+inner(k)+'</svg>'; }
+  var IMG = {}, WAIT = {};
+  function load(list){ return Promise.all(list.map(function(k){ if(IMG[k]) return 1; if(!WAIT[k]) WAIT[k] = new Promise(function(res){ var m = new Image(); m.onload = function(){ IMG[k] = m; res(1); }; m.onerror = function(){ delete WAIT[k]; res(0); };
+    m.src = "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg(k).replace('<svg ', '<svg width="300" height="300" ')); }); return WAIT[k]; })); }
+  function put(c2, k, x, y, s){ var m = IMG[k]; if(m) c2.drawImage(m, x, y, s, s); }
+  /* a picture for a book page: the scene, with extra things under (u) and over (x) the characters; [name, x, y, size, turn] */
+  function page(s, label){ var h = BK_ART.scene(s, label), ex = function(L){ return (L || []).map(function(a){ return '<g transform="translate('+a[1]+' '+a[2]+') scale('+a[3]/100+')'+(a[4] ? ' rotate('+a[4]+' 50 50)' : '')+'">'+inner(a[0])+'</g>'; }).join(""); };
+    if(s.x){ var i = h.lastIndexOf("</g>"); h = h.slice(0, i)+ex(s.x)+h.slice(i); }
+    if(s.u){ var first = (s.it && s.it[0]) ? h.indexOf('<g transform="translate('+s.it[0][1]+' '+s.it[0][2]+') scale(') : -1; if(first<0) first = h.lastIndexOf("</g>"); if(!(s.it && s.it[0]) && s.x) first = h.indexOf('<g transform="translate('+s.x[0][1]+' '+s.x[0][2]+') scale('); h = h.slice(0, first)+ex(s.u)+h.slice(first); }
+    return h; }
+  return {svg:svg, inner:inner, load:load, put:put, page:page, has:function(k){ return !!D[String(k).split("|")[0]]; }, names:Object.keys(D)};
+})();
+
+/* read310 kit: what the three reading games share. Stages (not ages): 1 little letters, 2 first words, 3 I can read. */
+(function(){
+var X = window.__x260; if(!X || !X.lib) return;
+var u = X.u, pk = u.pk, shuf = u.shuf, RK = X.read = {};
+RK.NAMES = ["Little letters","First words","I can read"];
+RK.NOTE = "Level 1 of every stage is free. Start with Little letters and move up when it feels easy. Tap 🔊 to hear the question again. Grown-ups can turn the buzz and shake off with the 4D button.";
+/* sounds that are the same count as one: never offer both */
+RK.snd = function(c){ return RD.PH[c]; };
+RK.word = function(a){ return a.join(""); };
+RK.all = RD.CVC.concat(RD.LONG);
+/* a, b, d ... on a sign. A line under b d p q n u shows which way is up. */
+function letter(v){ return {t:"let", v:v, id:"let:"+v, draw:function(c, S, o){ var n = v.length, fs = S*(n>1 ? .44 : .6);
+  c.font = "800 "+Math.round(fs)+"px Lexend, 'Arial Rounded MT Bold', sans-serif"; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.lineJoin = "round"; c.fillStyle = (o && o.ink) || "#7E4DD6";
+  var tall = /[bdfhklt]/.test(v), low = /[gjpqy]/.test(v), y = S*(tall ? .7 : low ? .58 : .66); c.fillText(v, S/2, y);
+  if(/^[bdpqnu]$/.test(v)){ c.fillStyle = "#FF8A2A"; c.fillRect(S*.33, S*.8, S*.34, S*.035); } }}; }
+RK.letter = letter;
+RK.capital = function(v){ return {t:"let", v:v.toUpperCase(), id:"cap:"+v}; };
+RK.txt = function(w){ return {t:"word", v:w, id:"word:"+w, draw:function(c, S){ var n = w.length; c.font = "800 "+Math.round(S*(n<=2 ? .42 : n===3 ? .36 : n===4 ? .29 : .23))+"px Lexend, 'Arial Rounded MT Bold', sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#1F5FB8"; c.fillText(w, S/2, S*.52); }}; };
+/* a picture answer. v: "cat", "hat|red"; many: 2 or 3 of them; or a scene: {who, at, on} */
+function draw1(c, k, x, y, s){ RD_PIC.put(c, k, x, y, s); }
+RK.pic = function(v, id, more){ return {t:"pic", v:v, id:id || "pic:"+v, more:more, draw:function(c, S){ var m = more || {};
+  if(m.many===2){ draw1(c, v, S*.1, S*.28, S*.42); draw1(c, v, S*.48, S*.28, S*.42); }
+  else if(m.many===3){ draw1(c, v, S*.3, S*.12, S*.38); draw1(c, v, S*.12, S*.47, S*.38); draw1(c, v, S*.5, S*.47, S*.38); }
+  else if(m.at) scene(c, S, v, m.at, m.on);
+  else draw1(c, v, S*.18, S*.18, S*.64); }}; };
+function scene(c, S, who, at, on){ var q = S/100, a = function(k, x, y, s){ draw1(c, k, x*q, y*q, s*q); };
+  if(on==="hat"){ a(who, 31, 16, 38); a("hatup|red", 24, 42, 50); return; }
+  if(on==="log" || on==="rug"){ a(on, 21, 48, 56); a(who, 32, on==="log" ? 22 : 26, 38); return; }
+  if(on==="bed"){ if(at==="in"){ a("bed", 14, 22, 70); a(who, 27, 24, 34); c.save(); c.beginPath(); c.rect(24*q, 52*q, 50*q, 14*q); c.clip(); a("bed", 14, 22, 70); c.restore(); }
+    else if(at==="on"){ a("bed", 21, 35, 57); a(who, 40, 20, 34); } else { a("bed", 18, 8, 64); a(who, 35, 55, 32); } return; }
+  if(at==="in"){ a(who, 31, 14, 38); a("box", 24, 34, 52); } else if(at==="on"){ a("box", 29, 46, 42); a(who, 31, 13, 38); } else { a("box", 29, 11, 42); a(who, 32, 51, 36); } }
+/* a little ear: "listen!" */
+RK.ear = {t:"ear", v:"", id:"ear", draw:function(c, S){ c.fillStyle = "#7E4DD6"; c.beginPath(); c.moveTo(S*.24, S*.41); c.lineTo(S*.36, S*.41); c.lineTo(S*.52, S*.27); c.lineTo(S*.52, S*.73); c.lineTo(S*.36, S*.59); c.lineTo(S*.24, S*.59); c.closePath(); c.fill(); c.strokeStyle = "#FF7AB6"; c.lineWidth = S*.055; c.lineCap = "round"; [.1, .19].forEach(function(r){ c.beginPath(); c.arc(S*.55, S*.5, S*r, -.9, .9); c.stroke(); }); }};
+/* "kuh, aah, tuh, cat" */
+RK.blend = function(a){ return a.map(function(s){ return RD.PH[s]; }).join(", ")+", "+a.join(""); };
+/* k options: the answer plus others from a list; ok(x) can say no */
+RK.opts = function(list, ans, k, ok){ var o = [ans]; shuf(list).forEach(function(x){ if(o.length<k && o.indexOf(x)<0 && (!ok || ok(x, o))) o.push(x); }); return shuf(o); };
+RK.nOpt = function(r){ var k = (r.lvl-1)%6; return r.band===1 ? (r.lvl<4 ? 2 : k<4 ? 3 : 4) : k<3 ? 3 : 4; };
+/* never the same thing twice in a row, and every thing once before it comes again */
+RK.next = function(r, key, list, id){ r.bag = r.bag || {}; var b = r.bag[key]; if(!b || !b.length) b = r.bag[key] = shuf(list); var x = b.pop(); if(b.length && r.lastId===id(x)){ b.unshift(x); x = b.pop(); } r.lastId = id(x); return x; };
+/* the picture of a word (all are drawn) */
+RK.preload = function(){ var f = null; try{ f = document.fonts.load('800 40px Lexend', 'abc'); }catch(e){} return Promise.all([f, pics()]); };
+function pics(){ return RD_PIC.load(RD_PIC.names.concat(Object.keys(RD.COL).reduce(function(o, c){ return o.concat(["hat","cup","bus","van","bag","sock"].map(function(k){ return k+"|"+c; })); }, []))); }
+/* first letters that make their usual sound (not the sh of ship) */
+RK.starts = RK.all.filter(function(a){ return a[0].length===1; });
+RK.fire = function(r, x, y, z){ var n = 0, fw = setInterval(function(){ if(r.dead || n++>9){ clearInterval(fw); return; } r.sp.burst(x+(Math.random()-.5)*13, y+Math.random()*4, z, 70, null, 9, 2); X.fx.whoosh((Math.random()-.5)*1.6, true); }, 330); };
+/* fit a w x h box of the world into the screen, whatever its shape */
+RK.fit = function(r, w, h, cx, cy, tilt){ var T = r.T, f = 40, a = r.cam.aspect; r.cam.fov = f; var t = Math.tan(f*Math.PI/360), d = Math.max(h/2/t, w/2/t/a); r.cd = d; r.camAt = {x:cx, y:cy+(tilt||0)*d, z:d, lx:cx, ly:cy}; r.vw = 2*t*d*a; r.vh = 2*t*d; r.nar = a<1; r.cam.updateProjectionMatrix(); };
+RK.cam = function(r, dt){ var c = r.camAt; if(!c) return; r.lx = (r.lx||0)+((X.fx.tiltOn && X.fx.on ? X.fx.tilt : 0)-(r.lx||0))*Math.min(1, dt*5); r.shake = Math.max(0, (r.shake||0)-dt); var s = r.shake>0 && X.fx.on && !u.reduced() ? r.shake*.4 : 0;
+  r.cam.position.set(c.x+r.lx*3+(Math.random()-.5)*s, c.y+(Math.random()-.5)*s, c.z); r.cam.lookAt(c.lx, c.ly, 0); if(r.skyM) r.skyM.position.copy(r.cam.position); };
+RK.ease = function(k){ return k<=0 ? 0 : k>=1 ? 1 : 1-Math.pow(1-k, 3); };
+RK.pop = function(k){ k = Math.max(0, Math.min(1, k)); var c = 1.7; return 1+(c+1)*Math.pow(k-1, 3)+c*Math.pow(k-1, 2); };
+})();
+
+/* read310 Letter Fishing (#letterfish): Pip sits on a dock and casts at the fish that carries the right letter or word.
+   Stage 1: find little letters, big and little, letter sounds, first sounds of pictures, b d p q look-alikes. Stage 2: first and last sounds, first words, word families.
+   Stage 3: school words and look-alike words. No timer. */
+(function(){
+var X = window.__x260; if(!X || !X.read) return;
+var L = X.lib, M = L.M, std = L.std, u = X.u, pk = u.pk, shuf = u.shuf, RK = X.read;
+var WORLDS = [
+  {n:"Sunny Pond", c:"#2FA8C9", sky:[0x4FB0F2, 0xC9F0FF, 0xF3FFF6], fog:0x9FE4EE, wat:0x2FB4CF, deep:0x0F6C93, sand:0xE6C98A, fish:["goldfish","trout","blue tang"], plant:0x3FAE5A},
+  {n:"Coral Bay", c:"#F0785A", sky:[0x3D9BEA, 0xFFE2B8, 0xFFF3DC], fog:0x8FE0EA, wat:0x25C0C8, deep:0x0C6F8E, sand:0xF4DDB0, fish:["clownfish","blue tang","goldfish"], plant:0xFF7F8E, coral:1},
+  {n:"Kelp Cove", c:"#2E9E7A", sky:[0x3AA59A, 0xCBF3DD, 0xF0FFF2], fog:0x8FD9BE, wat:0x2FA68A, deep:0x0C5B52, sand:0xCFC48A, fish:["trout","goldfish","clownfish"], plant:0x2F9A44, tall:1},
+  {n:"Night Lake", c:"#4A4FC0", sky:[0x0B1140, 0x2A3180, 0x5A4AA8], fog:0x2A3180, wat:0x2C4FB0, deep:0x101A58, sand:0x6A74A8, fish:["blue tang","clownfish","goldfish"], plant:0x7FE7D0, dark:1},
+  {n:"Ice Lake", c:"#6FB6E8", sky:[0x7FB8F0, 0xE6F4FF, 0xFFFFFF], fog:0xCDEBFA, wat:0x58B8E6, deep:0x23639E, sand:0xDCEAF4, fish:["trout","blue tang","clownfish"], plant:0x9BD8F0, ice:1}
+];
+var WY = 2.2, COL = [0xFF6F91, 0xFFC93C, 0x4FC3FF, 0x8BE36A];
+var LOOK = [["b","d","p","q"],["n","u","m","h"],["i","l","j","t"],["v","w","y","x"],["a","e","o","c"],["f","t","r","j"],["g","q","y","p"]];
+function letters(l){ var n = Math.min(4, Math.ceil(l/1.5)); return RD.SETS.slice(0, n).join("").split(""); }
+function makeQ(r){ var b = r.band, l = r.lvl, t = Math.floor((l-1)/6), n = RK.nOpt(r), v, w, o, id = function(x){ return typeof x==="string" ? x : x.join(""); };
+  var diff = function(x, a){ return a.every(function(y){ return RK.snd(x)!==RK.snd(y); }); };
+  if(b===1){
+    if(t===0){ var A = letters(l); v = RK.next(r, "a", A, id); return {say:"Find little "+v+"!", show:"Find little "+v, card:RK.letter(v), ans:RK.letter(v), opts:RK.opts(A, v, n).map(RK.letter), tag:"read.letters"}; }
+    if(t===1){ A = letters(9); v = RK.next(r, "b", A, id); return {say:"Find little "+v+"!", show:"Find the little one", card:RK.capital(v), ans:RK.letter(v), opts:RK.opts(A, v, n).map(RK.letter), tag:"read.letters"}; }
+    if(t===2){ A = letters(l<15 ? 3 : l<17 ? 5 : 9); v = RK.next(r, "c", A, id); return sound(v, A, n); }
+    if(t===3){ w = RK.next(r, "d", RK.starts, id); return ends(w, 0, n); }
+    v = RK.next(r, "e", l<28 ? "bdpqnu".split("") : LOOK.reduce(function(a, x){ return a.concat(x); }, []).filter(function(x, i, a){ return a.indexOf(x)===i; }), id); o = shuf(LOOK.filter(function(x){ return x.indexOf(v)>=0; }))[0];
+    return {say:"Find little "+v+"!", show:"Find the little one", card:RK.capital(v), ans:RK.letter(v), opts:RK.opts(o, v, Math.max(3, n)).map(RK.letter), tag:"read.letters"}; }
+  if(b===2){
+    if(t===0){ A = RD.SETS.join("").split(""); v = RK.next(r, "a", A, id); return sound(v, A, n); }
+    if(t===1){ return ends(RK.next(r, "b", RK.starts, id), 0, n); }
+    if(t===2){ return ends(RK.next(r, "c", RD.CVC, id), 1, n); }
+    var W = RD.CVC.map(id); if(t===3){ v = RK.next(r, "d", W, id); return word(v, RK.opts(W, v, n, l<21 ? function(x, a){ return a.every(function(y){ return y[0]!==x[0]; }); } : null)); }
+    o = RK.next(r, "e", RD.FAM, function(x){ return x[0]; }); v = pk(o); return word(v, RK.opts(o, v, n).concat(RK.opts(W.filter(function(x){ return o.indexOf(x)<0; }), v, 9).filter(function(x){ return x!==v; }).slice(0, Math.max(0, n-o.length)))); }
+  if(t<4){ A = RD.SIGHT[t]; v = RK.next(r, "a", A, id); return word(v, RK.opts(A.concat(t ? RD.SIGHT[t-1] : []), v, n)); }
+  o = RK.next(r, "t", RD.TWIN, function(x){ return x.join(); }); v = pk(o); A = RD.SIGHT[0].concat(RD.SIGHT[1]); return word(v, shuf(o.concat(RK.opts(A, v, 9).filter(function(x){ return o.indexOf(x)<0; }).slice(0, Math.max(0, n-o.length)))));
+  function sound(v, A, n){ return {say:"Which letter says, "+RD.PH[v]+"?", show:"Listen! Which letter?", card:RK.ear, ans:RK.letter(v), opts:RK.opts(A, v, n, diff).map(RK.letter), tag:"read.phonics", after:RD.PH[v]}; }
+  function ends(w, end, n){ var c = end ? w[w.length-1] : w[0], wd = w.join(""), A = RD.SETS.slice(0, 3).join("").split("").concat(["v","j","w"]); return {say:wd+"! What letter is at the "+(end ? "end" : "start")+"?", show:end ? "What letter is at the end?" : "What letter is at the start?", card:RK.pic(wd), ans:RK.letter(c), opts:RK.opts(A, c, n, function(x, a){ return diff(x, a) && !(end && w.indexOf(x)>=0) && !(c==="c" && x==="k"); }).map(RK.letter), tag:"read.phonics", after:RD.PH[c]+", "+wd}; }
+  function word(v, list){ return {say:"Catch the word, "+v.toLowerCase()+"!", show:"Catch the word", card:RK.ear, ans:RK.txt(v), opts:shuf(list).map(RK.txt), tag:b===3 ? "read.sightwords" : "read.words", after:v.toLowerCase()}; } }
+
+/* ---------- the lake ---------- */
+function fallback(T, col){ var g = new T.Group(), b = M(new T.SphereGeometry(.5, 20, 14), std(col, {r:.4})); b.scale.set(.55, .8, 1.25); g.add(b); var t = M(new T.ConeGeometry(.42, .6, 4), std(col, {r:.5}), 0, 0, -.8); t.rotation.x = Math.PI/2; t.scale.x = .3; g.add(t); [-1, 1].forEach(function(s){ g.add(M(new T.SphereGeometry(.1, 10, 8), std(0x111111, {r:.2}), s*.24, .12, .36)); }); return g; }
+function fishOf(r, i){ var T = r.T, n = r.world.fish[i%r.world.fish.length], g = null; try{ if(window.__real && r.realOK && r.realOK[n]) { g = new T.Group(); var rf = __real.clone(n, {h:1.5}), bx = new T.Box3().setFromObject(rf), ln = Math.max(bx.max.x-bx.min.x, bx.max.z-bx.min.z); if(ln>3){ rf.scale.multiplyScalar(3/ln); rf.position.y += .18; } g.add(rf); } }catch(e){} if(!g){ g = new T.Group(); var fb = fallback(T, COL[i%4]); fb.rotation.y = Math.PI/2; fb.scale.setScalar(1.35); g.add(fb); } return g; }
+function lake(r, w){ var T = r.T, sc = r.scene, i, m;
+  /* the water you look into: a soft gradient wall, the sand and the surface */
+  var c = document.createElement("canvas"); c.width = 8; c.height = 256; var x = c.getContext("2d"), g = x.createLinearGradient(0, 0, 0, 256), hx = function(v){ return "#"+("000000"+v.toString(16)).slice(-6); }; g.addColorStop(0, hx(w.wat)); g.addColorStop(1, hx(w.deep)); x.fillStyle = g; x.fillRect(0, 0, 8, 256); var tx = new T.CanvasTexture(c); tx.encoding = T.sRGBEncoding;
+  sc.add(r.wall = M(new T.PlaneGeometry(120, 13), new T.MeshBasicMaterial({map:tx, fog:false, toneMapped:false}), 0, WY-6.5, -7));
+  r.top = M(new T.PlaneGeometry(120, 9, 60, 6), std(w.wat, {r:.12, m:.1, op:.72}), 0, WY, -2.6); r.top.rotation.x = -Math.PI/2; sc.add(r.top);
+  var sand = M(new T.PlaneGeometry(120, 12, 60, 8), std(w.sand, {r:.95}), 0, -5.2, -3); sand.rotation.x = -Math.PI/2+.12; var p = sand.geometry.attributes.position; for(i=0;i<p.count;i++) p.setZ(i, Math.sin(p.getX(i)*.7)*.18+Math.cos(p.getY(i)*1.3)*.12); sand.geometry.computeVertexNormals(); sand.receiveShadow = true; sc.add(sand);
+  r.kelp = []; m = std(w.plant, {r:.6, e:w.dark ? .35 : 0});
+  for(i=0;i<16;i++){ var k = new T.Group(), h = (w.tall ? 2.6 : 1.3)+Math.random()*1.6; if(w.coral && i%2){ var cm = std(pk([0xFF6F91, 0xFFA94D, 0xB57BFF, 0xFFD34E]), {r:.6}); for(var j=0;j<6;j++){ var br = M(new T.CylinderGeometry(.09, .16, .9+Math.random()*.7, 7), cm, Math.cos(j)*.25, .5, Math.sin(j)*.25); br.rotation.set(Math.sin(j)*.5, 0, -Math.cos(j)*.5); k.add(br); k.add(M(new T.SphereGeometry(.14, 8, 6), cm, Math.cos(j)*.55, 1.05, Math.sin(j)*.5)); } }
+    else for(j=0;j<3;j++){ var lf = M(new T.ConeGeometry(.16, h*(.7+j*.15), 5), m, (j-1)*.24, h*.35, 0); lf.rotation.z = (1-j)*.12; k.add(lf); }
+    k.position.set((i%2 ? 1 : -1)*(1.5+Math.random()*13), -5.1, -4.2-Math.random()*1.6); k.userData.p = Math.random()*6; sc.add(k); r.kelp.push(k); }
+  for(i=0;i<9;i++){ var rk = M(new T.DodecahedronGeometry(.5+Math.random()*.6, 0), std(w.dark ? 0x5A64A0 : w.ice ? 0xD6ECF8 : 0x9A958A, {r:.9, flat:true}), (Math.random()-.5)*26, -4.9, -3.4-Math.random()*2); rk.scale.y = .7; sc.add(rk); }
+  r.bub = []; for(i=0;i<22;i++){ var bb = X.sprite("#DFF8FF", .16+Math.random()*.24, .55); bb.position.set((Math.random()-.5)*24, -5+Math.random()*7, -2-Math.random()*3); sc.add(bb); r.bub.push(bb); }
+  /* far shore */
+  for(i=0;i<12;i++){ var o = w.ice ? M(new T.ConeGeometry(1.2+Math.random(), 2.4+Math.random()*2.4, 5), std(0xEAF6FF, {r:.7, flat:true})) : L.deco(w.coral ? "palm" : "tree"); o.position.set((i-5.5)*4.2+Math.random()*2, WY-.2, -9.5-Math.random()*3); o.scale.multiplyScalar(w.ice ? 1 : .8); sc.add(o); }
+  var hill = M(new T.SphereGeometry(16, 30, 12), std(w.dark ? 0x26306E : w.ice ? 0xE4F2FC : w.coral ? 0xF2D29A : 0x7CC85A, {r:.95}), 4, WY-14.2, -20); hill.scale.set(2.6, 1, .6); sc.add(hill);
+  for(i=0;i<5;i++){ var cl = L.cloud(w.dark ? 0x5560B0 : 0xFFFFFF, .7+Math.random()*.6); cl.position.set((i-2)*8+Math.random()*3, 7+Math.random()*2.4, -16); sc.add(cl); }
+  if(w.dark){ r.stars = L.starsBg(sc, 700); var mo = M(new T.SphereGeometry(1.3, 24, 16), std(0xFFF3C4, {e:.9}), 7, 8.4, -17); sc.add(mo); } }
+function dock(r){ var T = r.T, g = new T.Group(), wd = std(0xC58A4E, {r:.8}), dk = std(0x8E5E32, {r:.85}), i; for(i=-4;i<7;i++) g.add(M(new T.BoxGeometry(.56, .16, 2.4), i%2 ? wd : std(0xB87C43, {r:.8}), -4+i*.6, 0, 0)); [-3.6, -1.9, -.45].forEach(function(x){ [-1, 1].forEach(function(z){ g.add(M(new T.CylinderGeometry(.13, .15, 3.4, 8), dk, x, -1.5, z)); }); });
+  /* bucket for the catch */
+  var bk = M(new T.CylinderGeometry(.62, .46, .95, 22, 1, true), std(0xE7466B, {r:.35, m:.1}), -3.1, .56, .55); bk.material.side = T.DoubleSide; g.add(bk); g.add(M(new T.TorusGeometry(.62, .06, 8, 24), std(0xFFFFFF, {r:.3}), -3.1, 1.03, .55)); g.children[g.children.length-1].rotation.x = Math.PI/2; var wt = M(new T.CircleGeometry(.58, 22), std(0x6FD8F0, {r:.1}), -3.1, .86, .55); wt.rotation.x = -Math.PI/2; g.add(wt);
+  g.traverse(function(o){ if(o.isMesh) o.castShadow = o.receiveShadow = true; }); return g; }
+function school(r, q){ var n = q.opts.length; leave(r); r.fish = q.opts.map(function(sp, i){ var T = r.T, g = new T.Group(), f = fishOf(r, i+r.qi), h = new T.Group(); h.add(f); g.add(h);
+    var sg = new T.Group(), rim = M(new T.TorusGeometry(1.06, .1, 10, 44), std(COL[i%4], {r:.3, e:.25})); sg.add(rim); sg.add(M(new T.CircleGeometry(1.04, 44), new T.MeshBasicMaterial({color:0xFFFFFF, toneMapped:false}), 0, 0, -.02)); var fc = M(new T.PlaneGeometry(2.1, 2.1), new T.MeshBasicMaterial({map:X.labelTex(sp, {bg:false}), transparent:true, toneMapped:false}), 0, 0, .02); sg.add(fc);
+    var gl = X.sprite("#"+new T.Color(COL[i%4]).getHexString(), 4, 0); gl.position.z = -.2; sg.add(gl); sg.position.set(0, 1.28, .5); g.add(sg);
+    var from = i%2 ? 1 : -1, d = g.userData = {spec:sp, ok:sp.id===q.ans.id, i:i, h:h, sg:sg, gl:gl, in:-i*.12, from:from, ph:i*1.7, shy:0}; place(r, d, i, n); h.rotation.y = from>0 ? Math.PI : 0; g.position.set(from*(r.vw/2+3), d.y, 0); r.scene.add(g); return g; }); r.hook.st = "idle"; }
+/* where fish i of n waits */
+function place(r, d, i, n){ if(r.nar && n>2){ var row = Math.floor(i/2), inRow = Math.min(2, n-row*2); d.x = inRow===1 ? 0 : (i%2 ? 1 : -1)*2.05; d.y = -.55-row*3.05; } else { d.x = (i-(n-1)/2)*Math.min(4.6, (r.vw-1.2)/n); d.y = n>3 || r.nar ? (i%2 ? -2.7 : -1.1) : (i%2 ? -2.5 : -1.6); } }
+function leave(r, keep){ (r.fish||[]).forEach(function(g){ if(g===keep) return; g.userData.go = 0; r.gone.push(g); }); r.fish = []; }
+function cast(r, g){ if(!g || r.busy || r.hook.st!=="idle" || g.userData.in<1) return; r.hook.st = "cast"; r.hook.t = 0; r.hook.g = g; r.hook.f = r.hook.p.clone(); r.rodK = 1; X.fx.whoosh(g.position.x/8, false); u.snd("tap", g.userData.i+1); }
+(RK.makers = RK.makers || {}).letterfish = makeQ; /* tests */
+X.game({
+  id:"letterfish", name:"Letter Fishing", title:"Letter Fishing: a 3D letters, sounds and first words game for kids", names:RK.NAMES, badge:"NEW · Learn to read · 3D", note:RK.NOTE, age:"4–7", nq:8,
+  skill:"Catch the right little letter, sound or word", area:"Reading", tag:"read.letters", bg:"#DDF6FA", c1:"#1F9FC4", c2:"#5B6BF0", mus:"nature", tilt:true, tiltTxt:"📱 Tilt to look around",
+  about:"A 3D fishing game for learning to read. Pip sits on the dock and catches the fish with the right little letter, letter sound, first word or school word. No timer, every question is read out loud.",
+  intro:"Here fishy fishy! Help Pip catch the fish with the right little letter. Then fish for sounds, first words and the words kids learn in school. There is no timer.",
+  hi:"Let's go fishing for letters! Pick a level.", help:"Tap a fish to catch it, or use the arrow keys and the up arrow",
+  feats:["🐟 Real-looking 3D fish","🔤 Little letters and their sounds","📖 First words and school words","🐢 No timer, no rush"],
+  topics:["Little letters a to z, big and little, letter sounds, b and d","First and last sounds, first words like cat, sun and pig","School words like the, see, you, said and they"],
+  worlds:WORLDS, pic:"/assets/x260/letterfish.webp", gap:2700, firstDelay:1900, makeQ:makeQ,
+  art:'<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#BFEFFF"/><path d="M0 44q18-8 37 0t38 0 38 0 37 0v62q0 14-14 14H14q-14 0-14-14z" fill="#2FA8C9"/><path d="M92 82l22-14v28z" fill="#FF8A2A"/><ellipse cx="72" cy="82" rx="32" ry="21" fill="#FFB52E"/><circle cx="54" cy="76" r="4" fill="#173B40"/><circle cx="78" cy="82" r="15" fill="#fff"/><text x="78" y="89" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="22" fill="#7E4DD6">a</text><path d="M20 8q40-8 44 30v22" fill="none" stroke="#8A5A2B" stroke-width="4" stroke-linecap="round"/></svg>',
+  go:function(){ return "Here fishy fishy!"; },
+  build:function(r){ var T = r.T, sc = r.scene, w = r.world; L.light(r, w, 30, 90); r.fish = []; r.gone = []; lake(r, w); r.sel = null;
+    r.dk = dock(r); sc.add(r.dk); r.pg = new T.Group(); r.dk.add(r.pg); r.pg.position.set(-1.05, .08, .1); r.sp = X.sparks(sc, 320);
+    r.rod = new T.Group(); var rm = std(0x7A4A22, {r:.5}); r.rs = M(new T.CylinderGeometry(.04, .09, 2.8, 8), rm, 0, 1.4, 0); r.rod.add(r.rs); r.rod.position.set(-.55, .75, .5); r.rod.rotation.z = -.62; r.dk.add(r.rod);
+    r.line = M(new T.CylinderGeometry(.022, .022, 1, 5), new T.MeshBasicMaterial({color:w.dark ? 0xFFFFFF : 0xF7FBFF})); sc.add(r.line); r.hk = new T.Group(); r.hk.add(M(new T.SphereGeometry(.2, 16, 12), std(0xE8283F, {r:.25}), 0, .1, 0)); r.hk.add(M(new T.SphereGeometry(.205, 16, 12, 0, 6.3, 1.57), std(0xFFFFFF, {r:.25}), 0, .1, 0)); r.hk.add(M(new T.TorusGeometry(.13, .035, 6, 14, 4.2), std(0xC9D3DA, {r:.2, m:.8}), 0, -.26, 0)); sc.add(r.hk);
+    r.hook = {st:"idle", p:new T.Vector3(-4, 1.4, .6), t:0}; r.tip = new T.Vector3();
+    r.onFit = function(){ RK.fit(r, r.cam.aspect<1 ? 8.8 : 15.5, r.cam.aspect<1 ? 12.5 : 12.2, 0, r.cam.aspect<1 ? .6 : .55, .03); r.dk.position.set(-r.vw/2+(r.nar ? 3.9 : 5.2), WY+.42, -1.6); r.dk.scale.setScalar(r.nar ? .85 : 1); r.fish.forEach(function(g, i){ place(r, g.userData, i, r.fish.length); }); };
+    X.pip().then(function(p){ if(r.dead) return; p.g.scale.setScalar(1.5); p.g.rotation.y = .5; r.pg.add(p.g); r.pip = p; }).catch(function(){});
+    r.realOK = {}; var wait = [RK.preload()]; if(window.__real) wait = wait.concat(w.fish.map(function(n){ return __real.has(n) ? Promise.resolve(__real.load(n)).then(function(){ r.realOK[n] = 1; }).catch(function(){}) : null; }));
+    return Promise.race([Promise.all(wait), new Promise(function(ok){ setTimeout(ok, 9000); })]); },
+  onQ:function(r, q){ r.hintOn = false; r.sel = null; school(r, q); },
+  hint:function(r){ r.hintOn = true; },
+  tap:function(r, p){ cast(r, L.nearest(r, p, r.fish, function(o, v){ o.getWorldPosition(v); v.y += .8; }, .5)); },
+  tick:function(r, dt){ var t = r.t, k = X.keys(), H = r.hook, i;
+    if(k.x && !r.kx && r.fish.length){ var ord = r.fish.slice().sort(function(a, b){ return a.userData.x-b.userData.x; }); var at = r.sel==null ? (k.x>0 ? -1 : ord.length) : ord.indexOf(r.sel); r.sel = ord[L.clamp(at+k.x, 0, ord.length-1)]; u.snd("tap", 2); } r.kx = k.x; if(k.y && !r.ky && r.sel) cast(r, r.sel); r.ky = k.y;
+    r.fish.forEach(function(g){ var d = g.userData; if(H.g===g && H.st==="reel") return; d.in = Math.min(1, d.in+dt*.85); var e = RK.ease(d.in), sx = r.vw/2+3; d.shy = Math.max(0, d.shy-dt*.8); var wx = Math.sin(t*.7+d.ph)*.28*d.in, wy = Math.sin(t*1.3+d.ph)*.13;
+      g.position.x = d.from*sx+(d.x-d.from*sx)*e+wx+Math.sin(d.shy*22)*d.shy*.35; g.position.y += (d.y+wy-g.position.y)*Math.min(1, dt*4); g.position.z = -d.shy*1.6;
+      var dir = d.in<1 ? -d.from : Math.cos(t*.7+d.ph)>0 ? 1 : -1, wr = dir>0 ? .22 : Math.PI-.22; d.h.rotation.y += (wr-d.h.rotation.y)*Math.min(1, dt*3.2); d.h.position.y = -.7; d.h.rotation.z = Math.sin(t*3+d.ph)*.04;
+      var on = r.sel===g || (d.ok && r.hintOn); d.sg.scale.setScalar(on ? 1.1+Math.sin(t*8)*.06 : 1); d.gl.material.opacity = on ? .9 : 0; });
+    for(i=r.gone.length-1;i>=0;i--){ var f = r.gone[i], fd = f.userData; fd.go += dt; f.position.x += fd.from*(4+fd.go*16)*dt; fd.h.rotation.y = fd.from>0 ? 0 : Math.PI; if(fd.go>1.6 || fd.eaten){ r.scene.remove(f); X.free(f); r.gone.splice(i, 1); } }
+    /* rod, line and hook */
+    r.rodK = Math.max(0, (r.rodK||0)-dt*2); var bend = H.st==="reel" ? .22+Math.sin(t*26)*.03 : 0; r.rod.rotation.z = -.62+Math.sin((1-r.rodK)*Math.PI*2)*.5*(r.rodK>0 ? 1 : 0)+bend; r.rod.updateWorldMatrix(true, true); r.tip.set(0, 2.8, 0); r.rod.localToWorld(r.tip);
+    H.t += dt; var P = H.p, home = {x:r.tip.x+.25, y:WY-.05+Math.sin(t*2)*.08, z:r.tip.z};
+    if(H.st==="idle"){ P.x += (home.x-P.x)*Math.min(1, dt*5); P.y += (home.y-P.y)*Math.min(1, dt*5); P.z += (home.z-P.z)*Math.min(1, dt*5); }
+    else if(H.st==="cast"){ var g = H.g, q = Math.min(1, H.t/.55), e2 = RK.ease(q), tx = g.position.x, ty = g.position.y+2.35; P.set(H.f.x+(tx-H.f.x)*e2, H.f.y+(ty-H.f.y)*e2+Math.sin(q*Math.PI)*(ty<WY ? 1.6 : 0), .9); if(P.y<WY && !H.wet){ H.wet = 1; r.sp.burst(P.x, WY, .8, 34, ["#DFF8FF","#FFFFFF"], 4, 4); X.fx.bubble(P.x/8); }
+      if(q>=1){ H.wet = 0; H.t = 0; var d2 = g.userData, pan = g.position.x/8; if(X.answer(r, d2.spec, pan)){ H.st = "reel"; H.f = g.position.clone(); r.hintOn = false; r.sp.burst(g.position.x, g.position.y+1.2, 1, 80, null, 7, 2); leave(r, g); if(r.pip) r.pip.play("jump"); } else { H.st = "idle"; d2.shy = 1; r.sp.burst(g.position.x, g.position.y+.6, .8, 20, ["#DFF8FF","#FFFFFF"], 4, 2); } } }
+    else if(H.st==="reel"){ var g3 = H.g, q3 = Math.min(1, H.t/1.7), bx = r.dk.position.x-3.1*r.dk.scale.x, by = r.dk.position.y+1, a = Math.min(1, q3/.55), b = Math.max(0, (q3-.55)/.45);
+      if(!b){ var ea = RK.ease(a); g3.position.set(H.f.x+(r.tip.x+.4-H.f.x)*ea, H.f.y+(WY+.3-H.f.y)*ea, .8); if(a>.8 && !H.out){ H.out = 1; r.sp.burst(g3.position.x, WY, .9, 70, ["#DFF8FF","#FFFFFF","#9BE8FF"], 6, 6); if(r.got%3===0) L.drops(r, null, 12); X.fx.whoosh(0, false); } }
+      else { var sx3 = r.tip.x+.4; g3.position.set(sx3+(bx-sx3)*b, WY+.3+(by-WY-.3)*b+Math.sin(b*Math.PI)*2.2, 1); g3.scale.setScalar(1-b*.72); g3.rotation.z = b*3; }
+      g3.userData.h.rotation.z = Math.sin(t*30)*.25*(1-b); if(!b) P.set(g3.position.x, g3.position.y+2.35, .9); else { P.x += (home.x-P.x)*dt*6; P.y += (home.y-P.y)*dt*6; }
+      if(q3>=1){ H.st = "wait"; H.out = 0; r.sp.burst(bx, by+.2, 1, 46, ["#DFF8FF","#FFE14D","#FFFFFF"], 5, 3); X.fx.bubble(-.6); r.scene.remove(g3); X.free(g3); H.g = null; if(r.pip) r.pip.play("wave"); } }
+    else { P.x += (home.x-P.x)*Math.min(1, dt*5); P.y += (home.y-P.y)*Math.min(1, dt*5); }
+    r.hk.position.copy(P); var dy = r.tip.y-P.y, dx = r.tip.x-P.x, dz = r.tip.z-P.z, ln = Math.hypot(dx, dy, dz)||.1; r.line.position.set((r.tip.x+P.x)/2, (r.tip.y+P.y)/2+.1, (r.tip.z+P.z)/2); r.line.scale.y = ln; r.line.quaternion.setFromUnitVectors(r.up1 || (r.up1 = new r.T.Vector3(0, 1, 0)), new r.T.Vector3(dx/ln, dy/ln, dz/ln));
+    if(r.pip){ r.pip.mx.update(dt); if(!r.busy && !r.won) r.pip.play("idle"); }
+    r.bub.forEach(function(b, i){ b.position.y += dt*(.5+i%4*.2); b.position.x += Math.sin(t*2+i)*dt*.2; if(b.position.y>WY-.1) b.position.y = -5; }); r.kelp.forEach(function(k){ k.rotation.z = Math.sin(t*.9+k.userData.p)*.09; });
+    var tp = r.top.geometry.attributes.position; for(i=0;i<tp.count;i++) tp.setZ(i, Math.sin(tp.getX(i)*.8+t*1.4)*.07+Math.cos(tp.getY(i)*1.4+t)*.05); tp.needsUpdate = true;
+    r.sp.tick(dt, 0); RK.cam(r, dt); },
+  win:function(r){ leave(r); if(r.pip) r.pip.play("wave"); RK.fire(r, 0, 3, 0); }
+});
+})();
+
+/* read310 Word Train (#wordtrain): load the letter blocks on the train, left to right, to build a word. Every block says its sound; when the train is full
+   Pip blends the sounds ("kuh, aah, tuh, cat"), the picture pops up and the train drives off. Stage 1 one missing letter, stage 2 whole words, stage 3 longer words (sh, ch, ee, oo). */
+(function(){
+var X = window.__x260; if(!X || !X.read) return;
+var L = X.lib, M = L.M, std = L.std, u = X.u, pk = u.pk, shuf = u.shuf, RK = X.read;
+var WORLDS = [
+  {n:"Green Hills", c:"#4DB35A", sky:[0x3D9BEA, 0xCDEFFF, 0xF4FFF0], fog:0xCDEFFF, gr:0x7CCB55, deco:["tree","tree","cloud"], eng:0xE7466B},
+  {n:"Candy Town", c:"#FF7FC8", sky:[0xB070F0, 0xFFC6EA, 0xFFF0FA], fog:0xFFD6F0, gr:0xFFA8D6, deco:["lolly","cupcake","cloud"], eng:0x8E5BE8},
+  {n:"Sunny Desert", c:"#F08A3C", sky:[0x3F8FE0, 0xFFDFB0, 0xFFF0D0], fog:0xFFE2BC, gr:0xE9B566, deco:["cactus","mesa","cactus"], eng:0x2F9E8F},
+  {n:"Snowy Pass", c:"#5BA8E8", sky:[0x6FB0F0, 0xE3F2FF, 0xFFFFFF], fog:0xE3F2FF, gr:0xF2F8FF, deco:["pine","pine","cloud"], eng:0x2F6FD0, snow:1},
+  {n:"Star Line", c:"#5B4BD6", sky:[0x05071E, 0x232568, 0x4A2F98], fog:0x232568, gr:0x3E3A86, deco:["crystal","planet","crystal"], eng:0xFF8A2A, dark:1}
+];
+var COL = [0xFF5C7A, 0xFFB52E, 0x3EA6F0, 0x5CC75A, 0x9B6BFF, 0xFF8A3C], CW = 2.35, TY = .9;
+function makeQ(r){ var b = r.band, l = r.lvl, id = RK.word, pool = b===3 ? RD.LONG : RD.CVC, w = RK.next(r, "w", pool, id), n = w.length, miss = [], i;
+  if(b===1){ var t = Math.floor((l-1)/6); miss = t===0 ? [0] : t===1 ? [n-1] : t===2 ? [1] : t===3 ? [pk([0, 1, 2])] : pk([[0, 1], [1, 2], [0, 2]]); } else for(i=0;i<n;i++) miss.push(i);
+  var need = miss.map(function(i){ return w[i]; }), extra = b===1 ? (l<4 ? 1 : l<13 ? 2 : need.length>1 ? 1 : 2) : l<=10 ? 0 : l<=20 ? 1 : 2, vow = "aeiou".split(""), pl = b===3 ? RD.SETS.join("").split("").concat(["sh","ch","ee","oo"]) : RD.SETS.slice(0, 3).join("").split("").concat(["v","j"]);
+  var ds = [], bad = function(x){ return w.concat(ds).some(function(y){ return RD.PH[y]===RD.PH[x]; }); }; if(b===1 && miss.length===1) pl = vow.indexOf(need[0])>=0 ? vow : pl.filter(function(x){ return vow.indexOf(x)<0; });
+  shuf(pl).forEach(function(x){ if(ds.length<extra && !bad(x)) ds.push(x); });
+  var tiles = shuf(need.concat(ds)); if(tiles.length>1 && !ds.length && tiles.join()===need.join()) tiles.reverse(); var wd = id(w);
+  return {say:"Let's build, "+wd+"!", show:"Build the word", card:RK.pic(wd), w:w, wd:wd, miss:miss, tiles:tiles, ans:{id:"word:"+wd}, opts:tiles.map(RK.letter), tag:b===1 ? "read.phonics" : "read.spelling", after:RK.blend(w)}; }
+function block(r, v, col){ var T = r.T, g = new T.Group(), bd = M(r.cube, std(col, {r:.35})); g.add(bd); var tx = X.labelTex(RK.letter(v), {bg:false}), f = M(new T.PlaneGeometry(1.42, 1.42), new T.MeshBasicMaterial({color:0xFFFFFF, toneMapped:false}), 0, 0, .815), lt = M(new T.PlaneGeometry(1.42, 1.42), new T.MeshBasicMaterial({map:tx, transparent:true, toneMapped:false}), 0, 0, .83); g.add(f); g.add(lt); bd.castShadow = true; var gl = X.sprite("#FFE14D", 4, 0); gl.position.z = -.6; g.add(gl); g.userData = {v:v, gl:gl}; return g; }
+function wheel(T, x, y, z, R, m){ var w = new T.Group(), a = M(new T.CylinderGeometry(R, R, .22, 22), m || std(0x2A2F55, {r:.5})), b = M(new T.CylinderGeometry(R*.5, R*.5, .26, 16), std(0xFFC93C, {r:.3, m:.4})); a.rotation.x = b.rotation.x = Math.PI/2; w.add(a); w.add(b); var s = M(new T.BoxGeometry(R*1.5, .1, .27), std(0xFFFFFF, {r:.5})); w.add(s); w.position.set(x, y, z); return w; }
+function train(r, q){ var T = r.T, g = new T.Group(), n = q.w.length, wh = [], slots = [], x0 = (n-1)/2*CW, i, e = new T.Group(), c1 = std(r.world.eng, {r:.3, m:.1}), gd = std(0xFFC93C, {r:.25, m:.5}), dk = std(0x2A2F55, {r:.5});
+  /* the engine is on the left, so the word reads left to right behind it */
+  var bo = M(new T.CylinderGeometry(.72, .72, 2, 26), c1, -.55, 1.2, 0); bo.rotation.z = Math.PI/2; e.add(bo); var nose = M(new T.CylinderGeometry(.74, .74, .16, 26), gd, -1.6, 1.2, 0); nose.rotation.z = Math.PI/2; e.add(nose); e.add(M(new T.BoxGeometry(1.25, 1.2, 1.5), c1, .85, 1.25, 0)); e.add(M(new T.BoxGeometry(3.3, .3, 1.5), dk, -.1, .45, 0));
+  [-1, 1].forEach(function(s){ [.36, 1.34].forEach(function(x){ e.add(M(new T.CylinderGeometry(.06, .06, .95, 8), gd, x, 2.3, s*.66)); }); }); e.add(M(new T.BoxGeometry(1.6, .16, 1.8), gd, .85, 2.84, 0));
+  e.add(M(new T.CylinderGeometry(.3, .2, .75, 16), dk, -1.05, 2.15, 0)); e.add(M(new T.SphereGeometry(.24, 14, 10), gd, -.25, 2, 0)); [[-1.25, .5], [-.3, .5], [.85, .62]].forEach(function(p){ [-1, 1].forEach(function(s){ var w = wheel(T, p[0], p[1], s*.78, p[1]*.94); e.add(w); wh.push(w); }); });
+  [-1, 1].forEach(function(s){ e.add(M(new T.SphereGeometry(.13, 12, 8), std(0x173B40, {r:.2}), -1.69, 1.34, s*.26)); }); var sm = M(new T.TorusGeometry(.24, .05, 8, 18, Math.PI), std(0x173B40, {r:.4}), -1.7, 1.14, 0); sm.rotation.set(0, Math.PI/2, Math.PI); e.add(sm);
+  e.position.x = -x0-CW/2-1.75; g.add(e); g.userData.eng = e;
+  for(i=0;i<n;i++){ var c = new T.Group(), col = COL[(i+r.qi)%6]; c.add(M(new T.BoxGeometry(2.05, .36, 1.6), std(col, {r:.4}), 0, .58, 0)); c.add(M(new T.BoxGeometry(.4, .12, .3), dk, -1.18, .5, 0)); [-.62, .62].forEach(function(x){ [-1, 1].forEach(function(s){ var w = wheel(T, x, .36, s*.78, .34); c.add(w); wh.push(w); }); });
+    /* the empty place: a dashed square */
+    var sl = new T.Group(), sm2 = new T.MeshBasicMaterial({color:0xFFFFFF, transparent:true, opacity:.38, depthWrite:false}); sl.add(M(new T.PlaneGeometry(1.5, 1.5), sm2, 0, 0, .1)); var ed = new T.MeshBasicMaterial({color:0xFFFFFF, toneMapped:false}); for(var k=0;k<4;k++) for(var j=0;j<3;j++){ var ds = M(new T.PlaneGeometry(.32, .1), ed), a = k*Math.PI/2, o = (j-1)*.52; ds.position.set(Math.cos(a)*.76-Math.sin(a)*o, Math.sin(a)*.76+Math.cos(a)*o, .14); ds.rotation.z = a+Math.PI/2; sl.add(ds); }
+    sl.position.set(0, 1.58, .5); c.add(sl); c.position.x = (i-(n-1)/2)*CW; g.add(c); var S = {c:c, sl:sl, m:sm2, i:i, v:q.w[i], b:null, hop:0}; if(q.miss.indexOf(i)<0){ S.b = block(r, q.w[i], 0xC9D3DA); S.b.position.set(0, 1.58, 0); c.add(S.b); sl.visible = false; } slots.push(S); }
+  g.traverse(function(o){ if(o.isMesh && o.geometry!==r.cube) o.castShadow = true; }); g.userData.wh = wh; g.userData.slots = slots; g.userData.len = n*CW+3.6; return g; }
+function tileHome(r, d, i, n){ var per = r.nar ? Math.min(3, n) : n, row = Math.floor(i/per), inR = Math.min(per, n-row*per), sp = r.nar ? 2.5 : 2.3; d.x = ((i%per)-(inR-1)/2)*sp; d.y = -2.5-row*2.15; d.z = 2.2; }
+function next(r){ var s = r.tr.userData.slots; for(var i=0;i<s.length;i++) if(!s[i].b) return s[i]; return null; }
+function load(r, g){ if(!g || r.busy || !r.q || r.st!=="play" || g.userData.fly) return; var s = next(r); if(!s) return; var d = g.userData;
+  if(d.v!==s.v){ d.no = 1; X.answer(r, {id:"no"}, g.position.x/8); return; }
+  d.fly = {t:0, s:s, f:g.position.clone()}; s.b = g; r.tiles.splice(r.tiles.indexOf(g), 1); r.flying.push(g); r.hintOn = false; X.fx.whoosh(g.position.x/8, false); if(next(r)) u.talk(RD.PH[d.v]+"!"); else r.last = true; }
+(RK.makers = RK.makers || {}).wordtrain = makeQ; /* tests */
+X.game({
+  id:"wordtrain", name:"Word Train", title:"Word Train: build words with letter sounds, a 3D reading game for kids", names:RK.NAMES, badge:"NEW · Learn to read · 3D", note:RK.NOTE, age:"4–7", nq:5,
+  skill:"Load letter blocks to build words", area:"Reading", tag:"read.spelling", bg:"#E6F7DF", c1:"#E7466B", c2:"#8E5BE8", mus:"numbers", tilt:true, tiltTxt:"📱 Tilt to look around",
+  about:"A 3D word building game for learning to read. Load the letter blocks onto Pip's train to build words like cat, sun and ship. Every block says its sound, then Pip blends the sounds into the word.",
+  intro:"All aboard! Load the letter blocks onto the train to build a word. Every letter says its sound, then the sounds join up and the picture pops out.",
+  hi:"Let's build words on the train! Pick a level.", help:"Tap the letter blocks in order to build the word",
+  feats:["🚂 A real 3D train","🔊 Every letter says its sound","🧩 40 words with pictures","🐢 No timer, no rush"],
+  topics:["One missing letter: _at, ca_, c_t","Build whole words: cat, dog, sun, pig","Longer words with sh, ch, ee and oo: ship, moon, tree"],
+  worlds:WORLDS, pic:"/assets/x260/wordtrain.webp", gap:5600, firstDelay:2000, makeQ:makeQ,
+  art:'<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#CDEFFF"/><path d="M0 88h150v18q0 14-14 14H14q-14 0-14-14z" fill="#7CCB55"/><path d="M8 58h22V44h14v44H8z" fill="#E7466B"/><rect x="12" y="42" width="8" height="16" fill="#2A2F55"/><g font-family="Lexend,sans-serif" font-weight="800" font-size="22" text-anchor="middle" fill="#fff"><rect x="50" y="52" width="28" height="28" rx="5" fill="#FFB52E"/><text x="64" y="73">c</text><rect x="82" y="52" width="28" height="28" rx="5" fill="#3EA6F0"/><text x="96" y="73">a</text><rect x="114" y="52" width="28" height="28" rx="5" fill="#5CC75A"/><text x="128" y="74">t</text></g><path d="M48 84h96" stroke="#2A2F55" stroke-width="5"/><g fill="#2A2F55"><circle cx="16" cy="91" r="7"/><circle cx="36" cy="91" r="7"/><circle cx="64" cy="91" r="6"/><circle cx="96" cy="91" r="6"/><circle cx="128" cy="91" r="6"/></g></svg>',
+  go:function(){ return "All aboard the word train!"; },
+  build:function(r){ var T = r.T, sc = r.scene, w = r.world, i; L.light(r, w, 26, 80); r.cube = new T.BoxGeometry(1.6, 1.6, 1.6); r.tiles = []; r.flying = []; r.old = []; r.st = "wait"; r.sp = X.sparks(sc, 320);
+    var gr = M(new T.PlaneGeometry(160, 60), std(w.gr, {r:.95}), 0, 0, -28.9); gr.rotation.x = -Math.PI/2; gr.receiveShadow = true; sc.add(gr); var fr = M(new T.PlaneGeometry(160, 14), std(new T.Color(w.gr).multiplyScalar(.8).getHex(), {r:.95}), 0, -7, 1.05); sc.add(fr); var lip = M(new T.CylinderGeometry(.5, .5, 160, 10), std(w.gr, {r:.95}), 0, -.42, .85); lip.rotation.z = Math.PI/2; sc.add(lip);
+    /* rails and sleepers */
+    [-.78, .78].forEach(function(z){ sc.add(M(new T.BoxGeometry(160, .1, .12), std(0xB7C0CC, {r:.25, m:.8}), 0, .1, z)); }); var sg = new T.BoxGeometry(.34, .1, 2.2), sm = std(0x8A5A2B, {r:.9}), im = new T.InstancedMesh(sg, sm, 120), mt = new T.Matrix4(); for(i=0;i<120;i++){ mt.setPosition((i-60)*.95, .03, 0); im.setMatrixAt(i, mt); } im.receiveShadow = true; sc.add(im);
+    if(w.dark) L.starsBg(sc, 800); r.deco = []; for(i=0;i<20;i++){ var k = w.deco[i%3], o = k==="cloud" ? L.cloud(0xFFFFFF, .8+Math.random()*.6) : k==="pine" ? pine(T) : L.deco(k), far = k==="planet" || k==="mesa"; o.position.set((i-9.5)*3.1+Math.random()*1.6, k==="cloud" ? 9+Math.random()*3 : k==="planet" ? 9 : 0, (far || k==="cloud" ? -24 : -4.6)-Math.random()*7); if(!far) o.scale.multiplyScalar(k==="cloud" ? 1 : .85); sc.add(o); }
+    if(w.snow){ r.fl = []; for(i=0;i<40;i++){ var s = X.sprite("#FFFFFF", .2+Math.random()*.2, .8); s.position.set((Math.random()-.5)*26, Math.random()*12-3, Math.random()*5-1); sc.add(s); r.fl.push(s); } }
+    r.smoke = []; for(i=0;i<14;i++){ var c = M(new T.SphereGeometry(.4, 10, 8), std(0xFFFFFF, {r:1, op:0})); sc.add(c); r.smoke.push({m:c, l:0}); }
+    /* the picture on a balloon */
+    r.pb = new T.Group(); r.pbd = M(new T.CircleGeometry(1.75, 48), new T.MeshBasicMaterial({color:0xFFFFFF, toneMapped:false})); r.pb.add(r.pbd); r.pf = M(new T.PlaneGeometry(3.4, 3.4), new T.MeshBasicMaterial({transparent:true, toneMapped:false}), 0, 0, .03); r.pb.add(r.pf); r.pb.add(M(new T.TorusGeometry(1.78, .14, 10, 50), std(0xFFC93C, {r:.25, m:.4}))); r.pb.visible = false; sc.add(r.pb);
+    r.pg = new T.Group();
+    r.onFit = function(){ var n = r.q || r.busy ? r.tr && r.tr.userData.slots.length || 3 : 3, nar = r.cam.aspect<1; RK.fit(r, nar ? n*CW+3.4 : Math.max(15, n*CW+6.4), nar ? 13 : 10.6, nar ? -.9 : -.9, nar ? -.4 : .55, nar ? .06 : .1); r.tiles.forEach(function(g, i){ tileHome(r, g.userData, g.userData.i, g.userData.n); }); };
+    X.pip().then(function(p){ if(r.dead) return; p.g.scale.setScalar(1.05); p.g.rotation.y = .35; r.pg.add(p.g); r.pip = p; }).catch(function(){});
+    return Promise.race([RK.preload(), new Promise(function(ok){ setTimeout(ok, 6000); })]); },
+  onQ:function(r, q){ var T = r.T; r.hintOn = false; if(r.tr){ r.old.push(r.tr); } r.tiles.concat(r.flying).forEach(function(g){ if(g.parent===r.scene){ r.scene.remove(g); X.free(g); r.cube = r.cube; } }); r.flying = []; r.last = false;
+    r.tr = train(r, q); r.pg.position.set(.85, .62, .1); r.tr.userData.eng.add(r.pg); r.tr.position.x = 26; r.scene.add(r.tr); r.arr = 0; r.st = "in"; r.pb.visible = false; if(r.pf.material.map) r.pf.material.map.dispose(); r.pf.material.map = X.labelTex(q.card, {bg:false}); r.pf.material.needsUpdate = true;
+    r.tiles = q.tiles.map(function(v, i){ var g = block(r, v, COL[i%6]), d = g.userData; d.i = i; d.n = q.tiles.length; tileHome(r, d, i, d.n); d.in = -i*.1; g.position.set(d.x, d.y-7, d.z); r.scene.add(g); return g; }); r.sel = null; X.fit(); X.fx.whoosh(.6, true); },
+  hint:function(r){ r.hintOn = true; },
+  tap:function(r, p){ load(r, L.nearest(r, p, r.tiles, function(o, v){ o.getWorldPosition(v); }, .3)); },
+  tick:function(r, dt){ var T = r.T, t = r.t, k = X.keys(), i;
+    if(k.x && !r.kx && r.tiles.length){ var at = r.sel ? r.tiles.indexOf(r.sel) : -1; r.sel = r.tiles[at<0 ? (k.x>0 ? 0 : r.tiles.length-1) : L.clamp(at+k.x, 0, r.tiles.length-1)]; u.snd("tap", 2); } r.kx = k.x; if(k.y && !r.ky && r.sel && r.tiles.indexOf(r.sel)>=0) load(r, r.sel); r.ky = k.y;
+    var tr = r.tr, sp = 0; if(tr){ var S = tr.userData.slots;
+      if(r.st==="in"){ r.arr = Math.min(1, r.arr+dt/1.5); var x = 26*(1-RK.ease(r.arr)); sp = (tr.position.x-x)/Math.max(dt, .001); tr.position.x = x; if(r.arr>=1){ r.st = "play"; r.toot = .4; } }
+      if(r.st==="full"){ r.ft += dt; /* one car hops for each sound */ var n = S.length, b = Math.floor((r.ft-.1)/.62); S.forEach(function(s, i){ if(b===i && !s.hopd){ s.hopd = 1; s.hop = 1; } }); if(!r.pb.visible && r.ft>n*.62+.1){ r.pb.visible = true; r.pbT = 0; r.sp.burst(tr.position.x, 5, 0, 110, null, 9, 2); X.fx.ding(0, 660); } if(r.ft>n*.62+1.6) r.st = "go", r.v = 0; }
+      if(r.st==="go"){ r.v += dt*11; tr.position.x -= r.v*dt; sp = r.v; }
+      tr.userData.wh.forEach(function(w){ w.rotation.z += sp*dt*2; }); tr.position.y = Math.abs(Math.sin(t*9))*.03*(sp>.5 ? 1 : .25);
+      var nx = next(r); S.forEach(function(s){ s.hop = Math.max(0, s.hop-dt*2.2); s.c.position.y = Math.sin(s.hop*Math.PI)*.75; s.m.opacity = s===nx && r.st==="play" ? .55+Math.sin(t*5)*.3 : .3; s.sl.scale.setScalar(s===nx && r.st==="play" ? 1+Math.sin(t*5)*.04 : 1); });
+      /* smoke */
+      r.smT = (r.smT||0)-dt*(sp>.5 ? 3 : 1); if(r.smT<0){ r.smT = .5; for(i=0;i<r.smoke.length;i++) if(r.smoke[i].l<=0){ r.smoke[i].l = 1; r.smoke[i].m.position.set(tr.position.x+tr.userData.eng.position.x-1.05, 2.75, 0); break; } } }
+    r.smoke.forEach(function(s){ if(s.l<=0) return; s.l -= dt*.7; s.m.position.y += dt*1.5; s.m.position.x += dt*.8; s.m.scale.setScalar(.5+(1-s.l)*1.3); s.m.material.opacity = Math.max(0, s.l)*.75; });
+    for(i=r.old.length-1;i>=0;i--){ var o = r.old[i]; if(o===r.tr) continue; r.scene.remove(o); if(r.pg.parent===o.userData.eng) o.userData.eng.remove(r.pg); X.free(o); r.old.splice(i, 1); }
+    r.tiles.forEach(function(g){ var d = g.userData; d.in = Math.min(1, d.in+dt*1.5); d.no = Math.max(0, (d.no||0)-dt*1.6); var e = RK.ease(d.in), nx2 = tr && next(r), on = r.sel===g || (r.hintOn && nx2 && d.v===nx2.v); g.position.set(d.x+Math.sin(d.no*28)*d.no*.3, d.y-7*(1-e)+Math.sin(t*2+d.i)*.06, d.z); g.rotation.y = Math.sin(t*.9+d.i)*.13; g.rotation.x = -.08; g.scale.setScalar(on ? 1.1+Math.sin(t*8)*.06 : 1); d.gl.material.opacity = on ? .9 : 0; });
+    for(i=r.flying.length-1;i>=0;i--){ var g = r.flying[i], d = g.userData, F = d.fly; if(!F) continue; F.t += dt/.55; var q = Math.min(1, F.t), e3 = L.smooth(q), px = tr.position.x+F.s.c.position.x; g.position.set(F.f.x+(px-F.f.x)*e3, F.f.y+(1.58-F.f.y)*e3+Math.sin(q*Math.PI)*2.2, F.f.z*(1-e3)); g.rotation.set(0, q*Math.PI*2, 0); g.scale.setScalar(1); d.gl.material.opacity = 0;
+      if(q>=1){ r.flying.splice(i, 1); r.scene.remove(g); g.position.set(0, 1.58, 0); g.rotation.set(0, 0, 0); F.s.c.add(g); F.s.sl.visible = false; F.s.hop = .6; r.sp.burst(px, 1.6, .8, 30, null, 5, 2); X.fx.buzz(30); u.snd("tap", F.s.i+2);
+        if(r.last && !r.flying.length && r.q){ r.last = false; r.st = "full"; r.ft = 0; X.answer(r, r.q.ans, 0); if(r.pip) r.pip.play("wave"); } } }
+    if(r.pb.visible){ r.pbT += dt; var s2 = RK.pop(r.pbT/.5); r.pb.scale.setScalar(Math.max(.01, s2)*(r.nar ? 1.1 : .82)); r.pb.position.set(r.nar ? r.camAt.lx : .4, (r.nar ? 5.2 : 4.05)+Math.sin(t*2.4)*.12+(r.st==="go" ? 0 : 0), -.9); r.pb.rotation.y = Math.sin(t*1.7)*.18; }
+    if(r.fl) r.fl.forEach(function(s, i){ s.position.y -= dt*(.8+i%3*.3); s.position.x += Math.sin(t+i)*dt*.3; if(s.position.y<-4) s.position.y = 9; });
+    if(r.pip){ r.pip.mx.update(dt); if(!r.busy && !r.won) r.pip.play("idle"); } r.sp.tick(dt, 0); RK.cam(r, dt); },
+  win:function(r){ r.tiles.forEach(function(g){ r.scene.remove(g); }); r.tiles = []; r.pb.visible = false; if(r.tr){ r.st = "in"; r.arr = 0; } if(r.pip) r.pip.play("wave"); RK.fire(r, 0, 4, -1); }
+});
+function pine(T){ var g = new T.Group(), m = std(0x3E8E6A, {r:.8, flat:true}), s = std(0xFFFFFF, {r:.9, flat:true}); g.add(M(new T.CylinderGeometry(.2, .28, 1, 7), std(0x7A5230, {r:.9}), 0, .5, 0)); [[1.4, 1.8, 1.6], [1.1, 1.5, 2.6], [.75, 1.3, 3.5]].forEach(function(p){ g.add(M(new T.ConeGeometry(p[0], p[1], 8), m, 0, p[2], 0)); g.add(M(new T.ConeGeometry(p[0]*.62, p[1]*.55, 8), s, 0, p[2]+p[1]*.25, 0)); }); return g; }
+})();
+
+/* read310 Magic Word Hat (#magichat): the child reads the word on the card (Pip does not say it), then taps the picture that matches. The picture jumps into the hat and
+   comes out for real. The 🔊 button sounds the word out. Stage 1 first letters, stage 2 three-letter words, stage 3 longer words, "red hat", "two cats", "The dog is in the box". */
+(function(){
+var X = window.__x260; if(!X || !X.read) return;
+var L = X.lib, M = L.M, std = L.std, u = X.u, pk = u.pk, shuf = u.shuf, RK = X.read;
+var WORLDS = [
+  {n:"Magic Stage", c:"#B83A6E", sky:[0x3A1248, 0x8A2A66, 0xF08AA8], fog:0x7A2560, fl:0xA8643A, cur:0xD8284E, hat:0x2A2148, band:0xFFC93C},
+  {n:"Crystal Cave", c:"#3E8EE8", sky:[0x0E1A4E, 0x2A55A8, 0x7FD0F5], fog:0x24489A, fl:0x4A5FA8, cur:0x3E6BE8, hat:0x3A1F6E, band:0x7FE7FF, deco:"crystal"},
+  {n:"Forest Show", c:"#3F9E55", sky:[0x1E4E3A, 0x5AB06A, 0xE4F7B8], fog:0x6CB878, fl:0x7A9A4A, cur:0x3FA34A, hat:0x5A3320, band:0xFF8A3C, deco:"tree"},
+  {n:"Star Theater", c:"#5B4BD6", sky:[0x05071E, 0x232568, 0x6A3FB8], fog:0x232568, fl:0x4A3FA0, cur:0x6B4BD6, hat:0x1B1B3A, band:0xFF7AD9, stars:1},
+  {n:"Candy Show", c:"#F06CB0", sky:[0xA04FD0, 0xFFA8DC, 0xFFF0FA], fog:0xFFB8E4, fl:0xFFB0D8, cur:0xFF6FB5, hat:0x8E3FB8, band:0xFFF07A, deco:"lolly"}
+];
+var COL = [0xFF6F91, 0xFFC93C, 0x4FC3FF, 0x8BE36A];
+var REAL = {dog:["dog", 1.9], pig:["pig", 1.7], fox:["fox", 1.8], frog:["frog", 1.5], duck:["duck", 1.9], fish:["goldfish", 1.5], hen:["chicken", 1.9], crab:["crab", 1.4]};
+var CK = ["hat","cup","bus","van","bag","sock"], NK = [["cat","cats"],["dog","dogs"],["pig","pigs"],["hen","hens"],["bug","bugs"],["duck","ducks"],["frog","frogs"]], WHO = ["cat","dog","pig","fox","hen","frog"];
+WHO = WHO.filter(function(w){ return RD_PIC.has(w); });
+var PL = [["in","box"],["on","box"],["under","box"],["in","bed"],["on","bed"],["under","bed"],["on","log"],["on","rug"],["in","hat"]];
+function pics(list, v){ return list.map(function(w){ return RK.pic(w); }); }
+function makeQ(r){ var b = r.band, l = r.lvl, n = RK.nOpt(r), id = RK.word, w, wd, A = "Read the word. Which picture is it?", B = "Read the words. Which picture is it?", other = function(a){ return function(x, o){ return a(x) && o.every(function(y){ return RD.PH[y[0]]!==RD.PH[x[0]]; }); }; };
+  if(b===1 && l<25){ var S = RK.starts, set = RD.SETS.slice(0, l<7 ? 2 : 4).join(""), P = S.filter(function(a){ return set.indexOf(a[0])>=0 && (l>12 || a.length===3); }); w = RK.next(r, "a", P, id); wd = id(w); var c = w[0], all = S.map(id);
+    return {say:"What starts with this letter?", show:"What starts with this letter?", big:c, card:RK.letter(c), hear:RD.PH[c]+"!", help:RD.PH[c]+", "+wd+"!", ans:RK.pic(wd), pick:wd, opts:pics(RK.opts(all, wd, n, other(function(x){ return RD.PH[x[0]]!==RD.PH[c]; }))), tag:"read.phonics", after:RD.PH[c]+", "+wd}; }
+  if(b<3 || l<13){ var pool = b===3 ? RD.LONG : RD.CVC, W = pool.map(id), t = Math.floor((l-1)/6); w = RK.next(r, "w", pool, id); wd = id(w); if(b===1) n = 2;
+    /* later levels: pictures whose words look alike */
+    var like = shuf(W).sort(function(p, q){ return near(q, wd)-near(p, wd); }), hard = b===2 ? t : b===3 && l>6 ? 3 : 0, src = hard>=2 ? like.slice(0, hard>=4 ? 5 : 9).concat(like) : W, o = [wd]; if(hard>=2) src.forEach(function(x){ if(o.length<n && o.indexOf(x)<0) o.push(x); }); else o = RK.opts(W, wd, n, hard<1 ? function(x, a){ return a.every(function(y){ return y[0]!==x[0]; }); } : null);
+    return {say:A, show:"Read the word", big:wd, card:RK.txt(wd), hear:RK.blend(w)+"!", help:RK.blend(w)+"!", ans:RK.pic(wd), pick:wd, opts:pics(shuf(o)), tag:b===3 ? "read.words" : "read.phonics", after:wd}; }
+  var opts, big, key, ans, hear; n = Math.max(3, n);
+  if(l<19){ var cs = Object.keys(RD.COL), it = RK.next(r, "c", CK, String), co = pk(cs); big = co+" "+it; hear = co+", "+it; ans = RK.pic(it+"|"+co); opts = [ans]; key = pk(cs.filter(function(x){ return x!==co; })); opts.push(RK.pic(it+"|"+key)); var i2 = pk(CK.filter(function(x){ return x!==it; })); opts.push(RK.pic(i2+"|"+co)); opts.push(RK.pic(i2+"|"+key)); }
+  else if(l<25){ var nk = RK.next(r, "n", NK, function(x){ return x[0]; }), k = pk([1, 2, 3]), lab = function(a, k){ return RD.NUM[k]+" "+a[k>1 ? 1 : 0]; }, mk = function(a, k){ return RK.pic(a[0], "n:"+k+a[0], {many:k}); }, k2 = k%3+1, o2 = pk(NK.filter(function(x){ return x!==nk; })); big = lab(nk, k); hear = big.replace(" ", ", "); ans = mk(nk, k); opts = [ans, mk(nk, k2), mk(o2, k), mk(o2, k2)]; }
+  else { var who = RK.next(r, "p", WHO, String), p = pk(PL), mp = function(w, p){ return RK.pic(w, "at:"+w+p.join(), {at:p[0], on:p[1]}); }, same = shuf(PL.filter(function(x){ return x!==p && (x[1]===p[1] || x[0]!==p[0]); })), wo = pk(WHO.filter(function(x){ return x!==who; })); big = "The "+who+" is "+p[0]+" the "+p[1]+"."; hear = "The "+who+" is, "+p[0]+" the "+p[1]; ans = mp(who, p); opts = [ans, mp(who, same[0]), mp(wo, p), mp(who, same[1])]; }
+  return {say:B, show:"Read the words", big:big, card:RK.ear, hear:hear+"!", help:hear+"!", ans:ans, opts:shuf(opts.slice(0, n)), tag:"read.comprehension", after:hear}; }
+function near(a, b){ if(a===b) return -9; var s = 0; for(var i=0;i<Math.min(a.length, b.length);i++) if(a[i]===b[i]) s += i===0 ? 1.4 : 1; if(a.slice(-2)===b.slice(-2)) s += .5; return s; }
+/* the word card above the hat */
+function bigTex(r, txt){ var c = document.createElement("canvas"), long = txt.length>9; c.width = 1024; c.height = long ? 384 : 384; var x = c.getContext("2d"), W = 1024, H = 384, R = 60; x.fillStyle = "#FFFDF4"; x.beginPath(); x.moveTo(R, 8); x.arcTo(W-8, 8, W-8, H-8, R); x.arcTo(W-8, H-8, 8, H-8, R); x.arcTo(8, H-8, 8, 8, R); x.arcTo(8, 8, W-8, 8, R); x.closePath(); x.fill(); x.lineWidth = 16; x.strokeStyle = "#FFC93C"; x.stroke();
+  x.fillStyle = "#2A2F55"; x.textAlign = "center"; x.textBaseline = "middle"; var L2 = [txt]; if(long && txt.length>14){ var w = txt.split(" "); L2 = [w.slice(0, 3).join(" "), w.slice(3).join(" ")]; } var fs = L2.length>1 ? 140 : txt.length>8 ? 160 : txt.length===1 ? 270 : 220; x.font = "800 "+fs+"px Lexend, 'Arial Rounded MT Bold', sans-serif"; while(L2.some(function(s){ return x.measureText(s).width>W-110; })){ fs -= 8; x.font = "800 "+fs+"px Lexend, 'Arial Rounded MT Bold', sans-serif"; }
+  L2.forEach(function(s, i){ x.fillText(s, W/2, H/2+(i-(L2.length-1)/2)*fs*1.12+(txt.length===1 && !/[bdfhkltpgqyj]/.test(txt) ? 0 : /^[gpqyj]$/.test(txt) ? -26 : 8)); }); var t = new r.T.CanvasTexture(c); t.encoding = r.T.sRGBEncoding; t.anisotropy = 4; return t; }
+function hat(r, w){ var T = r.T, g = new T.Group(), m = std(w.hat, {r:.45}), p = [[0, 0], [1.25, 0], [1.38, .1], [1.55, 2.1], [2.35, 2.25], [2.4, 2.36], [1.6, 2.32], [1.45, 2.2], [1.25, .3]].map(function(a){ return new T.Vector2(a[0], a[1]); }), h = M(new T.LatheGeometry(p, 48), m); m.side = T.DoubleSide; g.add(h); var b = M(new T.CylinderGeometry(1.56, 1.46, .55, 48, 1, true), std(w.band, {r:.3, m:.25, e:.1}), 0, 1.3, 0); g.add(b); var st = M(r.star, std(0xFFFFFF, {r:.3, e:.3}), 0, 1.3, 1.52); st.scale.setScalar(.8); g.add(st);
+  var hole = M(new T.CircleGeometry(1.4, 40), new T.MeshBasicMaterial({color:0x140A24}), 0, 1.7, 0); hole.rotation.x = -Math.PI/2; g.add(hole); r.glow = X.sprite("#FFE14D", 5, .35); r.glow.position.y = 2.5; g.add(r.glow); g.traverse(function(o){ if(o.isMesh) o.castShadow = true; }); return g; }
+function home(r, d, i, n){ if(r.nar){ var per = n>2 ? 2 : n, row = Math.floor(i/per), inR = Math.min(per, n-row*per); d.x = ((i%per)-(inR-1)/2)*3.5; d.y = n>2 ? 6.7-row*3.15 : 5.2; d.z = 1.2; } else { var side = i%2 ? 1 : -1, far = i>1, mx = r.vw*.47-1.75; d.x = side*Math.min(mx, far ? 7.7 : 4.5); d.y = far ? 3.5 : 2; d.z = 1; } }
+function fly(r, g){ if(!g || r.busy || r.jp || !r.q || g.userData.in<1) return; r.jp = {g:g, t:0, f:g.position.clone()}; X.fx.whoosh(g.position.x/8, false); u.snd("tap", g.userData.i+1); }
+function drop(r){ r.bub.forEach(function(g){ r.scene.remove(g); X.free(g); }); r.bub = []; }
+(RK.makers = RK.makers || {}).magichat = makeQ; /* tests */
+X.game({
+  id:"magichat", name:"Magic Word Hat", title:"Magic Word Hat: read the word and find the picture, a 3D reading game for kids", names:RK.NAMES, badge:"NEW · Learn to read · 3D", note:RK.NOTE, age:"4–7", nq:8,
+  skill:"Read a word and find its picture", area:"Reading", tag:"read.words", bg:"#F6E6FB", c1:"#8E3FB8", c2:"#F0508A", mus:"songs", tilt:true, tiltTxt:"📱 Tilt to look around",
+  about:"A 3D magic show for kids who want to read. Read the letter, word or short sentence on the card, tap the matching picture, and it pops out of Pip's magic hat. The speaker button sounds the word out.",
+  intro:"Abracadabra! Read the word all by yourself, tap the picture that matches, and watch it jump out of the magic hat. Stuck? Tap 🔊 and Pip sounds it out.",
+  hi:"Let's read some magic words! Pick a level.", help:"Read the card, then tap the matching picture. Tap 🔊 for help",
+  feats:["🎩 Pictures come alive in 3D","📖 Kids read it by themselves","🔊 Tap to sound it out","🐢 No timer, no rush"],
+  topics:["What starts with c? Then first easy words","Read words like cat, box, sun and bus","Read ship, red hat, two cats and The dog is in the box"],
+  worlds:WORLDS, pic:"/assets/x260/magichat.webp", gap:3500, firstDelay:2100, makeQ:makeQ,
+  art:'<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#6B2A80"/><path d="M0 14Q0 0 14 0h20q6 60-34 92zM150 14q0-14-14-14h-20q-6 60 34 92z" fill="#D8284E"/><ellipse cx="75" cy="66" rx="42" ry="9" fill="#3A2B66"/><path d="M50 68h50l-5 42q-20 8-40 0z" fill="#2A2148"/><path d="M52 82q23 8 46 0l-1 12q-22 8-44 0z" fill="#FFC93C"/><rect x="42" y="16" width="66" height="34" rx="9" fill="#FFFDF4"/><text x="75" y="42" text-anchor="middle" font-family="Lexend,sans-serif" font-weight="800" font-size="26" fill="#2A2F55">cat</text></svg>',
+  go:function(){ return "Abracadabra! Let's read!"; },
+  build:function(r){ var T = r.T, sc = r.scene, w = r.world, i; L.light(r, {sky:w.sky, fog:w.fog}, 26, 70); r.bub = []; r.jp = null; r.out = null; r.puff = 0;
+    var ss = new T.Shape(); for(i=0;i<10;i++){ var a = Math.PI/2+i*Math.PI/5, rr = i%2 ? .16 : .38; if(i) ss.lineTo(Math.cos(a)*rr, Math.sin(a)*rr); else ss.moveTo(Math.cos(a)*rr, Math.sin(a)*rr); } r.star = new T.ExtrudeGeometry(ss, {depth:.08, bevelEnabled:true, bevelThickness:.04, bevelSize:.03, bevelSegments:2});
+    var fl = M(new T.CylinderGeometry(13, 13.4, .7, 64), std(w.fl, {r:.55}), 0, -.35, -3); fl.receiveShadow = true; sc.add(fl); sc.add(M(new T.TorusGeometry(13.2, .16, 8, 80), std(w.band, {r:.3, m:.4, e:.2}), 0, -.05, -3)); sc.children[sc.children.length-1].rotation.x = Math.PI/2; var gr = M(new T.PlaneGeometry(120, 60), std(new T.Color(w.fog).multiplyScalar(.55).getHex(), {r:1}), 0, -.8, 0); gr.rotation.x = -Math.PI/2; sc.add(gr);
+    /* curtains: wavy sheets on both sides and a valance */
+    var cm = std(w.cur, {r:.7}); cm.side = T.DoubleSide; r.cur = [-1, 1].map(function(s){ var g = new T.PlaneGeometry(7, 13, 42, 1), p = g.attributes.position; for(var i=0;i<p.count;i++) p.setZ(i, Math.sin(p.getX(i)*4.6)*.32); g.computeVertexNormals(); var m = M(g, cm, s*11, 5.6, -6); sc.add(m); return m; }); var vg = new T.PlaneGeometry(34, 2.6, 160, 1), vp = vg.attributes.position; for(i=0;i<vp.count;i++){ vp.setZ(i, Math.sin(vp.getX(i)*4)*.25); if(vp.getY(i)<0) vp.setY(i, -1.3+Math.abs(Math.sin(vp.getX(i)*.62))*.9); } vg.computeVertexNormals(); r.val = M(vg, cm, 0, 11, -5.7); sc.add(r.val);
+    for(i=0;i<13;i++){ var lp = M(new T.SphereGeometry(.16, 12, 8), std(0xFFF0B0, {e:1.2}), (i-6)*1.7, .06, 5.6-Math.abs(i-6)*.32); sc.add(lp); }
+    if(w.deco) for(i=0;i<8;i++){ var o = L.deco(w.deco); o.position.set((i%2 ? 1 : -1)*(6.5+Math.random()*4), 0, -7-Math.random()*4); o.scale.multiplyScalar(.8+Math.random()*.4); sc.add(o); } if(w.stars) L.starsBg(sc, 900);
+    [-1, 1].forEach(function(s){ var b = M(new T.ConeGeometry(2.4, 11, 26, 1, true), new T.MeshBasicMaterial({color:0xFFF3C4, transparent:true, opacity:.1, depthWrite:false, blending:T.AdditiveBlending, side:T.DoubleSide, fog:false}), s*3.6, 5.4, -1); b.rotation.z = s*.5; sc.add(b); });
+    r.tb = new T.Group(); r.tb.add(M(new T.CylinderGeometry(2.1, 2.1, .2, 40), std(w.band, {r:.3, m:.3}), 0, 1.05, 0)); var tc = M(new T.CylinderGeometry(2, 2.3, 1, 40, 1, true), std(w.cur, {r:.7}), 0, .5, 0); r.tb.add(tc); sc.add(r.tb); r.hat = hat(r, w); r.hat.position.y = 1.15; sc.add(r.hat);
+    r.cd3 = M(new T.PlaneGeometry(4.6, 1.725), new T.MeshBasicMaterial({transparent:true, toneMapped:false}), 0, 5.6, .9); sc.add(r.cd3); r.cd3.visible = false;
+    r.pg = new T.Group(); sc.add(r.pg); r.wand = new T.Group(); r.wand.add(M(new T.CylinderGeometry(.05, .06, 1.2, 10), std(0x2A2148, {r:.3}), 0, .5, 0)); var ws = M(r.star, std(0xFFE14D, {r:.2, e:.8}), 0, 1.2, 0); r.wand.add(ws); r.wand.add(X.sprite("#FFE14D", 1.6, .6)); r.wand.children[2].position.y = 1.2; sc.add(r.wand); r.sp = X.sparks(sc, 380);
+    r.onFit = function(){ var nar = r.cam.aspect<1; RK.fit(r, nar ? 7.8 : 19.4, nar ? 15.4 : 9.6, 0, nar ? 5.1 : 3.55, nar ? .06 : .08); r.hat.position.set(0, nar ? .05 : 1.15, nar ? 2.4 : 0); r.hat.scale.setScalar(nar ? .92 : 1); r.tb.visible = !nar; r.cd3.position.set(0, nar ? 9.9 : 5.75, nar ? 1 : .9); r.cd3.scale.setScalar(nar ? 1.25 : 1); r.val.position.y = nar ? 13 : 11; r.cur.forEach(function(m){ m.position.y = nar ? 7.6 : 5.6; m.scale.y = nar ? 1.3 : 1; }); r.pg.position.set(nar ? -2.7 : -2.9, 0, nar ? 1.6 : 1.7); r.wand.position.set(nar ? -1.85 : -2.05, 1, nar ? 2.2 : 2.2); r.bub.forEach(function(g, i){ home(r, g.userData, i, r.bub.length); }); };
+    X.pip().then(function(p){ if(r.dead) return; p.g.scale.setScalar(1.45); p.g.rotation.y = .35; r.pg.add(p.g); r.pip = p; }).catch(function(){});
+    r.rl = {}; return Promise.race([RK.preload(), new Promise(function(ok){ setTimeout(ok, 6000); })]); },
+  onQ:function(r, q){ r.hintOn = false; if(r.out){ r.scene.remove(r.out); X.free(r.out); r.out = null; } drop(r); r.sel = null; if(r.cd3.material.map) r.cd3.material.map.dispose(); r.cd3.material.map = bigTex(r, q.big); r.cd3.material.needsUpdate = true; r.cd3.visible = true; r.cdT = 0;
+    r.bub = q.opts.map(function(sp, i){ var T = r.T, g = new T.Group(), s = 1.42; g.add(M(new T.CircleGeometry(s, 48), new T.MeshBasicMaterial({color:0xFFFFFF, toneMapped:false}))); g.add(M(new T.PlaneGeometry(s*2.05, s*2.05), new T.MeshBasicMaterial({map:X.labelTex(sp, {bg:false}), transparent:true, toneMapped:false}), 0, 0, .03)); g.add(M(new T.TorusGeometry(s, .12, 10, 50), std(COL[i%4], {r:.25, e:.25}))); var gl = X.sprite("#FFE14D", 5.4, 0); gl.position.z = -.3; g.add(gl); g.userData = {spec:sp, ok:sp.id===q.ans.id, i:i, gl:gl, in:-i*.14}; home(r, g.userData, i, q.opts.length); g.position.set(g.userData.x, g.userData.y, g.userData.z); g.scale.setScalar(.01); r.scene.add(g); return g; });
+    /* get the real 3D animal ready */
+    var R = q.pick && REAL[q.pick]; if(R && window.__real && __real.has(R[0]) && !r.rl[q.pick]) Promise.resolve(__real.load(R[0])).then(function(){ r.rl[q.pick] = 1; }).catch(function(){}); },
+  hint:function(r){ r.hintOn = true; },
+  tap:function(r, p){ fly(r, L.nearest(r, p, r.bub, function(o, v){ o.getWorldPosition(v); }, .42)); },
+  tick:function(r, dt){ var T = r.T, t = r.t, k = X.keys(), J = r.jp, H = r.hat;
+    if(k.x && !r.kx && r.bub.length){ var ord = r.bub.slice().sort(function(a, b){ return a.userData.x-b.userData.x || a.userData.i-b.userData.i; }), at = r.sel ? ord.indexOf(r.sel) : k.x>0 ? -1 : ord.length; r.sel = ord[L.clamp(at+k.x, 0, ord.length-1)]; u.snd("tap", 2); } r.kx = k.x; if(k.y && !r.ky && r.sel) fly(r, r.sel); r.ky = k.y;
+    r.bub.forEach(function(g){ var d = g.userData; if(J && J.g===g) return; d.in = Math.min(1, d.in+dt*1.9); var on = r.sel===g || (d.ok && r.hintOn), s = Math.max(.01, d.in<=0 ? 0 : RK.pop(d.in))*(on ? 1.08+Math.sin(t*8)*.05 : 1); g.scale.setScalar(s); g.position.set(d.x, d.y+Math.sin(t*1.5+d.i*1.6)*.14, d.z); g.rotation.z = Math.sin(t*1.1+d.i)*.05; d.gl.material.opacity = on ? .8 : 0; });
+    r.puff = Math.max(0, r.puff-dt*1.6); var sq = Math.sin(r.puff*Math.PI*3)*r.puff*.16, hs = r.nar ? .92 : 1; H.scale.set(hs*(1+sq), hs*(1-sq), hs*(1+sq)); H.rotation.z = Math.sin(t*1.3)*.02+Math.sin(r.puff*20)*r.puff*.07; r.glow.material.opacity = .28+Math.sin(t*3)*.1+r.puff*.5;
+    var hy = H.position.y+2.4*hs;
+    if(J){ J.t += dt/(J.back ? .7 : .75); var q = Math.min(1, J.t), e = L.smooth(q), g = J.g, d2 = g.userData, a = J.back ? H.position : J.f, tx = J.back ? d2.x : H.position.x, ty = J.back ? d2.y : hy, tz = J.back ? d2.z : H.position.z, fy = J.back ? hy : J.f.y; g.position.set(a.x+(tx-a.x)*e, fy+(ty-fy)*e+Math.sin(q*Math.PI)*2, a.z+(tz-a.z)*e); g.scale.setScalar(J.back ? .15+.85*e : 1-.85*e); g.rotation.z = q*Math.PI*2;
+      if(q>=1){ g.rotation.z = 0; if(J.back) r.jp = null; else { r.puff = 1; X.fx.buzz(40); if(X.answer(r, d2.spec, d2.x/9)){ r.jp = null; r.bub.splice(r.bub.indexOf(g), 1); r.scene.remove(g); if(r.pip) r.pip.play("wave"); r.sp.burst(0, hy+.4, H.position.z, 130, null, 8, 6); r.sp.burst(0, hy+.4, H.position.z, 40, ["#FFFFFF"], 11, 6); X.fx.whoosh(0, true); out(r, d2.spec, g); drop(r); if(r.got%3===0) L.drops(r, "rgba(255,240,150,.7)", 12); }
+          else { r.sp.burst(0, hy+.3, H.position.z, 34, ["#8A7FA8","#C8C0DA","#FFFFFF"], 4, 4); r.jp = {g:g, t:0, back:true}; } } } }
+    if(r.out){ var o = r.out, od = o.userData; od.t += dt; var s2 = Math.max(.01, RK.pop(od.t/.6)); o.scale.setScalar(s2*od.s); o.position.set(H.position.x, hy+(r.nar ? .5 : .3)+Math.min(1, od.t/.5)*.35+Math.abs(Math.sin(od.t*4.2))*.35, H.position.z+.9); if(od.flat) o.rotation.y = Math.sin(od.t*2.2)*.45; else o.rotation.y = .5+Math.sin(od.t*1.6)*.7; }
+    if(r.cd3.visible){ r.cdT += dt; var c = Math.max(.01, RK.pop(r.cdT/.45))*(r.nar ? 1.25 : 1); r.cd3.scale.setScalar(c); r.cd3.position.y = (r.nar ? 9.9 : 5.75)+Math.sin(t*1.4)*.06; }
+    r.cur.forEach(function(m, i){ m.position.x = (i ? 1 : -1)*(Math.max(11, r.vw/2+1.2)-0)*(r.nar ? .62 : 1)+Math.sin(t*.8+i)*.08; }); r.wand.rotation.z = -.35+Math.sin(t*2)*.1-(r.puff>0 ? Math.sin(r.puff*Math.PI)*.8 : 0);
+    if(r.pip){ r.pip.mx.update(dt); if(!r.busy && !r.won) r.pip.play("idle"); } r.sp.tick(dt, 0); RK.cam(r, dt); },
+  win:function(r){ drop(r); r.cd3.visible = false; if(r.pip) r.pip.play("wave"); RK.fire(r, 0, 4, -1); }
+});
+/* the picture comes out: a real 3D animal when there is one, else the picture, big */
+function out(r, sp, g){ var T = r.T, o = new T.Group(), R = REAL[sp.v], real = null; if(R && !sp.more && r.rl[sp.v]) try{ real = __real.clone(R[0], {h:R[1]}); }catch(e){} if(real){ o.add(real); o.userData = {t:0, s:1}; } else { var p = M(new T.PlaneGeometry(3.7, 3.7), new T.MeshBasicMaterial({map:X.labelTex(sp, {bg:false}), transparent:true, side:T.DoubleSide, toneMapped:false}), 0, 1.3, 0); o.add(p); o.userData = {t:0, s:1, flat:1}; } o.scale.setScalar(.01); r.scene.add(o); r.out = o; r.cd3.visible = !r.nar ? false : true; }
+})();
+
+/* read310 "Learn to Read" page (#reading): the three reading games, and 12 little books a child reads alone. Tap a word to hear it, or let Pip read along.
+   Books are in RD.BOOKS (three steps); the first book of every step is free. Read books are kept in S.read310. */
+(function(){
+var X = window.__x260; if(!X || !X.read) return;
+var u = X.u, mk = u.mk, talk = u.talk, ID = "reading", B = RD.BOOKS, R = {}, el = null;
+var STEPS = [["Step 1","Three or four easy words on a page"],["Step 2","A bit longer, with little words from school"],["Step 3","Real little stories"]];
+var GM = [["letterfish","🎣","Letter Fishing","Catch the fish with the right little letter"],["wordtrain","🚂","Word Train","Load the letters and build a word"],["magichat","🎩","Magic Word Hat","Read the word, make it pop out"]];
+var MORE = [["letters","Letter Pond"],["trace","Trace & Write"],["sounds","Sound Snap"],["sightwords","Sight Words"],["words","Word Builder"]];
+function q(s, r){ return (r || document).querySelector(s); }
+function qa(s, r){ return [].slice.call((r || document).querySelectorAll(s)); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function saved(){ if(!S.read310 || typeof S.read310!=="object") S.read310 = {}; return S.read310; }
+function free(b){ for(var i=0;i<B.length;i++) if(B[i].step===b.step) return B[i]===b; return false; }
+function can(b){ return free(b) || u.hasPlan(); }
+function byId(id){ return B.filter(function(b){ return b.id===id; })[0]; }
+
+/* ---------- the page ---------- */
+function gcard(g){ return '<a class="rd-g" href="#'+g[0]+'"><img src="/assets/x260/'+g[0]+'.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><span><b>'+g[1]+' '+g[2]+'</b><small>'+g[3]+'</small></span></a>'; }
+function bcard(b){ var ok = can(b), dn = saved()[b.id]; return '<button type="button" class="rd-bk'+(ok ? '' : ' locked')+'" data-rdbook="'+b.id+'" style="--c:'+b.c+'" aria-label="'+esc(b.title)+(ok ? '' : ' (needs a plan)')+'"><span class="rd-cv">'+RD_PIC.page(b.p[b.cv || 0].s, "")+'</span><b>'+esc(b.title)+'</b>'+
+  (dn ? '<i class="ok">I read it ✓</i>' : ok ? (u.hasPlan() ? '' : '<i>Free</i>') : '<i class="lk">🔒</i>')+'</button>'; }
+function render(){ var v = document.getElementById("v-"+ID); if(!v) return; var done = B.filter(function(b){ return saved()[b.id]; }).length;
+  v.innerHTML = '<section class="rd-lib"><div class="wrap"><div class="rd-hero"><div><h1>Learn to Read</h1><p>Start with little letters, build your first words, then read a whole book by yourself.</p><p class="rd-sum">📚 '+done+' of '+B.length+' books read</p></div><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#pip"/></svg></div>'+
+    '<h2>Reading games</h2><div class="rd-gs">'+GM.map(gcard).join("")+'</div>'+
+    '<h2>Books I can read by myself</h2><p class="rd-sub">Short stories with words kids learn in kindergarten and Grade 1. Stuck on a word? Tap it and Pip says it.</p>'+
+    STEPS.map(function(s, i){ return '<h3><em>'+s[0]+'</em> '+s[1]+'</h3><div class="rd-bs">'+B.filter(function(b){ return b.step===i+1; }).map(bcard).join("")+'</div>'; }).join("")+
+    '<h2>More letters and words</h2><div class="rd-more">'+MORE.filter(function(m){ return GAMES.some(function(g){ return g.id===m[0]; }); }).map(function(m){ return '<a href="#world-'+m[0]+'-'+X.band()+'">'+m[1]+'</a>'; }).join("")+'</div></div></section>'; }
+function view(){ if(document.getElementById("v-"+ID)) return; var h = document.getElementById("v-home"); if(!h) return; var v = mk("div", "view rd-view", ""); v.id = "v-"+ID; h.parentNode.appendChild(v); }
+document.addEventListener("click", function(e){ var t = e.target.closest && e.target.closest("[data-rdbook]"); if(!t) return; var b = byId(t.dataset.rdbook); if(!b) return; if(!can(b)){ X.paywall(); return; } open(b); });
+
+/* ---------- the reader ---------- */
+function build(){ if(el) return; el = mk("div", "rd-read", '<div class="rd-top"><button type="button" class="rd-b rd-x" aria-label="Close the book">✕</button><b class="rd-ttl"></b></div><div class="rd-body"></div><div class="rd-nav"><button type="button" class="rd-b rd-prev" aria-label="Back a page">◀</button><button type="button" class="rd-me">🔊 Read with me</button><button type="button" class="rd-next"></button></div>');
+  el.hidden = true; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-label", "Little book"); document.body.appendChild(el);
+  q(".rd-x", el).addEventListener("click", close); q(".rd-prev", el).addEventListener("click", function(){ if(R.i>-1){ R.i--; show(); } }); q(".rd-me", el).addEventListener("click", function(){ readAloud(); });
+  q(".rd-next", el).addEventListener("click", next);
+  q(".rd-body", el).addEventListener("click", function(e){ var w = e.target.closest(".rd-w"), o = e.target.closest(".rd-o"); if(w) tapWord(w); else if(o) pick(o); else if(e.target.closest(".rd-again")){ R.i = -1; show(); } else if(e.target.closest(".rd-done")) close(); else { var n = e.target.closest("[data-nx]"); if(n){ var b = byId(n.dataset.nx); if(!can(b)){ close(); X.paywall(); } else open(b); } } });
+  document.addEventListener("keydown", function(e){ if(!R.on) return; if(e.key==="Escape" && !document.fullscreenElement) close(); else if(e.key==="ArrowRight") next(); else if(e.key==="ArrowLeft") q(".rd-prev", el).click(); }); }
+function hush(){ R.tk = (R.tk || 0)+1; clearTimeout(R.tm); (R.ts || []).forEach(clearTimeout); R.ts = []; qa(".rd-w.on", el).forEach(function(w){ w.classList.remove("on"); }); try{ vStop(); }catch(e){} }
+function open(b){ build(); R.b = b; R.i = -1; R.on = true; R.tries = 0; el.hidden = false; el.style.setProperty("--c", b.c); q(".rd-ttl", el).textContent = b.title; document.documentElement.classList.add("rd-on"); show(); try{ q(".rd-next", el).focus({preventScroll:true}); }catch(e){} }
+function close(){ if(!R.on) return; hush(); R.on = false; el.hidden = true; document.documentElement.classList.remove("rd-on"); if(curView===ID) render(); }
+function words(t){ return t.split(" ").map(function(w){ return '<button type="button" class="rd-w" data-w="'+esc(w.replace(/[^A-Za-z']/g, ""))+'">'+esc(w)+'</button>'; }).join(" "); }
+/* i: -1 cover, 0 to 5 pages, 6 the question, 7 the end */
+function show(){ hush(); var b = R.b, i = R.i, n = b.p.length, body = q(".rd-body", el), nx = q(".rd-next", el), me = q(".rd-me", el); el.classList.toggle("rd-quiz", i>=n); body.scrollTop = 0;
+  q(".rd-nav", el).hidden = i>=n; q(".rd-prev", el).style.visibility = i<0 ? "hidden" : ""; q(".rd-ttl", el).textContent = b.title+(i>=0 && i<n ? "  "+(i+1)+" / "+n : "");
+  if(i<0){ body.innerHTML = '<div class="rd-pic rd-cover">'+RD_PIC.page(b.p[b.cv || 0].s, b.title)+'</div><p class="rd-tx rd-big">'+words(b.title)+'</p>'; nx.textContent = "Open the book ▶"; R.tm = setTimeout(readAloud, 450); }
+  else if(i<n){ body.innerHTML = '<div class="rd-pic">'+RD_PIC.page(b.p[i].s, "")+'</div><p class="rd-tx">'+words(b.p[i].t)+'</p>'; nx.textContent = "I read it! ▶"; if(i===0) R.tm = setTimeout(function(){ talk("Your turn!"); }, 350); u.snd("tap", i+1); }
+  else if(i===n){ R.tries = 0; var o = u.shuf(b.o); body.innerHTML = '<p class="rd-tx rd-q">'+esc(b.q)+'</p><div class="rd-os">'+o.map(function(k){ return '<button type="button" class="rd-o" data-o="'+esc(k)+'" aria-label="'+esc(k.replace(/\|.*/, ""))+'">'+RD_PIC.svg(k)+'</button>'; }).join("")+'</div>'; R.t0 = Date.now(); R.tm = setTimeout(function(){ clip("pg "+b.id+" q", b.q); }, 350); }
+  else { var at = B.indexOf(b), nb = B[at+1]; body.innerHTML = '<div class="rd-fin"><div class="rd-conf" aria-hidden="true">'+Array(26).join("x").split("").map(function(z, j){ return '<i style="left:'+(j*4)+'%;--d:'+(j*.37%1.4).toFixed(2)+'s;--h:'+(j*47%360)+'"></i>'; }).join("")+'</div><svg viewBox="0 0 120 100" aria-hidden="true"><use href="#pip"/></svg><h2>I read “'+esc(b.title)+'”</h2><div class="rd-st">★★★</div><div class="rd-fb">'+(nb ? '<button type="button" class="rd-next2" data-nx="'+nb.id+'">Next book: '+esc(nb.title)+' ▶</button>' : '')+'<button type="button" class="rd-again">↻ Read it again</button><button type="button" class="rd-done">📚 All books</button></div></div>';
+    try{ sfx.cheer(true); }catch(e){} R.tm = setTimeout(function(){ talk("Hooray! You read the whole story!"); }, 700); } }
+function next(){ var b = R.b, n = b.p.length; if(R.i>=n || R.lock) return; if(R.i<0){ R.i = 0; show(); return; }
+  /* a small cheer for every page, a bigger one after the last */
+  var last = R.i===n-1; hush(); R.lock = true; u.snd("yay"); var p = q(".rd-pic", el); p.classList.add("rd-yay"); talk(last ? "You read it all by yourself!" : R.i%2 ? X.cheer() : "You read this page!");
+  setTimeout(function(){ R.lock = false; if(!R.on || R.b!==b) return; R.i++; show(); }, last ? 2300 : 1500); }
+/* play a recorded page; when it is missing Pip says the words */
+function clip(k, t, fn){ try{ if(!voiceOn) { if(fn) fn(null); return; } vInit(); }catch(e){} var tk = R.tk, go = function(){ if(tk!==R.tk || !R.on) return; var c = null; try{ c = vFindKey(k); }catch(e){} if(c){ c.si = 0; c.gap = 0; if(fn) fn(c.d); vPlay([c], {end:function(){ qa(".rd-w.on", el).forEach(function(w){ w.classList.remove("on"); }); }}); } else { if(fn) fn(null); talk(t); } };
+  var rdy = function(){ var L = vPacks(null); vNeed(L); vReady(L, 5000, go); }; if(VP.man || VP.failed || !VP.wait.man) rdy(); else VP.wait.man.then(rdy, rdy); }
+function readAloud(){ hush(); var b = R.b, c = R.i<0, t = c ? b.title : b.p[R.i].t; clip("pg "+b.id+" "+(c ? "t" : R.i), t.replace(/,/g, ""), function(d){ var W = qa(".rd-w", el), ln = W.map(function(w){ return w.dataset.w.length+1.6+(/[,.!?]/.test(w.textContent) ? 1.5 : 0); }), sum = ln.reduce(function(a, x){ return a+x; }, 0), at = 0; d = d || W.length*.4;
+    W.forEach(function(w, i){ R.ts.push(setTimeout(function(){ W.forEach(function(x){ x.classList.toggle("on", x===w); }); }, at/sum*d*1000)); at += ln[i]; }); R.ts.push(setTimeout(function(){ W.forEach(function(x){ x.classList.remove("on"); }); }, d*1000+150)); }); }
+function tapWord(w){ hush(); w.classList.add("on"); talk(w.dataset.w.toLowerCase()+"!"); R.ts.push(setTimeout(function(){ w.classList.remove("on"); }, 900)); }
+function pick(o){ if(R.lock) return; var b = R.b, ok = o.dataset.o===b.o[0]; R.tries++; if(!ok){ o.classList.add("no"); o.disabled = true; u.snd("nope"); talk("Oops! Try again!"); return; }
+  R.lock = true; o.classList.add("yes"); u.snd("yay"); talk(X.cheer()); saved()[b.id] = 1; try{ save(); }catch(e){}
+  X.log({k:"q", g:ID, b:b.step, l:B.indexOf(b)+1, r:1, sk:"Little books", ar:"Reading", tg:"read.comprehension", ok:1, f:R.tries===1 ? 1 : 0, n:R.tries, ms:Date.now()-R.t0, s:0}); X.log({k:"game", g:ID, b:b.step, l:B.indexOf(b)+1, r:0, sk:"Little books", ar:"Reading", tg:"read.comprehension", st:3, n:1, ok:1});
+  setTimeout(function(){ R.lock = false; if(!R.on || R.b!==b) return; R.i = b.p.length+1; show(); }, 1700); }
+
+/* ---------- home row, page address, voice packs ---------- */
+function home(){ var f = q("#v-home .x260home"), s = q("#v-home .rdhome"); if(!f) return; if(s){ if(f.nextElementSibling!==s) f.parentNode.insertBefore(s, f.nextSibling); return; } s = mk("section", "rdhome", '<h2 id="rdhomeT">New: Learn to Read</h2><p>Little letters, first words and short books kids can read by themselves. For ages 4 to 6.</p><div class="rdhome-row">'+
+    GM.map(function(g){ return '<a href="#'+g[0]+'"><img src="/assets/x260/'+g[0]+'.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><i>NEW · READING</i><span><b>'+g[1]+' '+g[2]+'</b><small>'+g[3]+'</small></span></a>'; }).join("")+
+    '<a href="#reading"><img src="/assets/x260/littlebooks.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><i>NEW · BOOKS</i><span><b>📚 Little Books</b><small>12 short stories to read all by yourself</small></span></a></div>'); s.setAttribute("aria-labelledby", "rdhomeT"); f.parentNode.insertBefore(s, f.nextSibling); }
+try{ var rh = renderHome; renderHome = function(){ var r = rh.apply(this, arguments); try{ home(); }catch(e){} return r; }; }catch(e){}
+if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(home, 30); }); else setTimeout(home, 30);
+addEventListener("load", function(){ setTimeout(home, 300); setTimeout(home, 1500); });
+try{ VIEW_TITLES[ID] = "Learn to Read: letters, first words and little books for ages 4 to 6"; TIME_VIEWS.push(ID); NAV_OF[ID] = "lessons"; }catch(e){}
+var VPR = vPacks; vPacks = function(g){ var o = VPR.apply(this, arguments); try{ if(o[0]==="y_shared" && VP.man && VP.man.packs){ var add = /^(letterfish|wordtrain|magichat)$/.test(curView) ? ["y_v260","y_read310"] : curView===ID ? ["y_v260","y_read310","y_readbk"] : []; add.forEach(function(p){ if(VP.man.packs[p] && o.indexOf(p)<0) o.push(p); }); } }catch(e){} return o; };
+view(); var route310 = route;
+route = function(){ var h = (location.hash||"").replace("#", ""); if(h===ID){ view(); render(); } var r = route310.apply(this, arguments); if(R.on && curView!==ID) close(); if(h===ID && !R.hi){ R.hi = 1; setTimeout(function(){ if(curView===ID && !R.on) talk("Let's learn to read! Pick a game or a story!"); }, 400); } return r; };
+X.read.T = {VP:VP, RD:RD, PIC:RD_PIC, GAMES:GAMES, need:function(fn){ var L = vPacks(null); vNeed(L); vReady(L, 20000, function(){ fn(L); }); }, plan:vPlan, segs:vSegs, key:vKey, find:vFindKey}; /* for the tests */
+X.read.books = {open:function(id){ open(byId(id)); }, state:R};
+})();
+
+/* read310 end */
 /* dreams280 start */
 var DR_TIMES = {"dr-lanterns-0":[[0.44],[0.78],[1.32]],"dr-lanterns-1":[[0.08],[0.11],[0.25],[0.8],[1.62],[1.74],[2.11],[3.2],[4.06],[5.23],[6.01],[6.56],[7.08]],"dr-lanterns-2":[[0.15],[0.25],[0.68],[1.11],[1.2],[1.59],[2.47],[2.8],[3.02],[3.76],[3.93],[4.07],[4.43],[4.9]],"dr-lanterns-3":[[0.3],[0.42],[0.67],[0.77],[1.27],[2.36],[2.55],[2.7],[2.96],[3.89],[4.35]],"dr-lanterns-4":[[0.15],[0.23],[0.5],[0.64],[0.79],[1.26],[1.76],[2.01],[2.27],[2.37],[2.84]],"dr-lanterns-5":[[0.31],[0.64],[1.73],[2.22],[2.96],[3.05],[3.27],[4.03],[4.89],[5.45],[5.96],[6.17],[6.4],[6.9],[7.16],[7.35]],"dr-lanterns-6":[[0.08],[0.18],[0.52],[0.92],[1.14],[1.49],[1.93],[2.8],[3.2],[3.58],[3.72]],"dr-lanterns-7":[[0.3],[0.4],[0.96],[1.23],[1.57],[2.04],[2.79],[3.01],[3.43],[3.73],[3.87],[4.24],[4.56],[4.67],[4.98]],"dr-lanterns-8":[[0.08],[0.16],[0.77],[1.19],[1.66],[2.9],[3.28],[3.76],[3.89],[4.84],[6.39]],"dr-moongarden-0":[[0.3],[0.64],[1.16]],"dr-moongarden-1":[[0.37],[0.47],[0.62],[0.93],[1.26],[1.82],[2.1],[2.31],[2.45],[2.83],[3.76],[4.59],[4.86],[5.24],[5.46],[5.62],[5.74],[6.01],[6.38]],"dr-moongarden-2":[[0.3],[0.43],[0.87],[1.24],[2.21],[2.64],[2.8],[2.91],[3.78],[4.89],[5.38]],"dr-moongarden-3":[[0.08],[0.18],[0.65],[1.48],[2.27],[2.46],[3.2],[4.12],[4.44],[5.09],[5.21],[5.49],[6.04],[6.47],[6.73],[7.08],[7.27]],"dr-moongarden-4":[[0.22],[0.34],[1.05],[1.42],[2.45],[2.82],[3.53],[4.04],[4.34],[4.86],[5.28],[5.47],[5.56],[5.84]],"dr-moongarden-5":[[0.23],[0.33],[0.84],[1.0],[1.14],[1.51],[2.49],[3.33],[3.84],[4.21],[4.43],[5.19],[6.1],[6.29],[6.73],[6.91]],"dr-moongarden-6":[[0.31],[0.41],[0.77],[0.95],[1.09],[1.23],[2.0],[2.19],[2.61],[2.8],[3.16],[3.42],[3.59],[3.78],[3.89]],"dr-moongarden-7":[[0.3],[0.43],[0.84],[0.98],[1.39],[1.72],[1.84],[2.46],[2.6],[2.72],[3.05],[3.16],[3.33],[3.72]],"dr-moongarden-8":[[0.16],[0.27],[0.59],[0.78],[1.05],[1.44],[1.91],[2.12],[2.62],[2.84],[4.0],[4.87],[5.04],[5.69],[6.73]],"dr-northlights-0":[[0.3],[0.43],[0.8],[1.09],[1.22],[1.75]],"dr-northlights-1":[[0.23],[0.36],[0.8],[1.0],[1.14],[1.59],[2.51],[2.64],[3.02],[3.29],[3.69],[3.93],[5.21],[5.85],[6.28],[6.53],[6.73],[7.02]],"dr-northlights-2":[[0.37],[0.89],[1.96],[2.33],[2.49],[3.14],[4.21],[4.42],[4.96],[5.21],[5.38],[5.6],[6.53]],"dr-northlights-3":[[0.23],[0.59],[0.86],[1.0],[1.18],[1.82],[2.31],[2.82],[3.56],[4.49],[4.67],[5.04],[5.47],[5.75],[5.94]],"dr-northlights-4":[[0.37],[0.53],[1.03],[1.3],[1.53],[2.49],[3.59],[3.8],[4.6],[4.91],[5.28],[5.4],[5.94],[6.27],[6.52]],"dr-northlights-5":[[0.08],[0.41],[0.76],[1.02],[1.21],[1.54],[1.62],[1.8],[2.39],[3.26],[3.7],[4.04],[4.23],[4.62],[5.21],[5.56],[5.79]],"dr-northlights-6":[[0.08],[0.14],[0.5],[0.8],[1.99],[2.22],[2.38],[2.67],[3.09],[3.62],[4.03],[4.13],[4.34]],"dr-northlights-7":[[0.3],[0.43],[0.8],[1.29],[1.56],[2.3],[2.74],[3.11],[3.8],[4.33],[4.86],[5.23],[5.63],[5.74],[6.04]],"dr-northlights-8":[[0.22],[0.31],[0.5],[0.95],[1.82],[2.11],[2.56],[3.08],[3.44],[3.7],[3.9],[4.6],[5.99],[6.19]],"dr-sheepclouds-0":[[0.22],[0.52],[1.01],[1.27],[1.44]],"dr-sheepclouds-1":[[0.15],[0.24],[0.44],[0.69],[1.01],[1.14],[1.89],[2.01],[2.35],[2.56],[2.79],[2.93],[3.41],[3.67],[3.82],[4.32],[4.71]],"dr-sheepclouds-2":[[0.15],[0.25],[0.64],[0.77],[1.1],[1.41],[2.11],[2.9],[3.25],[3.49],[3.6],[3.91],[5.36]],"dr-sheepclouds-3":[[0.15],[0.24],[0.6],[1.73],[2.8]],"dr-sheepclouds-4":[[0.3],[0.44],[1.12],[1.42],[2.01],[2.49],[2.89],[3.15],[4.26],[4.67],[4.83],[5.01],[5.19],[5.42]],"dr-sheepclouds-5":[[0.37],[0.48],[0.79],[1.67],[1.93],[2.09],[2.24],[2.81],[3.79],[4.24],[4.6],[4.87],[5.39],[6.31]],"dr-sheepclouds-6":[[0.08],[0.15],[0.49],[0.67],[1.05],[1.76],[2.64],[2.96],[3.06],[3.38],[4.58],[4.78]],"dr-sheepclouds-7":[[0.15],[0.24],[0.68],[1.21],[1.36],[1.5],[2.38],[2.84],[4.04],[4.29],[4.44],[4.68],[4.87],[5.23]],"dr-sheepclouds-8":[[0.3],[0.39],[0.51],[0.71],[0.98],[1.39],[1.56],[1.81],[2.04],[2.89],[4.47],[6.06],[7.46],[8.84]],"dr-whalesong-0":[[0.08],[0.18],[0.92],[1.69]],"dr-whalesong-1":[[0.23],[0.33],[0.49],[0.69],[0.94],[1.27],[2.07],[2.21],[2.65],[3.0],[4.14],[4.4],[4.61],[5.74],[6.0],[6.21]],"dr-whalesong-2":[[0.08],[0.13],[0.68],[1.04],[1.29],[1.63],[2.33],[2.5],[3.7],[4.05],[4.65],[4.98],[5.51]],"dr-whalesong-3":[[0.22],[0.36],[1.03],[1.66],[2.01],[2.36],[2.54],[3.38],[3.77],[5.0],[6.8],[8.44],[9.01],[9.11],[9.33],[9.78]],"dr-whalesong-4":[[0.51],[0.68],[1.0],[1.16],[1.76],[2.56],[2.98],[3.15],[4.36],[4.96],[5.29],[5.62],[5.78]],"dr-whalesong-5":[[0.08],[0.16],[0.77],[1.1],[1.24],[1.97],[3.15],[3.46],[4.13],[4.5],[4.64],[4.79]],"dr-whalesong-6":[[0.22],[0.34],[0.83],[0.91],[1.07],[1.59],[2.15],[2.29],[3.02],[3.26],[3.72],[4.08]],"dr-whalesong-7":[[0.08],[0.15],[0.6],[0.94],[1.24],[1.87],[2.23],[3.15],[4.02],[4.16],[4.61],[5.04],[5.22]],"dr-whalesong-8":[[0.37],[1.18],[1.47],[2.09],[2.58],[3.01],[3.47],[4.07],[4.59],[4.98],[5.62],[6.73],[7.09]],"dr-wish-0":[[0.31],[0.6],[1.24],[1.71]],"dr-wish-1":[[0.15],[0.27],[0.68],[0.89],[1.49],[1.98],[2.18],[2.67],[2.93],[3.41],[4.63],[5.14],[5.45],[5.56],[5.73],[6.13],[6.8],[7.17],[7.32],[7.4],[7.57]],"dr-wish-2":[[0.15],[0.77],[1.49],[1.76],[2.16],[2.29],[2.73],[3.09],[3.58],[3.73],[4.03],[4.14],[4.39],[4.61]],"dr-wish-3":[[0.16],[0.8],[1.02],[1.4],[1.76],[2.1],[2.42],[2.62],[3.45],[3.78],[3.88],[4.24]],"dr-wish-4":[[0.15],[0.24],[0.67],[0.84],[1.0],[1.39],[1.66],[1.84],[2.9],[3.34],[3.61],[4.07],[5.13],[5.66],[6.21],[6.36],[6.64]],"dr-wish-5":[[0.3],[0.43],[0.86],[1.07],[1.65],[2.64],[2.92],[3.76],[4.64],[4.8],[5.55],[5.76],[6.1],[6.49],[7.27],[7.91]],"dr-wish-6":[[0.3],[0.41],[0.92],[1.18],[1.33],[1.62],[1.76],[2.09],[2.36],[2.58],[2.98],[3.27]],"dr-wish-7":[[0.16],[0.25],[0.58],[0.89],[1.03],[1.44],[1.96],[2.16],[2.31],[3.26],[3.58],[3.71],[3.94],[4.09],[4.49],[4.82]],"dr-wish-8":[[0.23],[0.41],[0.71],[1.14],[1.63],[2.53],[2.74],[3.38],[3.72],[4.15],[4.36],[5.39],[6.04],[6.52],[7.17]]};
 /* dreams280 stories. Every page: t (words), c (camera: [from x,y,z, look x,y,z], [to ...]), cast ([name, x, z, opts]), fx (scene effects), tip (small hint).
@@ -31903,11 +32614,12 @@ var ART = {
   color: sv("180 130", '<path d="M84 12C42 12 10 38 10 72c0 32 26 52 56 52 14 0 17-9 13-18-5-10 2-20 14-20h20c26 0 41-14 41-34 0-24-30-40-70-40z" fill="#FFF6E0" stroke="#E7C98F" stroke-width="4"/><circle cx="44" cy="62" r="12" fill="#E7466B"/><circle cx="72" cy="38" r="12" fill="#FFC83A"/><circle cx="106" cy="40" r="12" fill="#4DB35A"/><circle cx="42" cy="92" r="11" fill="#3E9BDB"/><g transform="rotate(35 142 78)"><rect x="133" y="28" width="18" height="70" rx="4" fill="#8C5BD6"/><path d="M133 28h18l-9-22z" fill="#F7D9B0"/><path d="M138 16h8l-4-10z" fill="#8C5BD6"/><rect x="133" y="88" width="18" height="14" rx="4" fill="#FF8CC0"/></g>'),
   story: sv("180 140", '<use href="#pip" x="40" y="0" width="100" height="84"/><path d="M90 74C66 60 38 58 12 64v62c26-6 54-4 78 10 24-14 52-16 78-10V64c-26-6-54-4-78 10z" fill="#E7466B"/><path d="M90 72C68 58 42 56 20 60v58c24-4 48-2 70 10 22-12 46-14 70-10V60c-22-4-48-2-70 12z" fill="#fff"/><path d="M90 72v56" stroke="#D8DDE8" stroke-width="3"/><path d="M34 76c14-2 28 0 42 6M34 92c14-2 28 0 42 6M146 76c-14-2-28 0-42 6M146 92c-14-2-28 0-42 6" stroke="#9FB2C8" stroke-width="4" fill="none" stroke-linecap="round"/>')
 };
-var PIC = {coaster:"x260/coaster", skyhop:"x260/skyhop", toyclaw:"x260/toyclaw", rocketdash:"x260/rocketdash", kartrally:"x260/kartrally", oceandive:"x260/oceandive", bigzoo:"x260/junglezoo", farmyard:"farm/farmyard", tractor:"farm/tractor"};
+var PIC = {letterfish:"x260/letterfish", wordtrain:"x260/wordtrain", magichat:"x260/magichat", coaster:"x260/coaster", skyhop:"x260/skyhop", toyclaw:"x260/toyclaw", rocketdash:"x260/rocketdash", kartrally:"x260/kartrally", oceandive:"x260/oceandive", bigzoo:"x260/junglezoo", farmyard:"farm/farmyard", tractor:"farm/tractor"};
 var FOURD = "coaster skyhop toyclaw rocketdash kartrally bigzoo oceandive".split(" ");
 var PRINCESS = "t3dress glammakeup glamhair glamgown glamrunway snowmagic iceskate t3tea wluflight wlustyle wlucastle wlucare wlutreasure wlubridge wlupotion bbows bface".split(" ");
 var CARS = "kartrally t3kart race garage carwash traffic tractor btrucks bxrace".split(" ");
 var EXTRA = {
+  reading:{n:"Learn to Read", h:"#reading", pic:"x260/littlebooks"},
   dreams:{n:"3D Bedtime Stories", h:"#dreams", pic:"dreams/moongarden"},
   books:{n:"Picture Books", h:"#books", bg:"#FFE2C4", em:"📖"}, night:{n:"Bedtime Stories", h:"#books", tab:"night", bg:"#1E2563", em:"🌙"},
   foodbk:{n:"Fruit & Veggie Book", h:"#food", bg:"#FFE9EE", em:"🍎"},
@@ -31917,18 +32629,18 @@ var EXTRA = {
 var CATS = [
   {k:"fourd", n:"4D Games", say:"4D games!", alt:"Let's play games!", c:["#7C6BFF","#2B1E8F","#1B1266"], pic:im("x260/rocketdash", "bg")+"<b>4D</b>", ids:FOURD.concat("dreams")},
   {k:"threed", n:"3D Games", say:"3D games!", alt:"Let's play games!", c:["#8EE3FF","#2C8FE0","#1C66A8"], pic:'<img src="/wonderland/thumbs/u-castle.webp" alt="" class="bg" decoding="async"><b>3D</b>',
-    ids:"kingdom farmyard t3snake t3kart t3pop t3bath t3shape t3toys t3copy t3words p230animal p230names p230bird p230fish wsafari wjungle wocean wfarm business t3dress t3tea glamrunway wluflight wlspace wldino wlocean wlshapes wlstars wlletters wlwords wlmusic wlpaint wlucastle wlutreasure wlubridge wlupotion wlustyle wlucare tractor".split(" ")},
+    ids:"kingdom farmyard letterfish wordtrain magichat t3snake t3kart t3pop t3bath t3shape t3toys t3copy t3words p230animal p230names p230bird p230fish wsafari wjungle wocean wfarm business t3dress t3tea glamrunway wluflight wlspace wldino wlocean wlshapes wlstars wlletters wlwords wlmusic wlpaint wlucastle wlutreasure wlubridge wlupotion wlustyle wlucare tractor".split(" ")},
   {k:"math", n:"Math", say:"Math games!", alt:"Let's do math!", c:["#C9F59B","#4DB35A","#2F8A3C"], pic:ART.math, ids:["count","sums","numpond","shapes","facts"], area:["Numbers","Math"], not:PRINCESS.concat(CARS, "monster")},
   {k:"animals", n:"Animals", say:"Animal games!", alt:"Let's play games!", c:["#FFE58A","#FF9F2E","#C96E0C"], pic:im("friends/elephant", "l")+im("friends/lion", "r"),
     ids:"bigzoo p230animal p230names zoo babies animals habitat p230bird p230fish wsafari wjungle wocean wfarm farmyard oceandive wlocean size".split(" ")},
-  {k:"abc", n:"ABC", say:"ABC games!", alt:"Let's learn letters!", c:["#A6E4FF","#3E9BDB","#2468A0"], pic:ART.abc, ids:["letters","t3snake","sounds","trace"], area:["Reading"], not:PRINCESS.concat(CARS), more:["keys"]},
+  {k:"abc", n:"ABC", say:"ABC games!", alt:"Let's learn letters!", c:["#A6E4FF","#3E9BDB","#2468A0"], pic:ART.abc, ids:["reading","letterfish","wordtrain","magichat","letters","t3snake","sounds","trace"], area:["Reading"], not:PRINCESS.concat(CARS), more:["keys"]},
   {k:"princess", n:"Princess", say:"Princess games!", alt:"Let's play games!", c:["#FFD3EC","#F06CB0","#BC3A80"], pic:im("friends/marina", "l")+im("friends/stella", "r"), ids:PRINCESS},
   {k:"cars", n:"Cars", say:"Car games!", alt:"Let's play games!", c:["#FFB59B","#F0503C","#B02A1A"], pic:im("friends/kart"), ids:CARS},
   {k:"puzzles", n:"Puzzles", say:"Puzzle games!", alt:"I love tricky puzzles!", c:["#D9C4FF","#8C5BD6","#5E33A6"], pic:ART.puzzle, ids:["memory","shadow","patterns","hide"], area:["Logic"], not:PRINCESS.concat(CARS, "kingdom"), more:["nmaze","detective","bxmaze"]},
   {k:"science", n:"Science", say:"Science games!", alt:"Science time!", c:["#8EF0E0","#17A596","#0D7469"], pic:ART.science, ids:"science solar garden bodypuzzle habitat wldino wlspace brocket bdinos calendar bwear fruits veggies smoothie".split(" ")},
   {k:"music", n:"Music", say:"Music games!", alt:"Let's make music!", c:["#B9A2FF","#6C4BE0","#4429A6"], pic:ART.music, ids:["music","musicmaker"], area:["Music"], more:["animals"]},
   {k:"color", n:"Coloring", say:"Let's color!", c:["#FFC3DB","#EC4F8F","#B52B66"], pic:ART.color, ids:["colorbook","studio","colors","t3toys","wlpaint","wlustyle","bface","monster","printables"]},
-  {k:"story", n:"Stories", say:"Story time!", c:["#FFE9A0","#F2A516","#B97806"], pic:ART.story, ids:["books","night","dreams","storytime","adventure","storysums","foodbk"]}
+  {k:"story", n:"Stories", say:"Story time!", c:["#FFE9A0","#F2A516","#B97806"], pic:ART.story, ids:["books","reading","night","dreams","storytime","adventure","storysums","foodbk"]}
 ];
 function byKey(h){ for(var i=0;i<CATS.length;i++) if("games"+CATS[i].k===h) return CATS[i]; return null; }
 function all(){ var B = (window.__v62 && window.__v62.BONUS) || []; return GAMES.concat(B); }
@@ -46527,7 +47239,7 @@ html.ffcan .k117-hud{z-index:6}
 (function(){
   var de = document.documentElement;
   var small = false, left = false, game = "", K = 1, SEEN = {}, leaveT = 0, fitT = 0, askedAt = 0, ours = false;
-  var BOX = ".x260-play,.k117-play,.bz-play,.v210-play", OVER = ".dr-read,.bkr";
+  var BOX = ".x260-play,.k117-play,.bz-play,.v210-play", OVER = ".dr-read,.bkr,.rd-read";
   var IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if(/iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1)) de.classList.add("ffipad");
@@ -46550,7 +47262,7 @@ html.ffcan .k117-hud{z-index:6}
     return open(".view.show "+BOX.split(",").join(",.view.show ")) ? "box-"+h : "";
   }
   /* pages between two levels of the same game: the browser stays full screen there */
-  function between(){ var h = hash(); return h.indexOf("world-")===0 || !!document.querySelector(".view.show .x260-menu,.view.show .k117-map,.view.show .bz-map,.view.show .v210-list,.view.show .dr-lib"); }
+  function between(){ var h = hash(); return h.indexOf("world-")===0 || !!document.querySelector(".view.show .x260-menu,.view.show .k117-map,.view.show .bz-map,.view.show .v210-list,.view.show .dr-lib,.view.show .rd-lib"); }
 
   /* ---------- the browser's full screen ---------- */
   function isFull(){ return !!(document.fullscreenElement || document.webkitFullscreenElement); }
@@ -46579,7 +47291,7 @@ html.ffcan .k117-hud{z-index:6}
     ["v-paint","v-color"].forEach(function(id){ put(document.querySelector("#"+id+" .gametop"), "iconbtn"); });
     [].forEach.call(document.querySelectorAll(".x260-hud"), function(x){ put(x, "x260-b"); });
     put(document.querySelector(".k117-hud"), "k117-btn"); put(document.querySelector(".bz-hud"), "bz-btn");
-    put(document.querySelector(".dr-top"), "dr-b"); put(document.querySelector(".bkr-top"), "bkr-btn");
+    put(document.querySelector(".dr-top"), "dr-b"); put(document.querySelector(".rd-top"), "rd-b"); put(document.querySelector(".bkr-top"), "bkr-btn");
     var w = document.querySelector(".v210-play:not([hidden])"); if(w) put(w, "ff-float");
     var s = big(); [].forEach.call(document.querySelectorAll(".ff-btn"), function(b){ if(b.__s===s) return; b.__s = s; b.innerHTML = s ? IN : OUT; var t = s ? "Make the game smaller" : "Full screen"; b.setAttribute("aria-label", t); b.title = t; });
   }
