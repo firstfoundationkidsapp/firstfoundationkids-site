@@ -29149,7 +29149,7 @@ function sv(id){ if(!S.x260 || typeof S.x260!=="object") S.x260 = {}; if(!S.x260
 X.stars = function(id, b, l){ return sv(id)[b+"-"+l] || 0; };
 X.done = function(id, b, l){ return sv(id)[b+"-"+l]!=null; };
 X.setStars = function(id, b, l, st){ var s = sv(id), k = b+"-"+l; s[k] = Math.max(s[k] || 0, st); if(l<=30) try{ var lk = lvKey(id, b, l); S.lv[lk] = Math.max(S.lv[lk] || 0, st); }catch(e){} try{ save(); }catch(e){} };
-X.open = function(l){ return l===1 || hasPlan() || (l<=3 && location.hash==="#bigzoo" && location.hostname==="claude-project-thread-0yn47l.firstfoundationkids-site.pages.dev"); /* PREVIEW ONLY: remove before going live */ };
+X.open = function(l){ return l===1 || hasPlan(); };
 X.paywall = function(){ try{ showPaywall("level"); }catch(e){ talk("Ask a grown-up to unlock this one!"); } };
 X.bands = function(){ try{ return BANDS.slice(0, 3).map(function(b){ return b.ages.replace("Ages 6–7", "Ages 6–8"); }); }catch(e){ return ["Ages 2–3","Ages 4–5","Ages 6–8"]; } };
 X.band = function(){ var b = 2; try{ b = S.band || 2; }catch(e){} return Math.max(1, Math.min(3, b)); };
