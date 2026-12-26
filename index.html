@@ -46325,45 +46325,57 @@ html.ffk-app #paywall.v240-on .row{display:flex!important}
 <style id="full300css">
 /* full300: on tablets every game fills the whole screen (html.ffon, set by full300 JS). The kid can make it smaller with the ⤡ button. */
 .ff-btn{display:none!important}
-html.tab .ff-btn{display:inline-flex!important;align-items:center;justify-content:center;flex:none}
-html.tab .ff-btn svg{width:24px;height:24px;display:block}
-html.tab .ff-float{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:92;width:54px;height:54px;border:0;border-radius:18px;background:rgba(255,255,255,.92);color:#2A2F55;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer}
-html.tab.ffon header.top,html.tab.ffon footer,html.tab.ffon .eftab{display:none!important}
-html.tab.ffon body{padding-bottom:0!important}
+html.ffcan .ff-btn{display:inline-flex!important;align-items:center;justify-content:center;flex:none}
+html.ffcan .ff-btn svg{width:24px;height:24px;display:block}
+html.ffcan .ff-float{position:absolute;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:92;width:54px;height:54px;border:0;border-radius:18px;background:rgba(255,255,255,.92);color:#2A2F55;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer}
+html.ffon.ffon header.top,html.ffon.ffon footer,html.ffon.ffon .eftab{display:none!important}
+html.ffon.ffon body{padding-bottom:0!important}
+html.ffcan .v210-play{position:relative}
+/* computers: in a game the website header scrolls away, and 3D games start a little below it */
+html.ffcan.ffbar header.top{position:relative!important;top:0!important}
+html.ffcan.ffbar:not(.ffon) .x260-play:not([hidden]),html.ffcan.ffbar:not(.ffon) .k117-play:not([hidden]){margin-top:16px}
 /* 3D games: the game box covers the screen */
-html.tab.ffbox body{overflow:hidden}
-html.tab.ffbox .v54dock{display:none!important}
-html.tab.ffbox .view{animation:none!important;transform:none!important}
-html.tab.ffon .x260-play:not([hidden]),html.tab.ffon .k117-play:not([hidden]),html.tab.ffon .v210-play:not([hidden]),html.tab.ffon .bz-play:not([hidden]){position:fixed;inset:0;z-index:90;max-width:none;width:auto;margin:0;padding:0;background:#DDF1FF}
-html.tab.ffon .x260-play .x260-stage,html.tab.ffon .k117-play .k117-stage,html.tab.ffon .v210-play .v210-frame{height:100%;min-height:0;border-radius:0;box-shadow:none}
-html.tab.ffon .x260-flash{border-radius:0}
-html.tab.ffon .x260-hud,html.tab.ffon .k117-hud{top:calc(12px + env(safe-area-inset-top,0px));left:calc(16px + env(safe-area-inset-left,0px));right:calc(16px + env(safe-area-inset-right,0px))}
+html.ffon.ffbox body{overflow:hidden}
+html.ffon.ffbox .v54dock{display:none!important}
+html.ffon.ffbox .view{animation:none!important;transform:none!important}
+html.ffon.ffon .x260-play:not([hidden]),html.ffon.ffon .k117-play:not([hidden]),html.ffon.ffon .v210-play:not([hidden]),html.ffon.ffon .bz-play:not([hidden]){position:fixed;inset:0;z-index:90;max-width:none;width:auto;margin:0;padding:0;background:#DDF1FF}
+html.ffon.ffon .x260-play .x260-stage,html.ffon.ffon .k117-play .k117-stage,html.ffon.ffon .v210-play .v210-frame{height:100%;min-height:0;border-radius:0;box-shadow:none}
+html.ffon.ffon .x260-flash{border-radius:0}
+html.ffon.ffon .x260-hud,html.ffon.ffon .k117-hud{top:calc(12px + env(safe-area-inset-top,0px));left:calc(16px + env(safe-area-inset-left,0px));right:calc(16px + env(safe-area-inset-right,0px))}
 /* Business Town: shop and question side by side (shop on top when the tablet is upright) */
-html.tab.ffon .bz-play:not([hidden]){display:flex;flex-direction:column;padding:8px 14px calc(12px + env(safe-area-inset-bottom,0px))}
-html.tab.ffon .bz-hud{flex:none;flex-wrap:nowrap}
-html.tab.ffon .bz-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;order:0;flex-basis:0}
-html.tab.ffon .bz-wrap{flex:1 1 0;min-height:0;align-items:stretch}
-html.tab.ffon .bz-stage{position:relative;top:0;height:auto;min-height:0}
-html.tab.ffon .bz-stage .bz-cv{position:absolute;inset:0}
-html.tab.ffon .bz-panel{min-height:0;overflow:auto}
-html.tab-p.ffon .bz-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(180px,1fr) auto}
+html.ffon.ffon .bz-play:not([hidden]){display:flex;flex-direction:column;padding:8px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+html.ffon.ffon .bz-hud{flex:none;flex-wrap:nowrap}
+html.ffon.ffon .bz-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;order:0;flex-basis:0}
+html.ffon.ffon .bz-wrap{flex:1 1 0;min-height:0;align-items:stretch}
+html.ffon.ffon .bz-stage{position:relative;top:0;height:auto;min-height:0}
+html.ffon.ffon .bz-stage .bz-cv{position:absolute;inset:0}
+html.ffon.ffon .bz-panel{min-height:0;overflow:auto}
+html.ffp.ffon .bz-wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(180px,1fr) auto}
 /* games on the board: less empty space, so everything is seen at once */
-html.tab.ffon #v-play>.wrap{min-height:var(--ffh,100dvh)!important;padding:calc(8px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))!important}
-html.tab.ffon .gametop{padding-block:0 8px}
-html.tab.ffon #v-play .board{min-height:0;padding:14px 18px 40px}
-html.tab-p.ffon #v-play .board{padding-bottom:90px}
-html.tab-p.ffon #v-play #area{padding-bottom:0}
-html.tab.ffon #v-play .promptrow{margin-bottom:12px}
-html.tab.ffon #v-play .heard{margin-top:6px}
-html.tab.ffon #v-play .heard:empty{display:none}
-html.tab.ffon #v-play .gamenav{padding-top:8px}
-html.tab.ffon #v-play .gamenav .btn{min-height:54px}
-html.tab.ffon #v-play #area{width:100%;max-width:var(--ffw,none);margin-inline:auto}
-html.tab-l.ffon #v-play .board{display:flex;flex-direction:column}
-html.tab-l.ffon #v-play #area{margin-block:auto}
+html.ffon.ffon #v-play>.wrap{min-height:var(--ffh,100dvh)!important;padding:calc(8px + env(safe-area-inset-top,0px)) calc(14px + env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) calc(14px + env(safe-area-inset-left,0px))!important}
+html.ffon.ffon .gametop{padding-block:0 8px}
+html.ffon.ffon #v-play .board{min-height:0;padding:14px 18px 40px}
+html.ffp.ffon #v-play .board{padding-bottom:90px}
+html.ffp.ffon #v-play #area{padding-bottom:0}
+html.ffon.ffon #v-play .promptrow{margin-bottom:12px}
+html.ffon.ffon #v-play .heard{margin-top:6px}
+html.ffon.ffon #v-play .heard:empty{display:none}
+html.ffon.ffon #v-play .gamenav{padding-top:8px}
+html.ffon.ffon #v-play .gamenav .btn{min-height:54px}
+html.ffon.ffon #v-play #area{width:100%;max-width:var(--ffw,none);margin-inline:auto}
+html.ffon.ffon #v-play .board{transform:none!important}
+html.ffl.ffon #v-play .board{display:flex;flex-direction:column}
+html.ffl.ffon #v-play #area{margin-block:auto}
+/* the same one-screen layout that v119 gives tablets, for computers */
+html.ffon.ffon #v-play>.wrap{max-width:none;display:flex;flex-direction:column}
+html.ffpc.ffon #v-play .gametop{flex-wrap:nowrap;gap:10px}
+html.ffpc.ffon #v-play .gametop>*{flex-shrink:0}
+html.ffpc.ffon #v-play .gametop h1{font-size:clamp(20px,2.4vw,28px);flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ffon.ffon #v-play .board{flex:1 1 auto;margin:0}
+html.ffpc.ffon #v-play .gamenav{margin:0;padding-right:84px}
 /* Magic Paint and Color Book */
-html.tab.ffon #v-paint>.wrap,html.tab.ffon #v-color>.wrap{max-width:var(--ffw,none);padding:8px 14px 10px!important}
-html.tab.ffon #v-paint .kbtips,html.tab.ffon #v-color .kbtip{display:none}
+html.ffon.ffon #v-paint>.wrap,html.ffon.ffon #v-color>.wrap{max-width:var(--ffw,none);padding:8px 14px 10px!important}
+html.ffon.ffon #v-paint .kbtips,html.ffon.ffon #v-color .kbtip{display:none}
 /* iPad shows its own round ✕ in the top left corner of a full screen page: keep our buttons clear of it */
 html.ffipad.ffnative .gametop,html.ffipad.ffnative .bz-hud,html.ffipad.ffnative .bkr-top{padding-left:64px}
 html.tab.ffipad.ffnative .x260-hud,html.tab.ffipad.ffnative .k117-hud{left:78px}
@@ -46373,24 +46385,49 @@ html.ffipad.ffnative .dr-read>:first-child+.dr-top,html.ffipad.ffnative .dr-top{
 html.x261 .q-scene .btn.q-done,html.x261 .btn.c1-again,html.x261 .btn.c1-grp,html.x261 .btn.s2-blend{position:absolute}
 .q-sums .s2-tray{transform:none;bottom:auto;width:auto;max-width:46%;justify-content:flex-start;gap:4px;padding:6px}
 /* the "Level 1, Sunny meadow" name tag: in the corner, so it never sits on the answers */
-html.tab.ffon #v-play .vt-banner{animation:none;left:12px;bottom:4px;translate:0 0;transform-origin:left bottom;scale:.85}
+html.ffon.ffon #v-play .vt-banner{animation:none;left:12px;bottom:4px;translate:0 0;transform-origin:left bottom;scale:.85}
+/* phones: same full screen; a long game may still scroll a little, so its buttons stay big enough for fingers */
+html.ffphone.ffon #v-play>.wrap{padding:calc(6px + env(safe-area-inset-top,0px)) 8px calc(6px + env(safe-area-inset-bottom,0px))!important}
+html.ffphone.ffon #v-play .gametop{gap:6px;padding-block:0 6px}
+html.ffphone.ffon #v-play .gametop h1{font-size:17px;flex:1 1 60%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.ffphone.ffon #v-play .board{padding:10px 10px 34px}
+html.ffphone.ffp.ffon #v-play .board{display:flex;flex-direction:column;padding-bottom:64px}
+html.ffphone.ffp.ffon #v-play #area{margin-block:auto}
+html.ffphone.ffon #v-play .gamenav .btn{min-height:46px}
+html.ffphone.ffon .bz-play:not([hidden]){overflow:auto;padding:6px 8px 10px}
+html.ffphone.ffp.ffon .bz-hud{flex-wrap:wrap}
+html.ffphone.ffl.ffon .bz-wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+html.ffphone.ffon .x260-hud,html.ffphone.ffon .k117-hud{left:calc(8px + env(safe-area-inset-left,0px));right:calc(8px + env(safe-area-inset-right,0px));top:calc(8px + env(safe-area-inset-top,0px))}
+html.ffphone.ffon .k117-hud{gap:5px}
+html.ffphone .k117-btn.ff-btn{padding:8px 10px}
+html.ffphone .ff-btn svg{width:20px;height:20px}
+html.ffphone.ffl.ffon #v-play .gamenav{padding-right:84px}
+html.ffcan .k117-hud{z-index:6}
 </style>
 <script>
 /* full300 (owner 2026-12-26: "once a game is on it should be on full screen, they can lower the screen if they want, all the games should fit").
-   Tablets only (html.tab from v119; try on a computer with ?tablet=1).
+   Tablets (html.tab from v119; try on a computer with ?tablet=1).
+   Computers get the button only.
    1. A game that starts goes full screen by itself: the page fills the window (html.ffon) and the browser's own bars go away
       (Fullscreen API; browsers allow that only right after a tap, so if the start was not a tap, the first tap in the game does it).
    2. Every game gets one button: smaller / full screen again. "Smaller" lasts until the child leaves that game.
    3. Board games that are taller than the screen are shown a little smaller, so nothing needs scrolling (see "fit" below). */
 (function(){
   var de = document.documentElement;
-  var small = false, left = false, game = "", K = 1, MAXK = 1.9, SEEN = {}, leaveT = 0, fitT = 0, askedAt = 0, ours = false;
+  var small = false, left = false, game = "", K = 1, SEEN = {}, leaveT = 0, fitT = 0, askedAt = 0, ours = false;
   var BOX = ".x260-play,.k117-play,.bz-play,.v210-play", OVER = ".dr-read,.bkr";
   var IN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>',
       OUT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if(/iPad/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints>1)) de.classList.add("ffipad");
 
   function tab(){ return de.classList.contains("tab"); }
+  /* computers (owner 2026-12-26 asked where the button is): same button, but a game never goes full screen by itself there */
+  function pc(){ try{ return !tab() && can() && iw()>=700 && matchMedia("(hover:hover) and (pointer:fine)").matches; }catch(e){ return false; } }
+  /* phones and the Android app work like tablets. iPhones have no real full screen for pages: there the game fills the page */
+  function phone(){ try{ return !tab() && matchMedia("(pointer:coarse)").matches && !matchMedia("(hover:hover) and (pointer:fine)").matches; }catch(e){ return false; } }
+  function auto(){ return tab() || phone(); }
+  function avail(){ return auto() || pc(); }
+  function startSmall(){ return !auto() && !isFull(); }
   function hash(){ return (location.hash||"").replace("#",""); }
   function open(sel){ return [].slice.call(document.querySelectorAll(sel)).filter(function(e){ return !e.hidden && e.getClientRects().length; })[0] || null; }
   /* which game is on now: "" when the page is not a game */
@@ -46414,10 +46451,10 @@ html.tab.ffon #v-play .vt-banner{animation:none;left:12px;bottom:4px;translate:0
     try{ var p = de.requestFullscreen ? de.requestFullscreen({navigationUI:"hide"}) : de.webkitRequestFullscreen(); if(p && p.catch) p.catch(function(){}); }catch(e){}
   }
   function exit(){ if(!isFull()) return; ours = true; try{ var p = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen(); if(p && p.catch) p.catch(function(){ ours = false; }); }catch(e){ ours = false; } }
-  function onFull(){ var f = isFull(); de.classList.toggle("ffnative", f); if(!f && !ours) left = true; if(!f) ours = false; if(f) left = false; paint(); refit(); }
+  function onFull(){ var f = isFull(); de.classList.toggle("ffnative", f); if(!f && !ours){ if(auto()) left = true; else small = true; } /* Esc on a computer: back to the normal page */ if(!f) ours = false; if(f) left = false; layout(); }
   document.addEventListener("fullscreenchange", onFull); document.addEventListener("webkitfullscreenchange", onFull);
   function modal(){ return !!open(".modal"); }
-  function want(){ return !!game && tab() && !small && !left && !modal(); }
+  function want(){ return !!game && avail() && !small && !left && !modal(); }
   function onTap(e){ if(want() && !isFull() && !(e.target.closest && e.target.closest(".ff-btn"))) enter(); }
   document.addEventListener("pointerup", onTap, true); document.addEventListener("click", onTap, true);
 
@@ -46442,7 +46479,8 @@ html.tab.ffon #v-play .vt-banner{animation:none;left:12px;bottom:4px;translate:0
 
   /* ---------- page layout ---------- */
   function layout(){
-    var on = !!game && tab() && !small, box = on && !!open(".view.show "+BOX.split(",").join(",.view.show "));
+    de.classList.toggle("ffcan", avail()); de.classList.toggle("ffpc", pc()); de.classList.toggle("ffphone", phone()); de.classList.toggle("ffbar", !!game); de.classList.toggle("ffl", land()); de.classList.toggle("ffp", !land());
+    var on = !!game && avail() && !small, box = on && !!open(".view.show "+BOX.split(",").join(",.view.show "));
     var ch = de.classList.contains("ffon")!==on || de.classList.contains("ffbox")!==box;
     de.classList.toggle("ffon", on); de.classList.toggle("ffbox", box); de.classList.toggle("ffsmall", small && !!game);
     if(window.__vtab) window.__vtab.sync();
@@ -46478,8 +46516,9 @@ html.tab.ffon #v-play .vt-banner{animation:none;left:12px;bottom:4px;translate:0
   function land(){ return iw()>ih(); }
   function key(){ return game+(land() ? "-l" : "-p")+(isFull() ? "-f" : ""); }
   function sizes(){ de.style.setProperty("--ffh", Math.round(ih()*K*10)/10+"px"); de.style.setProperty("--ffw", iw()-64+"px"); }
+  function maxK(){ return phone() ? 1.3 : 1.9; }
   function setK(k){
-    k = Math.max(1, Math.min(MAXK, k)); if(k<1.004) k = 1;
+    k = Math.max(1, Math.min(maxK(), k)); if(k<1.004) k = 1;
     if(Math.abs(k-K)>=.004){ if(k>1) install(); K = k; document.body.style.zoom = k>1 ? 1/k : ""; if(k>1) measure(); resized(); }
     sizes();
   }
@@ -46493,7 +46532,7 @@ html.tab.ffon #v-play .vt-banner{animation:none;left:12px;bottom:4px;translate:0
     if(!de.classList.contains("ffon")) return;
     var a = document.activeElement; if(a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) return; /* the keyboard is up */
     var r = ratio(); if(r<=1.004) return;
-    var k = Math.min(MAXK, K*r*1.003); if(k-K<.004) return;
+    var k = Math.min(maxK(), K*r*1.003); if(k-K<.004) return;
     setK(k); if(!open("#v-play .finish")) SEEN[key()] = K;
     refit();
   }
@@ -46502,13 +46541,13 @@ html.tab.ffon #v-play .vt-banner{animation:none;left:12px;bottom:4px;translate:0
   function refit(){ var n = Date.now(); if(!fitBy) fitBy = n+350; clearTimeout(fitT); fitT = setTimeout(function(){ fitBy = 0; fit(); }, Math.max(0, Math.min(90, fitBy-n))); }
   /* a new game or a turned tablet starts again from the size this game needed last time */
   function fresh(){ if(de.classList.contains("ffon")) setK(SEEN[key()] || 1); refit(); setTimeout(refit, 700); }
-  var wasL = land(); addEventListener("resize", function(){ if(land()!==wasL){ wasL = land(); fresh(); } else { if(de.classList.contains("ffon")) sizes(); refit(); } });
+  var wasL = land(); addEventListener("resize", function(){ if(de.classList.contains("ffcan")!==avail() || de.classList.contains("ffl")!==land()) layout(); if(land()!==wasL){ wasL = land(); fresh(); } else { if(de.classList.contains("ffon")) sizes(); refit(); } });
 
   /* ---------- watch for games opening and closing ---------- */
   var lastH = "";
   function check(){
     var g = now(), h = hash();
-    if(g!==game){ if(g && g!==game){ var same = between() || !game; if(!same || g!==last){ small = false; left = false; } last = g; } game = g; clearTimeout(leaveT);
+    if(g!==game){ if(g && g!==game){ var same = between() || !game; if(!same || g!==last){ small = startSmall(); left = false; } last = g; } game = g; clearTimeout(leaveT);
       layout(); if(game) fresh();
       if(!game) leaveT = setTimeout(function(){ if(!now() && !between()){ exit(); small = false; left = false; last = ""; } }, 700); }
     else if(h!==lastH && game) fresh();
@@ -46524,7 +46563,7 @@ html.tab.ffon #v-play .vt-banner{animation:none;left:12px;bottom:4px;translate:0
   if(window.ResizeObserver){ var ro = new ResizeObserver(function(){ if(game) refit(); }), ar = document.getElementById("area"); if(ar) ro.observe(ar); }
   var bz = document.querySelector(".bz-panel"); if(bz) new MutationObserver(function(){ if(game) refit(); }).observe(bz, {childList:true, subtree:true});
   document.addEventListener("load", function(e){ if(game && e.target && e.target.tagName==="IMG") refit(); }, true);
-  check();
+  check(); layout();
   window.__full = {check:check, fit:fit, state:function(){ return {game:game, K:K, small:small, left:left, native:isFull()}; }};
 })();
 </script>
