@@ -71,7 +71,19 @@ export async function onRequestPost({ request, env }) {
       p.payment_method_collection = "always";
       p.metadata.trial = String(TRIAL_DAYS);
     }
-    const s = await stripe(env, "POST", "checkout/sessions", p);
+    let s;
+    try { s = await stripe(env, "POST", "checkout/sessions", p); }
+    catch (e) {
+      if (!(trial && saleWins)) throw e;
+      // Safety net: if Stripe ever refuses the free week together with the sale coupon, keep the sale and skip the free week.
+      delete p.subscription_data.trial_period_days; delete p.subscription_data.trial_settings;
+      delete p.payment_method_collection; delete p.metadata.trial;
+      try { await stripe(env, "GET", "coupons/" + SALE.id); }
+      catch (e2) { if (e2.status !== 404) throw e2; await stripe(env, "POST", "coupons", { id: SALE.id, percent_off: SALE.pct, duration: "once", name: SALE.name, redeem_by: Math.floor(SALE.end / 1000) }); }
+      p.discounts = { 0: { coupon: SALE.id } }; p.metadata.sale = SALE.id;
+      s = await stripe(env, "POST", "checkout/sessions", p);
+      return json({ url: s.url, trial: false });
+    }
     return json({ url: s.url, trial });
   } catch (e) { return fail(e.message || "Checkout failed.", 500); }
 }
