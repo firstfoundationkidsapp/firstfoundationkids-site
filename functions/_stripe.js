@@ -23,6 +23,8 @@ const DESCS = {
 export const SALES = [
   { id: "ffk-bfweekend40-2026", pct: 40, start: Date.UTC(2026, 10, 20, 5), end: Date.UTC(2026, 10, 23, 5), name: "Black Friday weekend 40% off" },
   { id: "ffk-blackfriday40-2026", pct: 40, start: Date.UTC(2026, 10, 27, 5), end: Date.UTC(2026, 10, 30, 5), name: "Black Friday 40% off" },
+  // owner 2026-12-26: 50% off every plan until the end of Sat 31 Jan 2027, Toronto time. Works with the free week.
+  { id: "ffk-newyear50-2027", pct: 50, start: Date.UTC(2026, 11, 26, 5), end: Date.UTC(2027, 1, 1, 5), name: "New Year Sale 50% off", tag: "New Year Sale" },
 ];
 export function currentSale(now = Date.now()) { return SALES.find(s => now >= s.start && now < s.end) || null; }
 export function saleOn(now = Date.now()) { return !!currentSale(now); }

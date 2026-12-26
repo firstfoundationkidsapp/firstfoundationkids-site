@@ -46,26 +46,30 @@ export async function onRequestPost({ request, env }) {
       p.metadata.code = d.code;
       p.metadata.pct = d.pct;
     }
-    // Black Friday: the sale coupon goes on unless a code already gives a bigger discount (Stripe takes one).
+    // A sale coupon goes on unless a code already gives a bigger discount (Stripe takes one).
     const SALE = currentSale();
-    if (SALE && !(p.metadata.code && p.metadata.pct > SALE.pct)) {
-      try { await stripe(env, "GET", "coupons/" + SALE.id); }
-      catch (e) { if (e.status !== 404) throw e; await stripe(env, "POST", "coupons", { id: SALE.id, percent_off: SALE.pct, duration: "once", name: SALE.name, redeem_by: Math.floor(SALE.end / 1000) }); }
-      p.discounts = { 0: { coupon: SALE.id } };
-      p.metadata.sale = SALE.id;
-      delete p.metadata.code; // the smaller code was not used, so the customer keeps it
-    }
+    const saleWins = SALE && !(p.metadata.code && p.metadata.pct > SALE.pct);
+    if (saleWins) delete p.metadata.code; // the smaller code was not used, so the customer keeps it
     delete p.metadata.pct;
     // v240 (owner 2026-12-22): 7 days free for new families. A card is taken at checkout and nothing is charged
-    // until day 8. Only for an email that never had a plan, and not when a code or sale already gives a discount
-    // (a "once" coupon would be spent on the $0 trial invoice).
-    let trial = false;
-    if (!p.discounts && !(await hadPlan(env, email))) {
+    // until day 8. Only for an email that never had a plan, and not when a discount code is used.
+    // A sale still allows the free week (owner 2026-12-26 sale): the free week comes first, then the sale price.
+    const trial = !p.metadata.code && !(await hadPlan(env, email));
+    if (saleWins) {
+      // With a free week, a "once" coupon would be spent on the $0 trial invoice, so that case uses a
+      // 1-month repeating coupon: it covers the first paid invoice on day 8 (monthly or yearly) and nothing after.
+      const id = trial ? SALE.id + "-fw" : SALE.id;
+      const c = trial ? { duration: "repeating", duration_in_months: 1 } : { duration: "once" };
+      try { await stripe(env, "GET", "coupons/" + id); }
+      catch (e) { if (e.status !== 404) throw e; await stripe(env, "POST", "coupons", { id, percent_off: SALE.pct, ...c, name: SALE.name, redeem_by: Math.floor(SALE.end / 1000) }); }
+      p.discounts = { 0: { coupon: id } };
+      p.metadata.sale = id;
+    }
+    if (trial) {
       p.subscription_data.trial_period_days = TRIAL_DAYS;
       p.subscription_data.trial_settings = { end_behavior: { missing_payment_method: "cancel" } };
       p.payment_method_collection = "always";
       p.metadata.trial = String(TRIAL_DAYS);
-      trial = true;
     }
     const s = await stripe(env, "POST", "checkout/sessions", p);
     return json({ url: s.url, trial });
