@@ -32613,9 +32613,18 @@ function saleOn(){
   setInterval(function(){ var was = document.documentElement.classList.contains("bf-on"); sync(); if(was!==saleOn()){ try{ refreshCheckout(); }catch(e){} } }, 60000);
   /* the live site asks the server, so a wrong clock on the phone can't show the wrong price */
   if(PAY_LIVE && !(typeof APP_MODE!=="undefined" && APP_MODE)){
-    fetch("/api/sale", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
-      if(d && typeof d.on==="boolean"){ SALE_SERVER = d.on; if(d.on && d.pct>0){ SALE = {pct:d.pct, start:d.start, end:d.end, name:d.name||"Black Friday"}; } sync(); try{ refreshCheckout(); }catch(e){} }
-    }).catch(function(){});
+    var saleAsked = 0;
+    var askSale = function(){
+      if(Date.now()-saleAsked < 60000) return; saleAsked = Date.now();
+      fetch("/api/sale", {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+        if(d && typeof d.on==="boolean"){ SALE_SERVER = d.on; if(d.on && d.pct>0){ SALE = {pct:d.pct, start:d.start, end:d.end, name:d.name||"Black Friday"}; } sync(); try{ refreshCheckout(); }catch(e){} }
+      }).catch(function(){});
+    };
+    askSale();
+    /* a tab left open, or brought back by the browser, asks again so it never shows an old sale date */
+    document.addEventListener("visibilitychange", function(){ if(!document.hidden) askSale(); });
+    addEventListener("pageshow", askSale);
+    setInterval(function(){ if(!document.hidden) askSale(); }, 600000);
   }
 })();
 
