@@ -8650,6 +8650,14 @@ html.dr-on,html.dr-on body{overflow:hidden}
 
 
 
+
+
+
+
+
+
+
+
 /* zoo270 css start */
 .zoo-ui{position:absolute;inset:0;pointer-events:none;z-index:3}
 .zoo-ui>*{pointer-events:auto}
@@ -8728,6 +8736,18 @@ html.dr-on,html.dr-on body{overflow:hidden}
 /* keep the tilt button clear of Photo, Jump and Show me the way */
 @media (min-width:701px){.x260-bigzoo .x260-tilt{right:200px;bottom:20px}}
 @media (min-width:701px) and (max-width:1020px){.x260-bigzoo .x260-tilt{bottom:78px}}
+
+/* v320: turbo button (fills up again), special level buttons, riding */
+.zoo-turbo{position:relative;background:linear-gradient(#8A93A8,#5E6780)}
+.zoo-turbo::before{content:"";position:absolute;inset:-9px;border-radius:50%;background:conic-gradient(#FFD21F var(--e,100%),rgba(255,255,255,.35) 0);-webkit-mask:radial-gradient(circle closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));mask:radial-gradient(circle closest-side,transparent calc(100% - 6px),#000 calc(100% - 5px));pointer-events:none}
+.zoo-turbo.full{background:linear-gradient(#FFA51F,#F0560A)}
+.zoo-turbo.go{background:linear-gradient(#FFE23C,#FF8A00)}
+.zoo-turbo.no{animation:zoono .3s}
+@keyframes zoono{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.zoo-ui.ride .zoo-snap,.zoo-ui.ride .zoo-way{display:none}
+.zoo-sp4{background:linear-gradient(#FF8A3C,#E2521A)!important;box-shadow:0 6px 0 #A8380C!important}.zoo-sp5{background:linear-gradient(#F0508E,#C4206A)!important;box-shadow:0 6px 0 #8E124A!important}
+@media (min-width:701px){.x260-bigzoo .x260-tilt{right:296px}}
+@media (prefers-reduced-motion:reduce){.zoo-turbo.no{animation:none}}
 /* zoo270 css end */
 </style>
 </head>
@@ -30059,7 +30079,8 @@ addEventListener("hashchange", function(){ g0 = null; tx = ty = 0; setTimeout(ki
 
 /* x260 end */
 /* zoo270 start */
-/* v310 (owner 2026-12-26: "which more levels we can add, can we add more animal in jungle?", picked "find my mom"): 10 more animals, Find My Mom levels (a baby follows Pip to its mom), Night Safari levels (flashlight, glowing eyes).
+/* v320 (owner 2026-12-27: "make it more intense and better"): Great Escape and Wild Ride levels, a runaway to catch at the end of every normal level, stampedes, roars, thunderstorm, turbo.
+   v310 (owner 2026-12-26: "which more levels we can add, can we add more animal in jungle?", picked "find my mom"): 10 more animals, Find My Mom levels (a baby follows Pip to its mom), Night Safari levels (flashlight, glowing eyes).
    v290 Pip's Big Zoo is now a jungle (owner 2026-12-25: "3d animal zoo find animal 4d games need to be more advance, walk should be better, zoo area should be like jungle").
    First made as v270 (owner 2026-12-22: "4d zoo games where kid can walk into zoo and try to find different animals").
    45 real-looking animals in jungle clearings around a waterfall hill, with a stream, four bridges, giant trees, ferns, vines, sun beams and five kinds of weather and light.
@@ -30070,7 +30091,7 @@ addEventListener("hashchange", function(){ g0 = null; tx = ty = 0; setTimeout(ki
 var X = window.__x260; if(!X || !X.game || !X.u) return;
 var u = X.u, rnd = u.rnd, pk = u.pk, shuf = u.shuf, q$ = u.q$, mk = u.mk;
 var ID = "bigzoo";
-var PACKS = ["y_zoo270", "y_jungle290", "y_zoo310"];
+var PACKS = ["y_zoo270", "y_jungle290", "y_zoo310", "y_zoo320"];
 function talk(t, again){ try{ if(!again && typeof VP!=="undefined" && !VP.man && !VP.failed && typeof vInit==="function") vInit(); if(!again && typeof VP!=="undefined" && !VP.man && VP.wait.man && !VP.failed){ var go = function(){ talk(t, 1); }; VP.wait.man.then(go, go); return; }
   if(typeof vNeed==="function" && typeof VP!=="undefined" && VP.man && VP.man.packs && PACKS.some(function(p){ return VP.man.packs[p] && !VP.buf[p]; })){ var L = vPacks(null), id = ++TALK; vNeed(L); vReady(L, 4000, function(){ if(id===TALK) say(t); }); return; } TALK++; say(t); }catch(e){} }
 var TALK = 0;
@@ -30123,9 +30144,11 @@ var WORLDS = [
   {n:"Sunny Jungle", c:"#2FA04A", top:0x4FB4F0, mid:0xC8ECD0, bot:0x7FB070, fog:0xA9CFA2, back:0x6FA56A, sun:0xFFF0CC, si:1.5, hemi:[0xD6F0D8, 0x3E5A2A, .78], exp:1.02},
   {n:"Find My Mom", c:"#FF7FB0", mom:1, top:0x5CB8F4, mid:0xFFE9DC, bot:0x8FBF78, fog:0xBCD8A8, back:0x7FB070, sun:0xFFF2D8, si:1.5, hemi:[0xE4F2DC, 0x46602E, .82], exp:1.04},
   {n:"Night Safari", c:"#2A2F6E", safari:1, top:0x02040F, mid:0x0A1630, bot:0x081820, fog:0x061018, back:0x04101A, sun:0x86A8F0, si:.3, hemi:[0x5A78C0, 0x0E1C24, .34], exp:1.12, night:1},
+  {n:"Great Escape", c:"#F2662B", chase:1, top:0x2F9BEF, mid:0xFFE2A8, bot:0xA8B060, fog:0xD2CF92, back:0x8FA85A, sun:0xFFE9B0, si:1.75, hemi:[0xF4EED0, 0x54602A, .78], exp:1.06},
+  {n:"Wild Ride", c:"#E8307A", ride:1, top:0x3B4FC0, mid:0xFF9E6B, bot:0xB87848, fog:0xE09A74, back:0x9A5E4E, sun:0xFFB868, si:1.7, hemi:[0xFFD8BC, 0x4C4630, .76], exp:1.05, low:1},
   {n:"Jungle Party", c:"#FF5CA8", top:0x6FC0FF, mid:0xFFE3C8, bot:0x8FB878, fog:0xC4D8A8, back:0x86B070, sun:0xFFF0DC, si:1.5, hemi:[0xFFEBDC, 0x4A602E, .8], exp:1.02, balloons:1},
   {n:"Golden Sunset", c:"#FF8A2A", top:0x5A62A8, mid:0xFFB36B, bot:0xC98A50, fog:0xE8A868, back:0xA8743E, sun:0xFFA850, si:1.6, hemi:[0xFFD2A0, 0x4A4028, .7], exp:1, low:1},
-  {n:"Rainy Jungle", c:"#4F9AA8", top:0x7F9AA0, mid:0xB9CFC8, bot:0x6F8A78, fog:0x93B0A2, back:0x668A74, sun:0xDCEAE4, si:.85, hemi:[0xCFE4DC, 0x36503A, .95], exp:1, rain:1},
+  {n:"Thunderstorm", c:"#41718F", storm:1, top:0x3E5468, mid:0x92ABB4, bot:0x5A7468, fog:0x728E8C, back:0x4E6E62, sun:0xD4E4F0, si:.75, hemi:[0xBCD4DC, 0x30483A, .9], exp:1.02, rain:1},
   {n:"Firefly Night", c:"#4B3CC4", top:0x050A24, mid:0x143050, bot:0x0E2A30, fog:0x0E2A38, back:0x0A2028, sun:0x9FC4FF, si:.6, hemi:[0x7FA8E8, 0x1A3038, .62], exp:1.15, night:1}];
 
 /* ---------- the map ---------- */
@@ -30477,7 +30500,7 @@ function buildZoo(r){ var T = r.T, sc = r.scene, w = r.world, Lw = layout(), ph 
     for(i=0;i<(ph ? 12 : 22);i++){ a = rn()*6.283; d = i%3 ? Lw.PR + (rn() - .5)*9 : 16 + rn()*10; var bq = M(T, new T.PlaneGeometry(2 + rn()*1.8, 11), bmt, Math.sin(a)*d, 4.6, Math.cos(a)*d); bq.rotation.order = "YXZ"; bq.rotation.z = -.3; sc.add(bq); r.beams.push(bq); } }
   /* floating light dots (fireflies at night) */
   var FN = night ? 130 : (ph ? 40 : 80), fp2 = new Float32Array(FN*3); for(i=0;i<FN;i++){ fp2[i*3] = (Math.random() - .5)*50; fp2[i*3+1] = .4 + Math.random()*4; fp2[i*3+2] = (Math.random() - .5)*50; } var fg2 = new T.BufferGeometry(); fg2.setAttribute("position", new T.BufferAttribute(fp2, 3)); var ffp = new T.Points(fg2, new T.PointsMaterial({size:night ? .36 : .14, map:X.glowTex(night ? "#E8FF8A" : "#FFF6C0"), color:night ? 0xE8FF8A : 0xFFF6C0, transparent:true, depthWrite:false, blending:T.AdditiveBlending})); ffp.frustumCulled = false; sc.add(ffp); r.ffly = {pts:ffp, p:fp2, n:FN};
-  if(w.rain){ var RN2 = ph ? 260 : 520, rp2 = new Float32Array(RN2*6); r.rain = {p:rp2, n:RN2, d:[]}; for(i=0;i<RN2;i++) r.rain.d.push([(Math.random() - .5)*34, Math.random()*14, (Math.random() - .5)*34]); var rg2 = new T.BufferGeometry(); rg2.setAttribute("position", new T.BufferAttribute(rp2, 3)); r.rain.m = new T.LineSegments(rg2, new T.LineBasicMaterial({color:0xDCEEFF, transparent:true, opacity:.38, fog:false})); r.rain.m.frustumCulled = false; sc.add(r.rain.m); }
+  if(w.rain){ var RN2 = ph ? 380 : 800, rp2 = new Float32Array(RN2*6); r.rain = {p:rp2, n:RN2, d:[]}; for(i=0;i<RN2;i++) r.rain.d.push([(Math.random() - .5)*34, Math.random()*14, (Math.random() - .5)*34]); var rg2 = new T.BufferGeometry(); rg2.setAttribute("position", new T.BufferAttribute(rp2, 3)); r.rain.m = new T.LineSegments(rg2, new T.LineBasicMaterial({color:0xDCEEFF, transparent:true, opacity:.38, fog:false})); r.rain.m.frustumCulled = false; sc.add(r.rain.m); }
   if(w.balloons){ r.balloons = []; var bgm = new T.SphereGeometry(.6, 16, 12), sg2 = new T.CylinderGeometry(.01, .01, 1.6, 3), sm = new T.MeshBasicMaterial({color:0x666666}); for(i=0;i<(ph ? 22 : 36);i++){ var bg = new T.Group(), bm2 = M(T, bgm, std(T, pk([0xFF5C8A, 0xFFD34E, 0x5CC8FF, 0x7BE36A, 0xB57BFF, 0xFF8A3D]), {r:.3, e:.08})); bm2.scale.set(1, 1.2, 1); bg.add(bm2); bg.add(M(T, sg2, sm, 0, -1.5, 0)); var ba = Math.random()*6.283, bd2 = Math.random()*B; bg.position.set(Math.sin(ba)*bd2, 2 + Math.random()*14, Math.cos(ba)*bd2); bg.userData.v = .5 + Math.random()*.7; bg.userData.ph = Math.random()*6; sc.add(bg); r.balloons.push(bg); } }
   r.birds = []; if(!night){ var bgeo = new T.BufferGeometry(); bgeo.setAttribute("position", new T.BufferAttribute(new Float32Array([-.7, .15, 0, 0, 0, .16, 0, 0, -.16, .7, .15, 0, 0, 0, -.16, 0, 0, .16]), 3)); for(i=0;i<9;i++){ var bb = new T.Mesh(bgeo, new T.MeshBasicMaterial({color:pk([0xE8352E, 0x1F7FD1, 0xFFC21A, 0x2FA84A]), side:T.DoubleSide})); bb.userData = {a:Math.random()*6, r:16 + Math.random()*36, h:5 + Math.random()*4, s:(.12 + Math.random()*.08)*(i%2 ? 1 : -1)}; sc.add(bb); r.birds.push(bb); } }
   r.bflies = []; if(!night && !w.rain){ var bfg = new T.PlaneGeometry(.27, .3); bfg.translate(.135, 0, 0); var wtex = wingTex(T); for(i=0;i<(ph ? 7 : 12);i++){ var bf = new T.Group(), wmat = new T.MeshBasicMaterial({color:pk([0x3FA9FF, 0xFFD34E, 0x7FD8FF, 0xFF8F35, 0xC57BFF]), map:wtex, side:T.DoubleSide, transparent:true, alphaTest:.3, depthWrite:false, toneMapped:false}), wl = M(T, bfg, wmat), wr2 = M(T, bfg, wmat); wr2.scale.x = -1; bf.add(wl); bf.add(wr2); bf.userData = {wl:wl, wr:wr2, ph:Math.random()*6, ox:(i%2 ? 1 : -1)*(2.8 + Math.random()*4), oz:-3 + (Math.random() - .5)*9}; sc.add(bf); r.bflies.push(bf); } }
@@ -30535,7 +30558,7 @@ function animals(r, dt){ var t = r.t, pip = r.pp;
         g.position.set(x, y, z); g.rotation.y = d.sw + Math.PI/2; d.m.rotation.x = j > .55 && j < .75 ? -Math.cos((j - .55)/.2*Math.PI)*.6 : 0; }
       else if((p.n==="shark" || p.n==="whale") && p.po){ /* the shark's fin cuts the water, the whale rolls up to breathe and sometimes leaps */
         var wh = p.n==="whale"; d.sw = (d.sw || 0) + dt*(wh ? .34 : .62); var Rs = p.po.r*(wh ? .42 : .58), jq = (t*.09 + d.ph) % 1, yy = wh ? -d.H*.40 : -d.H*.36, rx = 0;
-        if(wh && jq < .16 && !u.reduced()){ var kq = jq/.16; yy += Math.sin(kq*Math.PI)*3.6; rx = -Math.cos(kq*Math.PI)*.75; if(kq > .1 && !d.jumped){ d.jumped = 1; splash(r, g.position.x, g.position.z); } if(kq > .9 && d.jumped===1){ d.jumped = 2; r.sp.burst(g.position.x, .3, g.position.z, 60, ["#DFF6FF","#9FE0FF","#FFFFFF"], 7, 8); if(near) r.shakeT = .3; } } else { d.jumped = 0; yy += Math.sin(t*.8)*.12; if(wh && Math.sin(t*.8) > .97 && Math.random() < .3) r.sp.burst(g.position.x + Math.sin(g.rotation.y)*d.D*.25, d.H*.4, g.position.z + Math.cos(g.rotation.y)*d.D*.25, 3, ["#FFFFFF","#DFF6FF"], .8, 6); }
+        if(wh && jq < .16 && !u.reduced()){ var kq = jq/.16; yy += Math.sin(kq*Math.PI)*3.6; rx = -Math.cos(kq*Math.PI)*.75; if(kq > .1 && !d.jumped){ d.jumped = 1; splash(r, g.position.x, g.position.z); } if(kq > .9 && d.jumped===1){ d.jumped = 2; r.sp.burst(g.position.x, .3, g.position.z, 60, ["#DFF6FF","#9FE0FF","#FFFFFF"], 7, 8); if(near) shake(r, .3, .2); } } else { d.jumped = 0; yy += Math.sin(t*.8)*.12; if(wh && Math.sin(t*.8) > .97 && Math.random() < .3) r.sp.burst(g.position.x + Math.sin(g.rotation.y)*d.D*.25, d.H*.4, g.position.z + Math.cos(g.rotation.y)*d.D*.25, 3, ["#FFFFFF","#DFF6FF"], .8, 6); }
         g.position.set(p.po.x + Math.sin(d.sw)*Rs, yy, p.po.z + Math.cos(d.sw)*Rs); g.rotation.y = d.sw + Math.PI/2; d.m.rotation.x = rx; d.m.rotation.y = Math.sin(t*(wh ? 1.4 : 3.4))*.06; }
       else if(p.n==="hummingbird"){ /* hovers from flower to flower */
         d.wait -= dt; if(d.wait <= 0){ var hs = home(p, 9); d.tx = hs[0]; d.tz = hs[2]; d.wait = 1.6 + Math.random()*2.4; } var hx = d.tx - g.position.x, hz = d.tz - g.position.z, hl = Math.hypot(hx, hz), hk = Math.min(1, dt*3.2); g.position.x += hx*hk; g.position.z += hz*hk; g.position.y = 1.35 + Math.sin(t*3 + d.ph)*.14;
@@ -30562,11 +30585,11 @@ function panOf(r, x, z){ var c = r.cam, dx = x - c.position.x, dz = z - c.positi
 
 /* ---------- jungle sounds: real animal calls, footsteps, a camera click, birds and water all around ---------- */
 var CALLI = {"chicken": [0.3, 1.927], "cow": [2.477, 2.187], "crow": [4.914, 2.6], "dog": [7.764, 2.337], "dolphin": [10.351, 2.127], "duck": [12.728, 1.817], "elephant": [14.795, 1.607], "frog": [16.652, 1.287], "horse": [18.189, 1.767], "lion": [20.206, 1.517], "monkey": [21.973, 2.407], "owl": [24.63, 1.527], "parrot": [26.407, 1.635], "pig": [28.292, 1.982], "seagull": [30.524, 2.6], "sheep": [33.374, 1.647], "shutter": [35.271, 0.397], "step0": [35.918, 0.19], "step1": [36.358, 0.19], "step2": [36.798, 0.19], "whale": [37.238, 1.617], "woodpecker": [39.105, 2.432]};
-var CALLERS = Object.keys(CALLI).filter(function(k){ return !/step|shutter/.test(k); }), SB = {}, SW = {}, SOFF = 0;
+var CALLERS = Object.keys(CALLI).filter(function(k){ return !/step|shutter/.test(k); }), SB = {}, SW = {}, SOFF = {};
 function ctx(){ try{ return muted ? null : audio(); }catch(e){ return null; } }
 function sbuf(k, url){ if(SB[k] || SW[k]) return; var c = null; try{ c = audio(); }catch(e){} if(!c) return; SW[k] = 1;
-  fetch(url).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(ab){ return new Promise(function(res, rej){ var p = c.decodeAudioData(ab, res, rej); if(p && p.then) p.then(res, rej); }); }).then(function(b){ if(k==="calls"){ var d = b.getChannelData(0), n = b.sampleRate*.3|0; for(var i=0;i<n;i++) if(Math.abs(d[i]) > .2){ SOFF = Math.max(-.05, Math.min(.2, i/b.sampleRate - .05)); break; } } SB[k] = b; }).catch(function(){ delete SW[k]; }); }
-function sfxPlay(k, pan, vol, rate){ var c = ctx(), b = SB.calls, i = CALLI[k]; if(!c || !b || !i) return; try{ var s = c.createBufferSource(), g = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : null; s.buffer = b; s.playbackRate.value = rate || 1; g.gain.value = vol==null ? .8 : vol; s.connect(g); if(p){ p.pan.value = Math.max(-1, Math.min(1, pan || 0)); g.connect(p); p.connect(c.destination); } else g.connect(c.destination); s.start(0, i[0] + SOFF, i[1]); }catch(e){} }
+  fetch(url).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(ab){ return new Promise(function(res, rej){ var p = c.decodeAudioData(ab, res, rej); if(p && p.then) p.then(res, rej); }); }).then(function(b){ if(k==="calls" || k==="wild"){ var d = b.getChannelData(0), n = b.sampleRate*.3|0; for(var i=0;i<n;i++) if(Math.abs(d[i]) > .2){ SOFF[k] = Math.max(-.05, Math.min(.2, i/b.sampleRate - .05)); break; } } SB[k] = b; }).catch(function(){ delete SW[k]; }); }
+function sfxPlay(k, pan, vol, rate, file, idx){ file = file || "calls"; var c = ctx(), b = SB[file], i = (idx || CALLI)[k]; if(!c || !b || !i) return; try{ var s = c.createBufferSource(), g = c.createGain(), p = c.createStereoPanner ? c.createStereoPanner() : null; s.buffer = b; s.playbackRate.value = rate || 1; g.gain.value = vol==null ? .8 : vol; s.connect(g); if(p){ p.pan.value = Math.max(-1, Math.min(1, pan || 0)); g.connect(p); p.connect(c.destination); } else g.connect(c.destination); s.start(0, i[0] + (SOFF[file] || 0), i[1]); }catch(e){} }
 function amb(r){ var c = ctx(), on = false; try{ on = !!c && musicOn && !document.hidden && !(r.won && 0); }catch(e){} var A = r.amb;
   if(!on){ if(A){ try{ A.g.gain.setTargetAtTime(0, A.c.currentTime, .15); A.w.gain.setTargetAtTime(0, A.c.currentTime, .15); }catch(e){} } return; }
   try{ if(!A){ if(!SB.jungle){ sbuf("jungle", "/assets/zoo/jungle.mp3"); return; }
@@ -30676,6 +30699,7 @@ function safari(r, dt){ var f = r.fl, pp = r.pp, tp = target(r), t = r.t; if(!f)
 function makeQ(r, last){ var Lw = r.Lw;
   if(r.free) return {say:"Walk around the zoo and meet all the animals!", show:"Meet all the animals!", card:X.q.sp("word", "🐾"), ans:{id:"free"}, free:1};
   var list = TOPZ[r.band][Math.min(4, Math.floor((r.lvl-1)/6))], top = list[(r.qi - 1 + r.lvl - 1) % list.length]; if(r.lvl===1) top = list[(r.qi - 1) % list.length];
+  if(r.world.ride) return rideQ(r); if(r.world.chase) return chaseQ(r); if(r.qi>=r.n && !r.world.mom && !r.world.safari) return chaseQ(r, 1); /* every normal level ends with a runaway */
   if(r.world.mom) return momQ(r); if(r.world.safari) top = SAFQ[r.band][(r.qi - 1) % 3];
   var pool = (r.band===1 ? EASY : A.map(function(a){ return a[0]; })).filter(function(n){ return r.asked.indexOf(n)<0 && (!r.nearPen || r.nearPen.n!==n) && (top!=="listen" || CALLERS.indexOf(n)>=0); });
   if(pool.length<3){ r.asked = []; pool = (top==="listen" ? CALLERS : EASY).filter(function(n){ return !r.nearPen || r.nearPen.n!==n; }); }
@@ -30690,8 +30714,8 @@ function makeQ(r, last){ var Lw = r.Lw;
   if(top==="riddle" && p.riddle) return {say:p.riddle+" Who am I? Go and find me!", show:"Who am I? Go and find me!", card:X.q.sp("word", "?"), ans:{id:"zoo:"+n}, set:[n], k:"riddle", after:"I am the "+n};
   if(top==="photo") return {say:"Find the "+n+"! Snap a photo!", show:"Find the "+n+" and snap a photo!", card:{t:"img", v:picURL(n)}, ans:{id:"zoo:"+n}, set:[n], k:"photo"};
   return {say:"Find the "+n+"!", card:{t:"img", v:picURL(n)}, ans:{id:"zoo:"+n}, set:[n], k:"name"}; }
-function target(r){ var q = r.q; if(!q || q.free || !q.set) return null; var Lw = r.Lw, best = null, bd = 1e9; q.set.forEach(function(n){ var p = Lw.byName[n], d = Math.hypot(p.x - r.pp.x, p.zz - r.pp.z); if(d < bd){ bd = d; best = p; } }); return best; }
-function found(r, p){ var q = r.q; if(!q || r.busy || q.free) return false; if(q.set.indexOf(p.n)<0) return false;
+function target(r){ var q = r.q; if(!q || q.free || !q.set || q.k==="chase" || q.k==="ride") return null; var Lw = r.Lw, best = null, bd = 1e9; q.set.forEach(function(n){ var p = Lw.byName[n], d = Math.hypot(p.x - r.pp.x, p.zz - r.pp.z); if(d < bd){ bd = d; best = p; } }); return best; }
+function found(r, p){ var q = r.q; if(!q || r.busy || q.free || q.k==="chase" || q.k==="ride") return false; if(q.set.indexOf(p.n)<0) return false;
   if(r.fl && r.lit!==p){ if(r.nearPen!==p) return false; if(!r.saidShine){ r.saidShine = 1; talk("Shine your light on it!"); } return true; } /* at night the flashlight has to find it */
   if(q.k==="photo" && !r.snapped){ if(!r.camAsk){ r.camAsk = 1; talk("This is the "+p.n+"! Snap a photo!"); } return true; }
   var pan = panOf(r, p.x, p.zz); if(r.route){ r.yawT = Math.atan2(p.x - r.pp.x, p.zz - r.pp.z) + Math.PI; r.faceT = r.yawT - Math.PI; } r.route = null; r.routeTo = null; r.auto = 0; ZDEF.gap = 2500;
@@ -30699,7 +30723,7 @@ function found(r, p){ var q = r.q; if(!q || r.busy || q.free) return false; if(q
   if(q.k==="mom"){ q.after = "Mommy! You found its mom"; ZDEF.gap = 4200; if(r.baby){ r.baby.home = p; r.baby.hop = 1.2; } var mh = (p.herd || [])[0]; hearts(r, mh ? mh.position.x : p.x, mh ? mh.userData.H + .3 : 2, mh ? mh.position.z : p.zz); }
   X.answer(r, q.ans, pan); party(r, p); if(q.k!=="photo") setTimeout(function(){ if(!r.dead) callOf(r, p.n, pan, .45); }, 120); return true; }
 function party(r, p){ r.sp.burst(p.x, 2.5, p.zz, 70, null, 9, 6); setTimeout(function(){ if(!r.dead) r.sp.burst(p.x, 3, p.zz, 50, ["#FFD93B","#FFFFFF","#FF6FA8"], 7, 7); }, 350);
-  (p.herd || []).forEach(function(g){ g.userData.happy = 1.4; }); r.shakeT = .35; r.cheerT = 1.8; }
+  (p.herd || []).forEach(function(g){ g.userData.happy = 1.4; }); shake(r, .35, .2); r.cheerT = 1.8; }
 
 /* ---------- photos ---------- */
 var FACT = {"lion":"Lions live in family groups called prides.","elephant":"Elephants are the biggest animals on land.","giraffe":"Giraffes are the tallest animals in the world.","zebra":"Every zebra has its very own stripe pattern.","rhino":"Rhinos have very thick skin.","hippo":"Hippos stay in the water to keep cool in the hot sun.","camel":"Camels can go many days without a drink.","panda":"Pandas eat bamboo for most of the day.","tiger":"Tigers are the biggest cats in the world.","gorilla":"Gorillas are the biggest apes in the world.","monkey":"Monkeys use their hands and feet to climb trees.","parrot":"Some parrots can copy the words people say.","crocodile":"Crocodiles have been around since the time of the dinosaurs.","frog":"Frogs start life as tadpoles that swim in the water.","polar bear":"Polar bears have black skin under their white fur.","penguin":"Penguins are birds that swim instead of fly.","puffin":"Puffins can hold lots of little fish in their beaks.","dolphin":"Dolphins breathe air through a blowhole on top of their head.","turtle":"Sea turtles lay their eggs in the sand on the beach.","bear":"Some bears sleep all winter long in a den.","fox":"Foxes have very good hearing.","owl":"Owls can turn their heads almost all the way around.","eagle":"Eagles can see a fish from high up in the sky.","horse":"Horses can sleep standing up.","cow":"Cows give us milk.","pig":"Pigs roll in mud to stay cool.","sheep":"A baby sheep is called a lamb.","goat":"Goats are great at climbing.","chicken":"A baby chicken is called a chick.","rabbit":"A rabbit's teeth never stop growing.","flamingo":"Flamingos turn pink from the food they eat.","peacock":"Only the boy peacock has the big colorful tail.","swan":"A baby swan is called a cygnet.","duck":"Ducks have feathers that stay dry in the water.","goose":"Geese fly together in the shape of a V.","dog":"Dogs can smell much better than people can.","shark":"Sharks grow new teeth all their lives.","whale":"Whales come up to the top of the water to breathe.","crab":"Crabs have ten legs and two of them are claws.","seagull":"Seagulls can drink salty sea water.","hummingbird":"Hummingbirds can fly backwards.","kingfisher":"Kingfishers dive head first to catch fish.","woodpecker":"Woodpeckers use their beaks to make holes in trees.","crow":"Crows are very smart birds.","dove":"Doves lay two eggs at a time."};
@@ -30732,7 +30756,7 @@ function ui(r){ var v = r.def.view, pl = q$(".x260-play", v), z = q$(".zoo-ui", 
   if(!z){ z = mk("div", "zoo-ui", '<button type="button" class="zoo-mini" aria-label="Open the zoo map"><canvas width="220" height="220"></canvas><i></i></button>'+
       '<div class="zoo-chips"><button type="button" class="zoo-seen" aria-label="Animals you met. Open the map">🐾 <b>0</b>/'+A.length+'</button><button type="button" class="zoo-alb" aria-label="Open your photo album">📸 <b>0</b></button><span class="zoo-ban" aria-label="Golden bananas">🍌 <b>0</b>/10</span></div>'+
       '<div class="zoo-zoom"><button type="button" class="x260-b zoo-zin" aria-label="Zoom in">＋</button><button type="button" class="x260-b zoo-zout" aria-label="Zoom out">－</button></div>'+
-      '<div class="zoo-act"><button type="button" class="zoo-snap" aria-label="Snap a photo"><i>📷</i><b>Photo</b></button><button type="button" class="zoo-jump" aria-label="Jump"><i>⬆️</i><b>Jump</b></button></div>'+
+      '<div class="zoo-act"><button type="button" class="zoo-snap" aria-label="Snap a photo"><i>📷</i><b>Photo</b></button><button type="button" class="zoo-turbo" aria-label="Turbo run"><i>⚡</i><b>Turbo</b></button><button type="button" class="zoo-jump" aria-label="Jump"><i>⬆️</i><b>Jump</b></button></div>'+
       '<button type="button" class="zoo-way">🧭 <span>Show me the way</span></button>'+
       '<div class="zoo-pol" hidden></div><div class="zoo-stick" hidden><i></i></div>'+
       '<div class="zoo-map" hidden><div class="zoo-maph"><b>🗺️ Pip\'s Jungle Zoo map</b><span>Tap an animal to walk there</span><button type="button" class="x260-b zoo-mzin" aria-label="Bigger map">＋</button><button type="button" class="x260-b zoo-mzout" aria-label="Smaller map">－</button><button type="button" class="x260-b zoo-mx" aria-label="Close the map">✕</button></div><div class="zoo-mapw"><div class="zoo-mapin"><canvas></canvas></div></div></div>'+
@@ -30741,13 +30765,14 @@ function ui(r){ var v = r.def.view, pl = q$(".x260-play", v), z = q$(".zoo-ui", 
     q$(".zoo-mini", z).addEventListener("click", mine(openMap)); q$(".zoo-seen", z).addEventListener("click", mine(openMap)); q$(".zoo-alb", z).addEventListener("click", mine(album));
     q$(".zoo-zin", z).addEventListener("click", mine(function(c){ c.zoomT = Math.max(5, c.zoomT/1.35); u.snd("tap"); }));
     q$(".zoo-zout", z).addEventListener("click", mine(function(c){ c.zoomT = Math.min(ZMAX, c.zoomT*1.35); u.snd("tap"); }));
-    q$(".zoo-snap", z).addEventListener("click", mine(snap)); q$(".zoo-jump", z).addEventListener("pointerdown", mine(function(c){ jump(c); }));
-    q$(".zoo-jump", z).addEventListener("click", function(e){ if(e.detail===0) mine(function(c){ jump(c); })(); });
-    q$(".zoo-way", z).addEventListener("click", mine(function(c){ var p = target(c); if(p){ goPen(c, p, 2); talk("Follow me!"); c.showArrow = 1; } else openMap(c); }));
+    q$(".zoo-snap", z).addEventListener("click", mine(snap)); q$(".zoo-jump", z).addEventListener("pointerdown", mine(function(c){ if(c.rd) rideJump(c); else jump(c); }));
+    q$(".zoo-turbo", z).addEventListener("pointerdown", mine(turbo)); q$(".zoo-turbo", z).addEventListener("click", function(e){ if(e.detail===0) mine(turbo)(); });
+    q$(".zoo-jump", z).addEventListener("click", function(e){ if(e.detail===0) mine(function(c){ if(c.rd) rideJump(c); else jump(c); })(); });
+    q$(".zoo-way", z).addEventListener("click", mine(function(c){ if(isRun(c)){ c.chaseAuto = 1; c.showArrow = 1; talk("Follow me!"); return; } var p = target(c); if(p){ goPen(c, p, 2); talk("Follow me!"); c.showArrow = 1; } else openMap(c); }));
     q$(".x260-hear", v).addEventListener("click", mine(function(c){ if(c.q && c.q.call) c.callT = 2.6; }));
     q$(".zoo-mx", z).addEventListener("click", function(){ closeMap(); }); q$(".zoo-ax", z).addEventListener("click", function(){ closeAlbum(); });
     q$(".zoo-mzin", z).addEventListener("click", function(){ mapZoom(1.4); }); q$(".zoo-mzout", z).addEventListener("click", function(){ mapZoom(1/1.4); }); }
-  z.hidden = false; [].forEach.call(z.querySelectorAll(".zoo-map, .zoo-pol"), function(e){ e.hidden = true; }); r.ui = z; seenUI(r); return z; }
+  z.hidden = false; z.classList.toggle("ride", !!r.rd); [].forEach.call(z.querySelectorAll(".zoo-map, .zoo-pol"), function(e){ e.hidden = true; }); r.ui = z; seenUI(r); return z; }
 var ZMAX = 26;
 function seenStore(){ try{ if(!S.zoo270 || typeof S.zoo270!=="object") S.zoo270 = {}; if(!S.zoo270.seen || typeof S.zoo270.seen!=="object") S.zoo270.seen = {}; return S.zoo270.seen; }catch(e){ return {}; } }
 function seenN(){ var s = seenStore(), n = 0; A.forEach(function(a){ if(s[a[0]]) n++; }); return n; }
@@ -30778,21 +30803,153 @@ function drawMini(r){ var z = r.ui; if(!z) return; var cv = q$(".zoo-mini canvas
   var seen = seenStore(), tgt = r.q && r.q.k==="name" ? target(r) : (r.showArrow ? target(r) : null);
   Lw.pens.forEach(function(p){ var dx = (p.x - r.pp.x)*sc, dz = (p.zz - r.pp.z)*sc; if(Math.abs(dx) > S || Math.abs(dz) > S) return; var im = picImg(p.n); x.save(); x.translate(dx, dz); x.rotate(-r.yaw);
     x.beginPath(); x.arc(0, 0, 15, 0, Math.PI*2); x.fillStyle = "#fff"; x.fill(); x.lineWidth = 3; x.strokeStyle = zcol(p.z); x.stroke(); if(im.complete && im.naturalWidth){ x.save(); x.beginPath(); x.arc(0, 0, 13, 0, Math.PI*2); x.clip(); x.globalAlpha = seen[p.n] ? 1 : .55; x.drawImage(im, -13, -13, 26, 26); x.restore(); } x.restore(); });
+  (r.runs || []).forEach(function(a){ if(a.won) return; var dx = (a.g.position.x - r.pp.x)*sc, dz = (a.g.position.z - r.pp.z)*sc, d = Math.hypot(dx, dz), lim = S/2 - 20; if(d > lim){ dx *= lim/d; dz *= lim/d; } x.save(); x.translate(dx, dz); x.rotate(-r.yaw); var im = picImg(a.n), pu = 17 + Math.sin(r.t*8)*2; x.beginPath(); x.arc(0, 0, pu, 0, 7); x.fillStyle = "#FF5A2A"; x.fill(); if(im.complete && im.naturalWidth){ x.beginPath(); x.arc(0, 0, 14, 0, 7); x.fillStyle = "#fff"; x.fill(); x.clip(); x.drawImage(im, -14, -14, 28, 28); } x.restore(); });
   if(tgt){ var tx = (tgt.x - r.pp.x)*sc, tz = (tgt.zz - r.pp.z)*sc, d = Math.hypot(tx, tz), lim = S/2 - 22; if(d > lim){ tx *= lim/d; tz *= lim/d; } x.save(); x.translate(tx, tz); x.rotate(-r.yaw); var pul = 1 + Math.sin(r.t*6)*.15; x.scale(pul, pul); x.font = "26px sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("⭐", 0, 0); x.restore(); }
   x.restore();
   /* Pip in the middle, pointing where he looks */
   x.save(); x.translate(S/2, S/2); x.rotate(-(r.pip ? r.pipG.rotation.y : 0) + r.yaw + Math.PI); x.beginPath(); x.moveTo(0, -16); x.lineTo(11, 10); x.lineTo(0, 5); x.lineTo(-11, 10); x.closePath(); x.fillStyle = "#3FBF4A"; x.fill(); x.lineWidth = 3; x.strokeStyle = "#fff"; x.stroke(); x.restore();
   x.beginPath(); x.arc(S/2, S/2, S/2 - 3, 0, Math.PI*2); x.lineWidth = 5; x.strokeStyle = "rgba(255,255,255,.95)"; x.stroke(); }
 
+/* ---------- v320: the wild side (owner 2026-12-27: "make it more intense and better") ----------
+   Great Escape: runaway animals to chase and catch (also the last question of every normal level).
+   Wild Ride: Pip gallops on an animal, jumps logs and steers through the right picture.
+   Plus stampedes, big roars, a thunderstorm, turbo running, wind lines and jungle drums. Nobody gets hurt and nobody can lose. */
+var WILDI = {"bear": [0.3, 1.5339], "gallop": [2.0839, 1.8758], "gorilla": [4.2096, 1.9445], "stampede": [6.4041, 5.0794], "thunder": [11.7335, 3.1447], "tiger": [15.1281, 1.7567]};
+var RUNNERS = ["lion","elephant","giraffe","zebra","rhino","camel","panda","tiger","gorilla","monkey","polar bear","penguin","bear","fox","horse","cow","pig","sheep","goat","chicken","rabbit","dog"];
+var MOUNTS = ["zebra","elephant","lion","horse","tiger","giraffe","rhino","polar bear","camel","bear"];
+function wild(k, pan, vol, rate){ return sfxPlay(k, pan, vol, rate, "wild", WILDI); }
+function isRun(r){ return !!(r.q && r.q.k==="chase"); }
+/* an animal outside its pen: a model with moving legs that the game drives */
+function actor(r, n, len, cb){ __real.load(n).then(function(){ if(r.dead) return; var T = r.T, sz = __real.size(n) || [1, 2, 2], s = len*1.25/Math.max(sz[0], sz[1], sz[2]), m = __real.clone(n, {yaw:0}); if(!m) return;
+    var g = new T.Group(); m.scale.setScalar(s); g.add(m); var a = {n:n, g:g, m:m, len:len, H:sz[1]*s, D:sz[2]*s, W:sz[0]*s, lv:living(r, g, m, n, sz[1]*s, sz[2]*s), ph:Math.random()*6, hop:0, dust:0};
+    var sh = M(T, new T.CircleGeometry(Math.max(.5, a.D*.36), 20), r.shadow.material, 0, .07, 0); sh.rotation.x = -Math.PI/2; r.scene.add(sh); a.sh = sh; r.scene.add(g); (r.actors = r.actors || []).push(a); cb(a); }, function(){ if(!r.dead) cb(null); }); }
+function actorFree(r, a){ if(!a || a.gone) return; a.gone = 1; a.lv.mats.forEach(function(m){ m.dispose(); }); a.sh.geometry.dispose(); r.scene.remove(a.g); r.scene.remove(a.sh); var i = r.actors.indexOf(a); if(i>=0) r.actors.splice(i, 1); }
+function actorGo(r, a, dt, x, y, z, rot, v){ var g = a.g, A = a.lv.U.gA.value, k = Math.min(1.45, v/6); A.x += dt*(3 + v*1.25)/Math.sqrt(Math.max(.7, a.len*.5)); A.y = k; A.z = r.t*2.6 + a.ph; A.w = r.t*1.1 + a.ph; var bob = v > 4 ? Math.abs(Math.sin(A.x))*.05*a.H : 0; a.hop = Math.max(0, a.hop - dt);
+  g.position.set(x, y + bob + (a.hop > 0 ? Math.abs(Math.sin(a.hop*8))*.5 : 0), z); g.rotation.y = rot; a.m.rotation.x = v > 4 ? Math.sin(A.x*2)*.055 : 0; a.sh.position.set(x, .07, z); g.updateMatrixWorld(); a.lv.U.gI.value.copy(g.matrixWorld).invert();
+  a.dust -= dt; if(v > 5 && y < .2 && a.dust <= 0){ a.dust = u.phone() ? .2 : .11; r.sp.burst(x - Math.sin(rot)*a.D*.35, .2, z - Math.cos(rot)*a.D*.35, 3, ["#CDB788","#A98A5A","#8FB060"], 1.8, 1.6); } }
+
+/* ----- Great Escape ----- */
+function chaseQ(r, final){ var Lw = r.Lw, few = r.band===1 ? RUNNERS.filter(function(n){ return EASY.indexOf(n)>=0; }) : RUNNERS, pool = few.filter(function(n){ return r.asked.indexOf(n)<0 && !(r.nearPen && r.nearPen.n===n); }); if(pool.length < 4){ r.asked = []; pool = few.slice(); }
+  pool = shuf(pool); var n = pool[0], k = r.band===1 ? (final || r.lvl < 10 ? 1 : 2) : r.band===2 ? 2 : 3, rid = r.band===3 && Lw.byName[n].riddle && r.qi%2===1; r.asked.push(n);
+  return {say:rid ? Lw.byName[n].riddle+" Catch me if you can!" : (final || r.qi===1 ? "Oh no! An animal is running away! " : "")+"Catch the "+n+"!", show:rid ? "Who am I? Catch me!" : "Catch the "+n+"!", card:rid ? X.q.sp("word", "?") : {t:"img", v:picURL(n)}, ans:{id:"zoo:"+n}, set:[n], k:"chase", run:shuf(pool.slice(0, k)), after:(rid ? "I am the "+n+"! " : "")+"You caught it"}; }
+function chaseStart(r, q){ var Lw = r.Lw, pp = r.pp, a0 = Math.atan2(pp.x, pp.z), fw = r.pipG.rotation.y, dir = Math.sin(fw - a0) >= 0 ? 1 : -1; r.runs = []; r.chaseT = 0; r.beat = 1; r.saidAway = 0;
+  q.run.forEach(function(n, i){ var p = Lw.byName[n]; actor(r, n, Math.max(1.5, Math.min(3.4, p.len)), function(a){ if(!a || r.q!==q){ actorFree(r, a); if(!a && r.q===q && q.set[0]===n){ q.k = "name"; r.showArrow = 1; } return; }
+      a.a = a0 + dir*(12 + i*6)/Lw.PR; a.dir = dir; a.v = 0; a.burst = 2 + Math.random()*3; a.off = (i - (q.run.length - 1)/2)*2.2; a.rot = a.a + dir*Math.PI/2; a.skip = 0; a.pen = p; p.away = 1; r.runs.push(a); var hit = M(r.T, r.hitGeo, r.hitMat, 0, a.H*.5, 0); hit.scale.setScalar(Math.max(1.2, a.D*.6)); hit.userData.run = a; a.g.add(hit); a.hit = hit;
+      r.sp.burst(Math.sin(a.a)*Lw.PR, 1, Math.cos(a.a)*Lw.PR, 40, null, 6, 5); if(n===q.set[0]){ r.yawT = a.rot + Math.PI; callOf(r, n, 0, .5); wild("stampede", 0, .3, 1.25); } }); }); }
+function chaseEnd(r){ (r.runs || []).slice().forEach(function(a){ a.pen.away = 0; if(!a.won) { r.sp.burst(a.g.position.x, 1, a.g.position.z, 24, null, 4, 4); actorFree(r, a); } }); r.runs = (r.runs || []).filter(function(a){ return a.won; }); r.chaseAuto = 0; }
+function chase(r, dt){ var Lw = r.Lw, pp = r.pp; if(!r.runs || !r.runs.length) return; r.chaseT += dt; var tired = Math.max(.55, 1 - Math.max(0, r.chaseT - 12)*.022), right = null;
+  r.runs.slice().forEach(function(a){ var g = a.g; if(r.runs.indexOf(a) < 0) return; /* went home when Pip caught the right one */
+    if(a.won){ a.won -= dt; actorGo(r, a, dt, g.position.x, 0, g.position.z, a.rot += angD(a.rot, Math.atan2(pp.x - g.position.x, pp.z - g.position.z))*Math.min(1, dt*6), 0); if(a.won <= .4) g.scale.setScalar(Math.max(.01, a.won/.4)); if(a.won <= 0){ r.sp.burst(g.position.x, 1, g.position.z, 40, ["#FFD93B","#FFFFFF","#FF6FA8"], 5, 5); a.pen.away = 0; actorFree(r, a); r.runs.splice(r.runs.indexOf(a), 1); } return; }
+    var d = Math.hypot(g.position.x - pp.x, g.position.z - pp.z); if(r.chaseT < .1) d = 12; a.burst -= dt; a.skip = Math.max(0, a.skip - dt);
+    /* it runs, sprints now and then, looks back and waits when Pip is far behind, and gets tired after a while */
+    var top = [5.0, 6.0, 6.6][r.band - 1], want = d > 30 ? 0 : d > 20 ? top*.55 : top*tired; if(a.burst < 0){ if(a.burst < -1.1) a.burst = 3.5 + Math.random()*3; else if(d < 12) want = (r.band===1 ? 8.2 : 9.6)*Math.max(.7, tired); } if(a.skip > 0) want = 13;
+    a.v += (want - a.v)*Math.min(1, dt*3.4); a.a += a.dir*a.v*dt/Lw.PR; var R = Lw.PR + Math.max(-2.7, Math.min(2.7, a.off + Math.sin(r.t*1.3 + a.ph)*1.1)), x = Math.sin(a.a)*R, z = Math.cos(a.a)*R, hd = want ? a.a + a.dir*Math.PI/2 + Math.cos(r.t*1.3 + a.ph)*.2*a.dir*-1 : Math.atan2(pp.x - x, pp.z - z);
+    a.rot += angD(a.rot, hd)*Math.min(1, dt*7); actorGo(r, a, dt, x, 0, z, a.rot, a.v); if(r.q && a.n===r.q.set[0]) right = a;
+    if(!r.busy && a.skip <= 0 && r.chaseT > .8 && d < 1.35 + a.D*.34){ caught(r, a); } });
+  if(!isRun(r)) return; if(right && r.showArrow){ r.beacon.visible = true; r.beacon.position.set(right.g.position.x, 23, right.g.position.z); r.beacon.material.opacity = .06; }
+  if(r.chaseT > 22) r.showArrow = 1; if(right && r.chaseT > 9 && !r.saidAway && !r.busy){ r.saidAway = 1; talk(Math.random() < .5 ? "Run Pip run!" : "It is getting away!"); }
+  if(right && r.chaseAuto && !r.busy){ r.chaseAuto -= dt; if(r.chaseAuto <= 1){ r.chaseAuto = 1.35; var lead = right.a + right.dir*3/Lw.PR; r.route = route(r, {x:Math.sin(lead)*Lw.PR, z:Math.cos(lead)*Lw.PR}); } } }
+function caught(r, a){ var ok = a.n===r.q.set[0], x = a.g.position.x, z = a.g.position.z, pan = panOf(r, x, z);
+  if(!ok){ a.skip = 1.6; X.answer(r, {id:"zoo:"+a.n}, pan); r.sp.burst(x, 1, z, 14, ["#CDB788","#FFFFFF"], 4, 3); return; }
+  ZDEF.gap = 4600; a.won = 3.4; a.hop = 3; r.route = null; r.auto = 0; r.chaseAuto = 0; r.beat = r.world.chase ? 1 : 0; r.tb = 0; var q = r.q; X.answer(r, q.ans, pan); r.sp.burst(x, 2, z, 90, null, 9, 6); hearts(r, x, a.H + .4, z); shake(r, .5, .28); r.cheerT = 2.6; r.faceT = Math.atan2(x - r.pp.x, z - r.pp.z); setTimeout(function(){ if(!r.dead) callOf(r, a.n, pan, .5); }, 200);
+  var seen = seenStore(); if(!seen[a.n]){ seen[a.n] = 1; try{ save(); }catch(e){} seenUI(r); } chaseEnd(r); }
+
+/* ----- Wild Ride ----- */
+function rideQ(r){ var all = r.band===1 ? EASY : A.map(function(a){ return a[0]; }), pool = shuf(all.filter(function(n){ return r.asked.indexOf(n)<0; })), n = pool[0], Lw = r.Lw; r.asked.push(n); if(r.asked.length > 14) r.asked.shift();
+  var o = shuf(all.filter(function(m){ return m!==n; })).slice(0, r.band===1 ? 1 : 2), rid = r.band===3 && r.qi%2===0 && Lw.byName[n].riddle, call = r.band===2 && r.qi%3===0 && CALLERS.length; if(call){ n = pk(CALLERS.filter(function(c){ return all.indexOf(c)>=0; })); o = shuf(all.filter(function(m){ return m!==n && CALLERS.indexOf(m)<0; })).slice(0, 2); }
+  return {say:rid ? Lw.byName[n].riddle+" Who am I?" : call ? "Listen! Which animal is calling?" : (r.qi===1 ? "Ride to the right picture! " : "")+"Find the "+n+"!", show:rid ? "Who am I?" : call ? "Who is calling?" : "Ride to the "+n+"!", card:rid ? X.q.sp("word", "?") : call ? X.q.sp("word", "👂") : {t:"img", v:picURL(n)}, ans:{id:"zoo:"+n}, set:[n], opts:shuf([n].concat(o)), k:"ride", call:call ? n : null, after:rid ? "I am the "+n : call ? "This is the "+n : r.qi%3===0 ? "What great riding" : null}; }
+/* where Pip sits: [how high the back is (part of the animal's height), how far behind the middle (part of its length), turn when the model stands a little sideways] */
+var SEAT = {zebra:[.806, .02], elephant:[1, .02], lion:[.775, .15, -.75], horse:[.73, .02], tiger:[.82, .04], giraffe:[.72, .03], rhino:[.9, .05], "polar bear":[1.01, .04], camel:[.915, .02], bear:[.93, .06]};
+function rideMake(r){ var T = r.T, Lw = r.Lw, n = MOUNTS[(Math.floor((r.lvl - 1)/WORLDS.length) + r.band - 1) % MOUNTS.length], R = r.rd = {n:n, a:.02, x:0, v:0, y:0, vy:0, slow:0, gates:[], logs:[], nextLog:22, dist:0, hoof:0, pt:null}; r.beat = 1; r.zoom = r.zoomT = n==="elephant" || n==="giraffe" ? 10.4 : 9;
+  var hp = document.querySelector(".x260-bigzoo .x260-help"); if(hp) hp.textContent = "Drag to steer · Jump over the logs"; r.pp.x = Math.sin(R.a)*Lw.PR; r.pp.z = Math.cos(R.a)*Lw.PR; r.look.x = r.pp.x; r.look.z = r.pp.z; r.yaw = R.a + Math.PI*1.5;
+  var lm = std(T, 0x7A5230, {r:.9}), em = std(T, 0xD9B27A, {r:.9}); for(var i=0;i<4;i++){ var g = new T.Group(), c = M(T, new T.CylinderGeometry(.34, .34, 1, 12), [lm, em, em]); c.rotation.z = Math.PI/2; g.add(c); g.visible = false; c.castShadow = true; r.scene.add(g); R.logs.push({g:g, c:c, on:0}); }
+  return new Promise(function(res){ actor(r, n, n==="elephant" ? 3.3 : n==="giraffe" ? 3.6 : 3.1, function(a){ if(a){ a.back = a.H*SEAT[n][0]; R.m = a; } res(); }); setTimeout(res, 9000); }); }
+function gateTex(r, n){ var T = r.T, c = document.createElement("canvas"); c.width = c.height = 320; var x = c.getContext("2d"), t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; var im = picImg(n), draw = function(){ x.clearRect(0, 0, 320, 320); x.beginPath(); x.arc(160, 160, 150, 0, 7); x.fillStyle = "#FFFFFF"; x.fill(); x.save(); x.beginPath(); x.arc(160, 160, 132, 0, 7); x.clip(); x.fillStyle = "#EAF6E4"; x.fillRect(0, 0, 320, 320); if(im.complete && im.naturalWidth) x.drawImage(im, 26, 26, 268, 268); x.restore(); x.lineWidth = 16; x.strokeStyle = "#FF9A1F"; x.beginPath(); x.arc(160, 160, 146, 0, 7); x.stroke(); t.needsUpdate = true; }; draw(); if(!im.complete || !im.naturalWidth) im.addEventListener("load", draw); return t; }
+function gatesClear(r){ var R = r.rd; if(!R) return; R.gates.forEach(function(g){ g.g.traverse(function(o){ if(o.material && o.material.map && !o.isSprite) o.material.map.dispose(); if(o.geometry && !o.isSprite) o.geometry.dispose(); if(o.material) o.material.dispose(); }); r.scene.remove(g.g); }); R.gates = []; }
+function gatesMake(r, q, near){ var R = r.rd, T = r.T, Lw = r.Lw, k = q.opts.length, S = k===2 ? 1.12 : .98; gatesClear(r); R.ga = R.a + (near || (34 + R.v*(r.band===1 ? 2.6 : 2.1)))/Lw.PR; Lw.arches.forEach(function(ar){ /* never right behind an arch: its vines would hide the pictures */ var d = angD(ar.a, R.ga)*Lw.PR; if(d > -2 && d < 16) R.ga += (d < 8 ? -3 - d : 17 - d)/Lw.PR; });
+  q.opts.forEach(function(n, i){ var x = (i - (k - 1)/2)*(k===2 ? 3.0 : 2.35), g = new T.Group(), RR = Lw.PR + x; g.position.set(Math.sin(R.ga)*RR, 0, Math.cos(R.ga)*RR); g.rotation.y = R.ga - Math.PI/2;
+    var d = M(T, new T.CircleGeometry(S, 40), new T.MeshBasicMaterial({map:gateTex(r, n), transparent:true, toneMapped:false, fog:false}), 0, S + 1.05, 0); g.add(d); var hp = M(T, new T.TorusGeometry(S + .05, .1, 10, 40), std(T, 0xFFB52E, {r:.35, e:.35}), 0, S + 1.05, -.02); g.add(hp); [-1, 1].forEach(function(s){ g.add(M(T, new T.CylinderGeometry(.06, .08, 1.5, 7), std(T, 0x8A6238, {r:.9}), s*S*.72, .72, -.03)); });
+    var gl = X.sprite("#FFE680", S*4.4, 0); gl.position.set(0, S + 1.05, -.2); g.add(gl); r.scene.add(g); R.gates.push({n:n, x:x, g:g, d:d, hp:hp, gl:gl, t:0}); }); }
+/* bone by bone, after the clip: Pip sits with bent knees and holds on */
+function sit(r){ var p = r.pip; if(!p) return; if(!p.leg){ p.leg = []; p.g.traverse(function(o){ if(!o.isBone) return; var n = o.name; if(/^(mixamorig:?)?Left(UpLeg|Thigh)$/i.test(n)) p.leg.push([o, -1.25, .5]); else if(/^(mixamorig:?)?Right(UpLeg|Thigh)$/i.test(n)) p.leg.push([o, -1.25, -.5]); else if(/^(mixamorig:?)?(Left|Right)Leg$/i.test(n)) p.leg.push([o, 1.35, 0]); }); }
+  var T = r.T, q = r.sq || (r.sq = new T.Quaternion()), e = r.se || (r.se = new T.Euler()); p.leg.forEach(function(l){ e.set(l[1], 0, l[2]); q.setFromEuler(e); l[0].quaternion.multiply(q); }); }
+function rideJump(r){ var R = r.rd; if(!R || R.y > .02 || r.mapOpen) return; R.vy = 8.2; R.y = .03; X.fx.whoosh(0, false); X.fx.buzz(20); }
+function rideTick(r, dt){ var R = r.rd, Lw = r.Lw, pp = r.pp, k = X.keys(), st = k.x || r.mv.x || 0, i; if(r.mapOpen) return;
+  if(!st && X.fx.tiltOn && X.fx.on && Math.abs(X.fx.tilt) > .1) st = X.fx.tilt*1.4; if(st) R.pt = null; else if(R.pt!=null){ var dx0 = R.pt - R.x; st = Math.max(-1, Math.min(1, dx0*1.6)); if(Math.abs(dx0) < .08) R.pt = null; }
+  R.sx = (R.sx || 0) + (st - (R.sx || 0))*Math.min(1, dt*8); R.x = Math.max(-2.75, Math.min(2.75, R.x + R.sx*6*dt));
+  R.slow = Math.max(0, R.slow - dt); var top = [7.6, 9.4, 11][r.band - 1] + Math.min(3, r.got*.45) + (r.tb > 0 ? 4.5 : 0); if(R.slow > 0) top *= .5; if(r.t < 2) top *= r.t/2; if(r.won) top = Math.max(0, 5 - (R.stop = (R.stop || 0) + dt)*2.4); R.v += (top - R.v)*Math.min(1, dt*2.2);
+  var da = R.v*dt/Lw.PR; R.a += da; R.dist += R.v*dt; var RR = Lw.PR + R.x, h = R.a + Math.PI/2; pp.x = Math.sin(R.a)*RR; pp.z = Math.cos(R.a)*RR; r.v.x = Math.sin(h)*R.v; r.v.z = Math.cos(h)*R.v; r.yaw += angD(r.yaw, h + Math.PI - R.sx*.1)*Math.min(1, dt*6);
+  if(R.y > 0){ R.vy -= 19*dt; R.y += R.vy*dt; if(R.y <= 0){ R.y = 0; r.squash = .7; shake(r, .18, .14); sfxPlay("step1", 0, .9, .6); r.sp.burst(pp.x, .2, pp.z, 14, ["#CDB788","#A98A5A"], 3.4, 2); } }
+  var m = R.m, rot = h - R.sx*.32; if(m){ actorGo(r, m, dt, pp.x, R.y, pp.z, rot + (SEAT[m.n][2] || 0), R.y > .1 ? 2 : R.v); m.g.rotation.z = R.sx*.09; m.m.rotation.x += R.y > .05 ? -R.vy*.03 : 0; }
+  r.squash = Math.max(0, (r.squash || 0) - dt*5); var by = m ? m.back : .2, bob = R.v > 3 && R.y < .05 && m ? Math.abs(Math.sin(m.lv.U.gA.value.x + .5))*.13 : 0; r.py = R.y + Math.max(0, by - 1)*.6; var bk = m ? SEAT[m.n][1]*m.D : 0, br = rot + (m && SEAT[m.n][2] || 0); r.pipG.position.set(pp.x - Math.sin(br)*bk, R.y + by - .42 + bob - r.squash*.1, pp.z - Math.cos(br)*bk); r.pipG.rotation.set(0, rot, R.sx*.12); r.shadow.visible = false;
+  if(r.pip){ if(r.cheerT > 0) r.cheerT -= dt; r.pip.play(r.cheerT > 0 ? "cheer" : "idle"); r.pip.g.rotation.x = .1; r.pip.mx.update(dt); sit(r); }
+  R.hoof -= dt; if(R.v > 3 && R.y <= 0 && R.hoof <= 0){ R.hoof = 1.72/(.7 + R.v*.045); wild("gallop", 0, .42, .7 + R.v*.045); }
+  /* logs to jump */
+  if(!r.won && r.q!==null && R.dist > R.nextLog){ var fr = R.logs.filter(function(l){ return !l.on; })[0], ah = R.a + 40/Lw.PR, clash = R.gates.length && Math.abs(ah - R.ga)*Lw.PR < 11; if(fr && !clash){ var wide = r.band > 1 && Math.random() < .5; fr.w = wide ? 6.6 : 2.7; fr.x = wide ? 0 : pk([-1.9, 0, 1.9]); fr.a = ah; fr.on = 1; fr.t = 0; fr.c.scale.set(1, fr.w, 1); fr.g.visible = true; fr.g.rotation.set(0, ah + Math.PI/2, 0); fr.g.position.set(Math.sin(ah)*(Lw.PR + fr.x), .32, Math.cos(ah)*(Lw.PR + fr.x)); R.nextLog = R.dist + 15 + Math.random()*16; } else R.nextLog = R.dist + 5; }
+  R.logs.forEach(function(l){ if(!l.on) return; var gap = (l.a - R.a)*Lw.PR; if(l.on===2){ l.t += dt; l.g.position.y = .32 + 6*l.t - 9*l.t*l.t; l.g.rotation.x += dt*9; if(l.t > .9){ l.on = 0; l.g.visible = false; } return; }
+    if(!R.saidJump && gap < 17 && gap > 0){ R.saidJump = 1; if(r.qT > 3.4) talk("Jump over the logs!"); } if(gap < .75 && gap > -.6 && !l.hit && !l.ok && Math.abs(l.x - R.x) < l.w/2 + .35){ if(R.y > .38) l.ok = 1; else { l.hit = 1; l.on = 2; l.t = 0; R.slow = .9; shake(r, .4, .3); X.fx.bonk(0); X.fx.buzz([50, 30, 50]); r.sp.burst(pp.x, .6, pp.z, 26, ["#8A5A30","#D9B27A","#FFFFFF"], 5, 3); } }
+    if(gap < -2 && l.ok===1){ l.ok = 2; r.jumps = (r.jumps || 0) + 1; X.fx.ding(0, 700 + Math.min(8, r.jumps)*50); if(r.jumps%3===1) X.toast("🌟 Great jump!", 900); } if(gap < -7){ l.on = 0; l.g.visible = false; } if(!l.on) l.ok = l.hit = 0; });
+  R.logs.forEach(function(l){ if(!l.on) l.ok = l.hit = 0; });
+  /* the pictures */
+  if(R.gates.length){ var gd = (R.ga - R.a)*Lw.PR, near = null, nx = 9; R.gates.forEach(function(g){ var q = Math.abs(g.x - R.x); if(q < nx){ nx = q; near = g; } }); R.gates.forEach(function(g){ var on = g===near && gd < 26; g.g.scale.setScalar((g.sc = (g.sc || .2) + ((on ? 1.1 : 1) - (g.sc || .2))*Math.min(1, dt*6))); g.gl.material.opacity = r.showArrow && r.q && g.n===r.q.set[0] ? .75 + Math.sin(r.t*7)*.25 : on ? .22 : 0; });
+    if(gd <= .4 && r.q && !r.busy){ var gx = Math.sin(R.ga)*(Lw.PR + near.x), gz = Math.cos(R.ga)*(Lw.PR + near.x), ok = near.n===r.q.set[0]; if(ok){ ZDEF.gap = 2300; r.cheerT = 1.5; r.sp.burst(gx, 2.1, gz, 110, null, 10, 5); shake(r, .25, .18); X.answer(r, r.q.ans, near.x/3); r.showArrow = 0; gatesClear(r); if(r.got > 1 && r.got < r.n && r.got%2===0) X.toast("💨 Faster!", 1200); }
+      else { var q9 = r.q; X.answer(r, {id:"zoo:"+near.n}, near.x/3); R.slow = 1.2; r.sp.burst(gx, 2, gz, 24, ["#FFFFFF","#FFB0B0"], 5, 3); gatesMake(r, q9, 44); } } }
+  /* bananas on the way fill the turbo */
+  r.bans.forEach(function(b){ if(b.got) return; if(Math.hypot(b.x - pp.x, b.z - pp.z) < 1.6) banana(r, b); else { b.g.rotation.y += dt*2.4; } }); }
+
+/* ----- turbo, wind and shaking ----- */
+function shake(r, t, a){ r.shakeT = Math.max(r.shakeT || 0, t); r.shakeA = a; }
+function banana(r, b){ b.got = 1; b.g.visible = false; r.ban++; r.te = 1; r.sp.burst(b.x, 1.1, b.z, 26, ["#FFE23C","#FFF6B0","#FFC21A"], 5, 4); X.fx.ding(0, 700 + r.ban*60); X.fx.buzz(25); seenUI(r); X.toast(r.ban>=10 ? "🍌 All 10 golden bananas!" : "🍌 Turbo is full! "+r.ban+" of 10", 1500); }
+function turbo(r){ if(r.mapOpen || r.won || r.tb > 0) return; if((r.te==null ? 1 : r.te) < .99){ var b = q$(".zoo-turbo", r.ui); b.classList.remove("no"); void b.offsetWidth; b.classList.add("no"); return; } r.te = 0; r.tb = 2.6; r.idle = 0; X.fx.whoosh(0, true); X.fx.buzz([20, 20, 60]); shake(r, .2, .12); r.sp.burst(r.pp.x, .5, r.pp.z, 40, ["#FFE23C","#FF9A2E","#FFFFFF"], 6, 2); if(!r.saidTb){ r.saidTb = 1; if(r.qT > 4) talk("Turbo power!"); } }
+function wind(r, dt, v){ var T = r.T, N = u.phone() ? 34 : 60, W = r.wind; if(!W){ var p = new Float32Array(N*6), g = new T.BufferGeometry(); g.setAttribute("position", new T.BufferAttribute(p, 3)); W = r.wind = {p:p, g:g, d:[], o:0, m:new T.LineSegments(g, new T.LineBasicMaterial({color:0xFFFFFF, transparent:true, opacity:0, depthWrite:false, fog:false, blending:T.AdditiveBlending}))}; for(var j=0;j<N;j++) W.d.push([(Math.random() < .5 ? -1 : 1)*(1.8 + Math.random()*5), .4 + Math.random()*5, Math.random()*26]); W.m.frustumCulled = false; r.scene.add(W.m); }
+  var want = v > 9 && !u.reduced() ? Math.min(.5, (v - 9)*.12) : 0; W.o += (want - W.o)*Math.min(1, dt*5); W.m.material.opacity = W.o; W.m.visible = W.o > .02; if(!W.m.visible) return; var s = Math.sin(r.yaw), c = Math.cos(r.yaw), bx = r.pp.x, bz = r.pp.z;
+  for(var i=0;i<N;i++){ var d = W.d[i]; d[2] -= dt*v*2.2; if(d[2] < 0) d[2] += 26; var f = d[2] - 9, L3 = 1.1 + v*.07, x = bx + c*d[0] - s*f, z = bz - s*d[0] - c*f, o = i*6; W.p[o] = x; W.p[o+1] = d[1]; W.p[o+2] = z; W.p[o+3] = x - s*L3; W.p[o+4] = d[1]; W.p[o+5] = z - c*L3; } W.g.attributes.position.needsUpdate = true; }
+
+/* ----- stampede: a herd thunders past, always around Pip ----- */
+var HERDS = [["zebra", 2.7, 4], ["horse", 2.8, 4], ["elephant", 4.0, 3], ["sheep", 1.8, 5], ["camel", 3.2, 3], ["rhino", 3.3, 3]];
+function stampede(r, dt){ var S2 = r.sta, Lw = r.Lw, pp = r.pp; if(!S2){ S2 = r.sta = {t:r.world.stamp ? 9 : 17 + Math.random()*8, h:[]}; }
+  if(!S2.on){ S2.t -= dt; if(S2.t > 0) return; var d = Math.abs(Math.hypot(pp.x, pp.z) - Lw.PR); if(d > Lw.PW + 2 || r.busy || r.won || r.mapOpen || !r.q || r.qT < 5 || r.q.call || isRun(r) || r.q.k==="mom" && r.band===1){ S2.t = 1.5; return; }
+    var H = pk(HERDS), n = u.phone() ? Math.min(3, H[2]) : H[2], a0 = Math.atan2(pp.x, pp.z), dir = Math.random() < .5 ? 1 : -1, left = n; S2.on = 1; S2.h = []; S2.age = 0; S2.go = 0; S2.dir = dir; S2.a = a0 - dir*44/Lw.PR;
+    for(var i=0;i<n;i++) (function(i){ actor(r, H[0], H[1]*(.88 + Math.random()*.2), function(a){ left--; if(a){ a.off = -2.5 + 5*i/Math.max(1, n - 1); a.back = i%2*2.6 + Math.random()*1.4 + (i>>1)*.8; a.x = a.off; a.g.visible = false; S2.h.push(a); } if(!left){ if(!S2.h.length){ S2.on = 0; S2.t = 40; return; } S2.go = 1; S2.age = 0; wild("stampede", 0, .95, 1); X.toast("🐾 Stampede!", 1700); talk("It's a stampede! Here they come!"); X.fx.buzz([60, 40, 60, 40, 90, 40, 90]); } }); })(i); return; }
+  if(!S2.go) return; S2.age += dt; S2.a += S2.dir*15*dt/Lw.PR; var pa = Math.atan2(pp.x, pp.z), pr = Math.hypot(pp.x, pp.z) - Lw.PR, close = 99;
+  S2.h.forEach(function(a){ var an = S2.a - S2.dir*a.back/Lw.PR, gap = angD(an, pa)*Lw.PR, want = a.off; /* the herd splits around Pip */ if(Math.abs(gap) < 12){ var side = a.off >= pr ? 1 : -1, room = 1.5 + a.W*.5; if(side > 0 ? pr + room > 3.3 : pr - room < -3.3) side = -side; if(Math.abs(a.off - pr) < room || (a.off - pr)*side < 0) want = pr + side*room; } a.x += (want - a.x)*Math.min(1, dt*5); close = Math.min(close, Math.abs(gap)); var R = Lw.PR + a.x; a.g.visible = Math.abs(gap) < 52; actorGo(r, a, dt, Math.sin(an)*R, 0, Math.cos(an)*R, an + S2.dir*Math.PI/2, 15*.62); });
+  if(close < 16) shake(r, .12, .1 + (16 - close)*.012); if(S2.age > 6.4){ S2.h.slice().forEach(function(a){ actorFree(r, a); }); S2.h = []; S2.on = 0; S2.t = 50 + Math.random()*30; if(!r.busy) r.cheerT = 1.6; } }
+
+/* ----- big roars: a ring of air rolls out, the ground shakes ----- */
+var ROAR = {lion:1, tiger:1, bear:1, "polar bear":1, gorilla:1, elephant:1, rhino:.7, hippo:.7};
+function roar(r, p){ var k = ROAR[p.n], g = (p.herd || [])[0]; if(!k || !g || r.busy || r.fl) return false; if(p.roarT && r.t - p.roarT < 14) return false; p.roarT = r.t; g.userData.roar = 1.5; var T = r.T, pan = panOf(r, p.x, p.zz);
+  setTimeout(function(){ if(r.dead) return; if(p.n==="tiger") wild("tiger", pan, .85); else if(p.n==="bear") wild("bear", pan, .85); else if(p.n==="polar bear") wild("bear", pan, .8, .86); else if(p.n==="gorilla") wild("gorilla", pan, .9); else if(p.n==="rhino" || p.n==="hippo") wild("bear", pan, .6, .7); else callOf(r, p.n, pan, 1); shake(r, .9*k, .2*k); X.fx.buzz([40, 30, 120]);
+    var gp = g.position; for(var i=0;i<3;i++){ var q = M(T, new T.RingGeometry(.86, 1, 48), new T.MeshBasicMaterial({color:p.n==="elephant" ? 0x9FE0FF : 0xFFF3C0, transparent:true, opacity:.6, depthWrite:false, side:T.DoubleSide, fog:false, toneMapped:false})); q.position.set(gp.x, gp.y + g.userData.H*.7, gp.z); q.lookAt(r.pp.x, 1.3, r.pp.z); r.scene.add(q); (r.waves = r.waves || []).push({q:q, t:-i*.16}); }
+    if(p.n==="elephant"){ var hx = r.pp.x - gp.x, hz = r.pp.z - gp.z, hl = Math.hypot(hx, hz) || 1; for(i=0;i<9;i++) (function(i){ setTimeout(function(){ if(!r.dead){ var f = i/8; r.sp.burst(gp.x + hx/hl*(1.8 + f*(hl - 2)), 2.4 + Math.sin(f*Math.PI)*1.6 - f, gp.z + hz/hl*(1.8 + f*(hl - 2)), 9, ["#DFF6FF","#9FE0FF","#FFFFFF"], 2, 1.5); } }, i*55); })(i); } }, 350); return true; }
+function roars(r, dt){ r.Lw.pens.forEach(function(p){ var g = p.herd && p.herd[0]; if(!g || !(g.userData.roar > 0)) return; var d = g.userData; d.roar -= dt; var k = Math.sin(Math.max(0, Math.min(1, (1.5 - d.roar)/1.5))*Math.PI); d.m.rotation.x = -k*(p.n==="gorilla" ? .1 : .2); d.m.position.y = p.n==="gorilla" ? Math.abs(Math.sin(r.t*16))*.12*k : k*.12*d.H*.5; if(d.roar <= 0){ d.m.rotation.x = 0; d.m.position.y = 0; } });
+  if(r.waves) r.waves = r.waves.filter(function(w){ w.t += dt; var f = w.t/.8; w.q.visible = f > 0; if(f >= 1){ r.scene.remove(w.q); w.q.geometry.dispose(); w.q.material.dispose(); return false; } w.q.scale.setScalar(.4 + Math.max(0, f)*5); w.q.material.opacity = .55*(1 - Math.max(0, f)); return true; }); }
+
+/* ----- thunderstorm: soft light, one glow at a time and far apart (never flickering) ----- */
+function storm(r, dt){ var S3 = r.stm || (r.stm = {t:6, l:0}); S3.t -= dt; if(S3.l > 0){ S3.l -= dt; var k = Math.max(0, S3.l/.8); if(S3.b){ S3.b.material.opacity = k; if(S3.l <= 0) S3.b.visible = false; } if(r.sun && !u.reduced()) r.sun.intensity = r.world.si + 1.1*k*k; }
+  if(S3.t > 0) return; S3.t = 13 + Math.random()*9; var T = r.T, a = r.yaw + Math.PI + (Math.random() - .5)*.9, d = 62, x = r.pp.x + Math.sin(a)*d, z = r.pp.z + Math.cos(a)*d; if(S3.b){ r.scene.remove(S3.b); S3.b.geometry.dispose(); S3.b.material.dispose(); }
+  var v = [], c = Math.cos(a), s = Math.sin(a), ox = 0, y = 46, w = .55; while(y > 4){ var nx = ox + (Math.random() - .5)*6, ny = y - 3 - Math.random()*4, q = function(o, h, ww){ return [x + c*(o + ww), h, z - s*(o + ww)]; }; [[ox, y, -w], [ox, y, w], [nx, ny, w], [ox, y, -w], [nx, ny, w], [nx, ny, -w]].forEach(function(t){ v.push.apply(v, q(t[0], t[1], t[2])); }); ox = nx; y = ny; }
+  var g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(v, 3)); S3.b = new T.Mesh(g, new T.MeshBasicMaterial({color:0xF4F0FF, transparent:true, opacity:1, side:T.DoubleSide, fog:false, depthWrite:false, toneMapped:false})); S3.b.frustumCulled = false; r.scene.add(S3.b); S3.l = .8; var pan = panOf(r, x, z); setTimeout(function(){ if(r.dead) return; wild("thunder", pan*.5, .75); X.fx.buzz(80); }, 900); }
+
+/* ----- jungle drums while something exciting happens (they follow the music switch) ----- */
+function drums(r){ var c = ctx(), on = false; try{ on = !!c && musicOn && !document.hidden && !r.won && !r.mapOpen && ((r.beat && (r.rd || isRun(r))) || (r.sta && r.sta.go && r.sta.on)); }catch(e){} var D = r.drm; if(!on){ if(D) D.n = 0; return; } if(!D) D = r.drm = {n:0, i:0}; var st = 60/(r.rd ? 138 : 128)/4; if(D.n < c.currentTime) { D.n = c.currentTime + .06; D.i = 0; }
+  while(D.n < c.currentTime + .18){ var i = D.i++ % 16, t = D.n; D.n += st; if([0, 3, 6, 8, 11, 14].indexOf(i)>=0) hit(i%8===0 ? 92 : i===6 || i===14 ? 190 : 140, i%8===0 ? .2 : .11, t); if(i%2===0) tick(i%4===2 ? .035 : .02, t); }
+  function hit(f, v, t){ var o = c.createOscillator(), g = c.createGain(); o.type = "sine"; o.frequency.setValueAtTime(f*1.7, t); o.frequency.exponentialRampToValueAtTime(f*.7, t + .13); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + .2); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + .22); }
+  function tick(v, t){ var b = SB.shk; if(!b){ b = SB.shk = c.createBuffer(1, c.sampleRate*.05|0, c.sampleRate); var d = b.getChannelData(0); for(var j=0;j<d.length;j++) d[j] = (Math.random()*2 - 1)*Math.pow(1 - j/d.length, 3); } var s = c.createBufferSource(), g = c.createGain(), f = c.createBiquadFilter(); f.type = "highpass"; f.frequency.value = 5200; s.buffer = b; g.gain.value = v*2; s.connect(f); f.connect(g); g.connect(c.destination); s.start(t); } }
+function wildTick(r, dt){ if(r.runs) chase(r, dt); if(r.rd) r.nearPen = null; else if(!r.fl && !r.world.chase) stampede(r, dt); roars(r, dt); if(r.world.storm) storm(r, dt); drums(r);
+  if(r.tb > 0) r.tb -= dt; else r.te = Math.min(1, (r.te==null ? 1 : r.te) + dt/7); var b = q$(".zoo-turbo", r.ui), e = Math.round((r.tb > 0 ? r.tb/2.6 : r.te)*50); if(b.__e!==e){ b.__e = e; b.style.setProperty("--e", e*2+"%"); b.classList.toggle("full", e>=50 && !(r.tb > 0)); b.classList.toggle("go", r.tb > 0); }
+  var v = Math.hypot(r.v.x, r.v.z); wind(r, dt, v); var fk = u.reduced() ? 0 : Math.max(0, Math.min(1, (v - 7.8)/5)); r.fk = (r.fk || 0) + (fk - (r.fk || 0))*Math.min(1, dt*4); var fv = r.fov0 + r.fk*13; if(Math.abs(r.cam.fov - fv) > .05){ r.cam.fov = fv; r.cam.updateProjectionMatrix(); }
+  r.Lw.pens.forEach(function(p){ if(p.away && p.herd && p.herd[0]) p.herd[0].visible = false; }); }
+function wildEnd(r){ (r.actors || []).slice().forEach(function(a){ actorFree(r, a); }); gatesClear(r); (r.Lw ? r.Lw.pens : []).forEach(function(p){ p.away = 0; p.roarT = 0; }); }
+
 /* ---------- meeting an animal ---------- */
 function setLabel(r, p){ r.label.material.map.dispose(); var ls = labelSprite(r.T, p.n, zcol(p.z)); r.label.material.map = ls.material.map; r.label.material.needsUpdate = true; r.label.visible = true; r.labelPen = p; r.labelT = 0; }
 function meet(r, p){ var seen = seenStore(), first = !seen[p.n]; if(first){ seen[p.n] = 1; try{ save(); }catch(e){} seenUI(r); }
   setLabel(r, p); (p.herd || []).forEach(function(g){ g.userData.happy = .8; });
-  X.fx.ding(panOf(r, p.x, p.zz), first ? 990 : 784); r.camAsk = 0;
+  if(isRun(r)) return; X.fx.ding(panOf(r, p.x, p.zz), first ? 990 : 784); r.camAsk = 0; var big = roar(r, p);
   if(found(r, p)) return;
   if(r.busy) return;
-  callOf(r, p.n, panOf(r, p.x, p.zz), .35);
-  talk("This is the "+p.n+"!"+(r.free ? " "+FACT[p.n] : "")); if(first) X.toast("🐾 New friend: "+cap(p.n)+"! ("+seenN()+" of "+A.length+")", 2200);
+  if(!big) callOf(r, p.n, panOf(r, p.x, p.zz), .35);
+  talk("This is the "+p.n+"!"+(big && /lion|tiger|bear/.test(p.n) && !r.free ? " Wow what a roar!" : "")+(r.free ? " "+FACT[p.n] : "")); if(first) X.toast("🐾 New friend: "+cap(p.n)+"! ("+seenN()+" of "+A.length+")", 2200);
   if(r.free) try{ q$(".x260-prog i", r.def.view).style.width = Math.round(seenN()/A.length*100)+"%"; }catch(e){}
   if(r.free && seenN()>=A.length && first && !r.allDone){ r.allDone = 1; setTimeout(function(){ if(r.dead) return; talk("You met all the animals! Hooray!"); r.sp.burst(r.pp.x, 3, r.pp.z, 120, null, 10, 8); X.fx.buzz([40, 60, 40, 60, 120]); }, 5200); } }
 
@@ -30801,19 +30958,19 @@ var ZDEF = {
   id:ID, name:"Pip's Big Zoo", title:"Pip's Big Zoo: a 3D jungle zoo game for kids with real-looking animals",
   skill:"Explore a big 3D jungle zoo and find the animals", area:"Science", tag:"science.animals", bg:"#D3EFC6", c1:"#1F7A3C", c2:"#E3A72F", mus:"nature", tilt:true,
   about:"A big 3D jungle zoo with 45 real-looking animals. Walk, run and jump with Pip through the jungle, follow the footprints, listen for animal calls, snap photos for your album and find the animal Pip asks for.",
-  intro:"Explore a real 3D jungle zoo with Pip! Walk under the giant trees, cross the bridges to the waterfall, follow glowing footprints, listen for animal calls and snap a photo of all 45 animals.",
+  intro:"Explore a real 3D jungle zoo with Pip! Walk under the giant trees, cross the bridges to the waterfall, follow glowing footprints, listen for animal calls snap photos of all 45 animals, chase runaways and gallop on a wild ride.",
   hi:"Let's explore the jungle!", help:"Drag to walk · tap a spot to go there",
-  feats:["🌴 A real jungle with a waterfall and bridges","👣 Follow glowing footprints","👂 Listen and find the animal","📸 Snap photos for your album","🍼 Help babies find their mom","🔦 Night safari with a flashlight","🦁 45 real-looking animals","📱 Tilt to turn, feel a buzz"],
+  feats:["🌴 A real jungle with a waterfall and bridges","👣 Follow glowing footprints","👂 Listen and find the animal","📸 Snap photos for your album","🏃 Chase and catch runaway animals","🐘 Gallop on a wild ride","⚡ Turbo runs, stampedes and big roars","🍼 Help babies find their mom","🔦 Night safari with a flashlight","🦁 45 real-looking animals","📱 Tilt to turn, feel a buzz"],
   topics:["Find the animals by name, follow the footprints and snap photos","Find animals by name or by their call, Who am I? riddles and photos","Riddles, animal calls, and animals from Africa, the jungle, the snow and the water"],
   worlds:WORLDS, pic:"/assets/x260/junglezoo.webp", firstDelay:2600, gap:2500,
   art:'<svg viewBox="0 0 150 120"><rect width="150" height="120" rx="14" fill="#1F6B3A"/><circle cx="75" cy="52" r="40" fill="#BFE8A0"/><path d="M0 90 Q75 74 150 90 V120 H0Z" fill="#3F8E3A"/><path d="M58 120 Q70 96 75 86 Q80 96 92 120Z" fill="#B98A56"/><path d="M12 92 V30 M138 92 V26" stroke="#6B4A2A" stroke-width="8"/><path d="M12 34 Q-6 20 -4 44 M12 34 Q30 12 44 30 M12 34 Q12 8 30 6 M138 30 Q156 16 154 42 M138 30 Q120 8 106 26 M138 30 Q138 4 120 2" stroke="#2FA04A" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="75" cy="70" r="17" fill="#C98A3A"/><circle cx="75" cy="71" r="11" fill="#F2C14E"/><circle cx="71" cy="69" r="1.8" fill="#222"/><circle cx="79" cy="69" r="1.8" fill="#222"/><path d="M71 75 Q75 79 79 75" stroke="#222" stroke-width="1.6" fill="none"/></svg>',
-  go:function(r){ return !r.free && r.world.mom ? "Welcome to baby day at the zoo!" : !r.free && r.world.safari ? "Welcome to the night safari!" : r.free ? "Welcome to Pip's jungle zoo! Let's explore the jungle!" : pk(["Welcome to Pip's jungle zoo!","Let's explore the jungle!"]); },
+  go:function(r){ return !r.free && r.world.ride ? "Welcome to the wild ride! Let's ride the "+(r.rd ? r.rd.n : "zebra")+"! Hold on tight!" : !r.free && r.world.chase ? "Welcome to the great escape! The animals got out!" : !r.free && r.world.storm ? "A thunderstorm is coming!" : !r.free && r.world.mom ? "Welcome to baby day at the zoo!" : !r.free && r.world.safari ? "Welcome to the night safari!" : r.free ? "Welcome to Pip's jungle zoo! Let's explore the jungle!" : pk(["Welcome to Pip's jungle zoo!","Let's explore the jungle!"]); },
   makeQ:function(r, last){ return makeQ(r, last); },
   build:function(r){ var T = r.T, Lw = layout();
     if(!window.__real || !window.__m230) return Promise.reject(new Error("no models"));
-    r.free = !!r.def.freeNext; r.def.freeNext = 0; r.Lw = Lw; r.asked = []; r.loading = 0; r.ban = 0; r.n = r.free ? 9999 : NQZ[r.band];
+    r.free = !!r.def.freeNext; r.def.freeNext = 0; r.Lw = Lw; r.asked = []; r.loading = 0; r.ban = 0; r.n = r.free ? 9999 : r.world.ride ? NQZ[r.band] + 1 : r.world.chase ? NQZ[r.band] - 1 : NQZ[r.band]; ZDEF.gap = 2500; ZDEF.firstDelay = !r.free && r.world.ride ? 4300 : !r.free && r.world.chase ? 3300 : 2600;
     if(r.free){ r.lvl = 1; try{ q$(".x260-lvl", r.def.view).textContent = "Free walk · meet all the animals"; q$(".x260-prog i", r.def.view).style.width = Math.round(seenN()/A.length*100)+"%"; }catch(e){} }
-    try{ vNeed(vPacks(null)); }catch(e){} sbuf("calls", "/assets/zoo/calls.dc853840.mp3"); try{ if(musicOn) sbuf("jungle", "/assets/zoo/jungle.mp3"); }catch(e){}
+    try{ vNeed(vPacks(null)); }catch(e){} sbuf("calls", "/assets/zoo/calls.dc853840.mp3"); sbuf("wild", "/assets/zoo/wild.d20cf05c.mp3"); try{ if(musicOn) sbuf("jungle", "/assets/zoo/jungle.mp3"); }catch(e){}
     Lw.pens.forEach(function(p){ p.st = null; p.herd = null; p.po = null; p.perch = null; p.rock = null; });
     r.hitGeo = new T.SphereGeometry(1, 10, 8); r.hitMat = new T.MeshBasicMaterial({visible:false});
     r.zoom = r.zoomT = 8.6; buildZoo(r);
@@ -30826,22 +30983,23 @@ var ZDEF = {
     var ring = M(T, new T.RingGeometry(1, 1.25, 40), new T.MeshBasicMaterial({color:0xFFE45C, transparent:true, opacity:.8, depthWrite:false, side:T.DoubleSide, toneMapped:false})); ring.rotation.x = -Math.PI/2; ring.position.y = .08; ring.visible = false; r.scene.add(ring); r.tring = ring;
     r.label = labelSprite(T, "zoo", "#2E9E4F"); r.label.visible = false; r.scene.add(r.label);
     r.cam.near = .15; r.cam.far = 900;
-    r.onFit = function(w2, h2){ r.narrow = w2/h2 < 1; r.cam.fov = w2/h2 < .8 ? 68 : w2/h2 < 1.2 ? 60 : 52; r.cam.updateProjectionMatrix(); };
-    if(r.world.safari && !r.free) safariMake(r);
+    r.onFit = function(w2, h2){ r.narrow = w2/h2 < 1; r.cam.fov = r.fov0 = w2/h2 < .8 ? 68 : w2/h2 < 1.2 ? 60 : 52; r.cam.updateProjectionMatrix(); };
+    if(r.world.safari && !r.free) safariMake(r); r.fov0 = r.cam.fov; var rideP = r.world.ride && !r.free ? rideMake(r) : null;
     ui(r); bindExtra(r);
     var pl = pipLoad(r).then(function(p){ if(r.dead) return; p.g.scale.setScalar(1.12); r.pipG.add(p.g); r.pip = p; p.play("idle"); }).catch(function(){});
     /* load the nearest animals first (and wait for the first few so the zoo is not empty) */
     var order = Lw.pens.slice().sort(function(a, b){ return Math.hypot(a.x - r.pp.x, a.zz - r.pp.z) - Math.hypot(b.x - r.pp.x, b.zz - r.pp.z); });
     var first = order.slice(0, 3); first.forEach(function(p){ penLoad(r, p); });
-    return Promise.all([pl].concat(first.map(function(p){ return __real.load(p.n).catch(function(){}); }))).then(function(){ if(!r.dead) cam(r, 1); }); },
-  onQ:function(r, q){ r.qT = 0; r.saidShine = 0; r.showArrow = r.band===1 || q.k==="eyes" ? 1 : 0; if(q.baby) babyMake(r, q.baby); if(r.fl && q.k==="name"){ q.say += " Shine your light on it!"; talk(q.say); r.saidFollow = 1; } if(!q.free){ r.route = null; r.auto = 0; } r.camAsk = 0; r.callT = q.call ? 2.7 : 0; if(!q.free) X.fx.bubble(0); seenUI(r);
+    return Promise.all([pl, rideP].concat(first.map(function(p){ return __real.load(p.n).catch(function(){}); }))).then(function(){ if(!r.dead) cam(r, 1); }); },
+  onQ:function(r, q){ if(q.k==="chase"){ r.goal = null; chaseStart(r, q); } else if(q.k==="ride") gatesMake(r, q); else r.beat = 0; r.qT = 0; r.saidShine = 0; r.showArrow = r.band===1 || q.k==="eyes" ? 1 : 0; if(q.k==="ride") r.showArrow = 0; if(q.baby) babyMake(r, q.baby); if(r.fl && q.k==="name"){ q.say += " Shine your light on it!"; talk(q.say); r.saidFollow = 1; } if(!q.free){ r.route = null; r.auto = 0; } r.camAsk = 0; r.callT = q.call ? 2.7 : 0; if(!q.free) X.fx.bubble(0); seenUI(r);
     if(r.showArrow && !r.saidFollow && q.k==="name"){ r.saidFollow = 1; q.say += " Follow the footprints!"; q.show = q.say.replace(" Follow the footprints!", ""); talk(q.say); } },
   hint:function(r){ r.showArrow = 1; },
-  tap:function(r, p){ if(r.mapOpen) return; var T = r.T, rc = r.rc || (r.rc = new T.Raycaster()); rc.setFromCamera(new T.Vector2(p.x, p.y), r.cam);
+  tap:function(r, p){ if(r.mapOpen) return; if(r.rd){ r.rd.pt = Math.max(-2.4, Math.min(2.4, p.x*(r.narrow ? 3 : 4.2))); return; } var T = r.T, rc = r.rc || (r.rc = new T.Raycaster()); rc.setFromCamera(new T.Vector2(p.x, p.y), r.cam);
     var hits = [], signs = []; r.Lw.pens.forEach(function(pn){ (pn.herd || []).forEach(function(g){ hits.push(g.userData.hit); }); signs.push(pn.sign, pn.signB); });
+    if(isRun(r) && (r.runs || []).length){ var rh = rc.intersectObjects(r.runs.map(function(a){ return a.hit; }), false)[0]; if(rh && rh.object.userData.run.n===r.q.set[0]){ r.chaseAuto = 1; return; } }
     var h = rc.intersectObjects(hits.concat(signs), false)[0];
     if(h && h.distance < r.zoom + 26){ var pen = h.object.userData.pen; if(pen){ var nearIt = Math.hypot(pen.x - r.pp.x, pen.zz - r.pp.z) < pen.pr + 4;
-        if(r.q && !r.q.free && r.q.set.indexOf(pen.n)>=0 && !nearIt){ goPen(r, pen, 1); talk("Follow me!"); return; }
+        if(r.q && !r.q.free && !isRun(r) && r.q.set.indexOf(pen.n)>=0 && !nearIt){ goPen(r, pen, 1); talk("Follow me!"); return; }
         if(!found(r, pen)){ talk("This is the "+pen.n+"!"); callOf(r, pen.n, panOf(r, pen.x, pen.zz), .5); (pen.herd || []).forEach(function(g){ g.userData.happy = .8; }); setLabel(r, pen); if(!nearIt) goPen(r, pen, 1); } return; } }
     var g = rc.intersectObject(r.ground, false)[0]; if(g){ var to = {x:g.point.x, z:g.point.z}, far = Math.hypot(to.x - r.pp.x, to.z - r.pp.z); if(far > 45) return;
       if(blocked(r, to.x, to.z)){ var bp = null; r.Lw.pens.forEach(function(pn){ if(Math.hypot(to.x - pn.x, to.z - pn.zz) < pn.pr + .7) bp = pn; }); if(bp){ goPen(r, bp, 1); return; } push(r, to); }
@@ -30854,39 +31012,41 @@ var ZDEF = {
       var b = r.stage.getBoundingClientRect(); st.hidden = false; st.style.left = (r.stick.x - b.left)+"px"; st.style.top = (r.stick.y - b.top)+"px"; st.firstChild.style.transform = "translate("+(r.mv.x*36)+"px,"+(-r.mv.y*36)+"px)"; return; }
     if(ph==="end"){ r.stick = null; r.stickOn = false; r.mv.x = r.mv.y = 0; st.hidden = true; } },
   tick:function(r, dt){ var T = r.T, t = r.t; TU.value = t; var Lw = r.Lw, pp = r.pp;
-    walk(r, dt);
+    if(r.rd) rideTick(r, dt); else walk(r, dt);
     r.zoom += (r.zoomT - r.zoom)*Math.min(1, dt*5); cam(r, dt); cullChunks(r);
     /* load animals near Pip, let far ones go */
     r.chk = (r.chk || 0) - dt; if(r.chk <= 0){ r.chk = .4; var ph = u.phone(), LR = ph ? 28 : 42, UR = LR + 12; amb(r);
       var want = Lw.pens.filter(function(p){ return !p.st && Math.hypot(p.x - pp.x, p.zz - pp.z) < LR; }).sort(function(a, b){ return Math.hypot(a.x - pp.x, a.zz - pp.z) - Math.hypot(b.x - pp.x, b.zz - pp.z); });
       for(var i=0; i<want.length && r.loading < 2; i++) penLoad(r, want[i]);
       Lw.pens.forEach(function(p){ if(p.st==="on" && Math.hypot(p.x - pp.x, p.zz - pp.z) > UR) despawn(r, p); if(p.st==="loading" && Math.hypot(p.x - pp.x, p.zz - pp.z) > UR + 10) p.st = null; }); }
-    animals(r, dt); babies(r, dt); if(r.fl) safari(r, dt);
+    animals(r, dt); wildTick(r, dt); babies(r, dt); if(r.fl) safari(r, dt);
     /* which animal is Pip next to? */
-    var nearP = null, nd = 1e9; Lw.pens.forEach(function(p){ var d = Math.hypot(p.x - pp.x, p.zz - pp.z) - p.pr, bon = d < 3.4 && (r.goal===p || (r.q && r.q.set && !r.goal && r.q.set.indexOf(p.n)>=0)) ? 3.5 : 0; if(d < 3.4 && (d -= bon) < nd){ nd = d; nearP = p; } });
+    var nearP = null, nd = 1e9; if(!r.rd) Lw.pens.forEach(function(p){ var d = Math.hypot(p.x - pp.x, p.zz - pp.z) - p.pr, bon = d < 3.4 && (r.goal===p || (r.q && r.q.set && !r.goal && r.q.set.indexOf(p.n)>=0)) ? 3.5 : 0; if(d < 3.4 && (d -= bon) < nd){ nd = d; nearP = p; } });
     if(nearP !== r.nearPen){ r.nearPen = nearP; if(nearP) meet(r, nearP); }
     if(r.label.visible && r.labelPen){ var lp = r.labelPen; r.labelT += dt; if(lp.len > 2.9) r.label.position.set(lp.sx, 2.25 + Math.sin(t*2.5)*.06, lp.sz); else { var lh = lp.small && (lp.herd || [])[0]; r.label.position.set(lh ? lh.position.x : lp.x, (lh ? Math.max(0, lh.position.y) + lh.userData.H + .35 : lp.len*.9 + 1.1) + Math.sin(t*2.5)*.08, lh ? lh.position.z : lp.zz); } var cd = Math.max(4, r.cam.position.distanceTo(r.label.position)), ls = Math.min(1, r.labelT*4)*cd*(r.narrow ? .055 : .05); r.label.scale.set(3.4*ls, ls, 1);
       if(!nearP && Math.hypot(lp.x - pp.x, lp.zz - pp.z) > lp.pr + 7 && r.labelT > 2.5) r.label.visible = false; }
     /* footprints to the animal */
-    var tp = target(r); if(r.q && !r.q.free){ r.qT += dt; if(!r.showArrow && r.qT > (r.band===2 ? 16 : 32)) r.showArrow = 1; } trail(r, dt, tp);
+    var tp = target(r); if(r.q && !r.q.free){ r.qT += dt; if(!r.showArrow && !r.rd && !isRun(r) && r.qT > (r.band===2 ? 16 : 32)) r.showArrow = 1; } if(!isRun(r) || !(r.runs || []).length) trail(r, dt, tp);
     /* the animal calls again and again, from its own side and louder when Pip is close */
-    if(r.q && r.q.call && !r.busy){ r.callT -= dt; if(r.callT <= 0 && tp){ r.callT = 6.5; var cdx = Math.hypot(tp.x - pp.x, tp.zz - pp.z); sfxPlay(r.q.call, panOf(r, tp.x, tp.zz), Math.max(.4, 1 - cdx/90)); (tp.herd || []).forEach(function(g){ g.userData.happy = .5; }); } }
+    if(r.q && r.q.call && r.rd && !r.busy){ r.callT -= dt; if(r.callT <= 0){ r.callT = 4; sfxPlay(r.q.call, 0, .95); } }
+    else if(r.q && r.q.call && !r.busy){ r.callT -= dt; if(r.callT <= 0 && tp){ r.callT = 6.5; var cdx = Math.hypot(tp.x - pp.x, tp.zz - pp.z); sfxPlay(r.q.call, panOf(r, tp.x, tp.zz), Math.max(.4, 1 - cdx/90)); (tp.herd || []).forEach(function(g){ g.userData.happy = .5; }); } }
     if(r.tring.visible){ r.tringT -= dt; r.tring.scale.setScalar(1 + (1 - r.tringT)*.6); r.tring.material.opacity = Math.max(0, r.tringT)*.8; if(r.tringT <= 0) r.tring.visible = false; }
-    var way = q$(".zoo-way", r.ui), show = !!(r.q && !r.q.free && !r.busy && tp && !(nearP && r.q.set.indexOf(nearP.n)>=0) && (r.band===1 || r.qT > 6)); if(way.hidden === show) way.hidden = !show;
+    var way = q$(".zoo-way", r.ui), show = !!(r.q && !r.q.free && !r.busy && tp && !(nearP && r.q.set.indexOf(nearP.n)>=0) && (r.band===1 || r.qT > 6)) || (isRun(r) && !r.busy && !r.chaseAuto && (r.band===1 ? r.qT > 3 : r.qT > 9)); if(way.hidden === show) way.hidden = !show;
     var sn = q$(".zoo-snap", r.ui), rdy = !!nearP && !r.busy; if(sn.classList.contains("on")!==rdy) sn.classList.toggle("on", rdy); var need2 = rdy && r.q && r.q.k==="photo" && r.q.set.indexOf(nearP.n)>=0; if(sn.classList.contains("go")!==!!need2) sn.classList.toggle("go", !!need2);
     life(r, dt); r.sp.tick(dt);
     r.mini = (r.mini || 0) - dt; if(r.mini <= 0){ r.mini = .1; drawMini(r); } },
   win:function(r){ r.sp.burst(r.pp.x, 3, r.pp.z, 160, null, 12, 9); r.cheerT = 5; },
-  end:function(r){ try{ X.r.rd.toneMappingExposure = .95; }catch(e){} unbindExtra(r); ambStop(r); clearTimeout(r.polT); if(r.ui){ r.ui.hidden = true; [].forEach.call(r.ui.querySelectorAll(".zoo-map"), function(e){ e.hidden = true; }); } if(r.det) r.det.dispose(); (r.Lw ? r.Lw.pens : []).forEach(function(p){ freeHerd(p); p.herd = null; p.st = null; }); if(r.baby){ r.baby.home = null; babyFree(r); } (r.kids || []).forEach(function(b){ b.lv.mats.forEach(function(m){ m.dispose(); }); }); }
+  end:function(r){ wildEnd(r); try{ X.r.rd.toneMappingExposure = .95; }catch(e){} unbindExtra(r); ambStop(r); clearTimeout(r.polT); if(r.ui){ r.ui.hidden = true; [].forEach.call(r.ui.querySelectorAll(".zoo-map"), function(e){ e.hidden = true; }); } if(r.det) r.det.dispose(); (r.Lw ? r.Lw.pens : []).forEach(function(p){ freeHerd(p); p.herd = null; p.st = null; }); if(r.baby){ r.baby.home = null; babyFree(r); } (r.kids || []).forEach(function(b){ b.lv.mats.forEach(function(m){ m.dispose(); }); }); }
 };
 /* Pip walks, runs, turns, splashes, jumps and bounces */
-function walk(r, dt){ var pp = r.pp, k = X.keys(), mx = r.mv.x, my = r.mv.y, tx = 0, tz = 0, sp = 0; if(r.mapOpen){ mx = my = 0; k = {x:0, y:0}; }
-  if(k.x || k.y || mx || my) r.goal = null; if(k.x || k.y){ r.route = null; r.auto = 0; var kl = Math.hypot(k.x, k.y); mx = k.x/kl; my = k.y/kl; }
+function walk(r, dt){ r.walked = 1; var pp = r.pp, k = X.keys(), mx = r.mv.x, my = r.mv.y, tx = 0, tz = 0, sp = 0; if(r.mapOpen){ mx = my = 0; k = {x:0, y:0}; }
+  if(k.x || k.y || mx || my){ r.goal = null; r.chaseAuto = 0; } if(k.x || k.y){ r.route = null; r.auto = 0; var kl = Math.hypot(k.x, k.y); mx = k.x/kl; my = k.y/kl; }
   if(X.fx.tiltOn && X.fx.on && Math.abs(X.fx.tilt) > .12) r.yaw -= X.fx.tilt*1.6*dt;
   var l = Math.hypot(mx, my);
   if(l > .08){ var s = Math.sin(r.yaw), c = Math.cos(r.yaw); tx = -s*my + c*mx; tz = -c*my - s*mx; tx /= l; tz /= l; sp = l > .8 ? 7.6 : 1.6 + l*3.6; r.yawT = null; }
   else if(r.route && r.route.length){ var g = r.route[0], dx = g.x - pp.x, dz = g.z - pp.z, dd = Math.hypot(dx, dz), last = r.route.length===1; if(dd < (last ? .35 : 1.1)){ r.route.shift(); if(!r.route.length){ r.route = null; if(r.routeTo){ var rp = r.routeTo; r.routeTo = null; r.auto = 0; r.yawT = Math.atan2(rp.x - pp.x, rp.zz - pp.z) + Math.PI; r.faceT = r.yawT - Math.PI; } } }
     else { tx = dx/dd; tz = dz/dd; sp = last ? Math.min(7.4, 1.4 + dd*2.6) : 7.4; } }
+  if(r.tb > 0 && !r.mapOpen && !r.busy){ if(!sp){ tx = -Math.sin(r.yaw); tz = -Math.cos(r.yaw); r.yawT = null; } sp = r.route && r.route.length===1 ? Math.min(12.6, 1.6 + dd*3.4) : 12.6; }
   if(r.busy && r.q===null && !l) sp *= .0;
   var w = wet(pp.x, pp.z) && !r.air; if(w) sp *= .72;
   /* speed up and slow down softly */
@@ -30896,11 +31056,11 @@ function walk(r, dt){ var pp = r.pp, k = X.keys(), mx = r.mv.x, my = r.mv.y, tx 
   if(v > .3 && !(r.faceT!=null && sp===0)){ r.idle = 0; r.faceT = null; var hd = Math.atan2(r.v.x, r.v.z), df = angD(r.pipG.rotation.y, hd); r.pipG.rotation.y += df*(1 - Math.exp(-11*dt)); r.lean = (r.lean || 0) + (Math.max(-.22, Math.min(.22, df*.5)) - (r.lean || 0))*Math.min(1, dt*8);
     /* the camera swings gently behind Pip; when Pip walks toward you it stays still */
     var off = angD(r.yaw, hd + Math.PI), rate = r.route ? 1.9 : (k.x && !k.y ? 1.0 : 1.25); r.yaw += (r.route && Math.abs(off) > 2.6 ? (off > 0 ? 1 : -1)*.6 : Math.sin(off))*rate*Math.min(1, v/6)*dt; }
-  else { r.idle += dt; r.lean = (r.lean || 0)*(1 - Math.min(1, dt*8)); if(r.faceT!=null) r.pipG.rotation.y += angD(r.pipG.rotation.y, r.faceT)*Math.min(1, dt*7); if(r.yawT!=null){ var dy = angD(r.yaw, r.yawT); r.yaw += dy*Math.min(1, dt*2.4); if(Math.abs(dy) < .02) r.yawT = null; } }
+  else { r.idle += dt; r.lean = (r.lean || 0)*(1 - Math.min(1, dt*8)); if(r.faceT!=null) r.pipG.rotation.y += angD(r.pipG.rotation.y, r.faceT)*Math.min(1, dt*7); if(r.yawT!=null){ var dy = angD(r.yaw, r.yawT); r.yaw += dy*Math.min(1, dt*(isRun(r) ? 4.5 : 2.4)); if(Math.abs(dy) < .02) r.yawT = null; } }
   /* up and down: bridges, water, jumps */
   var gy = groundY(pp.x, pp.z); if(r.air){ r.vy -= 17*dt; r.py += r.vy*dt; if(r.py <= gy && r.vy < 0){ r.py = gy; r.air = 0; r.squash = 1; if(wet(pp.x, pp.z)) splash(r, pp.x, pp.z); else { r.sp.burst(pp.x, gy + .1, pp.z, 7, ["#D8C49A","#A9C97A"], 2, 1); sfxPlay("step1", 0, .7, .85); } } } else r.py += (gy - r.py)*Math.min(1, dt*12);
   r.boing.forEach(function(b){ b.t -= dt; b.g.scale.y = 1 - .45*Math.max(0, Math.sin(Math.max(0, b.t)*14))*Math.min(1, Math.max(0, b.t)*2); if(b.t < -.4 && Math.hypot(b.x - pp.x, b.z - pp.z) < 1.05 && r.py < 1){ b.t = .8; jump(r, 10.5); X.fx.whoosh(0, true); X.fx.buzz(40); if(!r.busy) if(!r.boingT || t0() - r.boingT > 5000){ r.boingT = t0(); talk("Boing!"); } } });
-  r.bans.forEach(function(b){ if(b.got) return; b.g.rotation.y += dt*2.4; b.g.position.y = 1 + Math.sin(r.t*2.4 + b.x)*.14; if(Math.hypot(b.x - pp.x, b.z - pp.z) < 1.3){ b.got = 1; b.g.visible = false; r.ban++; r.sp.burst(b.x, 1.1, b.z, 26, ["#FFE23C","#FFF6B0","#FFC21A"], 5, 4); X.fx.ding(0, 700 + r.ban*60); X.fx.buzz(25); seenUI(r); X.toast(r.ban>=10 ? "🍌 All 10 golden bananas!" : "🍌 Golden banana! "+r.ban+" of 10", 1500); if(!r.busy && r.qT > 3 && !(r.q && r.q.call)){ if(r.ban>=10) talk("You found all the golden bananas!"); else if(r.ban===1) talk("You found a golden banana!"); } } });
+  r.bans.forEach(function(b){ if(b.got) return; b.g.rotation.y += dt*2.4; b.g.position.y = 1 + Math.sin(r.t*2.4 + b.x)*.14; if(Math.hypot(b.x - pp.x, b.z - pp.z) < 1.3){ banana(r, b); if(!r.busy && r.qT > 3 && !(r.q && r.q.call)){ if(r.ban>=10) talk("You found all the golden bananas!"); else if(r.ban===1) talk("You found a golden banana!"); } } });
   /* footsteps: sound, dust and splashes on the beat of the walk */
   var running = v > 4.9, stride = running ? 1.75 : 1.05; if(!r.air && real > .4){ r.dist += real*dt; if(r.dist > stride){ r.dist = 0; r.foot = !r.foot; var fs = r.foot ? .25 : -.25, h = r.pipG.rotation.y, fx = pp.x + Math.cos(h)*fs, fz = pp.z - Math.sin(h)*fs; if(w){ r.sp.burst(fx, .15, fz, 7, ["#DFF6FF","#9FE0FF"], 2.2, 2.2); sfxPlay("step"+u.rnd(0, 2), fs, .35, 1.7); if(Math.random() < .3) X.fx.bubble(fs); } else { var br = onBridge(pp.x, pp.z) > .15; sfxPlay("step"+u.rnd(0, 2), fs, running ? .5 : .32, br ? .62 : .92 + Math.random()*.2); if(running && !br) r.sp.burst(fx, r.py + .08, fz, 3, ["#CDB788","#8FB060"], 1.1, 1); } } }
   r.pipG.position.set(pp.x, r.py, pp.z); r.shadow.position.set(pp.x, Math.max(.06, gy + .05), pp.z); r.shadow.visible = !w; r.shadow.scale.setScalar(Math.max(.5, 1 - Math.max(0, r.py - gy)*.18));
@@ -30921,7 +31081,7 @@ function life(r, dt){ var t = r.t, pp = r.pp, Lw = r.Lw, j, f = r.fount;
   if(r.sun){ r.sun.position.set(pp.x + r.sunOff.x, r.sunOff.y, pp.z + r.sunOff.z); r.sun.target.position.set(pp.x, 0, pp.z); } }
 X.game(ZDEF); window.__x260zooDef = ZDEF;
 /* the camera: close behind Pip, moves softly, looks a little ahead */
-function cam(r, dt){ var c = r.cam, np = r.nearPen, wantP = np && (!r.v || Math.hypot(r.v.x, r.v.z) < 1.5) ? 1 : 0; r.peek = (r.peek || 0) + (wantP - (r.peek || 0))*Math.min(1, dt*2.2); if(np) r.peekL = np.len; var pk1 = r.peek*Math.min(5.4, r.peekL || 0), small = np && np.small ? r.peek : 0, d = (r.zoom + pk1*.42)*(1 - .3*(r.smallK = (r.smallK || 0) + (small - (r.smallK || 0))*Math.min(1, dt*2.2))), pit = .27 - r.peek*.07 + Math.min(1, Math.max(0, d - 6)/20)*.72 + (r.narrow ? .05 : 0), sh = r.shakeT > 0 && X.fx.on && !u.reduced() ? (r.shakeT -= dt, (Math.random()-.5)*.2) : 0, k = dt >= 1 ? 1 : 1 - Math.exp(-9*dt), L2 = r.look, vx = r.v ? r.v.x : 0, vz = r.v ? r.v.z : 0;
+function cam(r, dt){ var c = r.cam, np = r.nearPen, wantP = np && (!r.v || Math.hypot(r.v.x, r.v.z) < 1.5) ? 1 : 0; r.peek = (r.peek || 0) + (wantP - (r.peek || 0))*Math.min(1, dt*2.2); if(np) r.peekL = np.len; var pk1 = r.peek*Math.min(5.4, r.peekL || 0), small = np && np.small ? r.peek : 0, d = (r.zoom + pk1*.42)*(1 - .3*(r.smallK = (r.smallK || 0) + (small - (r.smallK || 0))*Math.min(1, dt*2.2))), pit = .27 - r.peek*.07 + Math.min(1, Math.max(0, d - 6)/20)*.72 + (r.narrow ? .05 : 0) + (r.rd ? .12 : 0), sh = r.shakeT > 0 && X.fx.on && !u.reduced() ? (r.shakeT -= dt, (Math.random()-.5)*(r.shakeA || .2)) : 0, k = dt >= 1 ? 1 : 1 - Math.exp(-9*dt), L2 = r.look, vx = r.v ? r.v.x : 0, vz = r.v ? r.v.z : 0;
   L2.x += (r.pp.x + vx*.12 - L2.x)*k; L2.z += (r.pp.z + vz*.12 - L2.z)*k; L2.y += (1.55 + r.py*.6 - L2.y)*Math.min(1, k*.7);
   c.position.set(L2.x + Math.sin(r.yaw)*Math.cos(pit)*d + sh, L2.y + Math.sin(pit)*d + sh, L2.z + Math.cos(r.yaw)*Math.cos(pit)*d); c.lookAt(L2.x, L2.y + (r.narrow ? .5 : .35) + pk1*.24, L2.z);
   var kx = r.pp.x - c.position.x, kz = r.pp.z - c.position.z, kl = Math.hypot(kx, kz) || 1; r.Lw.pens.forEach(function(p){ if(!p.herd) return; p.herd.forEach(function(g){ var ax = g.position.x - c.position.x, az = g.position.z - c.position.z, al = (ax*kx + az*kz)/kl, sd = Math.abs(ax*kz - az*kx)/kl, rad = Math.max(g.userData.D, g.userData.H*.6)*.55 + .5; g.visible = !(p!==np && al > -rad && al < kl - 1 && sd < rad + Math.max(0, al)*.25); }); });
@@ -30933,13 +31093,13 @@ function bindExtra(r){ var el = r.cv, pts = {};
     move:function(e){ if(!pts[e.pointerId]) return; pts[e.pointerId] = {x:e.clientX, y:e.clientY}; var k = Object.keys(pts); if(r.pinch && k.length>=2){ var a = pts[k[0]], b = pts[k[1]], d = Math.hypot(a.x - b.x, a.y - b.y); r.zoomT = Math.max(5, Math.min(ZMAX, r.pinch.z*r.pinch.d/Math.max(20, d))); } },
     up:function(e){ delete pts[e.pointerId]; if(!Object.keys(pts).length) setTimeout(function(){ r.pinch = null; }, 50); },
     wheel:function(e){ e.preventDefault(); r.zoomT = Math.max(5, Math.min(ZMAX, r.zoomT*(e.deltaY > 0 ? 1.12 : 1/1.12))); },
-    key:function(e){ if(X.cur!==r) return; if(e.key==="+" || e.key==="="){ r.zoomT = Math.max(5, r.zoomT/1.2); } else if(e.key==="-"){ r.zoomT = Math.min(ZMAX, r.zoomT*1.2); } else if(e.key==="m" || e.key==="M"){ if(r.mapOpen===1) closeMap(); else if(!r.mapOpen) openMap(r); } else if(e.key==="Escape"){ closeMap(); closeAlbum(); } else if((e.key===" " || e.code==="Space") && !r.won && !r.mapOpen){ var f = document.activeElement; if(f && f.closest && f.closest(".x260-hud, .zoo-ui")) f.blur(); e.preventDefault(); jump(r); } else if((e.key==="p" || e.key==="P") && !r.won) snap(r); }};
+    key:function(e){ if(X.cur!==r) return; if(e.key==="+" || e.key==="="){ r.zoomT = Math.max(5, r.zoomT/1.2); } else if(e.key==="-"){ r.zoomT = Math.min(ZMAX, r.zoomT*1.2); } else if(e.key==="m" || e.key==="M"){ if(r.mapOpen===1) closeMap(); else if(!r.mapOpen) openMap(r); } else if(e.key==="Escape"){ closeMap(); closeAlbum(); } else if((e.key===" " || e.code==="Space") && !r.won && !r.mapOpen){ var f = document.activeElement; if(f && f.closest && f.closest(".x260-hud, .zoo-ui")) f.blur(); e.preventDefault(); if(r.rd) rideJump(r); else jump(r); } else if(e.key==="Shift" || e.key==="t" || e.key==="T") turbo(r); else if((e.key==="p" || e.key==="P") && !r.won && !r.rd) snap(r); }};
   el.addEventListener("pointerdown", r.xh.down); el.addEventListener("pointermove", r.xh.move); el.addEventListener("pointerup", r.xh.up); el.addEventListener("pointercancel", r.xh.up); el.addEventListener("wheel", r.xh.wheel, {passive:false}); addEventListener("keydown", r.xh.key); }
 function unbindExtra(r){ var el = r.cv, h = r.xh; if(!h || !el) return; el.removeEventListener("pointerdown", h.down); el.removeEventListener("pointermove", h.move); el.removeEventListener("pointerup", h.up); el.removeEventListener("pointercancel", h.up); el.removeEventListener("wheel", h.wheel); removeEventListener("keydown", h.key); r.xh = null; }
 
 /* ---------- home: a card in the "New: advanced 3D games" row ---------- */
 (function(){ function card(){ var row = document.querySelector("#v-home .x260home-row"); if(!row || row.querySelector('a[href="#bigzoo"]')) return;
-  var a = mk("a", "", '<img src="/assets/x260/junglezoo.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><i>NEW · 3D JUNGLE</i><span><b>🦁 Pip\'s Big Zoo</b><small>Explore a jungle zoo, follow footprints and find 45 animals</small></span>'); a.href = "#bigzoo"; row.insertBefore(a, row.firstChild); }
+  var a = mk("a", "", '<img src="/assets/x260/junglezoo.webp" alt="" loading="lazy" decoding="async" width="960" height="720"><i>NEW · 3D JUNGLE</i><span><b>🦁 Pip\'s Big Zoo</b><small>Chase runaway animals, gallop on a wild ride and find 45 animals</small></span>'); a.href = "#bigzoo"; row.insertBefore(a, row.firstChild); }
   try{ var rh = renderHome; renderHome = function(){ var r = rh.apply(this, arguments); try{ card(); }catch(e){} return r; }; }catch(e){}
   if(document.readyState==="loading") document.addEventListener("DOMContentLoaded", function(){ setTimeout(card, 10); }); else setTimeout(card, 10); })();
 /* ---------- menu: Free walk button ---------- */
@@ -30949,7 +31109,7 @@ function unbindExtra(r){ var el = r.cv, h = r.xh; if(!h || !el) return; el.remov
     b.addEventListener("click", function(ev){ ev.stopPropagation(); if(!X.open(2)){ X.paywall(); return; } var d = window.__x260zooDef; if(d){ d.freeNext = 1; var bb = 2; try{ bb = +(m.querySelector(".x260-band.on") || {}).dataset.b || X.band(); }catch(e){} X.start(ID, bb, 1); } });
     go.parentNode.insertBefore(b, go.nextSibling);
     /* straight to the two special kinds of level */
-    var at = b; [["🍼", "Find my mom", 2], ["🔦", "Night safari", 3]].forEach(function(e){ var k = mk("button", "x260-go zoo-free zoo-sp"+e[2], (op ? e[0] : "🔒")+" "+e[1]); k.type = "button"; k.addEventListener("click", function(ev){ ev.stopPropagation(); if(!X.open(e[2])){ X.paywall(); return; } var bb = 2; try{ bb = +(m.querySelector(".x260-band.on") || {}).dataset.b || X.band(); }catch(x){} X.start(ID, bb, e[2]); }); at.parentNode.insertBefore(k, at.nextSibling); at = k; }); };
+    var at = b; [["🏃", "Great Escape", 4], ["🦓", "Wild Ride", 5], ["🍼", "Find my mom", 2], ["🔦", "Night safari", 3]].forEach(function(e){ var k = mk("button", "x260-go zoo-free zoo-sp"+e[2], (op ? e[0] : "🔒")+" "+e[1]); k.type = "button"; k.addEventListener("click", function(ev){ ev.stopPropagation(); if(!X.open(e[2])){ X.paywall(); return; } var bb = 2; try{ bb = +(m.querySelector(".x260-band.on") || {}).dataset.b || X.band(); }catch(x){} X.start(ID, bb, e[2]); }); at.parentNode.insertBefore(k, at.nextSibling); at = k; }); };
   new MutationObserver(add).observe(m, {childList:true}); add(); }catch(e){} })();
 })();
 
