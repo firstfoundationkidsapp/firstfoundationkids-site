@@ -2,12 +2,12 @@
    - Pages: network first, so a new release shows at once; the last copy is used when offline.
    - Voice, music, 3D models, pictures, scripts: served from cache after the first time (faster repeat visits).
    - Never touches /api/, other sites, non-GET requests or partial (Range) requests for audio. */
-var VER = "ffk-read310-1", PAGES = VER + "-pages", FILES = VER + "-files";
+var VER = "ffk-read310-2", PAGES = VER + "-pages2", FILES = VER + "-files";
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(PAGES).then(function(c){ return c.addAll(["/", "/site.webmanifest", "/icon-192.png", "/icon-512.png"]); }).catch(function(){}).then(function(){ return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function(e){
-  e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k.indexOf(VER)!==0; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); }));
+  e.waitUntil(caches.keys().then(function(ks){ return Promise.all(ks.filter(function(k){ return k!==PAGES && k!==FILES; }).map(function(k){ return caches.delete(k); })); }).then(function(){ return self.clients.claim(); }));
 });
 var STATIC = /^\/(voice|music|meshy|assets|books)\/|\.(mp3|ogg|glb|webp|png|jpg|jpeg|svg|woff2?|ttf|js|css)$/i;
 function trim(name, max){ caches.open(name).then(function(c){ c.keys().then(function(ks){ if(ks.length > max) ks.slice(0, ks.length - max).forEach(function(k){ c.delete(k); }); }); }); }
