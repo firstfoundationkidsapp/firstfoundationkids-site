@@ -8718,6 +8718,10 @@ html.x261 .x260home{padding:22px;border-radius:32px;background:linear-gradient(1
 @media (max-width:760px){.x260-lv.boss em{font-size:17px;right:3px;top:3px}.x330-row{grid-template-columns:repeat(5,minmax(0,1fr))}.x260-lvl.boss{display:inline-flex;padding:5px 8px}.x260-lvl.boss span{display:none}}
 @media (prefers-reduced-motion:reduce){.x330-ban{animation:none}}
 /* x330 css end */
+/* x340 css start */
+.x340-sw{display:block;margin:18px auto 6px;min-height:48px;padding:10px 22px;border-radius:999px;border:2px solid #cfd8ea;background:#fff;color:#24324f;font:inherit;font-weight:700;cursor:pointer}
+.x340-sw[aria-pressed="true"]{border-color:#4f7cff}
+/* x340 css end */
 /* read310 css start */
 .rd-lib{padding:22px 0 70px}
 .rd-hero{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:26px 30px;border-radius:28px;color:#fff;background:linear-gradient(120deg,#1F7FB8,#6A4BD6)}
@@ -29579,8 +29583,9 @@ X.menu = function(id){ var d = DEFS[id]; if(d) menu(d); };
 
 /* ---------- playing ---------- */
 var RAF = 0, LAST = 0;
+function draw(r){ if(r.real && X.real){ try{ X.real.show(r); return; }catch(e){ r.real = false; X.r.rd.setRenderTarget(null); try{ console.error(e); }catch(er){} } } X.r.rd.render(r.scene, r.cam); } /* x340: real look for the 4D games */
 function stop(){ var r = X.cur; if(RAF) cancelAnimationFrame(RAF); RAF = 0; if(!r) return; X.cur = null; r.dead = true;
-  try{ if(r.def.end) r.def.end(r); }catch(e){} try{ X.free(r.scene); }catch(e){}
+  try{ if(r.def.end) r.def.end(r); }catch(e){} try{ X.on("stop", r); }catch(e){} try{ X.free(r.scene); }catch(e){}
   if(r.cv && r.cv.parentNode) r.cv.parentNode.removeChild(r.cv); try{ vStop(); }catch(e){} }
 X.stop = stop;
 function start(def, band, lvl){
@@ -29591,7 +29596,7 @@ function start(def, band, lvl){
   var run = {def:def, band:band, lvl:lvl, ml:lvl, world:w, wi:wi, stage:stage, n:def.nq || NQ[band] || 8, got:0, first:0, qi:0, tries:0, t:0, q:null, busy:false, wrongRow:0};
   X.cur = run; sync4d(def); q$(".x260-lvl", v).textContent = "Level "+lvl+" · "+w.n; X.on("start", run); prog(run);
   try{ window.scrollTo(0, 0); }catch(e){}
-  X.load().then(function(){ return X.loadSkel(); }).then(function(){ if(run.dead) return;
+  X.load().then(function(){ return X.loadSkel(); }).then(function(){ return X.loadReal ? X.loadReal(def) : 0; }).then(function(){ if(run.dead) return;
     var T = X.r.T, rd = X.renderer(); run.T = T; run.cv = rd.domElement; stage.appendChild(rd.domElement);
     run.scene = new T.Scene(); run.cam = new T.PerspectiveCamera(55, 1, .1, 900); run.scene.environment = null;
     return Promise.resolve(def.build(run)).then(function(){ if(run.dead) return; q$(".x260-load", v).hidden = true; X.fit(); bindInput(run); X.on("built", run);
@@ -29601,9 +29606,9 @@ function start(def, band, lvl){
 }
 X.start = function(id, b, l){ var d = DEFS[id]; if(d) start(d, b, l); };
 function loop(now){ RAF = 0; var r = X.cur; if(!r || r.dead) return; var dt = Math.min(.05, (now - LAST)/1000); LAST = now;
-  if(!document.hidden){ r.t += dt; try{ r.def.tick(r, dt); X.on("tick", r, dt); }catch(e){ try{ console.error(e); }catch(er){} } X.r.rd.render(r.scene, r.cam); X.perf(dt); }
+  if(!document.hidden){ r.t += dt; try{ r.def.tick(r, dt); X.on("tick", r, dt); }catch(e){ try{ console.error(e); }catch(er){} } draw(r); if(r.real && X.real) X.real.perf(dt); else X.perf(dt); }
   RAF = requestAnimationFrame(loop); }
-X.frame = function(dt){ var r = X.cur; if(!r) return; r.t += dt; r.def.tick(r, dt); X.on("tick", r, dt); X.r.rd.render(r.scene, r.cam); }; /* tests */
+X.frame = function(dt){ var r = X.cur; if(!r) return; r.t += dt; r.def.tick(r, dt); X.on("tick", r, dt); draw(r); }; /* tests */
 function prog(r){ var b = q$(".x260-prog i", r.def.view); if(b) b.style.width = Math.round(r.got/r.n*100)+"%"; }
 function cardShow(r, q){ var c = q$(".x260-card", r.def.view), p = q$(".x260-pic", c); p.innerHTML = ""; if(q.card.t==="img"){ var im = new Image(); im.src = q.card.v; im.alt = ""; im.className = "x260-cpic x260-cimg"; p.appendChild(im); } else p.appendChild(X.specHTML(q.card, "x260-cpic"));
   q$(".x260-say", c).textContent = q.show || q.say; c.hidden = false; c.classList.remove("pop"); void c.offsetWidth; c.classList.add("pop"); }
@@ -32024,7 +32029,7 @@ function frame(r, s, lane, f){ var T = r.T; f = f || {p:new T.Vector3(), t:new T
 /* one mesh for every CH metres of track */
 function chunk(r, ci){ var T = r.T, P = [], N = [], C = [], I = [], a = ci*CH, w = r.world, cr = r.railC, cs = r.spineC, j = r.j, lanes = [null], s;
   if(j && j.lane==null && a+CH>j.s0 && a<j.s0+JL){ lanes = []; for(var q=0;q<j.n;q++) lanes.push(q); }
-  var tube = function(F, ox, oy, rad, col){ var b = P.length/3, n = 6; F.forEach(function(f, fi){ for(var k=0;k<n;k++){ var an = k/n*Math.PI*2, cx = Math.cos(an), sy = Math.sin(an);
+  var tube = function(F, ox, oy, rad, col){ var b = P.length/3, n = X.real && X.real.on ? 12 : 6; F.forEach(function(f, fi){ for(var k=0;k<n;k++){ var an = k/n*Math.PI*2, cx = Math.cos(an), sy = Math.sin(an);
       P.push(f.p.x + f.rt.x*(ox+cx*rad) + f.up.x*(oy+sy*rad), f.p.y + f.rt.y*(ox+cx*rad) + f.up.y*(oy+sy*rad), f.p.z + f.rt.z*(ox+cx*rad) + f.up.z*(oy+sy*rad));
       N.push(f.rt.x*cx+f.up.x*sy, f.rt.y*cx+f.up.y*sy, f.rt.z*cx+f.up.z*sy); C.push(col.r, col.g, col.b); }
       if(fi) for(k=0;k<n;k++){ var i0 = b+(fi-1)*n+k, i1 = b+(fi-1)*n+(k+1)%n, i2 = i0+n, i3 = i1+n; I.push(i0, i1, i2, i1, i3, i2); } }); };
@@ -33468,6 +33473,15 @@ X.pip = function(){ return pip0.apply(this, arguments).then(function(p){ try{ va
 X.boss = {BOSS:BOSS, no:bossNo, P:P, hat3:hat3, HATS:HATL};
 })();
 /* x330 end */
+/* x340 start */
+/* Real look (mirror water, fog light, rain, real materials) for the six 4D games: one file, loaded when a game opens. Off switch: localStorage "ffk-real" = "0". */
+(function(){ var X = window.__x260; if(!X || !X.game) return; var IDS = {kartrally:1, rocketdash:1, coaster:1, skyhop:1, toyclaw:1, oceandive:1}, P = null;
+X.realOn = function(){ try{ return localStorage.getItem("ffk-real")!=="0"; }catch(e){ return true; } };
+X.loadReal = function(def){ if(!IDS[def.id]) return 0; if(X.real){ X.real.on = X.realOn(); return 0; } if(!X.realOn()) return 0;
+  return P = P || new Promise(function(ok){ var s = document.createElement("script"); s.src = "/assets/x340/real.js?v=ce2b6137"; s.onload = ok; s.onerror = function(){ P = null; ok(); }; document.head.appendChild(s); }); };
+var old = X.on; X.on = function(e, r, d){ old(e, r, d); if(e!=="menu" || !d || !IDS[d.def.id]) return; var n = d.m.querySelector(".x260-note"); if(!n) return; var b = document.createElement("button"); b.type = "button"; b.className = "x340-sw"; var t = function(){ var on = X.realOn(); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✨ Real look: on" : "✨ Real look: off"; }; t(); b.addEventListener("click", function(){ try{ localStorage.setItem("ffk-real", X.realOn() ? "0" : "1"); }catch(e2){} t(); }); n.parentNode.insertBefore(b, n); };
+})();
+/* x340 end */
 /* read310 start: Learn to Read (3 games + little books, ages 4 to 6) */
 /* read310: data for the "Learn to read" pages (ages 4 to 6): letter sounds, words split into their sounds, school words, little books.
    Words are arrays of sounds: "sh i p" = 3 sounds. Books: t = the words on the page, s = the picture (BK_ART scene; x = extra pictures from RD_PIC). */
