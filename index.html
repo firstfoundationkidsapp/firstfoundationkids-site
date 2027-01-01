@@ -31566,7 +31566,7 @@ var LIM = 41.5, STAGE = {x:0, z:-10.4};
 function town(r, w){ var T = r.T, sc = r.scene, bats = {}, B = null, col = r.cols = [], cb = r.cbox = [], win = new Bat(T), rn = seeded(11), i, j, wc = w.lit ? "#FFE7A0" : "#BFE4FA";
   function bat(x, z){ var k = Math.max(-1, Math.min(1, Math.round(x/24)))+"_"+Math.max(-1, Math.min(1, Math.round(z/24))); return bats[k] || (bats[k] = new Bat(T)); }
   function solid(x, z, hw, hd, h){ col.push({x0:x-hw, x1:x+hw, z0:z-hd, z1:z+hd, h:h}); }
-  function tree(x, z, k, pine){ var p = Pen(T, bat(x, z), x, 0, z, rn()*6), c = w.leaf[Math.floor(rn()*3)], j2; solid(x, z, .38, .38, 1); p("cyl8", "#8A5D38", 0, .8*k, 0, .2*k, 1.7*k, .2*k);
+  function tree(x, z, k, pine){ if(X.real && X.real.on){ solid(x, z, .38, .38, 1); (r.plants = r.plants||[]).push({k:pine || w.snow ? "pine" : "oak", x:x, z:z, s:k*1.05, c:w.leaf[Math.floor(rn()*3)]}); return; } var p = Pen(T, bat(x, z), x, 0, z, rn()*6), c = w.leaf[Math.floor(rn()*3)], j2; solid(x, z, .38, .38, 1); p("cyl8", "#8A5D38", 0, .8*k, 0, .2*k, 1.7*k, .2*k);
     if(pine || w.snow){ for(j2=0;j2<3;j2++){ p("cone", c, 0, (1.7+j2*.95)*k, 0, (1.35-j2*.32)*k, 1.5*k, (1.35-j2*.32)*k); if(w.snow) p("cone", "#FFFFFF", 0, (2.02+j2*.95)*k, 0, (.92-j2*.24)*k, .95*k, (.92-j2*.24)*k); } }
     else { p("ico", c, 0, 2.6*k, 0, 1.25*k); p("ico", shade(c, .1), .65*k, 3.2*k, .15*k, .85*k); p("ico", shade(c, -.1), -.65*k, 2.95*k, -.2*k, .85*k); p("ico", shade(c, .16), .05*k, 3.75*k, .1*k, .7*k); } }
   function bush(x, z, k, fl){ var p = Pen(T, bat(x, z), x, 0, z, rn()*6), c = w.snow ? "#EAF3FA" : w.leaf[Math.floor(rn()*3)]; p("ico", c, 0, .32*k, 0, .55*k, .5*k, .55*k); p("ico", shade(c, .08), .42*k, .26*k, .1*k, .4*k); if(fl && !w.snow) for(var q=0;q<5;q++) p("sphs", ["#FF6FA8","#FFD23C","#FFFFFF","#FF8A5C"][q%4], (rn()-.5)*k, (.5+rn()*.3)*k, (rn()-.5)*.8*k, .1); }
@@ -32697,12 +32697,13 @@ function windows(T, w, lit){ var on = []; for(var i=0;i<16;i++) on.push(Math.ran
     for(var i=0;i<16;i++){ var X0 = (i%4)*64+15, Y0 = (i>>2)*64+12; if(glow){ if(on[i]){ c.fillStyle = pk(["#FFE08A","#FFD27A","#CFEBFF"]); c.fillRect(X0, Y0, 34, 40); } continue; }
       c.fillStyle = "rgba(0,0,0,.13)"; c.fillRect(X0-3, Y0-3, 40, 48); var g = c.createLinearGradient(0, Y0, 0, Y0+40); g.addColorStop(0, w.dark ? "#26305A" : "#5FA9DA"); g.addColorStop(1, w.dark ? "#3A4678" : "#B5E3FA"); c.fillStyle = g; c.fillRect(X0, Y0, 34, 40); c.fillStyle = "rgba(255,255,255,.8)"; c.fillRect(X0+15.5, Y0, 3, 40); c.fillRect(X0-3, Y0+41, 40, 5); } }); x.wrapS = x.wrapT = T.RepeatWrapping; return x; }; return t(lit); }
 function treeAt(g, P, w, x, y, z, s){ var c = pk(w.tree);
+  if(X.real && X.real.on){ (w.plants = w.plants||[]).push({k:w.palm ? "palm" : w.snow ? "pine" : "oak", x:x, y:y, z:z, s:s*(w.palm ? .8 : .95), c:c}); return; }
   if(w.palm){ g.add(P.cyl, 0xA8764A, x, y+1.5*s, z, .3*s, 3*s, .3*s); for(var i=0;i<6;i++){ var a = i*Math.PI/3 + x; g.add(P.pyr, c, x+Math.cos(a)*.95*s, y+2.95*s, z+Math.sin(a)*.95*s, .5*s, 2*s, .16*s, -a, 0, -Math.PI/2-.35); } return; }
   g.add(P.cyl, 0x8A5A34, x, y+.6*s, z, .34*s, 1.2*s, .34*s);
   if(w.snow){ [[2.3, 1.9, 1.8], [1.8, 1.6, 2.8], [1.2, 1.3, 3.7]].forEach(function(k){ g.add(P.cone, c, x, y+k[2]*s, z, k[0]*s, k[1]*s, k[0]*s); g.add(P.cone, 0xFFFFFF, x, y+(k[2]+k[1]*.27)*s, z, k[0]*.55*s, k[1]*.5*s, k[0]*.55*s); }); return; }
   g.add(P.ico, c, x, y+2.1*s, z, 2.3*s, 2.1*s, 2.3*s, x); g.add(P.ico, pk(w.tree), x+.55*s, y+2.9*s, z+.25*s, 1.5*s); }
 function city(r){
-  var T = r.T, w = r.world, P = parts(T), wall = new Geo(T), g = new Geo(T), i, j, k, S2 = N*C, dots = [];
+  var T = r.T, w = r.world, P = parts(T), wall = new Geo(T), g = new Geo(T), i, j, k, S2 = N*C, dots = []; w.plants = null;
   r.cells = []; r.solid = [];
   for(i=0;i<N;i++) for(j=0;j<N;j++){ var c = {i:i, j:j, x:(i-4)*C, z:(j-4)*C}, q = Math.random(); c.kind = i===RIV ? "river" : i===HQ.i && j===HQ.j ? "hq" : i===HQ.i && j===HQ.j+1 ? "lawn" : q<.66 ? "tower" : q<.86 ? "homes" : "park"; r.cells.push(c); }
   r.cells.forEach(function(c){ var x = c.x, z = c.z, a, n;
@@ -33174,7 +33175,7 @@ function ground(r){ var K = r.K, T = r.T, sc = r.scene, b = K.B(), i, j;
   for(i=0;i<26;i++) b.cyl("#FFF3D6", .28, .28, .03, (i%2 ? 1 : -1)*1.1, .08, 46-i*3.1, 0, 0, 0, 8);
   /* pads for the rides */ SPOTS.forEach(function(s){ b.cyl("#FFFFFF", 6.9, 6.9, .04, s.x, .03, s.z, 0, 0, 0, 36); b.cyl(Z[s.zone], 6.65, 6.65, .05, s.x, .035, s.z, 0, 0, 0, 36); }); DSPOTS.forEach(function(s){ b.cyl("#FFFFFF", 2.3, 2.3, .06, s.x, .06, s.z, 0, 0, 0, 24); b.cyl("#FFE9BE", 2.1, 2.1, .07, s.x, .065, s.z, 0, 0, 0, 24); });
   /* fence and trees around the park */ for(i=-42;i<=42;i+=2.8){ if(Math.abs(i)>6) b.box("#FFFFFF", .22, 1.1, .22, i, .55, 37); b.box("#FFFFFF", .22, 1.1, .22, i, .55, -38.5); } [-1, 1].forEach(function(s){ b.box("#FFFFFF", 36, .14, .12, s*24, .8, 37); b.box("#FFFFFF", 36, .14, .12, s*24, .4, 37); for(i=-38;i<=37;i+=2.8) b.box("#FFFFFF", .22, 1.1, .22, s*42, .55, i); b.box("#FFFFFF", .12, .14, 75, s*42, .8, -.7); b.box("#FFFFFF", .12, .14, 75, s*42, .4, -.7); }); b.box("#FFFFFF", 84, .14, .12, 0, .8, -38.5); b.box("#FFFFFF", 84, .14, .12, 0, .4, -38.5);
-  for(i=0;i<46;i++){ var a = i/46*PI*2, R = 52+(i*7%5)*4, x = Math.cos(a)*R*1.05, z = Math.sin(a)*R-2; if(Math.abs(x)<17 && z>0) continue; b.tree(x, z, 1.5+(i*3%4)*.35, i%3===0 ? "pine" : z<-20 ? pk(["#B79BFF","#8FA6FF"]) : z<5 && Math.abs(x)<60 && i%2 ? "#FF9ECB" : 0); }
+  for(i=0;i<46;i++){ var a = i/46*PI*2, R = 52+(i*7%5)*4, x = Math.cos(a)*R*1.05, z = Math.sin(a)*R-2; if(Math.abs(x)<17 && z>0) continue; if(X.real && X.real.on){ (r.plants = r.plants||[]).push({k:i%3===0 ? "pine" : "oak", x:x, z:z, s:1.5+(i*3%4)*.35, c:z<-20 ? pk(["#8d78c8","#6d80c8"]) : z<5 && Math.abs(x)<60 && i%2 ? "#e07aa8" : "#5a9a3c"}); continue; } b.tree(x, z, 1.5+(i*3%4)*.35, i%3===0 ? "pine" : z<-20 ? pk(["#B79BFF","#8FA6FF"]) : z<5 && Math.abs(x)<60 && i%2 ? "#FF9ECB" : 0); }
   for(i=0;i<9;i++){ b.sph(["#5DB548","#7ACB62","#69BE52"][i%3], 24+i%3*7, -120+i*30, -7, -112+Math.abs(i-4)*7, 1.3, .8, 1); }
   for(i=0;i<70;i++){ var fx = Math.random()*80-40, fz = Math.random()*70-34, ok = true; SPOTS.forEach(function(s){ if(Math.hypot(s.x-fx, s.z-fz)<7) ok = false; }); DSPOTS.forEach(function(s){ if(Math.hypot(s.x-fx, s.z-fz)<2.5) ok = false; }); [-34.8, -17, 0, 17, 34.8].forEach(function(px){ if(Math.abs(px-fx)<1.9) ok = false; }); [6.1, -14, -34].forEach(function(pz){ if(Math.abs(pz-fz)<2.1) ok = false; }); if(fz>25) ok = false; if(ok){ b.sph(pk(["#FFFFFF","#FF7FB8","#FFD23C","#B08CFF"]), .16, fx, .22, fz, 1, .7, 1); b.bar("#3FA34A", .03, fx, 0, fz, fx, .2, fz, 4); } }
   /* the gate */ [-1, 1].forEach(function(s){ b.cyl("#FF5C8A", 1.7, 1.9, 7, s*6.6, 3.5, 38, 0, 0, 0, 20); for(i=0;i<3;i++) b.cyl("#FFFFFF", 1.86-i*.05, 1.88-i*.05, .7, s*6.6, 1.2+i*2.1, 38, 0, 0, 0, 20); b.add(new T.ConeGeometry(2.4, 3, 20), "#7B5BE8", s*6.6, 8.5, 38); b.sph("#FFC93C", .38, s*6.6, 10.1, 38); b.ring(1.95, 10, 7.05, ["#FFE14D","#FFFFFF"], 38, .16); b.bl.slice(-10).forEach(function(l){ l[0] += s*6.6; }); b.box("#6B3E20", 1.3, 2, .2, s*6.6, 1.3, 39.95); b.box("#8FE0FF", 1, 1.1, .1, s*6.6, 4.4, 39.84); });
@@ -33475,10 +33476,10 @@ X.boss = {BOSS:BOSS, no:bossNo, P:P, hat3:hat3, HATS:HATL};
 /* x330 end */
 /* x340 start */
 /* Real look (mirror water, fog light, rain, real materials) for the six 4D games: one file, loaded when a game opens. Off switch: localStorage "ffk-real" = "0". */
-(function(){ var X = window.__x260; if(!X || !X.game) return; var IDS = {kartrally:1, rocketdash:1, coaster:1, skyhop:1, toyclaw:1, oceandive:1, bigzoo:1}, P = null;
+(function(){ var X = window.__x260; if(!X || !X.game) return; var IDS = {kartrally:1, rocketdash:1, coaster:1, skyhop:1, toyclaw:1, oceandive:1, bigzoo:1, mystery:1, heli:1, themepark:1, castlequest:1}, P = null;
 X.realOn = function(){ try{ return localStorage.getItem("ffk-real")!=="0"; }catch(e){ return true; } };
 X.loadReal = function(def){ if(!IDS[def.id]) return 0; if(X.real){ X.real.on = X.realOn(); return 0; } if(!X.realOn()) return 0;
-  return P = P || new Promise(function(ok){ var s = document.createElement("script"); s.src = "/assets/x340/real.js?v=97909f43"; s.onload = ok; s.onerror = function(){ P = null; ok(); }; document.head.appendChild(s); }); };
+  return P = P || new Promise(function(ok){ var s = document.createElement("script"); s.src = "/assets/x340/real.js?v=a4de2604"; s.onload = ok; s.onerror = function(){ P = null; ok(); }; document.head.appendChild(s); }); };
 var old = X.on; X.on = function(e, r, d){ old(e, r, d); if(e!=="menu" || !d || !IDS[d.def.id]) return; var n = d.m.querySelector(".x260-note"); if(!n) return; var b = document.createElement("button"); b.type = "button"; b.className = "x340-sw"; var t = function(){ var on = X.realOn(); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✨ Real look: on" : "✨ Real look: off"; }; t(); b.addEventListener("click", function(){ try{ localStorage.setItem("ffk-real", X.realOn() ? "0" : "1"); }catch(e2){} t(); }); n.parentNode.insertBefore(b, n); };
 })();
 /* x340 end */
