@@ -8890,7 +8890,7 @@ html.dr-on,html.dr-on body{overflow:hidden}
 @keyframes drMoon{50%{transform:translateY(-8px) rotate(-6deg)}}
 .dr-endb{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .dr-endb .btn{min-height:48px}
-@media (max-width:600px){.dr-text{bottom:calc(76px + env(safe-area-inset-bottom));padding:12px 14px}.dr-top .dr-b{min-width:44px;height:44px;font-size:18px}.dr-tip{top:66px;font-size:14px}.dr-tilt{top:auto;bottom:calc(76px + env(safe-area-inset-bottom));right:auto;left:14px;transform:translateY(-130%)}}
+@media (max-width:600px){.dr-text{bottom:calc(76px + env(safe-area-inset-bottom));padding:12px 14px}.dr-top .dr-b{min-width:44px;height:44px;font-size:18px}.dr-tip{top:66px;font-size:14px}.dr-tilt{top:calc(72px + env(safe-area-inset-top))}}
 @media (orientation:landscape) and (max-height:500px){.dr-text{bottom:10px;width:min(640px,calc(100% - 200px))}.dr-nav{top:auto;bottom:0;pointer-events:none}.dr-nav .dr-b{pointer-events:auto}.dr-dots{display:none}.dr-words{font-size:18px}}
 @media (prefers-reduced-motion:reduce){.dr-moon,.dr-tip.in,.dr-count.in{animation:none}}
 .dr-home img{object-fit:cover}
@@ -28900,15 +28900,18 @@ function setup(){ if(R) return true;
   CV = R.domElement; CV.className = "bz-cv"; CV.setAttribute("aria-hidden", "true");
   CAM = new T.PerspectiveCamera(42, 1, .1, 200); CAMT = new T.Vector3(0, 1.65, 0);
   window.addEventListener("resize", size); return true; }
-function size(){ if(!R || !CV.isConnected) return; var b = CV.parentNode, w = b.clientWidth || 360, h = b.clientHeight || 300; R.setPixelRatio(Math.min(window.devicePixelRatio||1, 1.75)); R.setSize(w, h, false);
+function size(){ if(!R || !CV.isConnected) return; var b = CV.parentNode, w = b.clientWidth || 360, h = b.clientHeight || 300; R.setPixelRatio(HOST ? HOST.pr() : Math.min(window.devicePixelRatio||1, 1.75)); R.setSize(w, h, false);
   CAM.aspect = w/h; var narrow = w/h < 1.1; CAM.fov = narrow ? 50 : 40; CAM.position.set(narrow ? 0 : 1.2, narrow ? 4.0 : 3.7, narrow ? 11.5 : 10.4); CAM.lookAt(CAMT); CAM.updateProjectionMatrix(); }
 
-function buildTown(ch){
+function bizReal(){ var X3 = window.__x260, q = X3 && X3.real; return q && q.bizDress && X3.realOn() ? q : null; }
+function bizEnd(){ if(HOST){ HOST.end(); HOST = null; } }
+var HOST = null;
+function buildTown(ch){ bizEnd(); var RQ = bizReal(); if(RQ) RQ.use(T, R);
   if(WORLD){ SC.remove(WORLD); freeAll(WORLD); }
   WORLD = grp(); SC.add(WORLD); CUST = []; FX = [];
   var sky = [null, 0xA9DEFF, 0xFFD9EC, 0xC9D8FF][ch];
   SC.background = new T.Color(sky).convertSRGBToLinear(); SC.fog = new T.Fog(SC.background.getHex(), 22, 60);
-  var hemi = new T.HemisphereLight(0xffffff, 0x8BC273, .75); WORLD.add(hemi);
+  if(!RQ){ var hemi = new T.HemisphereLight(0xffffff, 0x8BC273, .75); WORLD.add(hemi);
   var sun = new T.DirectionalLight(0xFFF4DE, 1.05); sun.position.set(6, 12, 8); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); var sc = sun.shadow.camera; sc.left = -12; sc.right = 12; sc.top = 12; sc.bottom = -8; sc.far = 40; WORLD.add(sun);
   /* ground, street, sidewalk */
   var ground = M(geo("gnd", function(){ return new T.CircleGeometry(60, 48); }), mat(0x8FD16E, {r:.95}), 0, 0, 0); ground.rotation.x = -Math.PI/2; ground.castShadow = false; WORLD.add(ground);
@@ -28925,9 +28928,10 @@ function buildTown(ch){
   [[-5.5, -3], [5.8, -3.4], [-9.8, -1], [10, -1.2], [-3.6, -7], [3.8, -7.5], [0, -10]].forEach(function(p, k){ var t = grp(); t.add(M(CYL(), mat(0x9A6A44, {r:.8}), 0, .7, 0, [.16, 1.4, .16]));
     var lc = mat([0x4DB35A, 0x5CC46A, 0x3FA34D][k%3], {r:.8}); t.add(M(SPH(), lc, 0, 1.8, 0, .85)); t.add(M(SPH(), lc, .45, 1.5, .2, .6)); t.add(M(SPH(), lc, -.45, 1.55, -.1, .62)); t.position.set(p[0], 0, p[1]); t.userData.sway = k; WORLD.add(t); });
   /* clouds */
-  for(var c=0;c<5;c++){ var cl = grp(), cm = mat(0xFFFFFF, {r:1}); [0, .8, -.8, .4].forEach(function(o, j){ cl.add(M(SPH(), cm, o, j===3 ? .4 : 0, 0, j ? .7 : 1)); }); cl.position.set(-20 + c*9, 8 + (c%2)*1.5, -18 - (c%3)*3); cl.userData.cloud = .25 + c*.05; cl.traverse(function(o){ o.castShadow = false; }); WORLD.add(cl); }
+  for(var c=0;c<5;c++){ var cl = grp(), cm = mat(0xFFFFFF, {r:1}); [0, .8, -.8, .4].forEach(function(o, j){ cl.add(M(SPH(), cm, o, j===3 ? .4 : 0, 0, j ? .7 : 1)); }); cl.position.set(-20 + c*9, 8 + (c%2)*1.5, -18 - (c%3)*3); cl.userData.cloud = .25 + c*.05; cl.traverse(function(o){ o.castShadow = false; }); WORLD.add(cl); } }
   /* the shop */
   SHOP = buildShop(ch); WORLD.add(SHOP.g);
+  if(RQ){ RQ.bizDress(SHOP, ch); HOST = RQ.host({T:T, rd:R, sc:SC, cam:CAM, kind:"biz"+ch, refit:size}); }
   /* Pip behind the counter */
   PIP = null; var me = WORLD;
   glb("pip").then(function(gl){ if(WORLD!==me) return; PIP = actor(gl, 1.55); PIP.g.position.set(0, .62, SHOP.pipZ); WORLD.add(PIP.g); hat(); }).catch(function(){ if(WORLD!==me) return; PIP = clayPip(); PIP.g.position.set(0, .62, SHOP.pipZ); WORLD.add(PIP.g); hat(); });
@@ -29001,11 +29005,11 @@ function tick(t){
   if(SHOP){ SHOP.g.children.forEach(function(o){ if(o.userData.spin) o.rotation.y += dt*1.2; if(o.userData.bob) o.position.y = Math.sin(CLOCK*1.6)*.12; });
     if(SHOP.bulbs) SHOP.bulbs.forEach(function(b, k){ b.visible = reduced() || ((Math.floor(CLOCK*2.5) + k)%3)!==0; }); }
   if(!reduced()){ var sway = Math.sin(CLOCK*.25)*.35; CAM.position.x += ((CAM.aspect<1.1 ? 0 : 1.2) + sway - CAM.position.x)*.02; CAM.lookAt(CAMT); }
-  R.render(SC, CAM);
+  if(HOST) HOST.show(performance.now()); else R.render(SC, CAM);
 }
 function stop3D(){ cancelAnimationFrame(RAF); RAF = 0; LAST = 0; }
 function start3D(host, ch){
-  return T3.load().then(function(t){ T = t; if(!setup()) throw new Error("no gl");
+  var me = RUN; return T3.load().then(function(t){ var X3 = window.__x260; return Promise.resolve(X3 && X3.realFile ? X3.realFile() : 0).then(function(){ return t; }); }).then(function(t){ T = t; if(RUN!==me) return; if(!setup()) throw new Error("no gl");
     if(!SC) SC = new T.Scene();
     host.appendChild(CV); buildTown(ch); size(); stop3D(); RAF = requestAnimationFrame(tick); }); }
 
@@ -29070,7 +29074,7 @@ function startLevel(n){
   q$(".bz-start", v).addEventListener("click", function(){ snd("tap", 1); nextRound(); });
   start3D(q$(".bz-stage", v), ch).then(function(){ if(RUN!==me) return; me.ok3d = true; q$(".bz-load", v).hidden = true; }).catch(function(){ if(RUN!==me) return; q$(".bz-load", v).innerHTML = '<span class="bz-noGL">'+CH[ch].ico+'</span><b>'+CH[ch].n+'</b>'; });
 }
-function stopRun(){ if(RUN){ RUN.dead = true; clearTimeout(RUN.auto); clearTimeout(RUN.dayT); if(RUN.r && RUN.r.key) document.removeEventListener("keydown", RUN.r.key); RUN = null; } stop3D(); }
+function stopRun(){ if(RUN){ RUN.dead = true; clearTimeout(RUN.auto); clearTimeout(RUN.dayT); if(RUN.r && RUN.r.key) document.removeEventListener("keydown", RUN.r.key); RUN = null; } stop3D(); bizEnd(); }
 function dots(){ var v = VIEW, r = RUN; qa(".bz-dots i", v).forEach(function(d, i){ d.className = i<r.res.length ? (r.res[i] ? "ok" : "no") : i===r.i ? "now" : ""; }); }
 function nextRound(skipped){
   var r = RUN; if(!r) return;
@@ -33495,7 +33499,7 @@ X.boss = {BOSS:BOSS, no:bossNo, P:P, hat3:hat3, HATS:HATL};
 X.realOn = function(){ try{ return localStorage.getItem("ffk-real")!=="0"; }catch(e){ return true; } };
 X.realFile = function(){ return X.loadReal({id:"kartrally"}); }; /* the classic 3D games use the same file */
 X.loadReal = function(def){ if(!IDS[def.id]) return 0; if(X.real){ X.real.on = X.realOn(); return 0; } if(!X.realOn()) return 0;
-  return P = P || new Promise(function(ok){ var s = document.createElement("script"); s.src = "/assets/x340/real.js?v=194b5d0d"; s.onload = ok; s.onerror = function(){ P = null; ok(); }; document.head.appendChild(s); }); };
+  return P = P || new Promise(function(ok){ var s = document.createElement("script"); s.src = "/assets/x340/real.js?v=2eb3b03c"; s.onload = ok; s.onerror = function(){ P = null; ok(); }; document.head.appendChild(s); }); };
 var old = X.on; X.on = function(e, r, d){ old(e, r, d); if(e!=="menu" || !d || !IDS[d.def.id]) return; var n = d.m.querySelector(".x260-note"); if(!n) return; var b = document.createElement("button"); b.type = "button"; b.className = "x340-sw"; var t = function(){ var on = X.realOn(); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✨ Real look: on" : "✨ Real look: off"; }; t(); b.addEventListener("click", function(){ try{ localStorage.setItem("ffk-real", X.realOn() ? "0" : "1"); }catch(e2){} t(); }); n.parentNode.insertBefore(b, n); };
 })();
 /* x340 end */
@@ -34394,7 +34398,7 @@ function tree(x, z, s, o){ o = o || {}; var g = new T.Group(), tr = new T.Mesh(D
   g.position.set(x, o.y || 0, z); g.rotation.y = Math.random()*6.28; return g; }
 function ring(sc, H, n, r0, r1, f, avoid){ for(var i=0;i<n;i++){ var a = Math.random()*6.28, r = r0 + Math.random()*(r1 - r0), x = Math.cos(a)*r, z = Math.sin(a)*r; if(avoid && avoid(x, z)){ i--; continue; } var o = f(x, z); if(o){ o.position.y = H(x, z) - .1; sc.add(o); } } }
 function rock(x, z, s, col){ var m = new T.Mesh(D.G.rock, col ? mat({color:col, roughness:.85, flatShading:true}) : D.M.rock); m.scale.set(s*1.3, s*.8, s); m.position.set(x, 0, z); m.rotation.set(Math.random(), Math.random()*6, 0); m.castShadow = true; m.receiveShadow = true; return m; }
-function lantern(s){ var g = new T.Group(), b = new T.Mesh(D.G.lan, D.M.lan); b.scale.setScalar(s || 1); g.add(b); var cap = new T.Mesh(D.G.cap, D.M.cap); cap.position.y = .3*(s || 1); cap.scale.setScalar(s || 1); g.add(cap);
+function lantern(s){ if(D.host){ var rg = new T.Group(), V4 = X.real; rg.add(new T.Mesh(V4.drLan(), V4.drLanM())); D.M.rcap = D.M.rcap || V4.mat("wood", "#a8402c", {r:.5, coat:.4}); rg.add(new T.Mesh(V4.drCap(), D.M.rcap)); rg.children.forEach(function(o){ o.scale.setScalar(s || 1); }); var rl = X.sprite("#ff9a48", 1.5*(s || 1), .3); rl.material.fog = false; rg.add(rl); rg.userData.gl = rl; return rg; } var g = new T.Group(), b = new T.Mesh(D.G.lan, D.M.lan); b.scale.setScalar(s || 1); g.add(b); var cap = new T.Mesh(D.G.cap, D.M.cap); cap.position.y = .3*(s || 1); cap.scale.setScalar(s || 1); g.add(cap);
   var gl = X.sprite("#ffb35a", 2.2*(s || 1), .55); gl.material.fog = false; g.add(gl); g.userData.gl = gl; return g; }
 
 /* ================= the worlds ================= */
@@ -34500,13 +34504,14 @@ clouds:{sky:["#1a1455","#5a45a6","#e8a2cf"], fog:[0x8a6cc0, .009], moon:[24, 40,
 }}
 };
 
-function buildWorld(st){ var P = SETS[st.set], sc = new T.Scene(); D.U = []; D.H = {}; D.Hf = function(){ return 0; }; D.wet = 0; D.A = {};
+function buildWorld(st){ var P = SETS[st.set], sc = new T.Scene(); D.U = []; D.H = {}; D.Hf = function(){ return 0; }; D.wet = 0; D.A = {}; var RQ = drReal(), HS = D.host = RQ ? RQ.host({T:T, rd:X.r.rd, sc:sc, cam:D.cam, kind:"dr_"+st.set, refit:fit, tick:function(h, S){ RQ.drTick(h, S, D); }}) : null, bg = sc; if(HS && HS.bad){ HS.end(); HS = D.host = null; }
   if(!D.G){ D.G = {trunk:new T.CylinderGeometry(.14, .2, 1.8, 7), cone:new T.ConeGeometry(1, 1.6, 8), ball:new T.IcosahedronGeometry(1, 1), rock:new T.DodecahedronGeometry(1, 0), lan:new T.CylinderGeometry(.24, .2, .5, 12), cap:new T.CylinderGeometry(.12, .25, .1, 12)};
     for(var k in D.G) D.G[k].userData.keep = 1; }
   D.M = {trunk:mat({color:"#5a3f2c"}), pine:mat({color:"#1f5a43", flatShading:true}), leaf:mat({color:"#2f6b45", flatShading:true}), snow:mat({color:"#f2f6ff"}), rock:mat({color:"#5d6680", flatShading:true, roughness:.85}),
     lan:mat({color:"#ffb15a", emissive:"#ff8a24", emissiveIntensity:1.5, roughness:.5}), cap:mat({color:"#a8372d", roughness:.6})};
-  sc.fog = new T.FogExp2(P.fog[0], P.fog[1]); sc.add(X.sky(P.sky[0], P.sky[1], P.sky[2], 300)); sc.add(stars()); sc.add(moon(P.moon[0], P.moon[1], P.moon[2]));
-  lights(sc, {hi:P.hi}); sc.add(fireflies()); shooting(sc); zzz(sc); D.sp = X.sparks(sc, 260); P.build(sc);
+  if(!HS){ sc.fog = new T.FogExp2(P.fog[0], P.fog[1]); sc.add(X.sky(P.sky[0], P.sky[1], P.sky[2], 300)); } else { bg = new T.Group(); sc.add(bg); } sc.add(stars()); sc.add(moon(P.moon[0], P.moon[1], P.moon[2]));
+  if(!HS) lights(sc, {hi:P.hi}); sc.add(fireflies()); shooting(sc); zzz(sc); D.sp = X.sparks(sc, 260); P.build(bg);
+  if(HS){ D.Hf = HS.y; RQ.drKeep(bg, D); var tp = new T.Mesh(new T.PlaneGeometry(240, 240).rotateX(-Math.PI/2), new T.MeshBasicMaterial({visible:false})); tp.userData.ground = 1; sc.add(tp); }
   if(D.H.water){ D.H.water.uniforms.hz.value.set(P.fog[0]); D.H.water.uniforms.mx.value = P.moon[0]; }
   D.sc = sc; return sc; }
 
@@ -34515,9 +34520,10 @@ function buildWorld(st){ var P = SETS[st.set], sc = new T.Scene(); D.U = []; D.H
 var HEAD = {duck:1, turtle:-1, swan:1, rabbit:1, fox:1, "polar bear":1, penguin:1, puffin:1, dolphin:1, whale:1, panda:1, monkey:1, elephant:1, sheep:1, dove:1, owl:1, jellyfish:1, starfish:1};
 function names(st){ var n = {}; (st.cover ? [st.cover] : []).concat(st.pages).forEach(function(p){ (p.cast || []).forEach(function(c){ n[c[0]] = 1; }); }); return Object.keys(n); }
 function keyOf(c){ return c[0]+"#"+((c[3] && c[3].k) || 0); }
+function drReal(){ var q = X.real; return q && q.drKeep && X.realOn() ? q : null; }
 function makeActor(c){ var n = c[0], o = c[3] || {}, inner;
   if(n==="pip"){ if(!D.pip) return null; inner = D.pip.g; } else { inner = window.__real && __real.clone(n, {h:o.h || 1.2}); if(!inner) return null;
-    if(X.r.env) inner.traverse(function(m){ if(!m.isMesh) return; [].concat(m.material).forEach(function(mt){ if(mt.isMeshStandardMaterial && !mt.envMap){ mt.envMap = X.r.env; mt.envMapIntensity = .75; mt.needsUpdate = true; } }); }); }
+    if(D.host) X.real.drDress(inner); else if(X.r.env) inner.traverse(function(m){ if(!m.isMesh) return; [].concat(m.material).forEach(function(mt){ if(mt.isMeshStandardMaterial && !mt.envMap){ mt.envMap = X.r.env; mt.envMapIntensity = .75; mt.needsUpdate = true; } }); }); }
   var g = new T.Group(), b = new T.Group(); b.add(inner); g.add(b); g.scale.setScalar(.001); D.sc.add(g);
   var a = {n:n, g:g, b:b, s:0, h:n==="pip" ? 1.3 : (o.h || 1.2), ph:Math.random()*6.28, mir:1, x:0, z:0, y:0};
   if(n==="pip"){ D.pipA = a; } return a; }
@@ -34577,25 +34583,26 @@ function camStep(dt){ var c = D.cp; if(!c) return; var el = D.t - c.t0, p = new 
 /* ================= the reader ================= */
 var PEND = null;
 function el(s){ return q(s, view()); }
-function fit(){ if(!D.open || !X.r.rd) return; var st = el(".dr-stage"), w = st.clientWidth || 300, h = st.clientHeight || 300; X.r.rd.setSize(w, h, false); D.cam.aspect = w/h; D.cam.fov = w/h<.8 ? 62 : 48; D.cam.updateProjectionMatrix(); }
+function fit(){ if(!D.open || !X.r.rd) return; var st = el(".dr-stage"), w = st.clientWidth || 300, h = st.clientHeight || 300; if(D.host) X.r.rd.setPixelRatio(D.host.pr()); X.r.rd.setSize(w, h, false); D.cam.aspect = w/h; D.cam.fov = w/h<.8 ? 62 : 48; D.cam.updateProjectionMatrix(); }
 addEventListener("resize", function(){ fit(); });
 function open(st){ var v = view(); if(!v) return; if(!can(st)){ X.paywall(); return; } if(D.open) close(true);
   D.st = st; D.i = 0; D.open = true; D.ended = false; var r = el(".dr-read"); r.hidden = false; r.style.setProperty("--dc", st.c); document.documentElement.classList.add("dr-on");
   el(".dr-ttl").textContent = st.title; el(".dr-end").hidden = true; el(".dr-load").hidden = false; el(".dr-dim").style.opacity = 0; el(".dr-words").textContent = ""; dots(); sync();
   ctx(); musOn(true); ambStart(SETS[st.set].amb);
-  X.load().then(function(TT){ T = TT; if(!D.open || D.st!==st) return; var rd = X.r.rd || X.renderer(); var stg = el(".dr-stage"); stg.appendChild(rd.domElement); rd.domElement.classList.add("dr-cv");
+  X.load().then(function(TT){ return Promise.resolve(X.realFile ? X.realFile() : 0).then(function(){ return TT; }); }).then(function(TT){ T = TT; if(!D.open || D.st!==st) return; var rd = X.r.rd || X.renderer(); var stg = el(".dr-stage"); stg.appendChild(rd.domElement); rd.domElement.classList.add("dr-cv");
     D.cam = new T.PerspectiveCamera(48, 1, .1, 900); D.cam.position.set(0, 3, 14); buildWorld(st); fit();
     var waits = names(st).map(function(n){ if(n==="pip") return X.pip().then(function(p){ D.pip = p; }, function(){}); return window.__real ? __real.load(n).catch(function(){}) : Promise.resolve(); });
     var to = new Promise(function(res){ setTimeout(res, 15000); });
     Promise.race([Promise.all(waits), to]).then(function(){ if(!D.open || D.st!==st) return; el(".dr-load").hidden = true; D.last = performance.now(); D.t = 0; loop(); go(0, true); });
     loop(); }, function(){ el(".dr-load").innerHTML = "<b>3D is not available on this device.</b>"; }); }
 function close(keep){ D.open = false; cancelAnimationFrame(D.raf); D.raf = 0; stopVoice(); clearTimeout(D.next); clearTimeout(D.pipT); clearTimeout(D.sleepT); D.cp = null;
+  if(D.host){ D.host.end(); D.host = null; X.r.rd.setPixelRatio(X.r.dpr); }
   if(D.sc){ try{ Object.keys(D.A).forEach(function(k){ var a = D.A[k]; if(a.g.parent) a.g.parent.remove(a.g); }); X.free(D.sc); }catch(e){} D.sc = null; } D.A = {}; D.pip = null; D.pipA = null;
   if(!keep){ musOn(false); ambStop(); var r = el(".dr-read"); if(r) r.hidden = true; document.documentElement.classList.remove("dr-on"); renderLib(); } }
 function loop(){ if(!D.open) return; cancelAnimationFrame(D.raf); D.raf = requestAnimationFrame(function fr(now){ if(!D.open) return; D.raf = requestAnimationFrame(fr);
   var dt = Math.min(.1, (now - D.last)/1000); D.last = now; if(!D.sc || document.hidden) return; D.t += dt;
   Object.keys(D.A).forEach(function(k){ if(!stepActor(D.A[k], D.t, dt)) delete D.A[k]; });
-  D.U.forEach(function(f){ f(D.t, dt); }); if(D.sp) D.sp.tick(dt, 0); camStep(dt); words(); try{ X.perf(dt); }catch(e){} X.r.rd.render(D.sc, D.cam); }); }
+  D.U.forEach(function(f){ f(D.t, dt); }); if(D.sp) D.sp.tick(dt, 0); camStep(dt); words(); if(D.host){ D.host.show(now); return; } try{ X.perf(dt); }catch(e){} X.r.rd.render(D.sc, D.cam); }); }
 function pageOf(i){ var st = D.st; return i===0 ? {t:st.title+".", c:st.cover.c, cast:st.cover.cast, fx:st.cover.fx} : st.pages[i - 1]; }
 function go(i, first){ var st = D.st; if(!st) return; i = clamp(i, 0, st.pages.length); var back = i<D.i; D.i = i; var p = pageOf(i); stopVoice(); clearTimeout(D.next);
   el(".dr-end").hidden = true; D.ended = false; D.fx = p.fx || {}; D.pageT = D.t; var nw = p.t.split(/\s+/).length; D.dur = Math.max(9, nw*.55 + 5);
