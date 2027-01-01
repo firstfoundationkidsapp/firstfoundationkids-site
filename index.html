@@ -30837,7 +30837,7 @@ function buildZoo(r){ var T = r.T, sc = r.scene, w = r.world, Lw = layout(), ph 
   r.lamps = []; for(i=0;i<24;i++){ a = (i + .5)/24*6.283; /* between the inner pens, never in front of an animal */ d = Lw.PR - Lw.PW - .45; x = Math.sin(a)*d; z = Math.cos(a)*d; if(inPen(x, z, .1)) continue; P.post.add(x, 1.2, z, .9, 2.5, .9); r.lamps.push([x, 2.55, z]); }
   var bulbs = new T.InstancedMesh(new T.SphereGeometry(.2, 10, 8), jung(new T.MeshBasicMaterial({color:night ? 0xFFE08A : 0xFFD070, fog:false, toneMapped:false})), r.lamps.length), o3 = new T.Object3D(); r.lamps.forEach(function(l, j){ o3.position.set(l[0], l[1], l[2]); o3.updateMatrix(); bulbs.setMatrixAt(j, o3.matrix); }); sc.add(bulbs);
   if(night) r.lamps.forEach(function(l){ var s = X.sprite("#FFD27A", 3.4, .75); s.position.set(l[0], l[1], l[2]); sc.add(s); (r.lampS = r.lampS || []).push(s); });
-  rails.make(sc, false); for(k in P) P[k].make(r, !ph && !/grass|fern|flower|moss|monst|lily|vine/.test(k));
+  rails.make(sc, false); r.P = P; for(k in P) P[k].make(r, !ph && !/grass|fern|flower|moss|monst|lily|vine/.test(k));
   /* the map picture: the painted ground with tree tops on it */
   var mc = document.createElement("canvas"); mc.width = mc.height = 1024; var mx = mc.getContext("2d"), mk2 = 1024/Lw.W; mx.drawImage(gc, 0, 0, 1024, 1024); big.forEach(function(b){ var X4 = (b[0] + Lw.W/2)*mk2, Y4 = (b[1] + Lw.W/2)*mk2; mx.fillStyle = "rgba(14,50,16,.5)"; mx.beginPath(); mx.arc(X4 + 2, Y4 + 3, 12, 0, 7); mx.fill(); mx.fillStyle = "#2F7A34"; mx.beginPath(); mx.arc(X4, Y4, 11, 0, 7); mx.fill(); mx.fillStyle = "#4C9E40"; mx.beginPath(); mx.arc(X4 - 3, Y4 - 3, 6, 0, 7); mx.fill(); });
   mx.fillStyle = "#8E8A78"; mx.beginPath(); mx.arc(512, 512, 5.6*mk2, 0, 7); mx.fill(); mx.fillStyle = "#DFF6FF"; mx.fillRect(512 - 1.4*mk2, 512, 2.8*mk2, 6.5*mk2); r.groundCanvas = mc;
@@ -33475,10 +33475,10 @@ X.boss = {BOSS:BOSS, no:bossNo, P:P, hat3:hat3, HATS:HATL};
 /* x330 end */
 /* x340 start */
 /* Real look (mirror water, fog light, rain, real materials) for the six 4D games: one file, loaded when a game opens. Off switch: localStorage "ffk-real" = "0". */
-(function(){ var X = window.__x260; if(!X || !X.game) return; var IDS = {kartrally:1, rocketdash:1, coaster:1, skyhop:1, toyclaw:1, oceandive:1}, P = null;
+(function(){ var X = window.__x260; if(!X || !X.game) return; var IDS = {kartrally:1, rocketdash:1, coaster:1, skyhop:1, toyclaw:1, oceandive:1, bigzoo:1}, P = null;
 X.realOn = function(){ try{ return localStorage.getItem("ffk-real")!=="0"; }catch(e){ return true; } };
 X.loadReal = function(def){ if(!IDS[def.id]) return 0; if(X.real){ X.real.on = X.realOn(); return 0; } if(!X.realOn()) return 0;
-  return P = P || new Promise(function(ok){ var s = document.createElement("script"); s.src = "/assets/x340/real.js?v=ce2b6137"; s.onload = ok; s.onerror = function(){ P = null; ok(); }; document.head.appendChild(s); }); };
+  return P = P || new Promise(function(ok){ var s = document.createElement("script"); s.src = "/assets/x340/real.js?v=49ee9929"; s.onload = ok; s.onerror = function(){ P = null; ok(); }; document.head.appendChild(s); }); };
 var old = X.on; X.on = function(e, r, d){ old(e, r, d); if(e!=="menu" || !d || !IDS[d.def.id]) return; var n = d.m.querySelector(".x260-note"); if(!n) return; var b = document.createElement("button"); b.type = "button"; b.className = "x340-sw"; var t = function(){ var on = X.realOn(); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✨ Real look: on" : "✨ Real look: off"; }; t(); b.addEventListener("click", function(){ try{ localStorage.setItem("ffk-real", X.realOn() ? "0" : "1"); }catch(e2){} t(); }); n.parentNode.insertBefore(b, n); };
 })();
 /* x340 end */
