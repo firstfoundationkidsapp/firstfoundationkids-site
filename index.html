@@ -33479,7 +33479,7 @@ X.boss = {BOSS:BOSS, no:bossNo, P:P, hat3:hat3, HATS:HATL};
 (function(){ var X = window.__x260; if(!X || !X.game) return; var IDS = {kartrally:1, rocketdash:1, coaster:1, skyhop:1, toyclaw:1, oceandive:1, bigzoo:1, mystery:1, heli:1, themepark:1, castlequest:1}, P = null;
 X.realOn = function(){ try{ return localStorage.getItem("ffk-real")!=="0"; }catch(e){ return true; } };
 X.loadReal = function(def){ if(!IDS[def.id]) return 0; if(X.real){ X.real.on = X.realOn(); return 0; } if(!X.realOn()) return 0;
-  return P = P || new Promise(function(ok){ var s = document.createElement("script"); s.src = "/assets/x340/real.js?v=a4de2604"; s.onload = ok; s.onerror = function(){ P = null; ok(); }; document.head.appendChild(s); }); };
+  return P = P || new Promise(function(ok){ var s = document.createElement("script"); s.src = "/assets/x340/real.js?v=68aa56c4"; s.onload = ok; s.onerror = function(){ P = null; ok(); }; document.head.appendChild(s); }); };
 var old = X.on; X.on = function(e, r, d){ old(e, r, d); if(e!=="menu" || !d || !IDS[d.def.id]) return; var n = d.m.querySelector(".x260-note"); if(!n) return; var b = document.createElement("button"); b.type = "button"; b.className = "x340-sw"; var t = function(){ var on = X.realOn(); b.setAttribute("aria-pressed", String(on)); b.textContent = on ? "✨ Real look: on" : "✨ Real look: off"; }; t(); b.addEventListener("click", function(){ try{ localStorage.setItem("ffk-real", X.realOn() ? "0" : "1"); }catch(e2){} t(); }); n.parentNode.insertBefore(b, n); };
 })();
 /* x340 end */
